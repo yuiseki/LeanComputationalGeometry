@@ -18,3 +18,6 @@ import LeanComputationalGeometry.Polygon.Diagonal
 import LeanComputationalGeometry.Polygon.TwoEars
 import LeanComputationalGeometry.Polygon.EarClip
 import LeanComputationalGeometry.Polygon.Certificate
+import LeanComputationalGeometry.Exact
+import LeanComputationalGeometry.ExactPolygon
+import LeanComputationalGeometry.ExactEarClip

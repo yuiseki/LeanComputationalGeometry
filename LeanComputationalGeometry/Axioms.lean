@@ -1197,3 +1197,55 @@ builds it.
 /-- info: 'ComputationalGeometry.SimplePolygon.exists_isTriangulation_orientCCW' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.SimplePolygon.exists_isTriangulation_orientCCW
+
+/-- info: 'ComputationalGeometry.orient_toPoint2D' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.orient_toPoint2D
+
+/-- info: 'ComputationalGeometry.intersects_iff_intersectTestI' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.intersects_iff_intersectTestI
+
+/-- info: 'ComputationalGeometry.properlyIntersect_iff_crossTestI' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.properlyIntersect_iff_crossTestI
+
+/-- info: 'ComputationalGeometry.onSegI_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.onSegI_iff
+
+/-- info: 'ComputationalGeometry.ITriangle.mem_toSet_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.ITriangle.mem_toSet_iff
+
+/-- info: 'ComputationalGeometry.ITriangle.mem_interior_toSet_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.ITriangle.mem_interior_toSet_iff
+
+/-- info: 'ComputationalGeometry.signedArea2_toRawPolygon' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.signedArea2_toRawPolygon
+
+/-- info: 'ComputationalGeometry.windingNumber_toRawPolygon' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.windingNumber_toRawPolygon
+
+/-- info: 'ComputationalGeometry.region_toRawPolygon' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.region_toRawPolygon
+
+/-- info: 'ComputationalGeometry.checkTriangulationI_sound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.checkTriangulationI_sound
+
+/-- info: 'ComputationalGeometry.earClipI_sound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.earClipI_sound
+
+/-- info: 'ComputationalGeometry.isSimpleI_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.isSimpleI_iff
+
+/-- info: 'ComputationalGeometry.earClipI_region_and_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.earClipI_region_and_disjoint

@@ -469,6 +469,23 @@ The polygon itself must be known simple, which the check does not decide.
 That every list that passes has `n - 2` triangles is not proved yet; ear
 clipping's has.
 
+### Exact integer coordinates
+
+`LeanComputationalGeometry/Exact.lean`, `ExactPolygon.lean` and
+`ExactEarClip.lean` add a computable layer on `Int` coordinates (`IPoint`,
+`ISegment`, `ITriangle`, `List IPoint`) for export to Rust with lean-rs, linked
+to the real plane solely by `IPoint.toPoint2D` and `toRawPolygon`:
+
+| Result | Assumptions | Theorem |
+| --- | --- | --- |
+| `orientI` is `orient` on cast points | none | `orient_toPoint2D` |
+| `crossTestI`, `intersectTestI` and `onSegI` decide proper intersection, segment intersection and segment membership | none | `properlyIntersect_iff_crossTestI`, `intersects_iff_intersectTestI`, `onSegI_iff` |
+| `ITriangle.isCCW`, `containsTest` and `strictContainsTest` decide orientation, closed membership and interior membership | `isCCW` for membership | `ITriangle.isCCW_iff`, `ITriangle.mem_toSet_iff`, `ITriangle.mem_interior_toSet_iff` |
+| `signedArea2I`, `windingNumberI`, `onBoundaryI` and `inRegionI` agree with `RawPolygon`'s shoelace sum, winding number, boundary and closed region | none | `signedArea2_toRawPolygon`, `windingNumber_toRawPolygon`, `onBoundary_toRawPolygon`, `region_toRawPolygon` |
+| `isSimpleI` decides `RawPolygon.IsSimple` | none | `isSimpleI_iff` |
+| `checkTriangulationI` certifies a `RawPolygon.IsTriangulation` | `checkTriangulationI ps ts = true` | `checkTriangulationI_sound` |
+| Any triangulation returned by `earClipI` passes `checkTriangulationI`; together with `isSimpleI`, its triangles cover `(toRawPolygon ps).region` with pairwise disjoint interiors | `earClipI ps = some ts`; `isSimpleI ps = true` for region coverage | `earClipI_sound`, `earClipI_region_and_disjoint` |
+
 ### Examples
 
 `LeanComputationalGeometry/Examples/Basic.lean` runs concrete coordinates
@@ -508,6 +525,11 @@ overlapping triangles and one repeating a triangle, are rejected by `decide`;
 the side-count totals and balance in both directions, region equality,
 triangle and vertex inclusion, and area additivity are also exercised; the L
 has a list of four that passes, and the clockwise L none.
+`LeanComputationalGeometry/Examples/Exact.lean` runs the `Int`-coordinate layer
+by `decide` on segments, triangles, the square, the L, the collinear-side
+hexagon, the comb, a self-crossing bowtie and a foldback ring, lifting
+`isSimpleI` and `earClipI` to real simplicity and region-covering
+triangulations.
 
 ### On LeanGeospatial's shoelace
 
@@ -532,10 +554,12 @@ Mathlib. It does not check:
 - external data: a ring that a file claims is simple is a `RawPolygon` until
   `IsSimple` is proved for it.
 
-Nothing here is compiled to Rust. Why lean-rs cannot export these
-definitions as they stand (they are over `ℝ`, or choose by
-`Classical.choice`), and what a port would need, is in
-[docs/LEAN_RS.md](docs/LEAN_RS.md).
+The `Int`-coordinate layer in `LeanComputationalGeometry/Exact.lean`,
+`ExactPolygon.lean` and `ExactEarClip.lean` is compiled to Rust by lean-rs (see
+[docs/LEAN_RS.md](docs/LEAN_RS.md)); the real-valued definitions are not. Why
+lean-rs cannot export the real-valued definitions (they are over `ℝ`, or choose
+by `Classical.choice`), and which theorems describe the exported integer
+functions, is in [docs/LEAN_RS.md](docs/LEAN_RS.md).
 
 ## Roadmap
 
@@ -560,7 +584,8 @@ definitions as they stand (they are over `ℝ`, or choose by
 | triangle corners are input vertices | done |
 | a certificate checker for external triangulations | done: `IsTriangulation`, sound for simple polygons |
 | completeness of the checker | done: ear clipping's output passes, `n - 2` triangles |
-| `n - 2` for every accepted list; deciding simplicity | next |
+| exact integer layer for lean-rs | done: predicates, simplicity (`isSimpleI`), ear clipping (`earClipI`), certificate checker (`checkTriangulationI`) |
+| `n - 2` for every accepted list; completeness of `earClipI` | next |
 | polygons with holes | later |
 | clipping | later |
 | convex hull | later |
@@ -676,6 +701,9 @@ import its examples, and runs the joint check against the sibling libraries.
 | `LeanComputationalGeometry/Polygon/TwoEars.lean` | a convex vertex, a diagonal, ear existence, the Two Ears Theorem |
 | `LeanComputationalGeometry/Polygon/EarClip.lean` | `earClip` and its correctness; every simple polygon counterclockwise or clockwise; `orientCCW`; the closed region as the closure of the open one |
 | `LeanComputationalGeometry/Polygon/Certificate.lean` | `IsTriangulation`, a check of index triangulations, its soundness and completeness |
+| `LeanComputationalGeometry/Exact.lean` | exact `Int` points and segments (`orientI`, `crossTestI`, `intersectTestI`, `onSegI`), proved equal to the real tests |
+| `LeanComputationalGeometry/ExactPolygon.lean` | exact `Int` triangles, polygon area, winding, boundary, region, and `checkTriangulationI` |
+| `LeanComputationalGeometry/ExactEarClip.lean` | decidable simplicity (`isSimpleI`) and executable ear clipping (`earClipI`), with soundness and region-coverage theorems |
 | `LeanComputationalGeometry/Examples/Basic.lean` | worked examples: segments, triangles, signed area |
 | `LeanComputationalGeometry/Examples/Polygons.lean` | worked examples: inside, outside and boundary points of three polygons |
 | `LeanComputationalGeometry/Examples/Ears.lean` | worked examples: ears of the square and the L, and cutting them off |
@@ -683,6 +711,7 @@ import its examples, and runs the joint check against the sibling libraries.
 | `LeanComputationalGeometry/Examples/TwoEars.lean` | worked examples: two ears of a pentagon, a square with collinear vertices, a comb, the square and the L |
 | `LeanComputationalGeometry/Examples/EarClip.lean` | worked examples: ear clipping the square, the comb and the clockwise L; a flat ring with no ear |
 | `LeanComputationalGeometry/Examples/Certificate.lean` | worked examples: index triangulations of the square and the comb checked, side-count balance, region coverage, vertex inclusion and area additivity, two wrong lists rejected |
+| `LeanComputationalGeometry/Examples/Exact.lean` | worked examples: exact `Int` predicates, simplicity and ear clipping lifted to the real plane |
 | `LeanComputationalGeometry/Axioms.lean` | the axiom audit |
 | `scripts/joint_check.sh` | the joint check with the sibling libraries |
-| `docs/LEAN_RS.md` | what lean-rs could compile to Rust, and why nothing qualifies yet |
+| `docs/LEAN_RS.md` | what lean-rs compiles from the exact integer layer, and why the real-valued layer stays out |

@@ -1,12 +1,11 @@
 # Toward Rust with lean-rs
 
-This note records what [lean-rs](https://github.com/conao3/lean-rs) could
-compile from LeanComputationalGeometry, and why today that is nothing. There
-is no Rust code in this repository, and CI does not run lean-rs.
-
-It was written against lean-rs at commit `90bdd9c` (generator version 3, Lean
-`v4.35.0`), from its README and its sources (`LeanRust/Marshal.lean`,
-`Main.lean`). lean-rs was not run on this library.
+This note records what [lean-rs](https://github.com/conao3/lean-rs) compiles
+from LeanComputationalGeometry (`Exact.lean`, `ExactPolygon.lean`,
+`ExactEarClip.lean`), which theorems connect the generated Rust functions to
+geometry over the real plane, and why the real-valued layer itself stays out.
+There is no generated Rust code inside this repository, and CI does not run
+lean-rs.
 
 ## What lean-rs does, and what it guarantees
 
@@ -30,11 +29,26 @@ variable, `Subtype`, a type family or a type that is not an inductive type or
 holds one that is not (`ℝ` holds a quotient of Cauchy sequences, `Set` is a
 predicate), or takes an argument whose type has proof fields.
 
-## Why nothing qualifies
+## Exported exact integer layer
 
-The library is geometry over the real plane `EuclideanSpace ℝ (Fin 2)`
-(`Point2D`), which it shares by `rfl` with LeanGeodesy and LeanGeospatial.
-Every definition reaches `ℝ` or a type built on it:
+The plane remains Mathlib's `EuclideanSpace ℝ (Fin 2)` (`Point2D`). Three
+modules provide exact `Int`-coordinate counterparts that lean-rs compiles to
+Rust, related to the real definitions through `IPoint.toPoint2D` and
+`toRawPolygon`:
+
+| Module & definitions | Rust shape | Theorems that describe them |
+| --- | --- | --- |
+| `Exact.lean`: `IPoint`, `ISegment`, `orientI`, `straddlesI`, `crossTestI`, `betweenI`, `onSegI`, `intersectTestI` | structs of `Int`; `-> Int` / `-> bool` | `orient_toPoint2D`, `straddlesI_iff`, `crossTestI_iff`, `betweenI_iff`, `onSegI_iff`, `intersectTestI_iff`, `properlyIntersect_iff_crossTestI`, `intersects_iff_intersectTestI` |
+| `ExactPolygon.lean`: `ITriangle`, `ITriangle.isCCW`, `containsTest`, `strictContainsTest`, `crossI`, `signedArea2I`, `edgeContributionI`, `windingNumberI`, `onBoundaryI`, `inRegionI`, `sideCountI`, `edgeCountI`, `checkTriangulationI` | structs / `Vec<IPoint>` / `Vec<(Nat, (Nat, Nat))>`; `-> Int` / `-> Nat` / `-> bool` | `ITriangle.isCCW_iff`, `ITriangle.mem_toSet_iff`, `ITriangle.mem_interior_toSet_iff`, `signedArea2_toRawPolygon`, `windingNumber_toRawPolygon`, `onBoundary_toRawPolygon`, `region_toRawPolygon`, `checkTriangulationI_sound` |
+| `ExactEarClip.lean`: `isSimpleI`, `isEarAtI`, `findEarI`, `earClipI` | `(ps: Vec<IPoint>) -> bool` / `-> Option<Vec<(Nat, (Nat, Nat))>>` | `isSimpleI_iff`, `earClipI_sound`, `earClipI_region_and_disjoint` |
+
+All arithmetic in these modules is arbitrary-precision `Int`; narrowing to
+`i64` / `i128` or `usize` in Rust wrappers is ordinary Rust outside the Lean
+theorems.
+
+## Why the real-valued layer stays out
+
+Every definition in the real-number core reaches `ℝ` or a type built on it:
 
 | Definitions | What stops lean-rs |
 | --- | --- |
@@ -49,40 +63,16 @@ Every definition reaches `ℝ` or a type built on it:
 | `mapTri` | type variables and a function argument (it would need `rust_instances`) |
 | `region`, `openRegion`, `OnBoundary`, `toSet`, `offLines`, `leftSector`, `thinLeft` | sets |
 
-None of these is changed to make it exportable. The theorems are about real
-geometry: `CrossTest` decides `ProperlyIntersect`
-(`properlyIntersect_iff_crossTest`) because the coordinates are real
-numbers, and `earClip` is a definition whose
-properties are separate theorems, made noncomputable on purpose. Replacing
-`ℝ` by `Float` would make the definitions computable and the theorems false
-or unprovable, since floating-point arithmetic is not a field. The
-`decide` checks in `Examples/Certificate.lean` (the side-count balance of an
-index triangulation) are evaluated by Lean's kernel as part of a proof, not
-by compiled code.
+None of these is changed to make it exportable. Replacing `ℝ` by `Float` would
+make the definitions computable and the theorems false or unprovable, since
+floating-point arithmetic is not a field. Instead, the `Int` layer above
+computes exact predicates and triangulations and lifts them to `Point2D` by
+proof.
 
-## Changes made for this
+## Toolchain note
 
-None to the Lean code.
-
-## What a Rust port would need, as future work
-
-These are new definitions and new theorems, not preparation, and are not
-started:
-
-- Exact coordinates. A version of `orient` and the tests over `ℤ` or `ℚ`
-  (inductive types lean-rs can carry), with theorems relating them to the
-  real ones through the casts, would make the orientation and segment tests
-  computable without floating point.
-- The combinatorial half of the certificate checker. `IsTriangulation.sides`
-  depends on the polygon only through its vertex count and `next`; a checker
-  on `Nat` indices with a theorem tying it to `sideCount` and `edgeCount`
-  could be exported. The `isCCW` half needs the exact coordinates above.
-- Ear clipping. An executable ear search would need a decidable ear test on
-  exact coordinates and a proof that it agrees with `IsEar`; the current
-  `earClip` chooses an ear and is not meant to run.
-
-## Open before starting
-
-- Toolchain. lean-rs is pinned to Lean `v4.35.0`; this library, LeanGeodesy
-  and LeanGeospatial are on Lean `v4.34.0` and Mathlib `v4.34.0`, and are
-  upgraded together (see `AGENTS.md`).
+Upstream lean-rs pins Lean `v4.35.0`, while LeanComputationalGeometry,
+LeanGeodesy and LeanGeospatial pin Lean `v4.34.0` and Mathlib `v4.34.0`
+together (see `AGENTS.md`). `lean-rust` builds unchanged under Lean `v4.34.0`
+(`lake +leanprover/lean4:v4.34.0 build lean-rust`) so it reads the `.olean` IR
+produced by this library directly.
