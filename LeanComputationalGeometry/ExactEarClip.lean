@@ -19,14 +19,17 @@ namespace ComputationalGeometry
 
 /-! ## Simplicity test -/
 
+/-- Check `f i j` for all `j < k` by single-argument structural recursion. -/
 def checkRowAux (f : Nat → Nat → Bool) (i : Nat) : Nat → Bool
   | 0 => true
   | j + 1 => f i j && checkRowAux f i j
 
+/-- Check `f i j` for all `i < k` and `j < n`. -/
 def checkAllPairsAux (n : Nat) (f : Nat → Nat → Bool) : Nat → Bool
   | 0 => true
   | i + 1 => checkRowAux f i n && checkAllPairsAux n f i
 
+/-- Check `f i j` for all `i < n` and `j < n`. -/
 def checkAllPairs (n : Nat) (f : Nat → Nat → Bool) : Bool :=
   checkAllPairsAux n f n
 
@@ -56,11 +59,21 @@ def isSimpleI (ps : List IPoint) : Bool :=
 
 /-! ## Executable ear clipping -/
 
+/-- Previous cyclic index in a ring of length `n`. -/
 def prevIdx (n k : Nat) : Nat :=
   if k == 0 then n - 1 else k - 1
 
+/-- Next cyclic index in a ring of length `n`. -/
 def nextIdx (n k : Nat) : Nat :=
   if k + 1 == n then 0 else k + 1
+
+private theorem prevIdx_lt {n k : Nat} (hk : k < n) : prevIdx n k < n := by
+  simp only [prevIdx, beq_iff_eq]
+  split_ifs <;> omega
+
+private theorem nextIdx_lt {n k : Nat} (hk : k < n) : nextIdx n k < n := by
+  simp only [nextIdx, beq_iff_eq]
+  split_ifs <;> omega
 
 /-- Check whether vertex `k` of `ring` is a valid CCW ear (convex and no other
 vertex of `ring` lies in the closed ear triangle). -/
@@ -195,10 +208,8 @@ private theorem earClipAuxI_all_ccw (ps : List IPoint) :
         | some k =>
           simp only [hFind] at hts
           have ⟨hlt, hEar⟩ := findEarI_lt ring k hFind
-          have hpi_lt : prevIdx ring.length k < ring.length := by
-            simp only [prevIdx, beq_iff_eq]; split_ifs <;> omega
-          have hni_lt : nextIdx ring.length k < ring.length := by
-            simp only [nextIdx, beq_iff_eq]; split_ifs <;> omega
+          have hpi_lt : prevIdx ring.length k < ring.length := prevIdx_lt hlt
+          have hni_lt : nextIdx ring.length k < ring.length := nextIdx_lt hlt
           simp only [List.getElem?_eq_getElem hpi_lt, List.getElem?_eq_getElem hlt,
             List.getElem?_eq_getElem hni_lt] at hts
           have hOr : 0 < orientI ring[prevIdx ring.length k].2 ring[k].2
@@ -226,6 +237,8 @@ private theorem earClipAuxI_all_ccw (ps : List IPoint) :
               simp [h0, h1, h2, hOr]
             · exact earClipAuxI_all_ccw ps fuel (ring.eraseIdx k)
                 (fun x hx => hinv x (List.mem_of_mem_eraseIdx hx)) rest hrec
+
+/-! ### Directed edge balance -/
 
 private def linearPairs (first : Nat × IPoint) : List (Nat × IPoint) → List (Nat × Nat)
   | [] => []
@@ -267,22 +280,7 @@ private theorem sideCountI_cons (t : Nat × Nat × Nat) (ts : List (Nat × Nat �
       (if t.2.2 == u && t.1 == v then 1 else 0) +
       sideCountI ts u v := by
   conv_lhs => simp only [sideCountI, List.foldl_cons, Nat.zero_add]
-  have hfold : ∀ init,
-      ts.foldl (fun acc s =>
-        acc + (if s.1 == u && s.2.1 == v then 1 else 0)
-            + (if s.2.1 == u && s.2.2 == v then 1 else 0)
-            + (if s.2.2 == u && s.1 == v then 1 else 0)) init =
-      init + sideCountI ts u v := by
-    intro init
-    induction ts generalizing init with
-    | nil => simp [sideCountI]
-    | cons s ss ih =>
-      simp only [sideCountI, List.foldl_cons, Nat.zero_add] at ih ⊢
-      rw [ih, ih (init := (if s.1 == u && s.2.1 == v then 1 else 0)
-            + (if s.2.1 == u && s.2.2 == v then 1 else 0)
-            + (if s.2.2 == u && s.1 == v then 1 else 0))]
-      omega
-  rw [hfold]
+  exact sideCountI_foldl ts u v _
 
 private theorem sidesBalance_cons (t : Nat × Nat × Nat) (ts : List (Nat × Nat × Nat)) (u v : Nat) :
     sidesBalance (t :: ts) u v =
@@ -526,10 +524,8 @@ private theorem earClipAuxI_balance :
           simp only [hFind] at hts
           have hlt := (findEarI_lt ring k hFind).1
           have h4 : 4 ≤ ring.length := by omega
-          have hpi : prevIdx ring.length k < ring.length := by
-            simp only [prevIdx, beq_iff_eq]; split_ifs <;> omega
-          have hni : nextIdx ring.length k < ring.length := by
-            simp only [nextIdx, beq_iff_eq]; split_ifs <;> omega
+          have hpi : prevIdx ring.length k < ring.length := prevIdx_lt hlt
+          have hni : nextIdx ring.length k < ring.length := nextIdx_lt hlt
           simp only [List.getElem?_eq_getElem hpi, List.getElem?_eq_getElem hlt,
             List.getElem?_eq_getElem hni] at hts
           cases hrec : earClipAuxI fuel (ring.eraseIdx k) with
@@ -578,6 +574,13 @@ private theorem edgesBalance_linearPairs_zip (ps : List IPoint) (hne : ps ≠ []
       simp only [dirBalance, List.length_cons, Bool.and_eq_true, beq_iff_eq] at *
       split_ifs <;> omega
 
+private theorem mod_succ_eq_ite {k n : Nat} (hk : k < n) :
+    (k + 1) % n = if k + 1 < n then k + 1 else 0 := by
+  split_ifs with h
+  · exact Nat.mod_eq_of_lt h
+  · have : k + 1 = n := by omega
+    simp [this]
+
 private theorem edgesBalance_zipWithIndex (ps : List IPoint) (h3 : 3 ≤ ps.length)
     (u v : Nat) (hu : u < ps.length) (hv : v < ps.length) :
     edgesBalance (cycPairs (zipWithIndexAux 0 ps)) u v =
@@ -592,21 +595,7 @@ private theorem edgesBalance_zipWithIndex (ps : List IPoint) (h3 : 3 ≤ ps.leng
     simp only [edgeCountI, Nat.zero_add, List.length_cons, Nat.add_sub_cancel] at h3 hu hv ⊢
     have hn : ps'.length + 1 ≠ 0 := by omega
     simp only [beq_iff_eq, hn, ↓reduceIte]
-    have hmod_u : (u + 1) % (ps'.length + 1) = if u + 1 < ps'.length + 1 then u + 1 else 0 := by
-      rcases Nat.lt_or_eq_of_le (Nat.lt_succ_iff.mp hu) with h | h
-      · have : u + 1 < ps'.length + 1 := by omega
-        simp [this, Nat.mod_eq_of_lt]
-      · have : ¬ (u + 1 < ps'.length + 1) := by omega
-        have heq : u + 1 = ps'.length + 1 := by omega
-        simp [heq]
-    have hmod_v : (v + 1) % (ps'.length + 1) = if v + 1 < ps'.length + 1 then v + 1 else 0 := by
-      rcases Nat.lt_or_eq_of_le (Nat.lt_succ_iff.mp hv) with h | h
-      · have : v + 1 < ps'.length + 1 := by omega
-        simp [this, Nat.mod_eq_of_lt]
-      · have : ¬ (v + 1 < ps'.length + 1) := by omega
-        have heq : v + 1 = ps'.length + 1 := by omega
-        simp [heq]
-    rw [hmod_u, hmod_v]
+    rw [mod_succ_eq_ite hu, mod_succ_eq_ite hv]
     simp only [List.length_cons] at *
     rcases Nat.lt_or_eq_of_le (Nat.lt_succ_iff.mp hu) with hu1 | rfl <;>
     rcases Nat.lt_or_eq_of_le (Nat.lt_succ_iff.mp hv) with hv1 | rfl
@@ -759,6 +748,25 @@ private theorem toRawPolygon_edge (ps : List IPoint) (hpos : 0 < ps.length)
   · rw [toRawPolygon_vertex]
     exact congrArg IPoint.toPoint2D (getElem_eq_of_eq ps _ _ (toRawPolygon_next_val ps i))
 
+private theorem toRawPolygon_vertex_next (ps : List IPoint) (hpos : 0 < ps.length)
+    (i : Fin (toRawPolygon ps).n) :
+    (toRawPolygon ps).vertex ((toRawPolygon ps).next i) =
+      (ps[(i.val + 1) % ps.length]'(Nat.mod_lt _ hpos)).toPoint2D := by
+  rw [toRawPolygon_vertex]
+  exact congrArg IPoint.toPoint2D (getElem_eq_of_eq ps _ _ (toRawPolygon_next_val ps i))
+
+private theorem toRawPolygon_edge_next (ps : List IPoint) (hpos : 0 < ps.length)
+    (i : Fin (toRawPolygon ps).n) :
+    (toRawPolygon ps).edge ((toRawPolygon ps).next i) =
+      (ISegment.mk
+        (ps[(i.val + 1) % ps.length]'(Nat.mod_lt _ hpos))
+        (ps[(i.val + 2) % ps.length]'(Nat.mod_lt _ hpos))).toSegment := by
+  rw [toRawPolygon_edge ps hpos ((toRawPolygon ps).next i)]
+  congr 2
+  · exact getElem_eq_of_eq ps _ _ (toRawPolygon_next_val ps i)
+  · apply getElem_eq_of_eq
+    rw [toRawPolygon_next_val, Nat.mod_add_mod]
+
 /-- `isSimpleI` decides `RawPolygon.IsSimple` for an integer-coordinate polygon. -/
 theorem isSimpleI_iff (ps : List IPoint) :
     (toRawPolygon ps).IsSimple ↔ isSimpleI ps = true := by
@@ -793,20 +801,10 @@ theorem isSimpleI_iff (ps : List IPoint) :
         have hadj := hS.adjacent_inter fi
         have hnd1 := hS.edge_nondegenerate fi
         have hnd2 := hS.edge_nondegenerate ((toRawPolygon ps).next fi)
-        rw [toRawPolygon_edge ps hpos fi] at hadj hnd1
-        have he2 : (toRawPolygon ps).edge ((toRawPolygon ps).next fi) =
-            (ISegment.mk (ps[(i + 1) % ps.length]'hmod1) (ps[(i + 2) % ps.length]'hmod2)).toSegment := by
-          rw [toRawPolygon_edge ps hpos ((toRawPolygon ps).next fi)]
-          congr 2
-          · exact getElem_eq_of_eq ps _ _ (toRawPolygon_next_val ps fi)
-          · apply getElem_eq_of_eq
-            rw [toRawPolygon_next_val, Nat.mod_add_mod]
-        rw [he2] at hadj hnd2
-        have hv : (toRawPolygon ps).vertex ((toRawPolygon ps).next fi) =
-            (ps[(i + 1) % ps.length]'hmod1).toPoint2D := by
-          rw [toRawPolygon_vertex]
-          exact congrArg IPoint.toPoint2D (getElem_eq_of_eq ps _ _ (toRawPolygon_next_val ps fi))
-        rw [hv] at hadj
+        rw [toRawPolygon_edge ps hpos fi, toRawPolygon_edge_next ps hpos fi,
+          toRawPolygon_vertex_next ps hpos fi] at hadj
+        rw [toRawPolygon_edge ps hpos fi] at hnd1
+        rw [toRawPolygon_edge_next ps hpos fi] at hnd2
         dsimp only [Segment.Nondegenerate, Segment.toSet, ISegment.toSegment] at hadj hnd1 hnd2
         have hc_not : onSegI ⟨ps[i], ps[(i + 1) % ps.length]⟩ ps[(i + 2) % ps.length] = false := by
           by_contra hc_true
@@ -871,21 +869,8 @@ theorem isSimpleI_iff (ps : List IPoint) :
         simp only [List.getElem?_eq_getElem hi, List.getElem?_eq_getElem hmod1,
           List.getElem?_eq_getElem hmod2, Bool.or_eq_true, Bool.and_eq_true, bne_iff_ne,
           ne_eq, Bool.not_eq_true'] at h1
-        rw [toRawPolygon_edge ps hpos fi]
-        have he2 : (toRawPolygon ps).edge ((toRawPolygon ps).next fi) =
-            (ISegment.mk (ps[(fi.val + 1) % ps.length]'hmod1)
-              (ps[(fi.val + 2) % ps.length]'hmod2)).toSegment := by
-          rw [toRawPolygon_edge ps hpos ((toRawPolygon ps).next fi)]
-          congr 2
-          · exact getElem_eq_of_eq ps _ _ (toRawPolygon_next_val ps fi)
-          · apply getElem_eq_of_eq
-            rw [toRawPolygon_next_val, Nat.mod_add_mod]
-        rw [he2]
-        have hv : (toRawPolygon ps).vertex ((toRawPolygon ps).next fi) =
-            (ps[(fi.val + 1) % ps.length]'hmod1).toPoint2D := by
-          rw [toRawPolygon_vertex]
-          exact congrArg IPoint.toPoint2D (getElem_eq_of_eq ps _ _ (toRawPolygon_next_val ps fi))
-        rw [hv]
+        rw [toRawPolygon_edge ps hpos fi, toRawPolygon_edge_next ps hpos fi,
+          toRawPolygon_vertex_next ps hpos fi]
         dsimp only [Segment.toSet, ISegment.toSegment]
         rcases h1 with hor | ⟨hc, ha⟩
         · apply Triangle.segment_inter_segment_eq

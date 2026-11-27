@@ -342,7 +342,7 @@ def checkTriCCW (ps : List IPoint) (t : Nat × Nat × Nat) : Bool :=
 def checkTriangulationI (ps : List IPoint) (ts : List (Nat × Nat × Nat)) : Bool :=
   (ts.all fun t => checkTriCCW ps t) && checkSidesAll ps.length ts ps.length
 
-private theorem sideCountI_foldl (ts : List (Nat × Nat × Nat)) (u v init : Nat) :
+theorem sideCountI_foldl (ts : List (Nat × Nat × Nat)) (u v init : Nat) :
     ts.foldl (fun acc t =>
       acc + (if t.1 == u && t.2.1 == v then 1 else 0)
           + (if t.2.1 == u && t.2.2 == v then 1 else 0)
