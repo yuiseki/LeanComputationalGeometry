@@ -68,6 +68,25 @@ example : (IPoint.toPoint2D ⟨3, 1⟩) ∉ convexHull ℝ (ptSet squarePts) := 
     (by decide +kernel)]
   decide
 
+/-! ## What the certificate does not say
+
+A ring that runs twice around the square turns strictly left at every vertex and has every
+point on the left of every edge, so `checkHullI` accepts it, with the right convex hull; but it
+is not a simple polygon. Simplicity of the hull ring is a property of the monotone chain's
+output, not of every certificate. -/
+
+/-- The square, twice around. -/
+def squareTwice : List IPoint :=
+  [⟨0, 0⟩, ⟨2, 0⟩, ⟨2, 2⟩, ⟨0, 2⟩, ⟨0, 0⟩, ⟨2, 0⟩, ⟨2, 2⟩, ⟨0, 2⟩]
+
+theorem squareTwice_accepted : checkHullI squarePts squareTwice = true := by decide
+
+theorem squareTwice_locallyConvex : (toRawPolygon squareTwice).LocallyConvex :=
+  (turnsLeftI_iff _).mp (by decide)
+
+theorem squareTwice_not_simple : ¬ (toRawPolygon squareTwice).IsSimple := by
+  rw [isSimpleI_iff]; decide
+
 /-! ## Completeness: no check needed -/
 
 /-- For any input, the monotone chain's hull is correct; here for the scattered set, without

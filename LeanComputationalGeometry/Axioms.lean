@@ -1883,3 +1883,15 @@ builds it.
 /-- info: 'ComputationalGeometry.KdTree.mem_rangeQuery_build' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.KdTree.mem_rangeQuery_build
+
+/-- info: 'ComputationalGeometry.Examples.Hull.squareTwice_accepted' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Examples.Hull.squareTwice_accepted
+
+/-- info: 'ComputationalGeometry.Examples.Hull.squareTwice_locallyConvex' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Examples.Hull.squareTwice_locallyConvex
+
+/-- info: 'ComputationalGeometry.Examples.Hull.squareTwice_not_simple' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Examples.Hull.squareTwice_not_simple
