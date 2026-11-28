@@ -58,3 +58,12 @@ import LeanComputationalGeometry.Clip
 import LeanComputationalGeometry.Polygon.Holes
 import LeanComputationalGeometry.DCEL
 import LeanComputationalGeometry.Delaunay
+import LeanComputationalGeometry.Space3D.Basic
+import LeanComputationalGeometry.Space3D.Plane
+import LeanComputationalGeometry.Space3D.Exact
+import LeanComputationalGeometry.Space3D.Tetrahedron
+import LeanComputationalGeometry.Space3D.InSphere
+import LeanComputationalGeometry.Space3D.RayTriangle
+import LeanComputationalGeometry.Space3D.Box
+import LeanComputationalGeometry.Space3D.TriTri
+import LeanComputationalGeometry.Space3D.Decomposition

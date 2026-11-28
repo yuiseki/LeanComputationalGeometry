@@ -22,6 +22,7 @@ import LeanComputationalGeometry.Examples.KdTree
 import LeanComputationalGeometry.Examples.SegInter
 import LeanComputationalGeometry.Examples.GIS
 import LeanComputationalGeometry.Examples.Delaunay
+import LeanComputationalGeometry.Examples.Space3D
 
 /-!
 # Axiom audit
@@ -2190,3 +2191,287 @@ builds it.
 /-- info: 'ComputationalGeometry.mem_delaunayBruteI_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.mem_delaunayBruteI_iff
+
+/-- info: 'ComputationalGeometry.orient3d_def' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.orient3d_def
+
+/-- info: 'ComputationalGeometry.orient3d_eq_det' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.orient3d_eq_det
+
+/-- info: 'ComputationalGeometry.orient3d_swap₁₂' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.orient3d_swap₁₂
+
+/-- info: 'ComputationalGeometry.orient3d_rotate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.orient3d_rotate
+
+/-- info: 'ComputationalGeometry.orient3d_cycle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.orient3d_cycle
+
+/-- info: 'ComputationalGeometry.orient3d_add_vec' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.orient3d_add_vec
+
+/-- info: 'ComputationalGeometry.orient3d_lineMap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.orient3d_lineMap
+
+/-- info: 'ComputationalGeometry.continuous_orient3d' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.continuous_orient3d
+
+/-- info: 'ComputationalGeometry.orient3d_eq_inner_cross3' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.orient3d_eq_inner_cross3
+
+/-- info: 'ComputationalGeometry.orient3d_origin' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.orient3d_origin
+
+/-- info: 'ComputationalGeometry.orient3d_origin_eq_triple' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.orient3d_origin_eq_triple
+
+/-- info: 'ComputationalGeometry.orient3d_origin_eq_inner' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.orient3d_origin_eq_inner
+
+/-- info: 'ComputationalGeometry.orient3d_ne_zero_iff_affineIndependent' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.orient3d_ne_zero_iff_affineIndependent
+
+/-- info: 'ComputationalGeometry.coplanar_iff_not_affineIndependent' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.coplanar_iff_not_affineIndependent
+
+/-- info: 'ComputationalGeometry.orient3d_eq_zero_iff_coplanar' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.orient3d_eq_zero_iff_coplanar
+
+/-- info: 'ComputationalGeometry.plane_eq_affineSpan' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.plane_eq_affineSpan
+
+/-- info: 'ComputationalGeometry.plane_eq_affineSpan_of_not_collinear' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.plane_eq_affineSpan_of_not_collinear
+
+/-- info: 'ComputationalGeometry.plane_eq_univ_of_collinear' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.plane_eq_univ_of_collinear
+
+/-- info: 'ComputationalGeometry.convex_halfSpace' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.convex_halfSpace
+
+/-- info: 'ComputationalGeometry.convex_openHalfSpace' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.convex_openHalfSpace
+
+/-- info: 'ComputationalGeometry.convex_plane' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.convex_plane
+
+/-- info: 'ComputationalGeometry.isClosed_halfSpace' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.isClosed_halfSpace
+
+/-- info: 'ComputationalGeometry.isOpen_openHalfSpace' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.isOpen_openHalfSpace
+
+/-- info: 'ComputationalGeometry.orient3d_toPoint3D' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.orient3d_toPoint3D
+
+/-- info: 'ComputationalGeometry.coplanar_iff_coplanarI' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.coplanar_iff_coplanarI
+
+/-- info: 'ComputationalGeometry.affineIndependent_iff_coplanarI_eq_false' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.affineIndependent_iff_coplanarI_eq_false
+
+/-- info: 'ComputationalGeometry.orient3d_sum' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.orient3d_sum
+
+/-- info: 'ComputationalGeometry.orient3d_smul_sum' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.orient3d_smul_sum
+
+/-- info: 'ComputationalGeometry.bary_sum' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.bary_sum
+
+/-- info: 'ComputationalGeometry.bary_smul_sum' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.bary_smul_sum
+
+/-- info: 'ComputationalGeometry.mem_convexHull_iff_tetraContainsTest' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.mem_convexHull_iff_tetraContainsTest
+
+/-- info: 'ComputationalGeometry.tetraContainsTest_iff_tetraContainsTestI' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.tetraContainsTest_iff_tetraContainsTestI
+
+/-- info: 'ComputationalGeometry.mem_convexHull_iff_tetraContainsTestI' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.mem_convexHull_iff_tetraContainsTestI
+
+/-- info: 'ComputationalGeometry.insphere_eq_det' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.insphere_eq_det
+
+/-- info: 'ComputationalGeometry.insphere_add_vec' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.insphere_add_vec
+
+/-- info: 'ComputationalGeometry.insphere_eq_of_dist_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.insphere_eq_of_dist_eq
+
+/-- info: 'ComputationalGeometry.exists_circumsphere' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.exists_circumsphere
+
+/-- info: 'ComputationalGeometry.insphere_pos_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.insphere_pos_iff
+
+/-- info: 'ComputationalGeometry.insphere_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.insphere_eq_zero_iff
+
+/-- info: 'ComputationalGeometry.insphere_neg_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.insphere_neg_iff
+
+/-- info: 'ComputationalGeometry.insphere_eq_zero_of_cospherical' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.insphere_eq_zero_of_cospherical
+
+/-- info: 'ComputationalGeometry.insphere_eq_zero_iff_cospherical' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.insphere_eq_zero_iff_cospherical
+
+/-- info: 'ComputationalGeometry.insphere_toPoint3D' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.insphere_toPoint3D
+
+/-- info: 'ComputationalGeometry.mem_convexHull_triple_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.mem_convexHull_triple_iff
+
+/-- info: 'ComputationalGeometry.mtDet_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.mtDet_eq
+
+/-- info: 'ComputationalGeometry.mt_solves' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.mt_solves
+
+/-- info: 'ComputationalGeometry.mt_unique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.mt_unique
+
+/-- info: 'ComputationalGeometry.rayHitsTriangle_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.rayHitsTriangle_iff
+
+/-- info: 'ComputationalGeometry.orient3d_along_of_mtDet_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.orient3d_along_of_mtDet_eq_zero
+
+/-- info: 'ComputationalGeometry.not_rayHits_of_mtDet_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.not_rayHits_of_mtDet_eq_zero
+
+/-- info: 'ComputationalGeometry.mtDetQ_cast' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.mtDetQ_cast
+
+/-- info: 'ComputationalGeometry.mtTQ_cast' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.mtTQ_cast
+
+/-- info: 'ComputationalGeometry.mtUQ_cast' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.mtUQ_cast
+
+/-- info: 'ComputationalGeometry.mtVQ_cast' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.mtVQ_cast
+
+/-- info: 'ComputationalGeometry.rayHitsTriangle_iff_rayHitsTriangleQ' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.rayHitsTriangle_iff_rayHitsTriangleQ
+
+/-- info: 'ComputationalGeometry.IBox.intersects_iff_overlapTest' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.IBox.intersects_iff_overlapTest
+
+/-- info: 'ComputationalGeometry.IBox.intersects_iff_overlap' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.IBox.intersects_iff_overlap
+
+/-- info: 'ComputationalGeometry.mem_bbox' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.mem_bbox
+
+/-- info: 'ComputationalGeometry.bbox_least' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.bbox_least
+
+/-- info: 'ComputationalGeometry.bbox_subset' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.bbox_subset
+
+/-- info: 'ComputationalGeometry.IBox.mem_toSet_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.IBox.mem_toSet_iff
+
+/-- info: 'ComputationalGeometry.Icc_inter_Icc_nonempty_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Icc_inter_Icc_nonempty_iff
+
+/-- info: 'ComputationalGeometry.IBox.toSet_inter_nonempty_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.IBox.toSet_inter_nonempty_iff
+
+/-- info: 'ComputationalGeometry.not_intersect_of_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.not_intersect_of_pos
+
+/-- info: 'ComputationalGeometry.not_intersect_of_neg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.not_intersect_of_neg
+
+/-- info: 'ComputationalGeometry.not_intersect_of_pos'' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.not_intersect_of_pos'
+
+/-- info: 'ComputationalGeometry.not_intersect_of_neg'' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.not_intersect_of_neg'
+
+/-- info: 'ComputationalGeometry.not_intersect_of_separatedI' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.not_intersect_of_separatedI
+
+/-- info: 'ComputationalGeometry.kuhn_orient3dI' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.kuhn_orient3dI
+
+/-- info: 'ComputationalGeometry.kuhn_sum_orient3dI' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.kuhn_sum_orient3dI
+
+/-- info: 'ComputationalGeometry.cube_eq_iUnion_kuhn' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.cube_eq_iUnion_kuhn
