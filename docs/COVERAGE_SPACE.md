@@ -73,3 +73,18 @@ theorem in the joint check (`morton_eq_mortonD`).
 | I4 | Point-region `2^d`-tree with box query | Partial | `PRTree.mem_rangeQuery_build` | sound and complete; no cost bound |
 | I5 | k-d tree in `d` dimensions | Partial | `KdTreeD.mem_rangeQuery_build`, `KdTreeD.axesCycle_build` | sound and complete; balance and query cost not formalised |
 | I6 | Hierarchical spatial partition: cost | Partial | `mortonD_lt` (code length `d k` bits), aligned cell = one code interval of length `2^(d j)` | visited-node counts not formalised |
+
+## Across the three libraries (the joint library)
+
+Theorems that need two or three of LeanGeodesy, LeanGeospatial and this library live in
+LeanGeodesy's `joint/` directory and are built only by `scripts/joint_check.sh`.
+
+| Topic | Main names | Notes |
+| --- | --- | --- |
+| One plane, one space, one unit sphere | `rfl` examples in `Joint/Basic.lean`, `unitSphereHomeomorph`, `chordDist_eq_dist` | the unit sphere is the same set in the three libraries; as a type, Mathlib's subtype and LeanGeodesy's `UnitSphere` differ and are related by a distance-preserving homeomorphism (LeanGeodesy's) |
+| Radial projection | `radial_eq_radialProj` | this library's `radial` is LeanGeospatial's `radialProj` read in `ℝ³` (both were added independently; they agree by `rfl`) |
+| Stereographic projections | `stereographic_eq_two_smul_stereoProj` | LeanGeodesy's (from the south pole onto the tangent plane at the north pole) is twice LeanGeospatial's (from the north pole onto the equatorial plane) after reflection in the equator; Mathlib's `stereographic'` is not identified with either |
+| Gnomonic projection in geodetic coordinates | `gnomonic_spherePoint`, `radial_spherePoint` | `(cot φ cos λ, cot φ sin λ)`, independent of the radius |
+| Spherical Voronoi cells | `sphVoronoiCell_eq_geoDist`, `sphVoronoiCell_eq_chordDist` | the cells for LeanGeodesy's geodesic and chord distances |
+| Sphere ↔ ellipsoid topology | `rcc8_sphere_ellipsoid_iff`, `de9im_sphere_ellipsoid_eq`, `rcc8_unitSphere_ellipsoid_iff` | LeanGeodesy's linear homeomorphism with LeanGeospatial's invariance theorems |
+| Worked pipeline | `arcs_AB_intersect`, `arcs_CD_disjoint`, `arc_intersects_iff_intersectTestI` | arcs given by latitude and longitude, projected gnomonically, decided by `intersectTestI`, concluded as LeanGeospatial `Intersects` on the sphere |
