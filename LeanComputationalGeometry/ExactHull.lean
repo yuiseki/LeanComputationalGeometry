@@ -24,8 +24,9 @@ hull, with every vertex taken from `S`; in the polygon case `H` is a convex poly
 adjacent duplicates (`dedupAdj`), build the
 lower and upper chains with a stack that pops while the turn is not strictly left.
 `convexHullI` runs it and returns the result only when `checkHullI` accepts it, so every hull it
-returns is correct (`convexHullI_sound`). That `monotoneChainI` always passes the check is not
-proved here; on every example it does (`Examples/Hull.lean`).
+returns is correct (`convexHullI_sound`). That `monotoneChainI` always passes the check, so that
+`convexHullI` never fails and the check can be dropped, is proved in `MonotoneChain/Complete.lean`
+(`monotoneChainI_valid`, `convexHullI_eq`, `monotoneChainI_correct`).
 -/
 
 namespace ComputationalGeometry

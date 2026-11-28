@@ -1,4 +1,4 @@
-import LeanComputationalGeometry.ExactHull
+import LeanComputationalGeometry.MonotoneChain.Complete
 
 /-!
 # Convex hulls, worked
@@ -67,5 +67,15 @@ example : (IPoint.toPoint2D ⟨3, 1⟩) ∉ convexHull ℝ (ptSet squarePts) := 
   rw [← leftOfAllI_iff_mem_convexHull (H := [⟨0, 0⟩, ⟨2, 0⟩, ⟨2, 2⟩, ⟨0, 2⟩]) (by decide +kernel)
     (by decide +kernel)]
   decide
+
+/-! ## Completeness: no check needed -/
+
+/-- For any input, the monotone chain's hull is correct; here for the scattered set, without
+evaluating anything. -/
+example : convexHull ℝ (ptSet (monotoneChainI scattered)) = convexHull ℝ (ptSet scattered) :=
+  (monotoneChainI_correct scattered).2
+
+/-- `convexHullI` never fails. -/
+example (S : List IPoint) : convexHullI S = some (monotoneChainI S) := convexHullI_eq S
 
 end ComputationalGeometry.Examples.Hull

@@ -1601,3 +1601,39 @@ builds it.
 /-- info: 'ComputationalGeometry.turnsLeftI_of_allTriples' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.turnsLeftI_of_allTriples
+
+/-- info: 'ComputationalGeometry.halfChainI_map_negP' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.halfChainI_map_negP
+
+/-- info: 'ComputationalGeometry.orientI_eq_zero_of_collinear' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.orientI_eq_zero_of_collinear
+
+/-- info: 'ComputationalGeometry.junction_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.junction_pos
+
+/-- info: 'ComputationalGeometry.onSegI_of_collinear_between' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.onSegI_of_collinear_between
+
+/-- info: 'ComputationalGeometry.checkHullI_chains' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.checkHullI_chains
+
+/-- info: 'ComputationalGeometry.monotoneChainI_valid' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.monotoneChainI_valid
+
+/-- info: 'ComputationalGeometry.convexHullI_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.convexHullI_eq
+
+/-- info: 'ComputationalGeometry.convexHullI_complete' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.convexHullI_complete
+
+/-- info: 'ComputationalGeometry.monotoneChainI_correct' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.monotoneChainI_correct

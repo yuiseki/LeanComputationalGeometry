@@ -176,6 +176,9 @@ through three points.
 | A set between the vertices and the half-planes has the vertices' convex hull | `LocallyConvex`, `0 < n` | `RawPolygon.convexHull_eq_of_subset_halfPlanes` |
 | The exact certificate `checkHullI S H` (empty, single point, collinear segment, or convex polygon) is sound: `H`'s vertices are in `S` and `convexHull ℝ S = convexHull ℝ H`; in the polygon case `H` is a convex polygon whose half-plane region is that hull | `checkHullI S H = true` | `checkHullI_sound`, `checkHullI_sound_polygon` |
 | Andrew's monotone chain (`monotoneChainI`), returned through the check (`convexHullI`), outputs only correct hulls | `convexHullI S = some H` | `convexHullI_sound` |
+| **Completeness**: for every input, the monotone chain's output passes `checkHullI`; so `convexHullI` never fails, and the output has the input's convex hull with vertices from the input, without any run-time check | none | `monotoneChainI_valid`, `convexHullI_eq`, `convexHullI_complete`, `monotoneChainI_correct` |
+| The stack invariant: strictly monotone, strict left turns, every pushed (and popped) point on the left of every chain edge | strictly increasing input | `popPush_spec`, `chainInv_halfChainI` |
+| Sorting is a verified merge sort (`msortI`), duplicates removed in one pass (`dedupAdj`) | none | `msortI_perm`, `pairwise_msortI`, `mem_sortedPts`, `pairwise_sortedPts` |
 | Point location: against a certified hull, the exact `O(n)` test `leftOfAllI` decides membership in the convex hull of the input | `checkHullI S H = true`, `3 ≤ H.length` | `leftOfAllI_iff_mem_convexHull` |
 
 The proof of the second row separates the point from the hull with Mathlib's
@@ -183,7 +186,9 @@ The proof of the second row separates the point from the hull with Mathlib's
 and finds the point in the cone at that vertex. Local convexity alone does not make a convex
 polygon (a pentagram turns left everywhere), which is why the certificate also checks that every
 input point, hence every vertex, is on the left of every edge. That `monotoneChainI` always passes
-the check is not proved yet (see `docs/COVERAGE.md`); on every example it does.
+the check is proved (`monotoneChainI_valid`): the upper chain is the lower chain of the input
+reflected through the origin, and the turns at the two junctions are strict unless all points are
+collinear, when the output is the segment between the extremes. Its cost is not bounded yet.
 
 ### Voronoi cells, nearest neighbours and Delaunay triangles
 
@@ -676,7 +681,7 @@ functions, is in [docs/LEAN_RS.md](docs/LEAN_RS.md).
 | `n - 2` for every accepted list | open (see `docs/COVERAGE.md`) |
 | polygons with holes | later |
 | clipping | later |
-| convex hull | partial: certificate checker proved sound, monotone chain certified at run time; its unconditional correctness open |
+| convex hull | monotone chain proved sound and complete (`monotoneChainI_correct`); cost bound open |
 
 The Jordan curve theorem for general continuous curves is not attempted, nor
 most of the topological half of the polygonal one (two components, the open

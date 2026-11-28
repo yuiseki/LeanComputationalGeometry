@@ -37,3 +37,4 @@ import LeanComputationalGeometry.MonotoneChain.Geometry
 import LeanComputationalGeometry.MonotoneChain.Stack
 import LeanComputationalGeometry.ExactSort
 import LeanComputationalGeometry.MonotoneChain.Windows
+import LeanComputationalGeometry.MonotoneChain.Complete
