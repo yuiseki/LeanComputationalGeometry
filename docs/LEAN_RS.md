@@ -48,6 +48,9 @@ Rust, related to the real definitions through `IPoint.toPoint2D` and
 
 | `ExactVoronoi.lean`: `argminI`, `nearestI`, `allPairs`, `closestPairI`, `emptyCircleI`, `checkDelaunayI` | `-> Option<IPoint>` / `-> Option<(IPoint, IPoint)>` / `-> bool` | `argminI_spec`, `nearestI_sound`, `closestPairI_sound`, `emptyCircleI_iff`, `checkDelaunayI_sound`, `checkDelaunayI_voronoi` (`argminI` is generic in the element type and takes a function, so lean-rs needs its specialisations) |
 
+`Search.lean` (`lowerBound`, `rangeCount`) is computable but takes the sequence as a function
+`ℕ → ℤ`, which lean-rs does not carry; a Rust wrapper must read an array through it.
+
 All arithmetic in these modules is arbitrary-precision `Int`; narrowing to
 `i64` / `i128` or `usize` in Rust wrappers is ordinary Rust outside the Lean
 theorems.

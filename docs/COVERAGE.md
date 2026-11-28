@@ -100,7 +100,7 @@ handled and stated; Ex = worked examples in `Examples/`. `✓` done, `~` partial
 
 | # | Topic | Status | Spec | Thm | Alg | Corr | Cplx | Degen | Ex | Main names | Limitations |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 37 | One-dimensional searching | Not Started | – | – | – | – | – | – | – | | |
+| 37 | One-dimensional searching | Complete | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | `lowerBound_spec`, `lowerBoundCost_le`, `rangeCount_eq_card`, `rangeCountCost_le` | static sorted sequences only; no balanced search tree with updates |
 | 38 | Segment tree | Not Started | – | – | – | – | – | – | – | | |
 | 39 | Interval tree | Not Started | – | – | – | – | – | – | – | | |
 | 40 | Range tree, orthogonal range searching | Not Started | – | – | – | – | – | – | – | | |
@@ -137,7 +137,7 @@ handled and stated; Ex = worked examples in `Examples/`. `✓` done, `~` partial
 | Requirement | State |
 | --- | --- |
 | Asymptotic notation, recurrences | not started; Mathlib's `Asymptotics.IsBigO` to be reused |
-| Cost models (RAM operation counts vs. bit complexity vs. I/O) | not started; no algorithm carries a cost bound yet |
+| Cost models (RAM operation counts vs. bit complexity vs. I/O) | comparison-count model for binary search (`lowerBoundCost`), with `⌊log₂ n⌋ + 1`; no other algorithm carries a cost bound yet; bit complexity and I/O not modelled |
 | Exactness | all executable code is on `Int`; no floating point anywhere |
 | Trust boundary | no `sorry`, no `axiom`; `Axioms.lean` pins every main theorem to `propext`, `Classical.choice`, `Quot.sound` |
 

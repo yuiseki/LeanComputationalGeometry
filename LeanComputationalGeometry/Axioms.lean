@@ -10,6 +10,7 @@ import LeanComputationalGeometry.Examples.ExactComplete
 import LeanComputationalGeometry.Examples.Circle
 import LeanComputationalGeometry.Examples.Hull
 import LeanComputationalGeometry.Examples.Voronoi
+import LeanComputationalGeometry.Examples.Search
 
 /-!
 # Axiom audit
@@ -1409,3 +1410,24 @@ builds it.
 /-- info: 'ComputationalGeometry.checkDelaunayI_voronoi' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.checkDelaunayI_voronoi
+
+/-- info: 'ComputationalGeometry.lowerBound_spec' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.lowerBound_spec
+
+/-- info: 'ComputationalGeometry.lowerBoundCost_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.lowerBoundCost_le
+
+/-- info: 'ComputationalGeometry.rangeCount_eq_card' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.rangeCount_eq_card
+
+/-- info: 'ComputationalGeometry.rangeCountCost_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.rangeCountCost_le
+
+/-! The worked examples evaluated with `decide +kernel` use no axiom beyond the standard ones. -/
+/-- info: 'ComputationalGeometry.Examples.Search.rangeCount_3_13' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Examples.Search.rangeCount_3_13

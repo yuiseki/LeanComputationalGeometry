@@ -192,6 +192,18 @@ Cocircular sites are allowed (InCircle `= 0` passes), so a set can have several 
 triangulations (`Examples/Voronoi.lean`: both diagonals of a square pass). The certificate does
 not check that the triangles tile the convex hull.
 
+### One-dimensional searching and cost bounds
+
+The first cost bounds of the library, in an explicit model: a search costs the number of key
+comparisons it makes (`lowerBoundCost`, defined by the same recursion as `lowerBound`); index
+arithmetic is free and comparisons are unit cost, so this is not bit complexity.
+
+| Result | Assumptions | Theorem |
+| --- | --- | --- |
+| Binary search returns the first position not below the key | nondecreasing window | `lowerBound_spec` |
+| ...with at most `⌊log₂ len⌋ + 1` comparisons | none | `lowerBoundCost_le` |
+| Two searches count the entries in `[x₁, x₂]`, with at most `2 (⌊log₂ n⌋ + 1)` comparisons | nondecreasing | `rangeCount_eq_card`, `rangeCountCost_le` |
+
 ### Winding numbers and regions
 
 | Result | Theorem |
@@ -767,6 +779,7 @@ import its examples, and runs the joint check against the sibling libraries.
 | `LeanComputationalGeometry/ExactHull.lean` | exact convex hull certificate `checkHullI`, Andrew's monotone chain, `convexHullI` |
 | `LeanComputationalGeometry/Voronoi.lean` | Voronoi cells, nearest sites, empty circles, Voronoi–Delaunay duality |
 | `LeanComputationalGeometry/ExactVoronoi.lean` | exact nearest neighbour, closest pair, Delaunay certificate |
+| `LeanComputationalGeometry/Search.lean` | binary search and one-dimensional range counting, with comparison-count bounds |
 | `LeanComputationalGeometry/ExactEarClipComplete.lean` | completeness of `earClipI`: `n - 2` triangles on every simple counterclockwise ring |
 | `LeanComputationalGeometry/Examples/Basic.lean` | worked examples: segments, triangles, signed area |
 | `LeanComputationalGeometry/Examples/Polygons.lean` | worked examples: inside, outside and boundary points of three polygons |
