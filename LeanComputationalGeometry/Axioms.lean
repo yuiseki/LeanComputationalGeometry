@@ -1895,3 +1895,31 @@ builds it.
 /-- info: 'ComputationalGeometry.Examples.Hull.squareTwice_not_simple' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.Examples.Hull.squareTwice_not_simple
+
+/-- info: 'ComputationalGeometry.cone_no_opposite' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.cone_no_opposite
+
+/-- info: 'ComputationalGeometry.RawPolygon.openSegment_of_collinear' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.RawPolygon.openSegment_of_collinear
+
+/-- info: 'ComputationalGeometry.RawPolygon.strictlyConvex_of' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.RawPolygon.strictlyConvex_of
+
+/-- info: 'ComputationalGeometry.RawPolygon.StrictlyConvex.isSimple' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.RawPolygon.StrictlyConvex.isSimple
+
+/-- info: 'ComputationalGeometry.RawPolygon.signedArea2_eq_fan' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.RawPolygon.signedArea2_eq_fan
+
+/-- info: 'ComputationalGeometry.RawPolygon.StrictlyConvex.signedArea2_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.RawPolygon.StrictlyConvex.signedArea2_pos
+
+/-- info: 'ComputationalGeometry.RawPolygon.StrictlyConvex.isCCW' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.RawPolygon.StrictlyConvex.isCCW
