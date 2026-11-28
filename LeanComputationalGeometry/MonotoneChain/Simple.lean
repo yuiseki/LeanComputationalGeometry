@@ -1,6 +1,6 @@
 import LeanComputationalGeometry.MonotoneChain.Complete
 import LeanComputationalGeometry.Polygon.StrictConvex
-import LeanComputationalGeometry.Polygon.ConvexRegion
+import LeanComputationalGeometry.Polygon.ConvexBoundary
 
 /-!
 # The monotone chain's hull is a simple counterclockwise polygon
@@ -433,5 +433,21 @@ theorem three_le_monotoneChainI_iff (S : List IPoint) :
         exact this.1.1
       exact habc (orientI_eq_zero_of_collinear hxy (hz a ha) (hz b hb) (hz c hc))
     | _ :: _ :: _ :: _, h => exact h (by simp)
+
+
+/-- **The hull ring's boundary is the frontier of the convex hull.** -/
+theorem onBoundary_monotoneChainI_iff (S : List IPoint) (h3 : 3 ≤ (monotoneChainI S).length)
+    (p : Point2D) :
+    (toRawPolygon (monotoneChainI S)).OnBoundary p ↔ p ∈ frontier (convexHull ℝ (ptSet S)) := by
+  obtain ⟨-, hLC, -, -, -⟩ := checkHullI_sound_polygon h3 (monotoneChainI_valid S)
+  rw [RawPolygon.onBoundary_iff_mem_frontier (monotoneChainI_strictlyConvex S h3) hLC
+    (by rw [toRawPolygon_n]; exact h3), range_toRawPolygon, (monotoneChainI_correct S).2]
+
+/-- **The hull ring's open region is the interior of the convex hull.** -/
+theorem openRegion_monotoneChainI (S : List IPoint) (h3 : 3 ≤ (monotoneChainI S).length) :
+    (toRawPolygon (monotoneChainI S)).openRegion = interior (convexHull ℝ (ptSet S)) := by
+  obtain ⟨-, hLC, -, -, -⟩ := checkHullI_sound_polygon h3 (monotoneChainI_valid S)
+  rw [RawPolygon.openRegion_eq_interior (monotoneChainI_strictlyConvex S h3) hLC
+    (by rw [toRawPolygon_n]; exact h3), range_toRawPolygon, (monotoneChainI_correct S).2]
 
 end ComputationalGeometry

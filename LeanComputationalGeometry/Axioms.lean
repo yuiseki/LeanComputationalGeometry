@@ -1983,3 +1983,35 @@ builds it.
 /-- info: 'ComputationalGeometry.three_le_monotoneChainI_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.three_le_monotoneChainI_iff
+
+/-- info: 'ComputationalGeometry.orient_affineCombination' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.orient_affineCombination
+
+/-- info: 'ComputationalGeometry.interior_halfPlane' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.interior_halfPlane
+
+/-- info: 'ComputationalGeometry.RawPolygon.mem_edge_of_orient_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.RawPolygon.mem_edge_of_orient_eq_zero
+
+/-- info: 'ComputationalGeometry.RawPolygon.interior_convexHull_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.RawPolygon.interior_convexHull_eq
+
+/-- info: 'ComputationalGeometry.RawPolygon.onBoundary_iff_mem_frontier' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.RawPolygon.onBoundary_iff_mem_frontier
+
+/-- info: 'ComputationalGeometry.RawPolygon.openRegion_eq_interior' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.RawPolygon.openRegion_eq_interior
+
+/-- info: 'ComputationalGeometry.onBoundary_monotoneChainI_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.onBoundary_monotoneChainI_iff
+
+/-- info: 'ComputationalGeometry.openRegion_monotoneChainI' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.openRegion_monotoneChainI
