@@ -33,3 +33,4 @@ import LeanComputationalGeometry.ExactVoronoi
 import LeanComputationalGeometry.Search
 import LeanComputationalGeometry.Transform
 import LeanComputationalGeometry.Line
+import LeanComputationalGeometry.MonotoneChain.Geometry

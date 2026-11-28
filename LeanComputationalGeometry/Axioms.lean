@@ -1505,3 +1505,23 @@ builds it.
 /-- info: 'ComputationalGeometry.leftOfAllI_iff_mem_convexHull' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.leftOfAllI_iff_mem_convexHull
+
+/-- info: 'ComputationalGeometry.cross_trans' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.cross_trans
+
+/-- info: 'ComputationalGeometry.cross_trans_strict' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.cross_trans_strict
+
+/-- info: 'ComputationalGeometry.orient_pop' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.orient_pop
+
+/-- info: 'ComputationalGeometry.orient_push_before' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.orient_push_before
+
+/-- info: 'ComputationalGeometry.orient_propagate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.orient_propagate
