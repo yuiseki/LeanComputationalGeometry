@@ -103,4 +103,8 @@ example : (toRawPolygon (monotoneChainI scattered)).IsSimple ∧
     (toRawPolygon (monotoneChainI scattered)).IsCCW :=
   ⟨monotoneChainI_isSimple _ (by decide +kernel), monotoneChainI_isCCW _ (by decide +kernel)⟩
 
+/-- Its winding region is the convex hull of the eight input points. -/
+example : (toRawPolygon (monotoneChainI scattered)).region = convexHull ℝ (ptSet scattered) :=
+  region_monotoneChainI _ (by decide +kernel)
+
 end ComputationalGeometry.Examples.Hull

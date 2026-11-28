@@ -1,5 +1,6 @@
 import LeanComputationalGeometry.MonotoneChain.Complete
 import LeanComputationalGeometry.Polygon.StrictConvex
+import LeanComputationalGeometry.Polygon.ConvexRegion
 
 /-!
 # The monotone chain's hull is a simple counterclockwise polygon
@@ -375,5 +376,14 @@ theorem monotoneChainI_isSimple (S : List IPoint) (h3 : 3 ≤ (monotoneChainI S)
 theorem monotoneChainI_isCCW (S : List IPoint) (h3 : 3 ≤ (monotoneChainI S).length) :
     (toRawPolygon (monotoneChainI S)).IsCCW :=
   (monotoneChainI_strictlyConvex S h3).isCCW (by rw [toRawPolygon_n]; exact h3)
+
+
+/-- **The hull ring bounds the convex hull.** With at least three vertices, the winding region of
+the monotone chain's ring is Mathlib's convex hull of the input. -/
+theorem region_monotoneChainI (S : List IPoint) (h3 : 3 ≤ (monotoneChainI S).length) :
+    (toRawPolygon (monotoneChainI S)).region = convexHull ℝ (ptSet S) := by
+  obtain ⟨-, hLC, -, -, -⟩ := checkHullI_sound_polygon h3 (monotoneChainI_valid S)
+  rw [RawPolygon.region_eq_convexHull (monotoneChainI_strictlyConvex S h3) hLC
+    (by rw [toRawPolygon_n]; exact h3), range_toRawPolygon, (monotoneChainI_correct S).2]
 
 end ComputationalGeometry

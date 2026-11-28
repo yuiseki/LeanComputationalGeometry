@@ -1959,3 +1959,23 @@ builds it.
 /-- info: 'ComputationalGeometry.monotoneChainI_isCCW' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.monotoneChainI_isCCW
+
+/-- info: 'ComputationalGeometry.RawPolygon.sideCount_fan' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.RawPolygon.sideCount_fan
+
+/-- info: 'ComputationalGeometry.RawPolygon.isTriangulation_fan' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.RawPolygon.isTriangulation_fan
+
+/-- info: 'ComputationalGeometry.RawPolygon.mem_fan_of_mem_halfPlanes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.RawPolygon.mem_fan_of_mem_halfPlanes
+
+/-- info: 'ComputationalGeometry.RawPolygon.region_eq_convexHull' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.RawPolygon.region_eq_convexHull
+
+/-- info: 'ComputationalGeometry.region_monotoneChainI' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.region_monotoneChainI
