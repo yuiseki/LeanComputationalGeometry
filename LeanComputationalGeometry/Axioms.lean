@@ -1545,3 +1545,59 @@ builds it.
 /-- info: 'ComputationalGeometry.chainInv_halfChainI' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.chainInv_halfChainI
+
+/-- info: 'ComputationalGeometry.msortI_perm' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.msortI_perm
+
+/-- info: 'ComputationalGeometry.pairwise_msortI' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.pairwise_msortI
+
+/-- info: 'ComputationalGeometry.mem_dedupAdj' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.mem_dedupAdj
+
+/-- info: 'ComputationalGeometry.pairwise_ne_dedupAdj' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.pairwise_ne_dedupAdj
+
+/-- info: 'ComputationalGeometry.mem_sortedPts' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.mem_sortedPts
+
+/-- info: 'ComputationalGeometry.pairwise_sortedPts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.pairwise_sortedPts
+
+/-- info: 'ComputationalGeometry.allEdges_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.allEdges_iff
+
+/-- info: 'ComputationalGeometry.allTriples_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.allTriples_iff
+
+/-- info: 'ComputationalGeometry.AllEdges.glue' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.AllEdges.glue
+
+/-- info: 'ComputationalGeometry.AllTriples.glue' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.AllTriples.glue
+
+/-- info: 'ComputationalGeometry.allEdges_reverse' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.allEdges_reverse
+
+/-- info: 'ComputationalGeometry.allTriples_reverse' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.allTriples_reverse
+
+/-- info: 'ComputationalGeometry.leftOfAllI_of_allEdges' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.leftOfAllI_of_allEdges
+
+/-- info: 'ComputationalGeometry.turnsLeftI_of_allTriples' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.turnsLeftI_of_allTriples

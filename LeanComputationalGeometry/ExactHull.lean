@@ -1,6 +1,7 @@
 import LeanComputationalGeometry.ExactEarClip
 import LeanComputationalGeometry.Polygon.Convex
 import LeanComputationalGeometry.Polygon.EraseVertex
+import LeanComputationalGeometry.ExactSort
 
 /-!
 # Exact convex hulls: a certificate checker and Andrew's monotone chain
@@ -19,7 +20,8 @@ hull, with every vertex taken from `S`; in the polygon case `H` is a convex poly
 (`LocallyConvex`, `VerticesLeft`) whose half-plane region is that hull
 (`checkHullI_sound_polygon`). The polygon case rests on `mem_convexHull_of_mem_halfPlanes`.
 
-`monotoneChainI` is Andrew's monotone chain: sort lexicographically, drop duplicates, build the
+`monotoneChainI` is Andrew's monotone chain: sort lexicographically (`msortI`, merge sort), drop
+adjacent duplicates (`dedupAdj`), build the
 lower and upper chains with a stack that pops while the turn is not strictly left.
 `convexHullI` runs it and returns the result only when `checkHullI` accepts it, so every hull it
 returns is correct (`convexHullI_sound`). That `monotoneChainI` always passes the check is not
@@ -192,9 +194,6 @@ theorem checkHullI_sound {S H : List IPoint} (h : checkHullI S H = true) :
 
 /-! ## Andrew's monotone chain -/
 
-/-- Lexicographic order: by `x`, then by `y`. -/
-def lexLe (a b : IPoint) : Bool := a.x < b.x || (a.x == b.x && a.y ≤ b.y)
-
 /-- Push `p` on the stack (top first), popping while the last two stacked points and `p` do not
 turn strictly left. -/
 def popPush : List IPoint → IPoint → List IPoint
@@ -208,7 +207,7 @@ def halfChainI (ps : List IPoint) : List IPoint := ps.foldl popPush []
 starting from the lexicographically least point; a single point or the two ends of a segment for
 degenerate input. -/
 def monotoneChainI (S : List IPoint) : List IPoint :=
-  let ps := (S.insertionSort fun a b => lexLe a b).dedup
+  let ps := sortedPts S
   match ps with
   | [] => []
   | [a] => [a]

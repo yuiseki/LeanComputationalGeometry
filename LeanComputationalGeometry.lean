@@ -35,3 +35,5 @@ import LeanComputationalGeometry.Transform
 import LeanComputationalGeometry.Line
 import LeanComputationalGeometry.MonotoneChain.Geometry
 import LeanComputationalGeometry.MonotoneChain.Stack
+import LeanComputationalGeometry.ExactSort
+import LeanComputationalGeometry.MonotoneChain.Windows

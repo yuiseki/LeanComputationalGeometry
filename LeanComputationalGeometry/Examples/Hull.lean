@@ -20,52 +20,52 @@ open ComputationalGeometry
 def squarePts : List IPoint :=
   [⟨1, 1⟩, ⟨0, 0⟩, ⟨2, 0⟩, ⟨2, 2⟩, ⟨0, 2⟩, ⟨1, 0⟩, ⟨2, 2⟩]
 
-example : convexHullI squarePts = some [⟨0, 0⟩, ⟨2, 0⟩, ⟨2, 2⟩, ⟨0, 2⟩] := by decide
+example : convexHullI squarePts = some [⟨0, 0⟩, ⟨2, 0⟩, ⟨2, 2⟩, ⟨0, 2⟩] := by decide +kernel
 
 /-- The square's hull, as a statement about Mathlib's convex hull. -/
 example : convexHull ℝ (ptSet squarePts) =
     convexHull ℝ (ptSet [⟨0, 0⟩, ⟨2, 0⟩, ⟨2, 2⟩, ⟨0, 2⟩]) :=
-  (convexHullI_sound (S := squarePts) (by decide)).2.1
+  (convexHullI_sound (S := squarePts) (by decide +kernel)).2.1
 
 def scattered : List IPoint :=
   [⟨3, 1⟩, ⟨0, 3⟩, ⟨5, 4⟩, ⟨2, 2⟩, ⟨4, 0⟩, ⟨1, 5⟩, ⟨-1, 1⟩, ⟨3, 3⟩]
 
 /-- `(0, 3)` lies on the hull edge from `(1, 5)` to `(-1, 1)` and is not a vertex. -/
-example : convexHullI scattered = some [⟨-1, 1⟩, ⟨4, 0⟩, ⟨5, 4⟩, ⟨1, 5⟩] := by decide
+example : convexHullI scattered = some [⟨-1, 1⟩, ⟨4, 0⟩, ⟨5, 4⟩, ⟨1, 5⟩] := by decide +kernel
 
 /-! ## Degenerate inputs -/
 
-example : convexHullI [] = some [] := by decide
-example : convexHullI [⟨3, 4⟩] = some [⟨3, 4⟩] := by decide
-example : convexHullI [⟨3, 4⟩, ⟨3, 4⟩, ⟨3, 4⟩] = some [⟨3, 4⟩] := by decide
-example : convexHullI [⟨3, 4⟩, ⟨1, 1⟩] = some [⟨1, 1⟩, ⟨3, 4⟩] := by decide
+example : convexHullI [] = some [] := by decide +kernel
+example : convexHullI [⟨3, 4⟩] = some [⟨3, 4⟩] := by decide +kernel
+example : convexHullI [⟨3, 4⟩, ⟨3, 4⟩, ⟨3, 4⟩] = some [⟨3, 4⟩] := by decide +kernel
+example : convexHullI [⟨3, 4⟩, ⟨1, 1⟩] = some [⟨1, 1⟩, ⟨3, 4⟩] := by decide +kernel
 /-- Collinear points: the hull is the segment between the extremes. -/
-example : convexHullI [⟨2, 2⟩, ⟨0, 0⟩, ⟨3, 3⟩, ⟨1, 1⟩] = some [⟨0, 0⟩, ⟨3, 3⟩] := by decide
+example : convexHullI [⟨2, 2⟩, ⟨0, 0⟩, ⟨3, 3⟩, ⟨1, 1⟩] = some [⟨0, 0⟩, ⟨3, 3⟩] := by decide +kernel
 /-- Vertical collinear points. -/
-example : convexHullI [⟨0, 2⟩, ⟨0, 0⟩, ⟨0, 1⟩] = some [⟨0, 0⟩, ⟨0, 2⟩] := by decide
+example : convexHullI [⟨0, 2⟩, ⟨0, 0⟩, ⟨0, 1⟩] = some [⟨0, 0⟩, ⟨0, 2⟩] := by decide +kernel
 
 /-! ## Wrong certificates are rejected -/
 
 /-- The L-shaped ring is not convex. -/
 example : checkHullI [⟨0, 0⟩, ⟨2, 0⟩, ⟨2, 1⟩, ⟨1, 1⟩, ⟨1, 2⟩, ⟨0, 2⟩]
-    [⟨0, 0⟩, ⟨2, 0⟩, ⟨2, 1⟩, ⟨1, 1⟩, ⟨1, 2⟩, ⟨0, 2⟩] = false := by decide
+    [⟨0, 0⟩, ⟨2, 0⟩, ⟨2, 1⟩, ⟨1, 1⟩, ⟨1, 2⟩, ⟨0, 2⟩] = false := by decide +kernel
 /-- A clockwise hull is rejected. -/
-example : checkHullI squarePts [⟨0, 0⟩, ⟨0, 2⟩, ⟨2, 2⟩, ⟨2, 0⟩] = false := by decide
+example : checkHullI squarePts [⟨0, 0⟩, ⟨0, 2⟩, ⟨2, 2⟩, ⟨2, 0⟩] = false := by decide +kernel
 /-- A hull missing a point is rejected. -/
-example : checkHullI squarePts [⟨0, 0⟩, ⟨2, 0⟩, ⟨0, 2⟩] = false := by decide
+example : checkHullI squarePts [⟨0, 0⟩, ⟨2, 0⟩, ⟨0, 2⟩] = false := by decide +kernel
 /-- A pentagram turns left everywhere, but its vertices are not all on the left of its edges. -/
 example : checkHullI [⟨2, 0⟩, ⟨4, 4⟩, ⟨0, 2⟩, ⟨4, 2⟩, ⟨0, 4⟩] [⟨0, 2⟩, ⟨4, 2⟩, ⟨0, 4⟩, ⟨2, 0⟩, ⟨4, 4⟩]
-    = false := by decide
+    = false := by decide +kernel
 
 /-- Point location in the certified hull: `(1, 1)` is in the convex hull of the square's points,
 `(3, 1)` is not. -/
 example : (IPoint.toPoint2D ⟨1, 1⟩) ∈ convexHull ℝ (ptSet squarePts) :=
-  (leftOfAllI_iff_mem_convexHull (H := [⟨0, 0⟩, ⟨2, 0⟩, ⟨2, 2⟩, ⟨0, 2⟩]) (by decide) (by decide) _).mp
-    (by decide)
+  (leftOfAllI_iff_mem_convexHull (H := [⟨0, 0⟩, ⟨2, 0⟩, ⟨2, 2⟩, ⟨0, 2⟩]) (by decide +kernel) (by decide +kernel) _).mp
+    (by decide +kernel)
 
 example : (IPoint.toPoint2D ⟨3, 1⟩) ∉ convexHull ℝ (ptSet squarePts) := by
-  rw [← leftOfAllI_iff_mem_convexHull (H := [⟨0, 0⟩, ⟨2, 0⟩, ⟨2, 2⟩, ⟨0, 2⟩]) (by decide)
-    (by decide)]
+  rw [← leftOfAllI_iff_mem_convexHull (H := [⟨0, 0⟩, ⟨2, 0⟩, ⟨2, 2⟩, ⟨0, 2⟩]) (by decide +kernel)
+    (by decide +kernel)]
   decide
 
 end ComputationalGeometry.Examples.Hull

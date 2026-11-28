@@ -34,6 +34,6 @@ example : 0 < orient (lift 0) (lift 1) (lift 2) := orient_lift_pos (by norm_num)
 def lifted : List IPoint := [⟨1, 1⟩, ⟨-2, 4⟩, ⟨3, 9⟩, ⟨0, 0⟩, ⟨-1, 1⟩]
 
 /-- The hull lists them sorted by `x`: the convex hull sorts. -/
-example : convexHullI lifted = some [⟨-2, 4⟩, ⟨-1, 1⟩, ⟨0, 0⟩, ⟨1, 1⟩, ⟨3, 9⟩] := by decide
+example : convexHullI lifted = some [⟨-2, 4⟩, ⟨-1, 1⟩, ⟨0, 0⟩, ⟨1, 1⟩, ⟨3, 9⟩] := by decide +kernel
 
 end ComputationalGeometry.Examples.Transform
