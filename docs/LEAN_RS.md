@@ -52,6 +52,16 @@ Rust, related to the real definitions through `IPoint.toPoint2D` and
 `Search.lean` (`lowerBound`, `rangeCount`) is computable but takes the sequence as a function
 `ℕ → ℤ`, which lean-rs does not carry; a Rust wrapper must read an array through it.
 
+### Rational coordinates
+
+`ExactRational.lean` (`QPoint`, `orientQ`, `lineInterQ`, `lineClassQ`, `projLineQ`,
+`closestOnSegQ`, `segSqDistQ`, `circumcenterQ`, `inCircleQ`, `affineQ`) is computable and is
+evaluated by the kernel in `Examples/Rational.lean`, but lean-rs does **not** export it today:
+Lean's `ℚ` is a structure with proof fields (`den_nz`, `reduced`), and lean-rs skips arguments
+whose types carry proof fields. What would make it exportable, without changing the theorems: a
+wrapper taking numerators and denominators as `Int × Nat` pairs, normalising inside Lean. That is
+future work and is not claimed here.
+
 All arithmetic in these modules is arbitrary-precision `Int`; narrowing to
 `i64` / `i128` or `usize` in Rust wrappers is ordinary Rust outside the Lean
 theorems.

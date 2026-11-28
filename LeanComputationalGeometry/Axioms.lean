@@ -13,6 +13,7 @@ import LeanComputationalGeometry.Examples.Voronoi
 import LeanComputationalGeometry.Examples.Search
 import LeanComputationalGeometry.Examples.Transform
 import LeanComputationalGeometry.Examples.Line
+import LeanComputationalGeometry.Examples.Rational
 
 /-!
 # Axiom audit
@@ -1661,3 +1662,87 @@ builds it.
 /-- info: 'ComputationalGeometry.monotoneChainCost_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.monotoneChainCost_le
+
+/-- info: 'ComputationalGeometry.sqDist_lineMap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.sqDist_lineMap
+
+/-- info: 'ComputationalGeometry.dist_closestOnSeg_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.dist_closestOnSeg_le
+
+/-- info: 'ComputationalGeometry.isLeast_segSqDist' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.isLeast_segSqDist
+
+/-- info: 'ComputationalGeometry.QPoint.toPoint2D_injective' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.QPoint.toPoint2D_injective
+
+/-- info: 'ComputationalGeometry.toPoint2D_toQ' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.toPoint2D_toQ
+
+/-- info: 'ComputationalGeometry.orient_toPoint2D_Q' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.orient_toPoint2D_Q
+
+/-- info: 'ComputationalGeometry.inCircle_toPoint2D_Q' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.inCircle_toPoint2D_Q
+
+/-- info: 'ComputationalGeometry.lineMap_toPoint2D_Q' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.lineMap_toPoint2D_Q
+
+/-- info: 'ComputationalGeometry.lineInterQ_eq_none_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.lineInterQ_eq_none_iff
+
+/-- info: 'ComputationalGeometry.lineInterQ_spec' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.lineInterQ_spec
+
+/-- info: 'ComputationalGeometry.lineClassQ_unique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.lineClassQ_unique
+
+/-- info: 'ComputationalGeometry.lineClassQ_parallel' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.lineClassQ_parallel
+
+/-- info: 'ComputationalGeometry.lineClassQ_same' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.lineClassQ_same
+
+/-- info: 'ComputationalGeometry.projLineQ_spec' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.projLineQ_spec
+
+/-- info: 'ComputationalGeometry.closestOnSegQ_spec' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.closestOnSegQ_spec
+
+/-- info: 'ComputationalGeometry.segSqDistQ_spec' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.segSqDistQ_spec
+
+/-- info: 'ComputationalGeometry.segSqDistQ_isLeast' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.segSqDistQ_isLeast
+
+/-- info: 'ComputationalGeometry.circumcenterQ_eq_none_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.circumcenterQ_eq_none_iff
+
+/-- info: 'ComputationalGeometry.circumcenterQ_spec' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.circumcenterQ_spec
+
+/-- info: 'ComputationalGeometry.affineQ_toPoint2D' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.affineQ_toPoint2D
+
+/-- info: 'ComputationalGeometry.orientQ_affineQ' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.orientQ_affineQ

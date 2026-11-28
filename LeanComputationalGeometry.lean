@@ -39,3 +39,5 @@ import LeanComputationalGeometry.ExactSort
 import LeanComputationalGeometry.MonotoneChain.Windows
 import LeanComputationalGeometry.MonotoneChain.Complete
 import LeanComputationalGeometry.MonotoneChain.Cost
+import LeanComputationalGeometry.SegmentDistance
+import LeanComputationalGeometry.ExactRational

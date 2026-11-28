@@ -141,6 +141,22 @@ through three points.
 | A point is on Mathlib's `line[ℝ, a, b]` exactly when `orient a b p = 0` | `a ≠ b` | `mem_line_iff_orient` |
 | Two non-parallel lines meet exactly at `lineInter` | `cross (b - a) (d - c) ≠ 0` | `lineInter_mem_left`, `lineInter_mem_right`, `eq_lineInter`, `mem_line_inter_iff` |
 
+### Exact rational constructions
+
+Integer inputs give rational constructions. `QPoint` (rational coordinates) is embedded in the one
+plane `Point2D` by `QPoint.toPoint2D`, and integer points in it by `IPoint.toQ`; every construction
+returns the real construction on the embedded points.
+
+| Result | Assumptions | Theorem |
+| --- | --- | --- |
+| The closest point of a segment is the clamped projection; `segSqDist` is the least squared distance to the segment | none (degenerate segments included) | `closestOnSeg_mem`, `dist_closestOnSeg_le`, `isLeast_segSqDist` |
+| `orientQ`, `sqDistQ`, `dotQ`, `inCircleQ`, `lineMapQ` are the real ones on embedded points | none | `orient_toPoint2D_Q`, `sqDist_toPoint2D_Q`, `dot_toPoint2D_Q`, `inCircle_toPoint2D_Q`, `lineMap_toPoint2D_Q` |
+| `lineInterQ` returns the unique common point of two non-parallel lines, `none` exactly for parallel or equal lines | none | `lineInterQ_spec`, `lineInterQ_eq_none_iff` |
+| `lineClassQ` separates a unique intersection, parallel distinct lines (no common point) and equal lines | nondegenerate lines | `lineClassQ_unique`, `lineClassQ_parallel`, `lineClassQ_same` |
+| Projection, closest point of a segment and point–segment squared distance, exactly | `a ≠ b` for the projection | `projLineQ_spec`, `closestOnSegQ_spec`, `segSqDistQ_spec`, `segSqDistQ_isLeast` |
+| The circumcenter, exactly; `none` exactly for collinear points | none | `circumcenterQ_spec`, `circumcenterQ_eq_none_iff` |
+| Rational affine maps, and their effect on orientation | none | `affineQ_toPoint2D`, `orientQ_affineQ` |
+
 ### Triangles
 
 | Result | Theorem |
@@ -778,6 +794,8 @@ import its examples, and runs the joint check against the sibling libraries.
 | `LeanComputationalGeometry/Point.lean` | `Point2D`, coordinates |
 | `LeanComputationalGeometry/Orientation.lean` | `cross`, `orient`, determinant, collinearity, affine independence |
 | `LeanComputationalGeometry/Segment.lean` | segments, intersection notions and tests, their correctness |
+| `LeanComputationalGeometry/SegmentDistance.lean` | the closest point of a segment, point–segment distance |
+| `LeanComputationalGeometry/ExactRational.lean` | exact rational points and constructions, embedded in `Point2D` |
 | `LeanComputationalGeometry/Line.lean` | lines as Mathlib affine spans, membership by orientation, intersection of two lines |
 | `LeanComputationalGeometry/Distance.lean` | dot product, squared distance, projection onto a line |
 | `LeanComputationalGeometry/Circle.lean` | circumcenter, circles through three points, the InCircle determinant and its meaning |
