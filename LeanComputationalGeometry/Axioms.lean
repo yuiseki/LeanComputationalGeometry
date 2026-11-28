@@ -1771,3 +1771,11 @@ builds it.
 /-- info: 'ComputationalGeometry.diameterViaHullI_sound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.diameterViaHullI_sound
+
+/-- info: 'ComputationalGeometry.checkDelaunayI_nil' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.checkDelaunayI_nil
+
+/-- info: 'ComputationalGeometry.checkDelaunayI_sublist' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.checkDelaunayI_sublist

@@ -63,4 +63,10 @@ example : ∃ a b c, kite[0]? = some a ∧ kite[1]? = some b ∧ kite[3]? = some
 example : checkDelaunayI square [(0, 2, 1)] = false := by decide
 example : checkDelaunayI square [(0, 1, 7)] = false := by decide
 
+/-- The local check is only local: the empty list passes for the square, a set of four
+non-collinear sites. -/
+example : checkDelaunayI square [] = true := checkDelaunayI_nil _
+/-- So does half a triangulation. -/
+example : checkDelaunayI square [(0, 1, 2)] = true := by decide
+
 end ComputationalGeometry.Examples.Voronoi

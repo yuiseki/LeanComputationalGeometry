@@ -145,12 +145,24 @@ theorem closestPairI_eq_none_iff (S : List IPoint) : closestPairI S = none ↔ S
 def emptyCircleI (S : List IPoint) (a b c : IPoint) : Bool :=
   S.all fun q => decide (inCircleI a b c q ≤ 0)
 
-/-- Every triangle names three sites turning counterclockwise with an empty circumcircle. -/
+/-- **A local check only.** Every listed triangle names three sites turning counterclockwise
+with an empty circumcircle. It does not check that the triangles tile the convex hull, that they
+do not overlap, or that every site is used: the empty list passes for every `S`
+(`checkDelaunayI_nil`), and so does any sublist of a passing list (`checkDelaunayI_sublist`). -/
 def checkDelaunayI (S : List IPoint) (ts : List (Nat × Nat × Nat)) : Bool :=
   ts.all fun t =>
     match S[t.1]?, S[t.2.1]?, S[t.2.2]? with
     | some a, some b, some c => decide (0 < orientI a b c) && emptyCircleI S a b c
     | _, _, _ => false
+
+/-- The local check accepts the empty list: it certifies no tiling. -/
+theorem checkDelaunayI_nil (S : List IPoint) : checkDelaunayI S [] = true := rfl
+
+/-- Dropping triangles keeps the local check passing: it certifies no covering. -/
+theorem checkDelaunayI_sublist {S : List IPoint} {ts ts' : List (Nat × Nat × Nat)}
+    (hsub : List.Sublist ts' ts) (h : checkDelaunayI S ts = true) : checkDelaunayI S ts' = true := by
+  simp only [checkDelaunayI, List.all_eq_true] at h ⊢
+  exact fun t ht => h t (hsub.subset ht)
 
 theorem emptyCircleI_iff {S : List IPoint} {a b c : IPoint} (h : 0 < orientI a b c) :
     emptyCircleI S a b c = true ↔ EmptyCircle (ptSet S) a.toPoint2D b.toPoint2D c.toPoint2D := by

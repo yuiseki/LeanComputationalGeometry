@@ -143,11 +143,32 @@ handled and stated; Ex = worked examples in `Examples/`. `✓` done, `~` partial
 
 ## Open problems and resume point
 
-- **`n - 2` for every accepted certificate** (row 15). `IsTriangulation` is sound for simple
-  polygons, and ear clipping's certificate has `n - 2` triangles, but that *every* accepted list
-  has `n - 2` triangles needs an Euler-type count (or an angle-sum argument at the vertices) not
-  yet formalised. A polygon vertex cannot lie inside an internal side (both sides of it would be
-  covered, putting the vertex in the open region), which is the first lemma such a proof needs.
+- **`n - 2` for every accepted certificate** (row 15). *Investigation (Mission 2).* Target:
+  `theorem IsTriangulation.length_eq (hP : P.IsSimple) (h : P.IsTriangulation ts) :
+  ts.length = P.n - 2`. No counterexample exists, by the following analysis, so the
+  specification is believed sufficient; the theorem is not proved yet.
+  * The side balance forbids skipping a collinear vertex and forbids T-junctions: a side
+    `u → w` with a vertex `v` inside it would need `w → u` in another triangle, whose interior
+    overlaps those on the `u v`, `v w` sides (`pairwise_disjoint`), or a polygon edge `u → w`.
+  * Disjoint interiors (`pairwise_disjoint`) and covering (`mem_region_iff`) are proved, every
+    vertex is used (`exists_triangle_at_vertex`), each polygon edge is a side exactly once
+    (`sideCount_eq_reverse_add_one`), so `3 T = 2 E_int + n` (`sideCount_sum_eq_three_mul_length`).
+  * The missing step is Euler's relation `T = E_int + 1` for the triangulated disk.
+  * Planned proof, avoiding general Euler: strong induction on `n` by splitting along an internal
+    side. An internal side `u v` is an `IsDiagonal` (its open segment lies in the open region:
+    the two triangles on it cover a neighbourhood of it), the triangles split by side of the
+    diagonal into certificates of the two chains (`chain`, `IsDiagonal.disjoint_openRegion_chain`),
+    and `T = (k + 1 - 2) + (n - k + 1 - 2) = n - 2`. Blocking lemmas: (i) every internal side is a
+    diagonal; (ii) restriction of a certificate to a chain keeps the side balance.
+- **Delaunay tiling** (row 50). `checkDelaunayI` is a local empty-circle check only; this is now
+  stated by theorems (`checkDelaunayI_nil`, `checkDelaunayI_sublist`). A full certificate (tiling
+  the convex hull, disjoint interiors, all sites used) needs the triangulation certificate
+  generalised to interior vertices: triangles indexing a vertex array `V`, the boundary a ring
+  `ι : Fin P.n → Fin m` into it, side balance against the boundary edges. The winding-number
+  cancellation (`IsTriangulation.sum_sides_eq`) carries over unchanged; what is missing is that
+  the hull ring from `monotoneChainI` is a simple counterclockwise polygon (simplicity of a
+  strictly convex polygon) so that its region is `convexHull ℝ S`. Construction algorithms
+  (Lawson flips) are planned on top of that certificate.
 - **Topological half of the polygonal Jordan theorem** (row 12).
 - ~~Monotone chain completeness~~ (row 18): resolved, `monotoneChainI_valid` (Mission 2).
 - **Delaunay tiling** (row 50): `checkDelaunayI` checks empty circles only; checking that the
