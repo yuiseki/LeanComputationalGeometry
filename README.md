@@ -1,6 +1,7 @@
 # LeanComputationalGeometry
 
-Machine-checked computational geometry of the plane, in Lean 4 with Mathlib.
+Machine-checked computational geometry of the plane, in Lean 4 with Mathlib,
+with first steps into space (ℝ³), the sphere (S²) and arbitrary dimension.
 
 LeanComputationalGeometry formalises the predicates and constructions that
 planar computational geometry is built from (orientation, segment
@@ -721,6 +722,26 @@ lean-rs cannot export the real-valued definitions (they are over `ℝ`, or choos
 by `Classical.choice`), and which theorems describe the exported integer
 functions, is in [docs/LEAN_RS.md](docs/LEAN_RS.md).
 
+## Space, the sphere and higher dimensions
+
+Space, the sphere and ℝⁿ have their own ledger, `docs/COVERAGE_SPACE.md`. In short:
+
+- `Foundation.lean`: `PointN n = EuclideanSpace ℝ (Fin n)`; `orient` and `orient3d` are
+  `orientN 2` and `orientN 3`.
+- `Space3D/`: `orient3d` (= coplanarity, affine independence), planes and half-spaces,
+  tetrahedra and barycentric coordinates, InSphere with its circumsphere meaning, exact
+  ray–triangle intersection (Möller–Trumbore), AABBs in any dimension, a sound triangle
+  separation filter, the Kuhn split of the cube; integer / rational versions with cast theorems.
+- `Sphere/`: spherical orientation, arcs and their antipodal degeneracy, the gnomonic projection
+  as a bijection of the open hemisphere onto the plane that keeps orientation signs and maps
+  arcs onto segments, so arc intersection and spherical hulls in a hemisphere reduce to planar
+  ones; spherical Voronoi cells as chordal ones; radial and stereographic projections; and no
+  continuous map of the sphere onto the plane.
+- `SpatialIndex/`: `d`-dimensional Morton order (bijection, prefixes = cells = code intervals,
+  locality counterexamples), `2^d`-tree cells, point-region trees and `d`-dimensional k-d trees
+  with sound and complete box queries. The 2-D tile quadtree, Morton and Hilbert orders are
+  LeanGeodesy's; the joint check proves `Geodesy.Tiles.morton z x y = mortonD 2 z ![x, y]`.
+
 ## Roadmap
 
 | Step | Status |
@@ -747,8 +768,12 @@ functions, is in [docs/LEAN_RS.md](docs/LEAN_RS.md).
 | exact integer layer for lean-rs | done: predicates, simplicity (`isSimpleI`), ear clipping (`earClipI`), certificate checker (`checkTriangulationI`) |
 | completeness of `earClipI` | done: `n - 2` triangles on every simple counterclockwise ring (`earClipI_complete`) |
 | `n - 2` for every accepted list | open (see `docs/COVERAGE.md`) |
-| polygons with holes | later |
-| clipping | later |
+| polygons with holes | semantics, validity, exact point-in-polygon-with-holes and MultiPolygon tests, RFC 7946 orientation (`Polygon/Holes.lean`); triangulation of holes later |
+| clipping | half-plane clipping and convex polygon intersection, exact in `ℚ` (`Clip.lean`); Boolean combinations classified pointwise (`RegionExpr.memI_iff`); non-convex overlay later |
+| exact segment intersection | point or overlap segment in `ℚ`, every case (`segInterQ_toSet`) |
+| hull vertices = extreme points | done (`extremePoints_monotoneChainI`) |
+| DCEL | combinatorial, with a validity checker (`DCEL.lean`) |
+| Delaunay | duality both ways (`emptyCircle_iff_voronoi`), brute-force construction (`mem_delaunayBruteI_iff`); tiling and fast construction later |
 | convex hull | monotone chain proved sound and complete (`monotoneChainI_correct`), `n ⌈log₂ n⌉ + 5 n` comparisons (`monotoneChainCost_le`) |
 
 The Jordan curve theorem for general continuous curves is not attempted, nor

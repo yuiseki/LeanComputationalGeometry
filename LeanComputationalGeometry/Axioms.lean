@@ -24,6 +24,7 @@ import LeanComputationalGeometry.Examples.GIS
 import LeanComputationalGeometry.Examples.Delaunay
 import LeanComputationalGeometry.Examples.Space3D
 import LeanComputationalGeometry.Examples.SpatialIndex
+import LeanComputationalGeometry.Examples.Sphere
 
 /-!
 # Axiom audit
@@ -2628,3 +2629,107 @@ builds it.
 /-- info: 'ComputationalGeometry.PRTree.mem_rangeQuery_build' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.PRTree.mem_rangeQuery_build
+
+/-- info: 'ComputationalGeometry.orient_eq_orientN' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.orient_eq_orientN
+
+/-- info: 'ComputationalGeometry.orient3d_eq_orientN' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.orient3d_eq_orientN
+
+/-- info: 'ComputationalGeometry.mem_S2_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.mem_S2_iff
+
+/-- info: 'ComputationalGeometry.orientS_antipodal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.orientS_antipodal
+
+/-- info: 'ComputationalGeometry.arc_antipodal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.arc_antipodal
+
+/-- info: 'ComputationalGeometry.gnomonic_gnomonicInv' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.gnomonic_gnomonicInv
+
+/-- info: 'ComputationalGeometry.gnomonicInv_gnomonic' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.gnomonicInv_gnomonic
+
+/-- info: 'ComputationalGeometry.gnomonic_injOn' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.gnomonic_injOn
+
+/-- info: 'ComputationalGeometry.gnomonic_image_upperHemi' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.gnomonic_image_upperHemi
+
+/-- info: 'ComputationalGeometry.orient_gnomonic' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.orient_gnomonic
+
+/-- info: 'ComputationalGeometry.orient_gnomonic_pos_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.orient_gnomonic_pos_iff
+
+/-- info: 'ComputationalGeometry.gnomonic_image_arc' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.gnomonic_image_arc
+
+/-- info: 'ComputationalGeometry.arc_subset_upperHemi' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.arc_subset_upperHemi
+
+/-- info: 'ComputationalGeometry.gnomonic_image_arc_inter' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.gnomonic_image_arc_inter
+
+/-- info: 'ComputationalGeometry.arc_inter_nonempty_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.arc_inter_nonempty_iff
+
+/-- info: 'ComputationalGeometry.proj_embed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.proj_embed
+
+/-- info: 'ComputationalGeometry.orient3d_embed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.orient3d_embed
+
+/-- info: 'ComputationalGeometry.orient3d_embed_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.orient3d_embed_eq_zero
+
+/-- info: 'ComputationalGeometry.radial_mem' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.radial_mem
+
+/-- info: 'ComputationalGeometry.orientS_radial' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.orientS_radial
+
+/-- info: 'ComputationalGeometry.stereoS2_source' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.stereoS2_source
+
+/-- info: 'ComputationalGeometry.stereoS2_target' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.stereoS2_target
+
+/-- info: 'ComputationalGeometry.not_exists_continuous_surjective' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.not_exists_continuous_surjective
+
+/-- info: 'ComputationalGeometry.gnomonic_image_segment' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.gnomonic_image_segment
+
+/-- info: 'ComputationalGeometry.gnomonic_image_sphHull' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.gnomonic_image_sphHull
+
+/-- info: 'ComputationalGeometry.sphVoronoiCell_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.sphVoronoiCell_eq

@@ -71,3 +71,6 @@ import LeanComputationalGeometry.SpatialIndex.MortonD
 import LeanComputationalGeometry.SpatialIndex.Orthtree
 import LeanComputationalGeometry.SpatialIndex.OrthtreeIndex
 import LeanComputationalGeometry.SpatialIndex.KdTreeD
+import LeanComputationalGeometry.Foundation
+import LeanComputationalGeometry.Sphere.Basic
+import LeanComputationalGeometry.Sphere.Hull

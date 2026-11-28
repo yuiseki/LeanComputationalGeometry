@@ -174,17 +174,17 @@ handled and stated; Ex = worked examples in `Examples/`. `✓` done, `~` partial
 - **Delaunay tiling** (row 50): `checkDelaunayI` checks empty circles only; checking that the
   triangles tile the convex hull of the sites (a triangulation of a point set rather than of a
   polygon ring) is open.
-- **Resume order** (Mission 3 state):
-  1. Point-set triangulation certificate (row 50 prerequisite): triangles indexing the sorted
-     points `sortedPts S`, boundary = the hull ring subdivided at collinear input points on hull
-     edges; reuse `IsTriangulation.sum_sides_eq` with a boundary ring `ι : Fin P.n → Fin m`; the
-     region is now known (`region_monotoneChainI`) for the unsubdivided ring.
-  2. Row 15: every internal side of an accepted polygon triangulation is an `IsDiagonal`, then the
+- **Resume order** (state after the GIS / 3-D / sphere mission):
+  1. Row 15: every internal side of an accepted polygon triangulation is an `IsDiagonal`, then the
      diagonal-splitting induction for `n - 2`.
-  3. Row 17: rotating calipers on the (now simple, strictly convex) hull ring; `O(log h)` point
-     location using `interior_convexHull_eq`; tangents.
-  4. Rows 24, 49: divide-and-conquer closest pair; rows 38, 40: segment and range trees; balance
-     of k-d trees.
-  5. Remaining Not Started rows as before (sweep, randomized, external memory, DCEL, Boolean ops).
+  2. Row 16: non-strict convex polygons (collinear consecutive vertices): reduce to the strictly
+     convex ring obtained by dropping straight vertices.
+  3. Row 50: point-set triangulation certificate (boundary ring into a vertex array), then the
+     tiling half of the Delaunay certificate and Lawson flips.
+  4. Row 21: reduce the clipping output to its extreme points (a `ℚ` monotone chain), and
+     non-convex overlay through the DCEL (row 22).
+  5. Row 20: triangulation of polygons with holes by bridging holes to the outer ring.
+  6. Rows 17, 19: rotating calipers, `O(log h)` point location, tangents.
+  7. Remaining Not Started rows (sweep, randomized, external memory).
 
 Status counts at this resume point: 11 Complete, 22 Partial, 19 Not Started.

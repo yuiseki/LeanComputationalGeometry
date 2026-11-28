@@ -1,0 +1,75 @@
+# Coverage ledger: ℝ³, S² and ℝⁿ
+
+This ledger tracks the spatial, spherical and arbitrary-dimensional geometry. The planar ledger is
+`docs/COVERAGE.md`; the two are kept apart. Status words and columns are those of the planar
+ledger: **Complete** (specification, theorems, executable algorithm where meant, correctness,
+degenerate cases, examples), **Partial** (the Limitations column says what is missing),
+**Not Started**.
+
+All points are Mathlib's `EuclideanSpace ℝ (Fin n)`: `Point2D`, `Point3D` and `PointN n` are
+reducible abbreviations, equal by `rfl` to LeanGeodesy's `E2` and `E3` (checked in
+`scripts/joint_check.sh`). The sphere is Mathlib's `Metric.sphere (0 : Point3D) 1`.
+
+## Common foundation
+
+| # | Topic | Status | Main names | Limitations |
+| --- | --- | --- | --- | --- |
+| F1 | Points of ℝⁿ, ℝ², ℝ³ as one type family | Complete | `PointN`, `Point2D`, `Point3D` | |
+| F2 | n-dimensional orientation, 2-D and 3-D as specialisations | Partial | `orientN`, `orient_eq_orientN`, `orient3d_eq_orientN` | `orientN ≠ 0 ↔ AffineIndependent` proved for `n = 2, 3` only (`orient_ne_zero_iff_affineIndependent`, `orient3d_ne_zero_iff_affineIndependent`), not for general `n` |
+
+## Three-dimensional geometry
+
+| # | Topic | Status | Main names | Limitations |
+| --- | --- | --- | --- | --- |
+| R1 | Cross product, scalar triple product | Complete | `cross3` (Mathlib `⨯₃`), `orient3d_eq_inner_cross3`, `orient3d_origin_eq_triple` | |
+| R2 | orient3d | Complete | `orient3d_def`, `orient3d_eq_det`, `orient3d_swap₁₂`…, `orient3d_toPoint3D` | sign convention: `orient3d 0 e₁ e₂ e₃ = 1` (opposite to Shewchuk's) |
+| R3 | Coplanarity | Complete | `orient3d_eq_zero_iff_coplanar`, `orient3d_ne_zero_iff_affineIndependent`, `coplanar_iff_coplanarI` | |
+| R4 | Planes, half-spaces | Complete | `plane_eq_affineSpan`, `plane_eq_univ_of_collinear`, `convex_halfSpace`, `isClosed_halfSpace` | metric facts (unit normal, distance to a plane) not formalised |
+| R5 | Triangles, tetrahedra, barycentric coordinates | Complete | `bary_sum`, `bary_smul_sum`, `mem_convexHull_iff_tetraContainsTest`, `mem_convexHull_iff_tetraContainsTestI`, `mem_convexHull_triple_iff` | degenerate (coplanar) tetrahedra: the test accepts the whole plane (example recorded) |
+| R6 | Signed volume | Partial | `signedVolume`, `orient3d_eq_six_mul_signedVolume` | that `|signedVolume|` is the Lebesgue measure is not proved |
+| R7 | InSphere predicate | Complete | `insphere_eq_det`, `insphere_eq_of_dist_eq`, `insphere_pos_iff`, `insphere_eq_zero_iff_cospherical`, `insphere_toPoint3D` | nothing is claimed for coplanar `a, b, c, d` |
+| R8 | Triangle–triangle intersection | Partial | `not_intersect_of_pos`, `not_intersect_of_separatedI` | sound separation filter only; counterexample to completeness recorded; Devillers–Guigue interval and coplanar steps not formalised |
+| R9 | Ray–triangle intersection | Partial | `mt_solves`, `mt_unique`, `rayHitsTriangle_iff`, `rayHitsTriangle_iff_rayHitsTriangleQ`, `not_rayHits_of_mtDet_eq_zero` | exact for non-parallel rays and parallel rays off the plane; a ray lying in the triangle's plane is not decided (the executable test answers `false`, counterexample recorded) |
+| R10 | AABB (any dimension) | Complete | `IBox.intersects_iff_overlapTest`, `bbox_least`, `IBox.toSet_inter_nonempty_iff` | |
+| R11 | 3-D convex hull | Not Started | | |
+| R12 | Tetrahedral decomposition | Partial | `kuhn_orient3dI`, `kuhn_sum_orient3dI`, `cube_eq_iUnion_kuhn` | one certificate (Kuhn split of the cube): covering and volume count; disjoint interiors and a general tetrahedralisation checker not formalised |
+
+## Spherical geometry
+
+| # | Topic | Status | Main names | Limitations |
+| --- | --- | --- | --- | --- |
+| S1 | Points of the sphere | Complete | `S2`, `mem_S2_iff` | |
+| S2 | Great circles, spherical orientation | Complete | `orientS`, `orientS_def`, `orient3d_origin_eq_inner`, `orientS_antipodal` | antipodal points: `orientS a (-a) c = 0` for every `c` |
+| S3 | Great-circle arcs | Partial | `arc`, `arc_antipodal`, `gnomonic_image_arc` | the arc between antipodes is the two points only (`arc_antipodal`); arcs are handled inside an open hemisphere |
+| S4 | Arc intersection | Partial | `arc_inter_nonempty_iff`, `gnomonic_image_arc_inter` | reduced to planar segment intersection inside the upper hemisphere; arcs not inside one open hemisphere not covered |
+| S5 | Spherical triangles, polygons, point in polygon | Not Started | | inside a hemisphere they reduce to planar ones by `gnomonic_injOn` and `gnomonic_image_arc`, but no spherical polygon type is defined |
+| S6 | Spherical convexity, spherical convex hull | Partial | `sphHull`, `gnomonic_image_sphHull`, `gnomonic_image_segment` | hulls of sets in the open upper half-space equal planar hulls after the gnomonic projection; sets not inside an open hemisphere not covered |
+| S7 | Spherical triangulation | Not Started | | |
+| S8 | Spherical Voronoi diagram | Partial | `sphVoronoiCell`, `sphVoronoiCell_eq` | cells = chordal Voronoi cells of ℝ³ cut by the sphere; the diagram as a subdivision not formalised |
+| S9 | Spherical Delaunay triangulation | Not Started | | needs the 3-D convex hull |
+
+## Maps between ℝ², ℝ³ and S²
+
+| # | Map | Status | Main names | Limitations |
+| --- | --- | --- | --- | --- |
+| M1 | ℝ² → ℝ³ plane embedding, ℝ³ → ℝ² orthogonal projection | Complete | `embed`, `proj`, `proj_embed`, `orient3d_embed`, `orient3d_embed_eq_zero` | |
+| M2 | S² → ℝ³ inclusion | Complete | `S2` is a subset of `Point3D` | |
+| M3 | ℝ³ \ {0} → S² radial projection | Complete | `radial`, `radial_mem`, `orientS_radial` | |
+| M4 | Gnomonic projection of the open hemisphere | Complete | `gnomonic`, `gnomonicInv`, `gnomonic_injOn`, `gnomonic_image_upperHemi`, `orient_gnomonic`, `orient_gnomonic_pos_iff`, `gnomonic_image_arc` | upper hemisphere `z > 0`; other hemispheres by a rotation (not stated) |
+| M5 | Stereographic projection of S² minus a point | Complete | `stereoS2` (Mathlib `stereographic'`), `stereoS2_source`, `stereoS2_target` | |
+| M6 | No global flattening | Complete | `not_exists_continuous_surjective` | |
+
+## Spatial indexes in any dimension
+
+The 2-D tile quadtree, Morton and Hilbert orders are in LeanGeodesy (`Tiles/`); here they are
+generalised to `d` dimensions, and the `d = 2` Morton code is identified with LeanGeodesy's by a
+theorem in the joint check (`morton_eq_mortonD`).
+
+| # | Topic | Status | Main names | Limitations |
+| --- | --- | --- | --- | --- |
+| I1 | Morton order in `d` dimensions | Complete | `mortonD`, `mortonEquivD`, `decodeD_mortonD`, `mortonD_decodeD`, `mortonD_div_pow`, `mem_cell_iff_mortonD_mem_Ico`, `mem_mortonCellQueryD`, `mortonD_two_succ` | locality: counterexamples only (`mortonD_adjacent_far`, `mortonD_consecutive_far`, `not_mortonD_consecutive_adjacent`); no distance preservation is claimed |
+| I2 | Hilbert order | Partial | (LeanGeodesy, 2-D) | 3-D and `d`-dimensional Hilbert orders not formalised |
+| I3 | Quadtree / octree cells (`2^d`-trees) | Complete | `OCell`, `OCell.mem_children_iff`, `OCell.mem_iff_exists_child`, `OCell.children_disjoint`, `OCell.contains_iff_code_prefix` | cell adjacency in `d` dimensions not stated |
+| I4 | Point-region `2^d`-tree with box query | Partial | `PRTree.mem_rangeQuery_build` | sound and complete; no cost bound |
+| I5 | k-d tree in `d` dimensions | Partial | `KdTreeD.mem_rangeQuery_build`, `KdTreeD.axesCycle_build` | sound and complete; balance and query cost not formalised |
+| I6 | Hierarchical spatial partition: cost | Partial | `mortonD_lt` (code length `d k` bits), aligned cell = one code interval of length `2^(d j)` | visited-node counts not formalised |
