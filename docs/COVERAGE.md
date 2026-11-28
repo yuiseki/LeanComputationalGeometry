@@ -121,9 +121,9 @@ handled and stated; Ex = worked examples in `Examples/`. `✓` done, `~` partial
 
 | # | Topic | Status | Spec | Thm | Alg | Corr | Cplx | Degen | Ex | Main names | Limitations |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 48 | Voronoi diagrams, nearest neighbours | Not Started | – | – | – | – | – | – | – | | |
-| 49 | Closest pair | Not Started | – | – | – | – | – | – | – | | |
-| 50 | Delaunay triangulation, empty circle, duality | Not Started | – | – | – | – | – | – | – | | |
+| 48 | Voronoi diagrams, nearest neighbours | Partial | ✓ | ✓ | ~ | ✓ | – | ✓ | ✓ | `voronoiCell`, `mem_voronoiCell_iff_halfPlanes`, `convex_voronoiCell`, `nearestI_sound` | cells only; the diagram as a planar subdivision and an `O(n log n)` construction are not formalised; nearest neighbour is brute force |
+| 49 | Closest pair | Partial | ✓ | ✓ | ✓ | ✓ | – | ✓ | ✓ | `closestPairI_sound`, `mem_allPairs_iff` | brute force `O(n²)`; divide-and-conquer `O(n log n)` not yet |
+| 50 | Delaunay triangulation, empty circle, duality | Partial | ✓ | ✓ | ~ | ✓ | – | ✓ | ✓ | `EmptyCircle`, `emptyCircle_iff_inCircle_nonpos`, `circumcenter_mem_voronoiCell`, `checkDelaunayI_sound`, `checkDelaunayI_voronoi` | certificate checks empty circles only, not that the triangles tile the hull; no construction algorithm (flips, incremental) yet |
 | 51 | Farthest-point Voronoi diagrams | Not Started | – | – | – | – | – | – | – | | |
 
 ### External memory

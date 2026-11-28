@@ -46,6 +46,8 @@ Rust, related to the real definitions through `IPoint.toPoint2D` and
 
 | `ExactHull.lean`: `turnsLeftI`, `leftOfAllI`, `checkHullI`, `lexLe`, `popPush`, `halfChainI`, `monotoneChainI`, `convexHullI` | `Vec<IPoint> -> bool` / `-> Vec<IPoint>` / `-> Option<Vec<IPoint>>` | `turnsLeftI_iff`, `leftOfAllI_iff`, `checkHullI_sound`, `checkHullI_sound_polygon`, `convexHullI_sound` |
 
+| `ExactVoronoi.lean`: `argminI`, `nearestI`, `allPairs`, `closestPairI`, `emptyCircleI`, `checkDelaunayI` | `-> Option<IPoint>` / `-> Option<(IPoint, IPoint)>` / `-> bool` | `argminI_spec`, `nearestI_sound`, `closestPairI_sound`, `emptyCircleI_iff`, `checkDelaunayI_sound`, `checkDelaunayI_voronoi` (`argminI` is generic in the element type and takes a function, so lean-rs needs its specialisations) |
+
 All arithmetic in these modules is arbitrary-precision `Int`; narrowing to
 `i64` / `i128` or `usize` in Rust wrappers is ordinary Rust outside the Lean
 theorems.
@@ -65,7 +67,7 @@ Every definition in the real-number core reaches `ℝ` or a type built on it:
 | `SimplePolygon`, `SimplePolygon.reverse`, `SimplePolygon.removeEar` | `Subtype`, with a proof argument for `removeEar` |
 | `sideCount`, `edgeCount` | take a `RawPolygon` and indices in `Fin P.n` |
 | `mapTri` | type variables and a function argument (it would need `rust_instances`) |
-| `region`, `openRegion`, `OnBoundary`, `toSet`, `offLines`, `leftSector`, `thinLeft` | sets |
+| `voronoiCell`, `halfPlanes`, `ptSet`, `region`, `openRegion`, `OnBoundary`, `toSet`, `offLines`, `leftSector`, `thinLeft` | sets |
 
 None of these is changed to make it exportable. Replacing `ℝ` by `Float` would
 make the definitions computable and the theorems false or unprovable, since

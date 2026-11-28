@@ -9,6 +9,7 @@ import LeanComputationalGeometry.Examples.Certificate
 import LeanComputationalGeometry.Examples.ExactComplete
 import LeanComputationalGeometry.Examples.Circle
 import LeanComputationalGeometry.Examples.Hull
+import LeanComputationalGeometry.Examples.Voronoi
 
 /-!
 # Axiom audit
@@ -1360,3 +1361,51 @@ builds it.
 /-- info: 'ComputationalGeometry.convexHullI_sound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.convexHullI_sound
+
+/-- info: 'ComputationalGeometry.mem_voronoiCell_iff_halfPlanes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.mem_voronoiCell_iff_halfPlanes
+
+/-- info: 'ComputationalGeometry.convex_voronoiCell' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.convex_voronoiCell
+
+/-- info: 'ComputationalGeometry.isClosed_voronoiCell' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.isClosed_voronoiCell
+
+/-- info: 'ComputationalGeometry.emptyCircle_iff_inCircle_nonpos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.emptyCircle_iff_inCircle_nonpos
+
+/-- info: 'ComputationalGeometry.circumcenter_mem_voronoiCell' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.circumcenter_mem_voronoiCell
+
+/-- info: 'ComputationalGeometry.argminI_spec' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.argminI_spec
+
+/-- info: 'ComputationalGeometry.nearestI_sound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.nearestI_sound
+
+/-- info: 'ComputationalGeometry.mem_allPairs_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.mem_allPairs_iff
+
+/-- info: 'ComputationalGeometry.closestPairI_sound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.closestPairI_sound
+
+/-- info: 'ComputationalGeometry.emptyCircleI_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.emptyCircleI_iff
+
+/-- info: 'ComputationalGeometry.checkDelaunayI_sound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.checkDelaunayI_sound
+
+/-- info: 'ComputationalGeometry.checkDelaunayI_voronoi' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.checkDelaunayI_voronoi

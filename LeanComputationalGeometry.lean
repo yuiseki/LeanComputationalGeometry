@@ -28,3 +28,5 @@ import LeanComputationalGeometry.Circle
 import LeanComputationalGeometry.ExactCircle
 import LeanComputationalGeometry.Polygon.Convex
 import LeanComputationalGeometry.ExactHull
+import LeanComputationalGeometry.Voronoi
+import LeanComputationalGeometry.ExactVoronoi

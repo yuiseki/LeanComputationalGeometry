@@ -177,6 +177,21 @@ polygon (a pentagram turns left everywhere), which is why the certificate also c
 input point, hence every vertex, is on the left of every edge. That `monotoneChainI` always passes
 the check is not proved yet (see `docs/COVERAGE.md`); on every example it does.
 
+### Voronoi cells, nearest neighbours and Delaunay triangles
+
+| Result | Assumptions | Theorem |
+| --- | --- | --- |
+| A Voronoi cell is the intersection of the bisector half-planes; it is convex, closed and contains its site | none | `mem_voronoiCell_iff_halfPlanes`, `convex_voronoiCell`, `isClosed_voronoiCell`, `self_mem_voronoiCell` |
+| The empty-circle (Delaunay) condition is the InCircle test against every site | `0 < orient a b c` | `emptyCircle_iff_inCircle_nonpos` |
+| Voronoi–Delaunay duality: the circumcenter of an empty-circle triangle lies in the cells of its three vertices | `orient a b c ≠ 0` | `circumcenter_mem_voronoiCell` |
+| Exact brute-force nearest neighbour: a nearest site, hence a Voronoi cell containing the query | `nearestI q S = some r` | `nearestI_sound`, `nearestI_eq_none_iff` |
+| Exact brute-force closest pair over entries at two positions (duplicates give `0`) | `closestPairI S = some (a, b)` | `closestPairI_sound`, `closestPairI_eq_none_iff`, `mem_allPairs_iff` |
+| Delaunay certificate: every certified triple is a counterclockwise triangle of sites with an empty circumcircle, whose circumcenter is in the three cells | `checkDelaunayI S ts = true` | `checkDelaunayI_sound`, `checkDelaunayI_voronoi`, `emptyCircleI_iff` |
+
+Cocircular sites are allowed (InCircle `= 0` passes), so a set can have several Delaunay
+triangulations (`Examples/Voronoi.lean`: both diagonals of a square pass). The certificate does
+not check that the triangles tile the convex hull.
+
 ### Winding numbers and regions
 
 | Result | Theorem |
@@ -750,6 +765,8 @@ import its examples, and runs the joint check against the sibling libraries.
 | `LeanComputationalGeometry/ExactPolygon.lean` | exact `Int` triangles, polygon area, winding, boundary, region, and `checkTriangulationI` |
 | `LeanComputationalGeometry/ExactEarClip.lean` | decidable simplicity (`isSimpleI`) and executable ear clipping (`earClipI`), with soundness and region-coverage theorems |
 | `LeanComputationalGeometry/ExactHull.lean` | exact convex hull certificate `checkHullI`, Andrew's monotone chain, `convexHullI` |
+| `LeanComputationalGeometry/Voronoi.lean` | Voronoi cells, nearest sites, empty circles, Voronoi–Delaunay duality |
+| `LeanComputationalGeometry/ExactVoronoi.lean` | exact nearest neighbour, closest pair, Delaunay certificate |
 | `LeanComputationalGeometry/ExactEarClipComplete.lean` | completeness of `earClipI`: `n - 2` triangles on every simple counterclockwise ring |
 | `LeanComputationalGeometry/Examples/Basic.lean` | worked examples: segments, triangles, signed area |
 | `LeanComputationalGeometry/Examples/Polygons.lean` | worked examples: inside, outside and boundary points of three polygons |
