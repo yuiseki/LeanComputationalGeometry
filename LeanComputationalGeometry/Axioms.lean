@@ -2750,6 +2750,46 @@ builds it.
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.intersectsS2_arc_iff_intersectTest
 
+/-- info: 'ComputationalGeometry.orientS_smul_sum' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.orientS_smul_sum
+
+/-- info: 'ComputationalGeometry.ne_zero_of_mem_S2' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.ne_zero_of_mem_S2
+
+/-- info: 'ComputationalGeometry.sphTriangle_subset_upperHemi' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.sphTriangle_subset_upperHemi
+
+/-- info: 'ComputationalGeometry.orientS_nonneg_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.orientS_nonneg_iff
+
+/-- info: 'ComputationalGeometry.isCCW_gnomonicTri_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.isCCW_gnomonicTri_iff
+
+/-- info: 'ComputationalGeometry.mem_sphTriangle_iff_containsTest' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.mem_sphTriangle_iff_containsTest
+
+/-- info: 'ComputationalGeometry.mem_sphTriangle_iff_mem_toSet' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.mem_sphTriangle_iff_mem_toSet
+
+/-- info: 'ComputationalGeometry.gnomonic_image_sphTriangle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.gnomonic_image_sphTriangle
+
+/-- info: 'ComputationalGeometry.sphTriangle_eq_sphHull' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.sphTriangle_eq_sphHull
+
+/-- info: 'ComputationalGeometry.not_sphTriangle_subset_upperHemi_of_cw' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.not_sphTriangle_subset_upperHemi_of_cw
+
 /-- info: 'ComputationalGeometry.gnomonic_neg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.gnomonic_neg
