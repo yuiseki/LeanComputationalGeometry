@@ -57,3 +57,4 @@ import LeanComputationalGeometry.SegmentIntersection
 import LeanComputationalGeometry.Clip
 import LeanComputationalGeometry.Polygon.Holes
 import LeanComputationalGeometry.DCEL
+import LeanComputationalGeometry.Delaunay

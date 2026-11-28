@@ -21,6 +21,7 @@ import LeanComputationalGeometry.Examples.IntervalTree
 import LeanComputationalGeometry.Examples.KdTree
 import LeanComputationalGeometry.Examples.SegInter
 import LeanComputationalGeometry.Examples.GIS
+import LeanComputationalGeometry.Examples.Delaunay
 
 /-!
 # Axiom audit
@@ -2169,3 +2170,23 @@ builds it.
 /-- info: 'ComputationalGeometry.DCEL.even_card' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.DCEL.even_card
+
+/-- info: 'ComputationalGeometry.emptyCircle_of_mem_voronoiCell' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.emptyCircle_of_mem_voronoiCell
+
+/-- info: 'ComputationalGeometry.emptyCircle_iff_voronoi' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.emptyCircle_iff_voronoi
+
+/-- info: 'ComputationalGeometry.mem_indexTriples' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.mem_indexTriples
+
+/-- info: 'ComputationalGeometry.checkDelaunayI_delaunayBruteI' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.checkDelaunayI_delaunayBruteI
+
+/-- info: 'ComputationalGeometry.mem_delaunayBruteI_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.mem_delaunayBruteI_iff
