@@ -74,3 +74,4 @@ import LeanComputationalGeometry.SpatialIndex.KdTreeD
 import LeanComputationalGeometry.Foundation
 import LeanComputationalGeometry.Sphere.Basic
 import LeanComputationalGeometry.Sphere.Hull
+import LeanComputationalGeometry.Sphere.Intersects

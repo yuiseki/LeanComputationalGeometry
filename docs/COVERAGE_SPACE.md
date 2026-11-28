@@ -41,7 +41,7 @@ reducible abbreviations, equal by `rfl` to LeanGeodesy's `E2` and `E3` (checked 
 | S1 | Points of the sphere | Complete | `S2`, `mem_S2_iff` | |
 | S2 | Great circles, spherical orientation | Complete | `orientS`, `orientS_def`, `orient3d_origin_eq_inner`, `orientS_antipodal` | antipodal points: `orientS a (-a) c = 0` for every `c` |
 | S3 | Great-circle arcs | Partial | `arc`, `arc_antipodal`, `gnomonic_image_arc` | the arc between antipodes is the two points only (`arc_antipodal`); arcs are handled inside an open hemisphere |
-| S4 | Arc intersection | Partial | `arc_inter_nonempty_iff`, `gnomonic_image_arc_inter` | reduced to planar segment intersection inside the upper hemisphere; arcs not inside one open hemisphere not covered |
+| S4 | Intersection of spherical sets, arc intersection | Partial | `intersectsS2_iff`, `gnomonic_image_inter`, `intersectsS2_arc_iff`, `intersectsS2_arc_iff_intersectTest`, `not_intersectsS2_iff_of_antipodal`, `not_intersectsS2_iff_of_equator` | `Intersects_{S²}(A, B) ↔ Intersects_{ℝ²}(g A, g B)` for any sets in the open upper hemisphere, arcs decided by the segment test; the hypothesis is necessary (antipodal and equator counterexamples); sets not inside one open hemisphere not covered |
 | S5 | Spherical triangles, polygons, point in polygon | Not Started | | inside a hemisphere they reduce to planar ones by `gnomonic_injOn` and `gnomonic_image_arc`, but no spherical polygon type is defined |
 | S6 | Spherical convexity, spherical convex hull | Partial | `sphHull`, `gnomonic_image_sphHull`, `gnomonic_image_segment` | hulls of sets in the open upper half-space equal planar hulls after the gnomonic projection; sets not inside an open hemisphere not covered |
 | S7 | Spherical triangulation | Not Started | | |

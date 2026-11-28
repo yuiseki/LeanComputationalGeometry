@@ -2733,3 +2733,31 @@ builds it.
 /-- info: 'ComputationalGeometry.sphVoronoiCell_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.sphVoronoiCell_eq
+
+/-- info: 'ComputationalGeometry.gnomonic_image_inter' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.gnomonic_image_inter
+
+/-- info: 'ComputationalGeometry.intersectsS2_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.intersectsS2_iff
+
+/-- info: 'ComputationalGeometry.intersectsS2_arc_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.intersectsS2_arc_iff
+
+/-- info: 'ComputationalGeometry.intersectsS2_arc_iff_intersectTest' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.intersectsS2_arc_iff_intersectTest
+
+/-- info: 'ComputationalGeometry.gnomonic_neg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.gnomonic_neg
+
+/-- info: 'ComputationalGeometry.not_intersectsS2_iff_of_antipodal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.not_intersectsS2_iff_of_antipodal
+
+/-- info: 'ComputationalGeometry.not_intersectsS2_iff_of_equator' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.not_intersectsS2_iff_of_equator
