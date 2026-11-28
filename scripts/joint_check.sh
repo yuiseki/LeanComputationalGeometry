@@ -68,6 +68,21 @@ example : ComputationalGeometry.Point2D = Geospatial.Point2D := rfl
 example : ComputationalGeometry.Point2D = Geodesy.E2 := rfl
 example : Geospatial.Point2D = Geodesy.E2 := rfl
 
+/-! Space is one type too, and the n-dimensional points specialise to both. -/
+
+example : ComputationalGeometry.Point3D = Geodesy.E3 := rfl
+example : ComputationalGeometry.PointN 3 = Geodesy.E3 := rfl
+example : ComputationalGeometry.PointN 2 = Geodesy.E2 := rfl
+
+/-- The `d`-dimensional Morton code of this library is LeanGeodesy's tile Morton code for
+`d = 2`: the 2-D case is not implemented twice. -/
+theorem morton_eq_mortonD : ∀ (z x y : ℕ),
+    Geodesy.Tiles.morton z x y = ComputationalGeometry.mortonD 2 z ![x, y]
+  | 0, _, _ => rfl
+  | z + 1, x, y => by
+    rw [ComputationalGeometry.mortonD_two_succ, ← morton_eq_mortonD z]
+    rfl
+
 /-- The coordinates read the same. -/
 example (p : ComputationalGeometry.Point2D) :
     ComputationalGeometry.Point2D.x p = Geospatial.Point2D.x p := rfl
