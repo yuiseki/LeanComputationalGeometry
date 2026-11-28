@@ -19,6 +19,7 @@ import LeanComputationalGeometry.Examples.Perturbation
 import LeanComputationalGeometry.Examples.GreedyStab
 import LeanComputationalGeometry.Examples.IntervalTree
 import LeanComputationalGeometry.Examples.KdTree
+import LeanComputationalGeometry.Examples.SegInter
 
 /-!
 # Axiom audit
@@ -2015,3 +2016,63 @@ builds it.
 /-- info: 'ComputationalGeometry.openRegion_monotoneChainI' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.openRegion_monotoneChainI
+
+/-- info: 'ComputationalGeometry.RawPolygon.supportFn_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.RawPolygon.supportFn_pos
+
+/-- info: 'ComputationalGeometry.RawPolygon.vertex_notMem_convexHull_sdiff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.RawPolygon.vertex_notMem_convexHull_sdiff
+
+/-- info: 'ComputationalGeometry.RawPolygon.eq_of_supportFn_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.RawPolygon.eq_of_supportFn_eq_zero
+
+/-- info: 'ComputationalGeometry.RawPolygon.extremePoints_convexHull' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.RawPolygon.extremePoints_convexHull
+
+/-- info: 'ComputationalGeometry.extremePoints_monotoneChainI' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.extremePoints_monotoneChainI
+
+/-- info: 'ComputationalGeometry.mem_monotoneChainI_iff_extreme' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.mem_monotoneChainI_iff_extreme
+
+/-- info: 'ComputationalGeometry.cramer_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.cramer_eq
+
+/-- info: 'ComputationalGeometry.cramer_unique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.cramer_unique
+
+/-- info: 'ComputationalGeometry.inter_of_cross_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.inter_of_cross_ne_zero
+
+/-- info: 'ComputationalGeometry.disjoint_of_parallel' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.disjoint_of_parallel
+
+/-- info: 'ComputationalGeometry.eq_lineMap_of_orient_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.eq_lineMap_of_orient_eq_zero
+
+/-- info: 'ComputationalGeometry.inter_collinear' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.inter_collinear
+
+/-- info: 'ComputationalGeometry.segInterCore_toSet' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.segInterCore_toSet
+
+/-- info: 'ComputationalGeometry.segInterQ_toSet' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.segInterQ_toSet
+
+/-- info: 'ComputationalGeometry.segInterQ_overlap_ne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.segInterQ_overlap_ne

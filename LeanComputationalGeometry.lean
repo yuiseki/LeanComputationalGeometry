@@ -51,3 +51,6 @@ import LeanComputationalGeometry.Polygon.StrictConvex
 import LeanComputationalGeometry.MonotoneChain.Simple
 import LeanComputationalGeometry.Polygon.ConvexRegion
 import LeanComputationalGeometry.Polygon.ConvexBoundary
+import LeanComputationalGeometry.Polygon.Extreme
+import LeanComputationalGeometry.MonotoneChain.Extreme
+import LeanComputationalGeometry.SegmentIntersection
