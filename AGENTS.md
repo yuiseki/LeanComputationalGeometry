@@ -84,6 +84,19 @@ one plane by `rfl`. It uses the siblings' branch of the same name if there is
 one, and their `main` otherwise, so a coordinated change can be tested across
 all three before merging.
 
+## Branches: main first
+
+Day-to-day research and development happens on `main`, in small commits that
+each build, pass the axiom audit and pass the joint check. Do not open a new
+branch for each stage of a piece of work. A branch is for a change that has to
+land in several of the three repositories at once (a Mathlib upgrade, a change
+to the shared plane): give it the same name in each repository, so that the
+joint check tests the siblings together, merge it into each `main` once all are
+green (fast-forward or a merge commit; no squash, no force push, no rewriting
+of history), and delete it once merged. Branches opened by bots (Renovate) are
+left to their pull requests. Never delete a branch that holds commits not on
+`main`; report it instead.
+
 A full build of Mathlib-dependent Lean uses a lot of memory. On a small
 machine, set `LEAN_NUM_THREADS` low.
 
