@@ -44,6 +44,8 @@ Rust, related to the real definitions through `IPoint.toPoint2D` and
 
 | `ExactCircle.lean`: `dotI`, `sqDistI`, `inCircleI` | `-> Int` | `dot_toPoint2D`, `sqDist_toPoint2D`, `dist_lt_dist_iff_sqDistI`, `dist_le_dist_iff_sqDistI`, `inCircle_toPoint2D`, `inCircleI_pos_iff`, `inCircleI_eq_zero_iff`, `inCircleI_neg_iff` |
 
+| `ExactHull.lean`: `turnsLeftI`, `leftOfAllI`, `checkHullI`, `lexLe`, `popPush`, `halfChainI`, `monotoneChainI`, `convexHullI` | `Vec<IPoint> -> bool` / `-> Vec<IPoint>` / `-> Option<Vec<IPoint>>` | `turnsLeftI_iff`, `leftOfAllI_iff`, `checkHullI_sound`, `checkHullI_sound_polygon`, `convexHullI_sound` |
+
 All arithmetic in these modules is arbitrary-precision `Int`; narrowing to
 `i64` / `i128` or `usize` in Rust wrappers is ordinary Rust outside the Lean
 theorems.

@@ -1,0 +1,60 @@
+import LeanComputationalGeometry.ExactHull
+
+/-!
+# Convex hulls, worked
+
+`convexHullI` (Andrew's monotone chain, then the certificate check) on:
+
+- a square with an interior point, a point on an edge and a repeated corner;
+- a scattered set of eight points;
+- degenerate inputs: no points, one point, one point repeated, two points, four collinear points;
+- a wrong certificate (a non-convex ring) rejected by `checkHullI`.
+
+Each accepted hull carries `convexHullI_sound`: its convex hull is that of the input.
+-/
+
+namespace ComputationalGeometry.Examples.Hull
+
+open ComputationalGeometry
+
+def squarePts : List IPoint :=
+  [⟨1, 1⟩, ⟨0, 0⟩, ⟨2, 0⟩, ⟨2, 2⟩, ⟨0, 2⟩, ⟨1, 0⟩, ⟨2, 2⟩]
+
+example : convexHullI squarePts = some [⟨0, 0⟩, ⟨2, 0⟩, ⟨2, 2⟩, ⟨0, 2⟩] := by decide
+
+/-- The square's hull, as a statement about Mathlib's convex hull. -/
+example : convexHull ℝ (ptSet squarePts) =
+    convexHull ℝ (ptSet [⟨0, 0⟩, ⟨2, 0⟩, ⟨2, 2⟩, ⟨0, 2⟩]) :=
+  (convexHullI_sound (S := squarePts) (by decide)).2.1
+
+def scattered : List IPoint :=
+  [⟨3, 1⟩, ⟨0, 3⟩, ⟨5, 4⟩, ⟨2, 2⟩, ⟨4, 0⟩, ⟨1, 5⟩, ⟨-1, 1⟩, ⟨3, 3⟩]
+
+/-- `(0, 3)` lies on the hull edge from `(1, 5)` to `(-1, 1)` and is not a vertex. -/
+example : convexHullI scattered = some [⟨-1, 1⟩, ⟨4, 0⟩, ⟨5, 4⟩, ⟨1, 5⟩] := by decide
+
+/-! ## Degenerate inputs -/
+
+example : convexHullI [] = some [] := by decide
+example : convexHullI [⟨3, 4⟩] = some [⟨3, 4⟩] := by decide
+example : convexHullI [⟨3, 4⟩, ⟨3, 4⟩, ⟨3, 4⟩] = some [⟨3, 4⟩] := by decide
+example : convexHullI [⟨3, 4⟩, ⟨1, 1⟩] = some [⟨1, 1⟩, ⟨3, 4⟩] := by decide
+/-- Collinear points: the hull is the segment between the extremes. -/
+example : convexHullI [⟨2, 2⟩, ⟨0, 0⟩, ⟨3, 3⟩, ⟨1, 1⟩] = some [⟨0, 0⟩, ⟨3, 3⟩] := by decide
+/-- Vertical collinear points. -/
+example : convexHullI [⟨0, 2⟩, ⟨0, 0⟩, ⟨0, 1⟩] = some [⟨0, 0⟩, ⟨0, 2⟩] := by decide
+
+/-! ## Wrong certificates are rejected -/
+
+/-- The L-shaped ring is not convex. -/
+example : checkHullI [⟨0, 0⟩, ⟨2, 0⟩, ⟨2, 1⟩, ⟨1, 1⟩, ⟨1, 2⟩, ⟨0, 2⟩]
+    [⟨0, 0⟩, ⟨2, 0⟩, ⟨2, 1⟩, ⟨1, 1⟩, ⟨1, 2⟩, ⟨0, 2⟩] = false := by decide
+/-- A clockwise hull is rejected. -/
+example : checkHullI squarePts [⟨0, 0⟩, ⟨0, 2⟩, ⟨2, 2⟩, ⟨2, 0⟩] = false := by decide
+/-- A hull missing a point is rejected. -/
+example : checkHullI squarePts [⟨0, 0⟩, ⟨2, 0⟩, ⟨0, 2⟩] = false := by decide
+/-- A pentagram turns left everywhere, but its vertices are not all on the left of its edges. -/
+example : checkHullI [⟨2, 0⟩, ⟨4, 4⟩, ⟨0, 2⟩, ⟨4, 2⟩, ⟨0, 4⟩] [⟨0, 2⟩, ⟨4, 2⟩, ⟨0, 4⟩, ⟨2, 0⟩, ⟨4, 4⟩]
+    = false := by decide
+
+end ComputationalGeometry.Examples.Hull

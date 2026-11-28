@@ -26,3 +26,5 @@ import LeanComputationalGeometry.ExactEarClipComplete
 import LeanComputationalGeometry.Distance
 import LeanComputationalGeometry.Circle
 import LeanComputationalGeometry.ExactCircle
+import LeanComputationalGeometry.Polygon.Convex
+import LeanComputationalGeometry.ExactHull

@@ -713,7 +713,7 @@ private theorem disjoint_toSet_iff_not_intersects (s t : Segment) :
     Disjoint s.toSet t.toSet ↔ ¬ Intersects s t := by
   rw [Set.disjoint_iff_inter_eq_empty, Intersects, Set.not_nonempty_iff_eq_empty]
 
-private theorem toRawPolygon_n (ps : List IPoint) : (toRawPolygon ps).n = ps.length := by
+theorem toRawPolygon_n (ps : List IPoint) : (toRawPolygon ps).n = ps.length := by
   simp [toRawPolygon, RawPolygon.ofList]
 
 private theorem getElem_eq_of_eq {α : Type*} (xs : List α) {i j : Nat}
@@ -722,7 +722,7 @@ private theorem getElem_eq_of_eq {α : Type*} (xs : List α) {i j : Nat}
   subst h
   rfl
 
-private theorem toRawPolygon_vertex (ps : List IPoint) (i : Fin (toRawPolygon ps).n) :
+theorem toRawPolygon_vertex (ps : List IPoint) (i : Fin (toRawPolygon ps).n) :
     (toRawPolygon ps).vertex i =
       (ps[i.val]'(by simpa [toRawPolygon_n] using i.isLt)).toPoint2D := by
   let j : Fin (ps.map IPoint.toPoint2D).length := ⟨i.val, i.isLt⟩

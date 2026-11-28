@@ -159,6 +159,24 @@ through three points.
 | For a triangle it is the orientation of the vertices | `Triangle.signedArea2_toPolygon` |
 | Reversing the ring reverses its edges and negates the shoelace sum, so it swaps counterclockwise and clockwise | `RawPolygon.reverse_edge`, `RawPolygon.signedArea2_reverse`, `RawPolygon.isCCW_reverse_iff`, `RawPolygon.isCW_reverse_iff` |
 
+### Convex polygons and convex hulls
+
+| Result | Assumptions | Theorem |
+| --- | --- | --- |
+| On the left of both edges at a strict left turn is the cone spanned by the edges | `0 < orient a h b` | `cone_of_orient_nonneg` |
+| A point on the left of every edge of a ring turning left everywhere is in the convex hull of its vertices | `LocallyConvex`, `0 < n` | `RawPolygon.mem_convexHull_of_mem_halfPlanes` |
+| For a convex polygon the half-plane intersection is Mathlib's `convexHull ℝ` of the vertices | `LocallyConvex`, `VerticesLeft`, `0 < n` | `RawPolygon.halfPlanes_eq_convexHull` |
+| A set between the vertices and the half-planes has the vertices' convex hull | `LocallyConvex`, `0 < n` | `RawPolygon.convexHull_eq_of_subset_halfPlanes` |
+| The exact certificate `checkHullI S H` (empty, single point, collinear segment, or convex polygon) is sound: `H`'s vertices are in `S` and `convexHull ℝ S = convexHull ℝ H`; in the polygon case `H` is a convex polygon whose half-plane region is that hull | `checkHullI S H = true` | `checkHullI_sound`, `checkHullI_sound_polygon` |
+| Andrew's monotone chain (`monotoneChainI`), returned through the check (`convexHullI`), outputs only correct hulls | `convexHullI S = some H` | `convexHullI_sound` |
+
+The proof of the second row separates the point from the hull with Mathlib's
+`geometric_hahn_banach_point_closed`, takes the vertex where the separating functional is least,
+and finds the point in the cone at that vertex. Local convexity alone does not make a convex
+polygon (a pentagram turns left everywhere), which is why the certificate also checks that every
+input point, hence every vertex, is on the left of every edge. That `monotoneChainI` always passes
+the check is not proved yet (see `docs/COVERAGE.md`); on every example it does.
+
 ### Winding numbers and regions
 
 | Result | Theorem |
@@ -610,7 +628,7 @@ functions, is in [docs/LEAN_RS.md](docs/LEAN_RS.md).
 | `n - 2` for every accepted list | open (see `docs/COVERAGE.md`) |
 | polygons with holes | later |
 | clipping | later |
-| convex hull | later |
+| convex hull | partial: certificate checker proved sound, monotone chain certified at run time; its unconditional correctness open |
 
 The Jordan curve theorem for general continuous curves is not attempted, nor
 most of the topological half of the polygonal one (two components, the open
@@ -723,6 +741,7 @@ import its examples, and runs the joint check against the sibling libraries.
 | `LeanComputationalGeometry/Polygon/WindingArea.lean` | the winding number integrates to half the shoelace sum |
 | `LeanComputationalGeometry/Polygon/Jordan.lean` | simple polygons wind `0` or `±1` times; `WindsZeroOrOne` from `IsCCW`; the ear theorems for counterclockwise polygons |
 | `LeanComputationalGeometry/Polygon/EraseVertex.lean` | removing a list entry is cutting off a vertex, up to relabelling |
+| `LeanComputationalGeometry/Polygon/Convex.lean` | convex polygons: local convexity, half-planes, the polygon as the convex hull of its vertices |
 | `LeanComputationalGeometry/Polygon/Diagonal.lean` | chains, diagonals, the winding numbers, simplicity and open regions of the two sides of a diagonal |
 | `LeanComputationalGeometry/Polygon/TwoEars.lean` | a convex vertex, a diagonal, ear existence, the Two Ears Theorem |
 | `LeanComputationalGeometry/Polygon/EarClip.lean` | `earClip` and its correctness; every simple polygon counterclockwise or clockwise; `orientCCW`; the closed region as the closure of the open one |
@@ -730,6 +749,7 @@ import its examples, and runs the joint check against the sibling libraries.
 | `LeanComputationalGeometry/Exact.lean` | exact `Int` points and segments (`orientI`, `crossTestI`, `intersectTestI`, `onSegI`), proved equal to the real tests |
 | `LeanComputationalGeometry/ExactPolygon.lean` | exact `Int` triangles, polygon area, winding, boundary, region, and `checkTriangulationI` |
 | `LeanComputationalGeometry/ExactEarClip.lean` | decidable simplicity (`isSimpleI`) and executable ear clipping (`earClipI`), with soundness and region-coverage theorems |
+| `LeanComputationalGeometry/ExactHull.lean` | exact convex hull certificate `checkHullI`, Andrew's monotone chain, `convexHullI` |
 | `LeanComputationalGeometry/ExactEarClipComplete.lean` | completeness of `earClipI`: `n - 2` triangles on every simple counterclockwise ring |
 | `LeanComputationalGeometry/Examples/Basic.lean` | worked examples: segments, triangles, signed area |
 | `LeanComputationalGeometry/Examples/Polygons.lean` | worked examples: inside, outside and boundary points of three polygons |

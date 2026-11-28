@@ -8,6 +8,7 @@ import LeanComputationalGeometry.Examples.EarClip
 import LeanComputationalGeometry.Examples.Certificate
 import LeanComputationalGeometry.Examples.ExactComplete
 import LeanComputationalGeometry.Examples.Circle
+import LeanComputationalGeometry.Examples.Hull
 
 /-!
 # Axiom audit
@@ -1331,3 +1332,31 @@ builds it.
 /-- info: 'ComputationalGeometry.dist_lt_dist_iff_sqDistI' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.dist_lt_dist_iff_sqDistI
+
+/-- info: 'ComputationalGeometry.cone_of_orient_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.cone_of_orient_nonneg
+
+/-- info: 'ComputationalGeometry.RawPolygon.mem_convexHull_of_mem_halfPlanes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.RawPolygon.mem_convexHull_of_mem_halfPlanes
+
+/-- info: 'ComputationalGeometry.RawPolygon.halfPlanes_eq_convexHull' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.RawPolygon.halfPlanes_eq_convexHull
+
+/-- info: 'ComputationalGeometry.RawPolygon.convexHull_eq_of_subset_halfPlanes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.RawPolygon.convexHull_eq_of_subset_halfPlanes
+
+/-- info: 'ComputationalGeometry.checkHullI_sound_polygon' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.checkHullI_sound_polygon
+
+/-- info: 'ComputationalGeometry.checkHullI_sound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.checkHullI_sound
+
+/-- info: 'ComputationalGeometry.convexHullI_sound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.convexHullI_sound
