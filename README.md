@@ -134,6 +134,13 @@ through three points.
 | `inCircle` changes sign under a swap, is invariant under rotation and translation, and vanishes at the vertices | none | `inCircle_swap₁₂`, `inCircle_swap₂₃`, `inCircle_rotate`, `inCircle_add_vec`, `inCircle_self₁` |
 | Exact integer versions: `sqDistI`, `dotI`, `inCircleI` | none; `0 < orientI a b c` for the sphere statements | `sqDist_toPoint2D`, `dist_lt_dist_iff_sqDistI`, `inCircle_toPoint2D`, `inCircleI_pos_iff`, `inCircleI_eq_zero_iff`, `inCircleI_neg_iff` |
 
+### Lines
+
+| Result | Assumptions | Theorem |
+| --- | --- | --- |
+| A point is on Mathlib's `line[ℝ, a, b]` exactly when `orient a b p = 0` | `a ≠ b` | `mem_line_iff_orient` |
+| Two non-parallel lines meet exactly at `lineInter` | `cross (b - a) (d - c) ≠ 0` | `lineInter_mem_left`, `lineInter_mem_right`, `eq_lineInter`, `mem_line_inter_iff` |
+
 ### Triangles
 
 | Result | Theorem |
@@ -764,6 +771,7 @@ import its examples, and runs the joint check against the sibling libraries.
 | `LeanComputationalGeometry/Point.lean` | `Point2D`, coordinates |
 | `LeanComputationalGeometry/Orientation.lean` | `cross`, `orient`, determinant, collinearity, affine independence |
 | `LeanComputationalGeometry/Segment.lean` | segments, intersection notions and tests, their correctness |
+| `LeanComputationalGeometry/Line.lean` | lines as Mathlib affine spans, membership by orientation, intersection of two lines |
 | `LeanComputationalGeometry/Distance.lean` | dot product, squared distance, projection onto a line |
 | `LeanComputationalGeometry/Circle.lean` | circumcenter, circles through three points, the InCircle determinant and its meaning |
 | `LeanComputationalGeometry/ExactCircle.lean` | exact `sqDistI`, `dotI`, `inCircleI` |

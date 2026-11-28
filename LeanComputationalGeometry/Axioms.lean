@@ -12,6 +12,7 @@ import LeanComputationalGeometry.Examples.Hull
 import LeanComputationalGeometry.Examples.Voronoi
 import LeanComputationalGeometry.Examples.Search
 import LeanComputationalGeometry.Examples.Transform
+import LeanComputationalGeometry.Examples.Line
 
 /-!
 # Axiom audit
@@ -1480,3 +1481,23 @@ builds it.
 /-- info: 'ComputationalGeometry.liftRing_halfPlanes_eq_convexHull' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.liftRing_halfPlanes_eq_convexHull
+
+/-- info: 'ComputationalGeometry.mem_line_iff_orient' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.mem_line_iff_orient
+
+/-- info: 'ComputationalGeometry.lineInter_mem_left' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.lineInter_mem_left
+
+/-- info: 'ComputationalGeometry.lineInter_mem_right' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.lineInter_mem_right
+
+/-- info: 'ComputationalGeometry.eq_lineInter' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.eq_lineInter
+
+/-- info: 'ComputationalGeometry.mem_line_inter_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.mem_line_inter_iff

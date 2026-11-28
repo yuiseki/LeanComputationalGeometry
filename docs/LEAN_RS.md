@@ -62,7 +62,7 @@ Every definition in the real-number core reaches `ℝ` or a type built on it:
 | Definitions | What stops lean-rs |
 | --- | --- |
 | `Point2D.x`, `Point2D.y`, `cross`, `orient`, `Triangle.signedArea2`, `RawPolygon.signedArea2`, `dot`, `sqDist`, `projLine` (`Distance.lean`) | arguments and results in `ℝ`, a quotient of Cauchy sequences, and `Point2D`, which wraps a function into it |
-| `Point2D.mk`, `linMap`, `rotation`, `dualPoint`, `lift`, `liftRing`, `inCircle`, `circumcenter`, `circumsphere`, `Triangle.signedArea`, `RawPolygon.signedArea`, `crossingPoint`, `xL`, `yL`, `Triangle.toPolygon` | `noncomputable` |
+| `Point2D.mk`, `lineInter`, `linMap`, `rotation`, `dualPoint`, `lift`, `liftRing`, `inCircle`, `circumcenter`, `circumsphere`, `Triangle.signedArea`, `RawPolygon.signedArea`, `crossingPoint`, `xL`, `yL`, `Triangle.toPolygon` | `noncomputable` |
 | `Straddles`, `CrossTest`, `IntersectTest`, `Triangle.ContainsTest`, `Triangle.StrictContainsTest`, `IsCCW`, `IsCW`, `ConvexVertex`, `ReflexVertex`, `IsEar`, `IsSimple`, `IsTriangulation` | propositions; their decidability over `ℝ` is classical, so they compile to nothing |
 | `edgeContribution`, `windingNumber`, `atOrBelow`, `crossRight`, `crossSign`, `crossX`, `winding3` | `noncomputable` (comparisons of reals decided classically) |
 | `earClip`, `someEar`, `orientCCW`, `SimplePolygon.earClip` | `noncomputable`: they choose an ear, or an orientation, by `Classical.choice` |
