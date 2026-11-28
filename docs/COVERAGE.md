@@ -174,17 +174,20 @@ handled and stated; Ex = worked examples in `Examples/`. `✓` done, `~` partial
 - **Delaunay tiling** (row 50): `checkDelaunayI` checks empty circles only; checking that the
   triangles tile the convex hull of the sites (a triangulation of a point set rather than of a
   polygon ring) is open.
-- **Resume order** (each item small enough for one commit):
-  1. row 17: tangents and the diameter of a point set (exact `sqDistI`, Mathlib `Metric.diam`);
-     `O(log n)` point location in a convex polygon;
-  2. row 18: monotone chain completeness (above), then its `O(n log n)` comparison bound;
-  3. row 19: rotating calipers on a certified convex polygon;
-  4. rows 24–27: divide-and-conquer closest pair, incremental hull, a greedy and a DP example
-     (e.g. optimal polygon triangulation by DP over chains);
-  5. rows 38–41: segment, interval, range and k-d trees with invariants and query correctness;
-  6. row 42: Bentley–Ottmann (event order, sweep status, invariants);
-  7. rows 31–36: randomized algorithms over Mathlib `PMF`;
-  8. row 52: the external-memory model;
-  9. rows 20–22: polygons with holes, Boolean operations, DCEL.
+- **Resume order** (Mission 2 state; each item small enough for one commit):
+  1. row 17: rotating calipers on the monotone chain's hull (antipodal pairs; agreement with
+     `farthestPairI`; `O(h)` steps), tangents from an exterior point, `O(log n)` point location;
+  2. strictly convex polygon ⇒ simple and counterclockwise (the hull ring of `monotoneChainI`
+     has distinct vertices and strict turns), so that its winding region is `convexHull ℝ S`;
+     this unblocks the full Delaunay certificate (row 50) and polygon region statements for hulls;
+  3. row 15: every internal side of an accepted triangulation is an `IsDiagonal`, then the
+     diagonal-splitting induction for `n - 2`;
+  4. rows 24, 49: divide-and-conquer closest pair (strip lemma: at most 7 candidates), agreeing
+     with `closestPairI`, with an `O(n log n)` comparison bound;
+  5. rows 38, 40: segment tree (canonical decomposition) and 2-d range tree; balance and query
+     bounds for the interval and k-d trees;
+  6. rows 25, 27, 28: incremental hull, a DP example, 2-d LP;
+  7. row 42: Bentley–Ottmann; rows 31–36 randomized algorithms over `PMF`; row 52 external memory;
+  8. rows 20–22: polygons with holes, Boolean operations, DCEL; row 12 topological Jordan half.
 
 Status counts at this resume point: 10 Complete, 20 Partial, 22 Not Started.
