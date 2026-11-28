@@ -57,4 +57,15 @@ example : checkHullI squarePts [⟨0, 0⟩, ⟨2, 0⟩, ⟨0, 2⟩] = false := b
 example : checkHullI [⟨2, 0⟩, ⟨4, 4⟩, ⟨0, 2⟩, ⟨4, 2⟩, ⟨0, 4⟩] [⟨0, 2⟩, ⟨4, 2⟩, ⟨0, 4⟩, ⟨2, 0⟩, ⟨4, 4⟩]
     = false := by decide
 
+/-- Point location in the certified hull: `(1, 1)` is in the convex hull of the square's points,
+`(3, 1)` is not. -/
+example : (IPoint.toPoint2D ⟨1, 1⟩) ∈ convexHull ℝ (ptSet squarePts) :=
+  (leftOfAllI_iff_mem_convexHull (H := [⟨0, 0⟩, ⟨2, 0⟩, ⟨2, 2⟩, ⟨0, 2⟩]) (by decide) (by decide) _).mp
+    (by decide)
+
+example : (IPoint.toPoint2D ⟨3, 1⟩) ∉ convexHull ℝ (ptSet squarePts) := by
+  rw [← leftOfAllI_iff_mem_convexHull (H := [⟨0, 0⟩, ⟨2, 0⟩, ⟨2, 2⟩, ⟨0, 2⟩]) (by decide)
+    (by decide)]
+  decide
+
 end ComputationalGeometry.Examples.Hull

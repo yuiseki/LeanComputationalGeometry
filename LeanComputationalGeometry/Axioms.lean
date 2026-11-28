@@ -1501,3 +1501,7 @@ builds it.
 /-- info: 'ComputationalGeometry.mem_line_inter_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.mem_line_inter_iff
+
+/-- info: 'ComputationalGeometry.leftOfAllI_iff_mem_convexHull' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.leftOfAllI_iff_mem_convexHull

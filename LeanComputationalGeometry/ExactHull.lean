@@ -229,4 +229,11 @@ theorem convexHullI_sound {S H : List IPoint} (h : convexHullI S = some H) :
   cases h
   exact ⟨(checkHullI_sound hc).1, (checkHullI_sound hc).2, hc⟩
 
+/-- **Point in a convex polygon.** Against a certified hull with at least three vertices, the
+exact `O(n)` test `leftOfAllI` decides membership in the convex hull of the input. -/
+theorem leftOfAllI_iff_mem_convexHull {S H : List IPoint} (h3 : 3 ≤ H.length)
+    (hc : checkHullI S H = true) (p : IPoint) :
+    leftOfAllI H p = true ↔ p.toPoint2D ∈ convexHull ℝ (ptSet S) := by
+  rw [leftOfAllI_iff, (checkHullI_sound_polygon h3 hc).2.2.2.2]
+
 end ComputationalGeometry

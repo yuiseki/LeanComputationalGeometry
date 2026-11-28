@@ -176,6 +176,7 @@ through three points.
 | A set between the vertices and the half-planes has the vertices' convex hull | `LocallyConvex`, `0 < n` | `RawPolygon.convexHull_eq_of_subset_halfPlanes` |
 | The exact certificate `checkHullI S H` (empty, single point, collinear segment, or convex polygon) is sound: `H`'s vertices are in `S` and `convexHull ℝ S = convexHull ℝ H`; in the polygon case `H` is a convex polygon whose half-plane region is that hull | `checkHullI S H = true` | `checkHullI_sound`, `checkHullI_sound_polygon` |
 | Andrew's monotone chain (`monotoneChainI`), returned through the check (`convexHullI`), outputs only correct hulls | `convexHullI S = some H` | `convexHullI_sound` |
+| Point location: against a certified hull, the exact `O(n)` test `leftOfAllI` decides membership in the convex hull of the input | `checkHullI S H = true`, `3 ≤ H.length` | `leftOfAllI_iff_mem_convexHull` |
 
 The proof of the second row separates the point from the hull with Mathlib's
 `geometric_hahn_banach_point_closed`, takes the vertex where the separating functional is least,

@@ -65,7 +65,7 @@ handled and stated; Ex = worked examples in `Examples/`. `✓` done, `~` partial
 | 14 | Point in polygon (winding number) | Complete | ✓ | ✓ | ✓ | ✓ | n/a (one pass) | ✓ | ✓ | `windingNumber_toRawPolygon`, `region_toRawPolygon` | |
 | 15 | Polygon triangulation | Partial | ✓ | ✓ | ✓ | ✓ | – | ✓ | ✓ | `IsSimple.mem_region_iff_earClip`, `earClipI_sound`, `earClipI_complete`, `checkTriangulationI_sound` | every accepted certificate has `n - 2` triangles: open; no cost bound for `earClipI` |
 | 16 | Convex polygons, convexity predicates | Partial | ✓ | ✓ | ✓ | ✓ | n/a | ✓ | ✓ | `LocallyConvex`, `VerticesLeft`, `halfPlanes_eq_convexHull`, `turnsLeftI_iff`, `leftOfAllI_iff` | convex polygons with collinear vertices (non-strict turns) not covered by the predicates; extreme-point characterisation not stated |
-| 17 | Convex polygon containment, tangents, diameter | Not Started | – | – | – | – | – | – | – | | |
+| 17 | Convex polygon containment, tangents, diameter | Partial | ✓ | ✓ | ✓ | ✓ | – | ✓ | ✓ | `leftOfAllI_iff_mem_convexHull`, `halfPlanes_eq_convexHull` | containment only (linear scan; no `O(log n)` search); tangents and diameter not yet |
 | 18 | Convex hull (monotone chain, Graham scan) | Partial | ✓ | ✓ | ✓ | ~ | – | ✓ | ✓ | `checkHullI_sound`, `checkHullI_sound_polygon`, `monotoneChainI`, `convexHullI_sound` | output certified at run time; that `monotoneChainI` always passes (completeness) and its `O(n log n)` cost are open; no Graham scan |
 | 19 | Rotating calipers | Not Started | – | – | – | – | – | – | – | | |
 | 20 | Polygonal domains, polygons with holes | Not Started | – | – | – | – | – | – | – | | |
@@ -156,8 +156,8 @@ handled and stated; Ex = worked examples in `Examples/`. `✓` done, `~` partial
   triangles tile the convex hull of the sites (a triangulation of a point set rather than of a
   polygon ring) is open.
 - **Resume order** (each item small enough for one commit):
-  1. row 17: point in convex polygon is `leftOfAllI` with `halfPlanes_eq_convexHull`; add
-     tangents and the diameter of a point set (exact `sqDistI`, Mathlib `Metric.diam`);
+  1. row 17: tangents and the diameter of a point set (exact `sqDistI`, Mathlib `Metric.diam`);
+     `O(log n)` point location in a convex polygon;
   2. row 18: monotone chain completeness (above), then its `O(n log n)` comparison bound;
   3. row 19: rotating calipers on a certified convex polygon;
   4. rows 24–27: divide-and-conquer closest pair, incremental hull, a greedy and a DP example
@@ -168,4 +168,4 @@ handled and stated; Ex = worked examples in `Examples/`. `✓` done, `~` partial
   8. row 52: the external-memory model;
   9. rows 20–22: polygons with holes, Boolean operations, DCEL.
 
-Status counts at this resume point: 8 Complete, 16 Partial, 28 Not Started.
+Status counts at this resume point: 8 Complete, 17 Partial, 27 Not Started.
