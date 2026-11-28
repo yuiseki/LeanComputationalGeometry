@@ -54,3 +54,6 @@ import LeanComputationalGeometry.Polygon.ConvexBoundary
 import LeanComputationalGeometry.Polygon.Extreme
 import LeanComputationalGeometry.MonotoneChain.Extreme
 import LeanComputationalGeometry.SegmentIntersection
+import LeanComputationalGeometry.Clip
+import LeanComputationalGeometry.Polygon.Holes
+import LeanComputationalGeometry.DCEL

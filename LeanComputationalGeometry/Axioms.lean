@@ -20,6 +20,7 @@ import LeanComputationalGeometry.Examples.GreedyStab
 import LeanComputationalGeometry.Examples.IntervalTree
 import LeanComputationalGeometry.Examples.KdTree
 import LeanComputationalGeometry.Examples.SegInter
+import LeanComputationalGeometry.Examples.GIS
 
 /-!
 # Axiom audit
@@ -2076,3 +2077,95 @@ builds it.
 /-- info: 'ComputationalGeometry.segInterQ_overlap_ne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.segInterQ_overlap_ne
+
+/-- info: 'ComputationalGeometry.orient_clipCross' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.orient_clipCross
+
+/-- info: 'ComputationalGeometry.clipCross_mem_segment' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.clipCross_mem_segment
+
+/-- info: 'ComputationalGeometry.clipCross_segment_left' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.clipCross_segment_left
+
+/-- info: 'ComputationalGeometry.clipCross_segment_right' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.clipCross_segment_right
+
+/-- info: 'ComputationalGeometry.convexHull_inter_halfPlane' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.convexHull_inter_halfPlane
+
+/-- info: 'ComputationalGeometry.clipCrossQ_toPoint2D' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.clipCrossQ_toPoint2D
+
+/-- info: 'ComputationalGeometry.ptSetQ_clipQ' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.ptSetQ_clipQ
+
+/-- info: 'ComputationalGeometry.convexHull_clipQ' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.convexHull_clipQ
+
+/-- info: 'ComputationalGeometry.convexHull_clipManyQ' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.convexHull_clipManyQ
+
+/-- info: 'ComputationalGeometry.halfPlanes_eq_ringEdgesQ' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.halfPlanes_eq_ringEdgesQ
+
+/-- info: 'ComputationalGeometry.convexHull_clipManyQ_ring' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.convexHull_clipManyQ_ring
+
+/-- info: 'ComputationalGeometry.PolygonWithHoles.isClosed_region' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.PolygonWithHoles.isClosed_region
+
+/-- info: 'ComputationalGeometry.PolygonWithHoles.isOpen_openRegion' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.PolygonWithHoles.isOpen_openRegion
+
+/-- info: 'ComputationalGeometry.PolygonWithHoles.openRegion_subset_region' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.PolygonWithHoles.openRegion_subset_region
+
+/-- info: 'ComputationalGeometry.PolygonalDomain.isClosed_region' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.PolygonalDomain.isClosed_region
+
+/-- info: 'ComputationalGeometry.IPolygonWithHoles.mem_openRegion_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.IPolygonWithHoles.mem_openRegion_iff
+
+/-- info: 'ComputationalGeometry.IPolygonWithHoles.mem_region_iff_inRegionHolesI' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.IPolygonWithHoles.mem_region_iff_inRegionHolesI
+
+/-- info: 'ComputationalGeometry.IPolygonWithHoles.rfc7946Oriented_spec' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.IPolygonWithHoles.rfc7946Oriented_spec
+
+/-- info: 'ComputationalGeometry.mem_region_iff_inDomainI' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.mem_region_iff_inDomainI
+
+/-- info: 'ComputationalGeometry.RegionExpr.memI_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.RegionExpr.memI_iff
+
+/-- info: 'ComputationalGeometry.DCEL.checkDCEL_iff' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.DCEL.checkDCEL_iff
+
+/-- info: 'ComputationalGeometry.DCEL.origin_twin_prev' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.DCEL.origin_twin_prev
+
+/-- info: 'ComputationalGeometry.DCEL.even_card' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.DCEL.even_card

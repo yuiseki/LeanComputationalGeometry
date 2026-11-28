@@ -68,9 +68,9 @@ handled and stated; Ex = worked examples in `Examples/`. `✓` done, `~` partial
 | 17 | Convex polygon containment, tangents, diameter | Partial | ✓ | ✓ | ✓ | ✓ | – | ✓ | ✓ | `leftOfAllI_iff_mem_convexHull`, `farthestPairI_sound`, `diam_ptSet_eq`, `diameterViaHullI_sound` | containment by linear scan only (no `O(log n)` search); diameter by brute force over hull vertices (no rotating calipers); tangents not yet |
 | 18 | Convex hull (monotone chain, Graham scan) | Complete | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | `monotoneChainI_correct`, `monotoneChainI_valid`, `monotoneChainCost_le`, `monotoneChainI_nodup`, `monotoneChainI_isSimple`, `monotoneChainI_isCCW`, `three_le_monotoneChainI_iff`, `region_monotoneChainI`, `onBoundary_monotoneChainI_iff`, `openRegion_monotoneChainI`, `extremePoints_monotoneChainI` | sound and complete for every input; non-collinear input gives a simple counterclockwise polygon whose region, boundary and open region are the hull, its frontier and its interior; `n ⌈log₂ n⌉ + 5 n` comparisons (unit-cost comparison model); output vertices are exactly the extreme points of the hull (`extremePoints_monotoneChainI`, `mem_monotoneChainI_iff_extreme`), for non-collinear input; Graham scan not formalised |
 | 19 | Rotating calipers | Not Started | – | – | – | – | – | – | – | | |
-| 20 | Polygonal domains, polygons with holes | Not Started | – | – | – | – | – | – | – | | |
-| 21 | Polygon intersection, union, difference, clipping | Not Started | – | – | – | – | – | – | – | | |
-| 22 | Planar graphs, subdivisions, DCEL | Not Started | – | – | – | – | – | – | – | | |
+| 20 | Polygonal domains, polygons with holes | Partial | ✓ | ✓ | ✓ | ✓ | n/a (one pass per ring) | ✓ | ✓ | `PolygonWithHoles.region`, `PolygonWithHoles.Valid`, `PolygonWithHoles.isClosed_region`, `PolygonWithHoles.isOpen_openRegion`, `PolygonalDomain.region`, `mem_region_iff_inRegionHolesI`, `mem_region_iff_inDomainI`, `rfc7946Oriented_spec`, `IPolygonWithHoles.ofGeoJSON` | OGC closed semantics (hole boundaries belong to the polygon); validity = simple rings, holes inside, hole interiors disjoint (interior connectedness not formalised); exact point-in-polygon-with-holes and point-in-MultiPolygon; RFC 7946 orientation check; triangulation of polygons with holes (earcut-style bridging) and area of a domain not formalised |
+| 21 | Polygon intersection, union, difference, clipping | Partial | ✓ | ✓ | ✓ | ✓ | – | ✓ | ✓ | `convexHull_inter_halfPlane`, `convexHull_clipQ`, `convexHull_clipManyQ`, `convexHull_clipManyQ_ring`, `RegionExpr.memI_iff` | half-plane clipping of any finite point set's hull and intersection of convex polygons, exact in `ℚ`, output a generating set (not a vertex ring; may contain interior and repeated points, size up to quadratic per clip); Boolean combinations of domains classified pointwise exactly; boundary construction for non-convex Boolean operations (Greiner–Hormann, Vatti, GEOS overlay) not formalised |
+| 22 | Planar graphs, subdivisions, DCEL | Partial | ~ | ✓ | ✓ | ✓ | n/a | ✓ | ✓ | `DCEL.Valid`, `DCEL.checkDCEL_iff`, `DCEL.even_card`, `DCEL.nextPerm`, `DCEL.origin_twin_prev`, `IDCEL.faceTurnsLeftI` | combinatorial DCEL with a decidable validity checker for external output; planar embedding (no crossings, faces as regions), Euler's formula and overlay construction not formalised |
 
 ### Algorithm design techniques
 
@@ -187,4 +187,4 @@ handled and stated; Ex = worked examples in `Examples/`. `✓` done, `~` partial
      of k-d trees.
   5. Remaining Not Started rows as before (sweep, randomized, external memory, DCEL, Boolean ops).
 
-Status counts at this resume point: 11 Complete, 19 Partial, 22 Not Started.
+Status counts at this resume point: 11 Complete, 22 Partial, 19 Not Started.
