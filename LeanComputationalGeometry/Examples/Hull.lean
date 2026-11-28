@@ -1,4 +1,4 @@
-import LeanComputationalGeometry.MonotoneChain.Complete
+import LeanComputationalGeometry.MonotoneChain.Simple
 
 /-!
 # Convex hulls, worked
@@ -96,5 +96,11 @@ example : convexHull ℝ (ptSet (monotoneChainI scattered)) = convexHull ℝ (pt
 
 /-- `convexHullI` never fails. -/
 example (S : List IPoint) : convexHullI S = some (monotoneChainI S) := convexHullI_eq S
+
+/-- The monotone chain's hull of the scattered set is a simple counterclockwise polygon, from the
+general theorems and the vertex count alone. -/
+example : (toRawPolygon (monotoneChainI scattered)).IsSimple ∧
+    (toRawPolygon (monotoneChainI scattered)).IsCCW :=
+  ⟨monotoneChainI_isSimple _ (by decide +kernel), monotoneChainI_isCCW _ (by decide +kernel)⟩
 
 end ComputationalGeometry.Examples.Hull

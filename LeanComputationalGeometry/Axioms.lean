@@ -1923,3 +1923,39 @@ builds it.
 /-- info: 'ComputationalGeometry.RawPolygon.StrictlyConvex.isCCW' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.RawPolygon.StrictlyConvex.isCCW
+
+/-- info: 'ComputationalGeometry.hullChains_facts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.hullChains_facts
+
+/-- info: 'ComputationalGeometry.orient_chord_nonpos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.orient_chord_nonpos
+
+/-- info: 'ComputationalGeometry.orient_chord_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.orient_chord_nonneg
+
+/-- info: 'ComputationalGeometry.nodup_of_chains' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.nodup_of_chains
+
+/-- info: 'ComputationalGeometry.monotoneChainI_nodup' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.monotoneChainI_nodup
+
+/-- info: 'ComputationalGeometry.toRawPolygon_injective_of_nodup' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.toRawPolygon_injective_of_nodup
+
+/-- info: 'ComputationalGeometry.monotoneChainI_strictlyConvex' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.monotoneChainI_strictlyConvex
+
+/-- info: 'ComputationalGeometry.monotoneChainI_isSimple' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.monotoneChainI_isSimple
+
+/-- info: 'ComputationalGeometry.monotoneChainI_isCCW' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.monotoneChainI_isCCW

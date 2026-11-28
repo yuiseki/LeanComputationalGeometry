@@ -48,3 +48,4 @@ import LeanComputationalGeometry.GreedyStab
 import LeanComputationalGeometry.IntervalTree
 import LeanComputationalGeometry.KdTree
 import LeanComputationalGeometry.Polygon.StrictConvex
+import LeanComputationalGeometry.MonotoneChain.Simple
