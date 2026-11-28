@@ -47,7 +47,7 @@ handled and stated; Ex = worked examples in `Examples/`. `✓` done, `~` partial
 | 1 | Points and vectors | Complete | ✓ | ✓ | ✓ | ✓ | n/a | ✓ | ✓ | `Point2D`, `IPoint`, `IPoint.toPoint2D_injective`, `cross`, `dot`, `inner_eq_dot`, `dotI` | |
 | 2 | Lines and rays | Partial | ✓ | ✓ | ✓ | ✓ | n/a | ✓ | ✓ | `mem_line_iff_orient`, `mem_line_inter_iff` | rays not defined; lines are Mathlib `line[ℝ, a, b]` |
 | 3 | Segments and segment intersection | Complete | ✓ | ✓ | ✓ | ✓ | n/a (O(1)) | ✓ | ✓ | `intersects_iff_intersectTest`, `intersects_iff_intersectTestI`, `crossingPoint_mem_relInterior` | |
-| 4 | Circles | Partial | ✓ | ✓ | ~ | ✓ | n/a | ✓ | ✓ | `circumsphere`, `existsUnique_sphere`, `center_eq_of_mem`, `not_exists_equidistant_of_collinear` | circles are Mathlib `Sphere`s; no exact rational circumcenter yet |
+| 4 | Circles | Partial | ✓ | ✓ | ✓ | ✓ | n/a | ✓ | ✓ | `circumsphere`, `existsUnique_sphere`, `center_eq_of_mem`, `not_exists_equidistant_of_collinear`, `circumcenterQ_spec`, `circumcenterQ_eq_none_iff`, `inCircle_toPoint2D_Q` | circles are Mathlib `Sphere`s; the circumcenter is computed exactly in `ℚ` (`none` exactly for collinear points); circle–line and circle–circle intersections (irrational in general) are not formalised |
 | 5 | Triangles | Complete | ✓ | ✓ | ✓ | ✓ | n/a | ✓ | ✓ | `Triangle.mem_toSet_iff_containsTest`, `ITriangle.mem_toSet_iff` | |
 | 6 | Orientation predicate | Complete | ✓ | ✓ | ✓ | ✓ | n/a | ✓ | ✓ | `orient_eq_zero_iff_collinear`, `orient_toPoint2D` | |
 | 7 | InCircle predicate | Complete | ✓ | ✓ | ✓ | ✓ | n/a (O(1)) | ✓ | ✓ | `inCircle_eq_mul`, `inCircle_pos_iff_sphere`, `inCircle_eq_zero_iff_sphere`, `inCircle_neg_iff_sphere`, `inCircleI_pos_iff` | collinear triples: no circle (`not_exists_equidistant_of_collinear`); the sign of `inCircle` there is not interpreted |
@@ -111,7 +111,7 @@ handled and stated; Ex = worked examples in `Examples/`. `✓` done, `~` partial
 | # | Topic | Status | Spec | Thm | Alg | Corr | Cplx | Degen | Ex | Main names | Limitations |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 42 | Plane sweep, Bentley–Ottmann | Not Started | – | – | – | – | – | – | – | | |
-| 43 | Geometric transformations | Partial | ✓ | ✓ | n/a | n/a | n/a | ✓ | ✓ | `orient_linMap`, `orient_rotation`, `sqDist_rotation`, `inCircle_rotation`, `inCircle_scale` | general affine maps of InCircle (non-similarities) not stated; no exact rational transforms |
+| 43 | Geometric transformations | Partial | ✓ | ✓ | ✓ | ✓ | n/a | ✓ | ✓ | `orient_linMap`, `orient_rotation`, `sqDist_rotation`, `inCircle_rotation`, `inCircle_scale`, `affineQ_toPoint2D`, `orientQ_affineQ` | exact rational affine maps (`affineQ`) agree with the real maps and scale orientations by their determinant; the effect of general (non-similarity) affine maps on InCircle is not stated; rotations are real-valued only (irrational in general) |
 | 44 | Geometric duality | Partial | ✓ | ✓ | n/a | n/a | n/a | ~ | ✓ | `dualLine`, `dualPoint`, `dual_aboveBy`, `dual_above_iff`, `dual_incident_iff` | vertical lines have no dual (slope form); duality of hulls and envelopes not yet |
 | 45 | Fast and monotone matrix searching | Not Started | – | – | – | – | – | – | – | | |
 | 46 | Topological sweep | Not Started | – | – | – | – | – | – | – | | |
@@ -138,7 +138,7 @@ handled and stated; Ex = worked examples in `Examples/`. `✓` done, `~` partial
 | --- | --- |
 | Asymptotic notation, recurrences | not started; Mathlib's `Asymptotics.IsBigO` to be reused |
 | Cost models (RAM operation counts vs. bit complexity vs. I/O) | comparison-count model: binary search `⌊log₂ n⌋ + 1` (`lowerBoundCost_le`), merge sort `n ⌈log₂ n⌉` (`msortCost_le`), monotone chain `n ⌈log₂ n⌉ + 5 n` (`monotoneChainCost_le`); bit complexity and I/O not modelled |
-| Exactness | all executable code is on `Int`; no floating point anywhere |
+| Exactness | executable code is on `Int` (`Exact*.lean`, sorting, hulls, trees) and on `ℚ` (`ExactRational.lean`: intersections, projections, closest points, circumcenters, affine maps), each proved equal to the real definitions; no floating point anywhere; the `ℚ` layer is not exported by lean-rs (see `docs/LEAN_RS.md`) |
 | Trust boundary | no `sorry`, no `axiom`; `Axioms.lean` pins every main theorem to `propext`, `Classical.choice`, `Quot.sound` |
 
 ## Open problems and resume point
