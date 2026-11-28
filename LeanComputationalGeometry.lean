@@ -67,3 +67,7 @@ import LeanComputationalGeometry.Space3D.RayTriangle
 import LeanComputationalGeometry.Space3D.Box
 import LeanComputationalGeometry.Space3D.TriTri
 import LeanComputationalGeometry.Space3D.Decomposition
+import LeanComputationalGeometry.SpatialIndex.MortonD
+import LeanComputationalGeometry.SpatialIndex.Orthtree
+import LeanComputationalGeometry.SpatialIndex.OrthtreeIndex
+import LeanComputationalGeometry.SpatialIndex.KdTreeD

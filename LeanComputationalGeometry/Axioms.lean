@@ -23,6 +23,7 @@ import LeanComputationalGeometry.Examples.SegInter
 import LeanComputationalGeometry.Examples.GIS
 import LeanComputationalGeometry.Examples.Delaunay
 import LeanComputationalGeometry.Examples.Space3D
+import LeanComputationalGeometry.Examples.SpatialIndex
 
 /-!
 # Axiom audit
@@ -2475,3 +2476,155 @@ builds it.
 /-- info: 'ComputationalGeometry.cube_eq_iUnion_kuhn' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.cube_eq_iUnion_kuhn
+
+/-- info: 'ComputationalGeometry.childDigitD_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.childDigitD_eq_sum
+
+/-- info: 'ComputationalGeometry.childDigitD_bit' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.childDigitD_bit
+
+/-- info: 'ComputationalGeometry.mortonD_lt' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.mortonD_lt
+
+/-- info: 'ComputationalGeometry.decodeD_mortonD' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.decodeD_mortonD
+
+/-- info: 'ComputationalGeometry.mortonD_decodeD' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.mortonD_decodeD
+
+/-- info: 'ComputationalGeometry.mortonD_inj' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.mortonD_inj
+
+/-- info: 'ComputationalGeometry.mortonEquivD' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.mortonEquivD
+
+/-- info: 'ComputationalGeometry.mortonD_add' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.mortonD_add
+
+/-- info: 'ComputationalGeometry.mortonD_div_pow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.mortonD_div_pow
+
+/-- info: 'ComputationalGeometry.mortonD_mod_pow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.mortonD_mod_pow
+
+/-- info: 'ComputationalGeometry.mem_cell_iff_mortonD_mem_Ico' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.mem_cell_iff_mortonD_mem_Ico
+
+/-- info: 'ComputationalGeometry.mem_cell_of_mem_Ico' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.mem_cell_of_mem_Ico
+
+/-- info: 'ComputationalGeometry.mem_mortonCellQueryD' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.mem_mortonCellQueryD
+
+/-- info: 'ComputationalGeometry.childDigitD_two' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.childDigitD_two
+
+/-- info: 'ComputationalGeometry.mortonD_two_succ' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.mortonD_two_succ
+
+/-- info: 'ComputationalGeometry.mortonD_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.mortonD_one
+
+/-- info: 'ComputationalGeometry.mortonD_adjacent_far' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.mortonD_adjacent_far
+
+/-- info: 'ComputationalGeometry.mortonD_consecutive_far' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.mortonD_consecutive_far
+
+/-- info: 'ComputationalGeometry.not_mortonD_consecutive_adjacent' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.not_mortonD_consecutive_adjacent
+
+/-- info: 'ComputationalGeometry.OCell.mem_parent' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.OCell.mem_parent
+
+/-- info: 'ComputationalGeometry.OCell.child_parent' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.OCell.child_parent
+
+/-- info: 'ComputationalGeometry.OCell.mem_children_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.OCell.mem_children_iff
+
+/-- info: 'ComputationalGeometry.OCell.mem_iff_exists_child' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.OCell.mem_iff_exists_child
+
+/-- info: 'ComputationalGeometry.OCell.children_disjoint' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.OCell.children_disjoint
+
+/-- info: 'ComputationalGeometry.OCell.length_children' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.OCell.length_children
+
+/-- info: 'ComputationalGeometry.OCell.children_nodup' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.OCell.children_nodup
+
+/-- info: 'ComputationalGeometry.OCell.contains_iff_subset' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.OCell.contains_iff_subset
+
+/-- info: 'ComputationalGeometry.OCell.mem_iff_code_mem_Ico' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.OCell.mem_iff_code_mem_Ico
+
+/-- info: 'ComputationalGeometry.OCell.contains_iff_code_prefix' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.OCell.contains_iff_code_prefix
+
+/-- info: 'ComputationalGeometry.OCell.code_child' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.OCell.code_child
+
+/-- info: 'ComputationalGeometry.KdTreeD.mem_rangeQuery_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.KdTreeD.mem_rangeQuery_iff
+
+/-- info: 'ComputationalGeometry.KdTreeD.inv_build' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.KdTreeD.inv_build
+
+/-- info: 'ComputationalGeometry.KdTreeD.elems_build' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.KdTreeD.elems_build
+
+/-- info: 'ComputationalGeometry.KdTreeD.mem_rangeQuery_build' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.KdTreeD.mem_rangeQuery_build
+
+/-- info: 'ComputationalGeometry.KdTreeD.axesCycle_build' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.KdTreeD.axesCycle_build
+
+/-- info: 'ComputationalGeometry.PRTree.mem_rangeQuery_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.PRTree.mem_rangeQuery_iff
+
+/-- info: 'ComputationalGeometry.PRTree.build_spec' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.PRTree.build_spec
+
+/-- info: 'ComputationalGeometry.PRTree.mem_rangeQuery_build' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.PRTree.mem_rangeQuery_build
