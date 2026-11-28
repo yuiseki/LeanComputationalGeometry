@@ -104,6 +104,23 @@ is a formula, and `crossingPoint_mem_relInterior` says where it lies.
 | it interpolates linearly along a line | `orient_lineMap`, `orient_lineMap₁` |
 | it is the triangle's shoelace sum | `orient_eq_cross_sum` |
 
+### Symbolic perturbation
+
+Simulation of Simplicity with points moved along the moment curve, `p_i + ε (i, i²)`: the perturbed
+orientation is `c₀ + c₁ ε + c₂ ε²` with `c₂ = (j - i)(k - i)(k - j)`, and `orientSoS` is the sign of
+the first nonzero coefficient, computed exactly on integers.
+
+| Result | Assumptions | Theorem |
+| --- | --- | --- |
+| The perturbed orientation is that polynomial | none | `orient_pert`, `sosCoeff₂_eq` |
+| No degeneracy survives | distinct indices | `orientSoS_ne_zero` |
+| Nondegenerate answers are unchanged | `orientI a b c ≠ 0` | `orientSoS_of_ne_zero` |
+| The answer is the sign of the perturbed orientation for every `ε ∈ (0, ε₀)` | distinct indices | `orientSoS_spec`, `quad_sign_eventually` |
+| Swapping two points negates it | none | `orientSoS_swap₁₂` |
+
+Only the orientation test is perturbed; perturbed InCircle and the propagation of the perturbation
+through whole algorithms are not formalised.
+
 ### Segments
 
 Each theorem states the cases it covers.
@@ -800,6 +817,7 @@ import its examples, and runs the joint check against the sibling libraries.
 | `LeanComputationalGeometry/Segment.lean` | segments, intersection notions and tests, their correctness |
 | `LeanComputationalGeometry/SegmentDistance.lean` | the closest point of a segment, point–segment distance |
 | `LeanComputationalGeometry/ExactRational.lean` | exact rational points and constructions, embedded in `Point2D` |
+| `LeanComputationalGeometry/Perturbation.lean` | symbolic perturbation of the orientation test |
 | `LeanComputationalGeometry/Line.lean` | lines as Mathlib affine spans, membership by orientation, intersection of two lines |
 | `LeanComputationalGeometry/Distance.lean` | dot product, squared distance, projection onto a line |
 | `LeanComputationalGeometry/Circle.lean` | circumcenter, circles through three points, the InCircle determinant and its meaning |

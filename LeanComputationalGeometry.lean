@@ -43,3 +43,4 @@ import LeanComputationalGeometry.SegmentDistance
 import LeanComputationalGeometry.ExactRational
 import LeanComputationalGeometry.ExactDiameter
 import LeanComputationalGeometry.FarthestVoronoi
+import LeanComputationalGeometry.Perturbation

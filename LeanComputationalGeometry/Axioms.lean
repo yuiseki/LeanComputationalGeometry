@@ -15,6 +15,7 @@ import LeanComputationalGeometry.Examples.Transform
 import LeanComputationalGeometry.Examples.Line
 import LeanComputationalGeometry.Examples.Rational
 import LeanComputationalGeometry.Examples.Diameter
+import LeanComputationalGeometry.Examples.Perturbation
 
 /-!
 # Axiom audit
@@ -1799,3 +1800,31 @@ builds it.
 /-- info: 'ComputationalGeometry.farthestI_sound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.farthestI_sound
+
+/-- info: 'ComputationalGeometry.sosCoeff₂_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.sosCoeff₂_ne_zero
+
+/-- info: 'ComputationalGeometry.orient_pert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.orient_pert
+
+/-- info: 'ComputationalGeometry.orientSoS_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.orientSoS_ne_zero
+
+/-- info: 'ComputationalGeometry.orientSoS_of_ne_zero' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.orientSoS_of_ne_zero
+
+/-- info: 'ComputationalGeometry.quad_sign_eventually' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.quad_sign_eventually
+
+/-- info: 'ComputationalGeometry.orientSoS_spec' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.orientSoS_spec
+
+/-- info: 'ComputationalGeometry.orientSoS_swap₁₂' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.orientSoS_swap₁₂

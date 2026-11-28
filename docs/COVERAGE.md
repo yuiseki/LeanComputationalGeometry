@@ -53,7 +53,7 @@ handled and stated; Ex = worked examples in `Examples/`. `✓` done, `~` partial
 | 7 | InCircle predicate | Complete | ✓ | ✓ | ✓ | ✓ | n/a (O(1)) | ✓ | ✓ | `inCircle_eq_mul`, `inCircle_pos_iff_sphere`, `inCircle_eq_zero_iff_sphere`, `inCircle_neg_iff_sphere`, `inCircleI_pos_iff` | collinear triples: no circle (`not_exists_equidistant_of_collinear`); the sign of `inCircle` there is not interpreted |
 | 8 | Distance, squared distance, projection | Complete | ✓ | ✓ | ✓ | ✓ | n/a (O(1)) | ✓ | ✓ | `dist_sq_eq_sqDist`, `dist_projLine_le`, `isLeast_segSqDist`, `projLineQ_spec`, `closestOnSegQ_spec`, `segSqDistQ_isLeast` | exact rational projection and point–segment distance; the distance itself (a square root) is compared, never computed |
 | 9 | Line intersection, circumcenter, circumcircle | Partial | ✓ | ✓ | ✓ | ✓ | n/a | ✓ | ✓ | `lineInterQ_spec`, `lineClassQ_unique`, `lineClassQ_parallel`, `lineClassQ_same`, `circumcenterQ_spec`, `circumcenterQ_eq_none_iff` | segment–segment intersection point and collinear overlap endpoints not yet constructed exactly (decided by `intersectTestI`, not computed) |
-| 10 | Degeneracy and symbolic perturbation (SoS) | Not Started | – | – | – | – | – | – | – | | degenerate cases are handled by explicit hypotheses today |
+| 10 | Degeneracy and symbolic perturbation (SoS) | Partial | ✓ | ✓ | ✓ | ✓ | n/a (O(1)) | ✓ | ✓ | `orient_pert`, `orientSoS_ne_zero`, `orientSoS_of_ne_zero`, `orientSoS_spec`, `orientSoS_swap₁₂` | orientation only; perturbed InCircle and algorithms run on perturbed predicates not yet |
 | 11 | Exact arithmetic and robustness | Partial | ✓ | ✓ | ✓ | ✓ | – | ✓ | ✓ | `Exact.lean`, `ExactPolygon.lean`, `ExactRational.lean`, `toPoint2D_toQ` | `Int` and `ℚ` layers; bit complexity not modelled; `ℚ` not exported by lean-rs |
 
 ### Polygons and convex geometry
@@ -187,4 +187,4 @@ handled and stated; Ex = worked examples in `Examples/`. `✓` done, `~` partial
   8. row 52: the external-memory model;
   9. rows 20–22: polygons with holes, Boolean operations, DCEL.
 
-Status counts at this resume point: 10 Complete, 16 Partial, 26 Not Started.
+Status counts at this resume point: 10 Complete, 17 Partial, 25 Not Started.
