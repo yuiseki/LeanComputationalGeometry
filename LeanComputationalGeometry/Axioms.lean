@@ -18,6 +18,7 @@ import LeanComputationalGeometry.Examples.Diameter
 import LeanComputationalGeometry.Examples.Perturbation
 import LeanComputationalGeometry.Examples.GreedyStab
 import LeanComputationalGeometry.Examples.IntervalTree
+import LeanComputationalGeometry.Examples.KdTree
 
 /-!
 # Axiom audit
@@ -1866,3 +1867,19 @@ builds it.
 /-- info: 'ComputationalGeometry.IvTree.mem_query_build' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.IvTree.mem_query_build
+
+/-- info: 'ComputationalGeometry.KdTree.mem_rangeQuery_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.KdTree.mem_rangeQuery_iff
+
+/-- info: 'ComputationalGeometry.KdTree.elems_buildF' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.KdTree.elems_buildF
+
+/-- info: 'ComputationalGeometry.KdTree.inv_buildF' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.KdTree.inv_buildF
+
+/-- info: 'ComputationalGeometry.KdTree.mem_rangeQuery_build' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.KdTree.mem_rangeQuery_build

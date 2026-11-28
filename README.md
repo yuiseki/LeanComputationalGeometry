@@ -277,6 +277,15 @@ for sorting in the algebraic decision tree model is not formalised.
 
 The `O(log n + k)` query bound (median centres, sorted node lists) is not formalised.
 
+### k-d trees
+
+| Result | Assumptions | Theorem |
+| --- | --- | --- |
+| A 2-d tree built from a list satisfies its invariant and holds exactly the input | none | `KdTree.inv_build`, `KdTree.elems_build` |
+| Orthogonal range reporting returns exactly the stored points in the rectangle (empty and degenerate rectangles included) | the invariant | `KdTree.mem_rangeQuery_iff`, `KdTree.mem_rangeQuery_build` |
+
+Median splits and the `O(√n + k)` bound are not formalised.
+
 ### A greedy algorithm
 
 | Result | Assumptions | Theorem |
@@ -865,6 +874,7 @@ import its examples, and runs the joint check against the sibling libraries.
 | `LeanComputationalGeometry/Voronoi.lean` | Voronoi cells, nearest sites, empty circles, Voronoi–Delaunay duality |
 | `LeanComputationalGeometry/FarthestVoronoi.lean` | farthest-point Voronoi cells, farthest site |
 | `LeanComputationalGeometry/ExactVoronoi.lean` | exact nearest neighbour, closest pair, Delaunay certificate |
+| `LeanComputationalGeometry/KdTree.lean` | 2-d trees and orthogonal range reporting |
 | `LeanComputationalGeometry/IntervalTree.lean` | centered interval trees and stabbing queries |
 | `LeanComputationalGeometry/GreedyStab.lean` | greedy interval stabbing, sound and optimal |
 | `LeanComputationalGeometry/Search.lean` | binary search and one-dimensional range counting, with comparison-count bounds |
