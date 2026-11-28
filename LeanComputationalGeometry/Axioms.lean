@@ -1525,3 +1525,23 @@ builds it.
 /-- info: 'ComputationalGeometry.orient_propagate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.orient_propagate
+
+/-- info: 'ComputationalGeometry.stackEdges_propagate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.stackEdges_propagate
+
+/-- info: 'ComputationalGeometry.popPush_spec' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.popPush_spec
+
+/-- info: 'ComputationalGeometry.ChainInv.push' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.ChainInv.push
+
+/-- info: 'ComputationalGeometry.ChainInv.foldl' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.ChainInv.foldl
+
+/-- info: 'ComputationalGeometry.chainInv_halfChainI' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.chainInv_halfChainI

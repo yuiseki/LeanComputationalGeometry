@@ -34,3 +34,4 @@ import LeanComputationalGeometry.Search
 import LeanComputationalGeometry.Transform
 import LeanComputationalGeometry.Line
 import LeanComputationalGeometry.MonotoneChain.Geometry
+import LeanComputationalGeometry.MonotoneChain.Stack
