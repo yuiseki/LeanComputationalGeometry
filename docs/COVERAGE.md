@@ -102,7 +102,7 @@ handled and stated; Ex = worked examples in `Examples/`. `✓` done, `~` partial
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 37 | One-dimensional searching | Complete | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | `lowerBound_spec`, `lowerBoundCost_le`, `rangeCount_eq_card`, `rangeCountCost_le` | static sorted sequences only; no balanced search tree with updates |
 | 38 | Segment tree | Not Started | – | – | – | – | – | – | – | | |
-| 39 | Interval tree | Not Started | – | – | – | – | – | – | – | | |
+| 39 | Interval tree | Partial | ✓ | ✓ | ✓ | ✓ | – | ✓ | ✓ | `IvTree.inv_build`, `IvTree.elems_build`, `IvTree.mem_query_iff`, `IvTree.mem_query_build` | correctness of build and stabbing query; balance and the `O(log n + k)` bound not formalised; no updates |
 | 40 | Range tree, orthogonal range searching | Not Started | – | – | – | – | – | – | – | | |
 | 41 | k-d tree, spatial indexing | Not Started | – | – | – | – | – | – | – | | |
 
@@ -187,4 +187,4 @@ handled and stated; Ex = worked examples in `Examples/`. `✓` done, `~` partial
   8. row 52: the external-memory model;
   9. rows 20–22: polygons with holes, Boolean operations, DCEL.
 
-Status counts at this resume point: 10 Complete, 18 Partial, 24 Not Started.
+Status counts at this resume point: 10 Complete, 19 Partial, 23 Not Started.

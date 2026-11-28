@@ -17,6 +17,7 @@ import LeanComputationalGeometry.Examples.Rational
 import LeanComputationalGeometry.Examples.Diameter
 import LeanComputationalGeometry.Examples.Perturbation
 import LeanComputationalGeometry.Examples.GreedyStab
+import LeanComputationalGeometry.Examples.IntervalTree
 
 /-!
 # Axiom audit
@@ -1849,3 +1850,19 @@ builds it.
 /-- info: 'ComputationalGeometry.greedyStab_optimal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.greedyStab_optimal
+
+/-- info: 'ComputationalGeometry.IvTree.mem_query_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.IvTree.mem_query_iff
+
+/-- info: 'ComputationalGeometry.IvTree.elems_buildF' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.IvTree.elems_buildF
+
+/-- info: 'ComputationalGeometry.IvTree.inv_buildF' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.IvTree.inv_buildF
+
+/-- info: 'ComputationalGeometry.IvTree.mem_query_build' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.IvTree.mem_query_build

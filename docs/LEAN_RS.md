@@ -44,6 +44,7 @@ Rust, related to the real definitions through `IPoint.toPoint2D` and
 
 | `ExactCircle.lean`: `dotI`, `sqDistI`, `inCircleI` | `-> Int` | `dot_toPoint2D`, `sqDist_toPoint2D`, `dist_lt_dist_iff_sqDistI`, `dist_le_dist_iff_sqDistI`, `inCircle_toPoint2D`, `inCircleI_pos_iff`, `inCircleI_eq_zero_iff`, `inCircleI_neg_iff` |
 
+| `IntervalTree.lean`: `IvTree`, `IvTree.query`, `IvTree.buildF`, `IvTree.build` | inductive tree; `-> Vec<IPoint>` | `IvTree.mem_query_build` |
 | `GreedyStab.lean`: `stabPass`, `swapI`, `sortByRight`, `greedyStab` | `Vec<IPoint> -> Vec<Int>` | `greedyStab_stabs`, `greedyStab_optimal` |
 | `Perturbation.lean`: `sosCoeff₁`, `sosCoeff₂`, `orientSoS` | `-> Int` | `orientSoS_ne_zero`, `orientSoS_of_ne_zero`, `orientSoS_spec` |
 | `FarthestVoronoi.lean`: `farthestI` | `-> Option<IPoint>` | `farthestI_sound` |

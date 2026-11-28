@@ -45,3 +45,4 @@ import LeanComputationalGeometry.ExactDiameter
 import LeanComputationalGeometry.FarthestVoronoi
 import LeanComputationalGeometry.Perturbation
 import LeanComputationalGeometry.GreedyStab
+import LeanComputationalGeometry.IntervalTree

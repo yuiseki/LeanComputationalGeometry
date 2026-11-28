@@ -268,6 +268,15 @@ arithmetic is free and comparisons are unit cost, so this is not bit complexity.
 The last row is the classical reduction from sorting to convex hulls; the `Ω(n log n)` lower bound
 for sorting in the algebraic decision tree model is not formalised.
 
+### Interval trees
+
+| Result | Assumptions | Theorem |
+| --- | --- | --- |
+| A centered interval tree built from a list satisfies its invariant and holds exactly the input | nonempty intervals | `IvTree.inv_build`, `IvTree.elems_build` |
+| A stabbing query reports exactly the stored intervals containing the point | the invariant | `IvTree.mem_query_iff`, `IvTree.mem_query_build` |
+
+The `O(log n + k)` query bound (median centres, sorted node lists) is not formalised.
+
 ### A greedy algorithm
 
 | Result | Assumptions | Theorem |
@@ -856,6 +865,7 @@ import its examples, and runs the joint check against the sibling libraries.
 | `LeanComputationalGeometry/Voronoi.lean` | Voronoi cells, nearest sites, empty circles, Voronoi–Delaunay duality |
 | `LeanComputationalGeometry/FarthestVoronoi.lean` | farthest-point Voronoi cells, farthest site |
 | `LeanComputationalGeometry/ExactVoronoi.lean` | exact nearest neighbour, closest pair, Delaunay certificate |
+| `LeanComputationalGeometry/IntervalTree.lean` | centered interval trees and stabbing queries |
 | `LeanComputationalGeometry/GreedyStab.lean` | greedy interval stabbing, sound and optimal |
 | `LeanComputationalGeometry/Search.lean` | binary search and one-dimensional range counting, with comparison-count bounds |
 | `LeanComputationalGeometry/Transform.lean` | linear maps, rotations and scaling against the predicates; point–line duality; the parabola lifting reduction |
