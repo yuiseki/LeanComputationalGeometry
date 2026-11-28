@@ -1979,3 +1979,7 @@ builds it.
 /-- info: 'ComputationalGeometry.region_monotoneChainI' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.region_monotoneChainI
+
+/-- info: 'ComputationalGeometry.three_le_monotoneChainI_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.three_le_monotoneChainI_iff

@@ -386,4 +386,52 @@ theorem region_monotoneChainI (S : List IPoint) (h3 : 3 ≤ (monotoneChainI S).l
   rw [RawPolygon.region_eq_convexHull (monotoneChainI_strictlyConvex S h3) hLC
     (by rw [toRawPolygon_n]; exact h3), range_toRawPolygon, (monotoneChainI_correct S).2]
 
+
+/-- **Polygon or lower-dimensional hull.** The monotone chain returns at least three vertices
+exactly when the input is not contained in a line (some three input points turn). Otherwise the
+hull is empty, a point or a segment (`checkHullI_sound`), not a polygon. -/
+theorem three_le_monotoneChainI_iff (S : List IPoint) :
+    3 ≤ (monotoneChainI S).length ↔ ∃ a ∈ S, ∃ b ∈ S, ∃ c ∈ S, orientI a b c ≠ 0 := by
+  constructor
+  · intro h3
+    have hSC := monotoneChainI_strictlyConvex S h3
+    have hsub := (monotoneChainI_correct S).1
+    set H := monotoneChainI S
+    have hn : (toRawPolygon H).n = H.length := toRawPolygon_n H
+    set i0 : Fin (toRawPolygon H).n := ⟨0, by omega⟩
+    set i2 : Fin (toRawPolygon H).n := ⟨2, by omega⟩
+    have hnext : ((toRawPolygon H).next i0).val = 1 := by
+      rw [RawPolygon.val_next_eq_ite]; simp [i0]; omega
+    have h := hSC i0 i2 (by simp [Fin.ext_iff, i0, i2])
+      (by intro e; have := congrArg Fin.val e; rw [hnext] at this; simp [i2] at this)
+    rw [toRawPolygon_vertex_eq, toRawPolygon_vertex_eq, toRawPolygon_vertex_eq, hnext,
+      orient_toPoint2D] at h
+    refine ⟨getPt H 0, hsub _ ?_, getPt H 1, hsub _ ?_, getPt H 2, hsub _ ?_, fun e => ?_⟩
+    · rw [getPt_eq H (by omega)]; exact List.getElem_mem _
+    · rw [getPt_eq H (by omega)]; exact List.getElem_mem _
+    · rw [getPt_eq H (by omega)]; exact List.getElem_mem _
+    · simp only [i0, i2] at h; rw [e] at h; simp at h
+  · rintro ⟨a, ha, b, hb, c, hc, habc⟩
+    by_contra hlt
+    have hv := monotoneChainI_valid S
+    match hH : monotoneChainI S, hlt with
+    | [], _ =>
+      rw [hH] at hv; simp [checkHullI] at hv; subst hv; simp at ha
+    | [x], _ =>
+      rw [hH] at hv
+      simp only [checkHullI, Bool.and_eq_true, List.all_eq_true, beq_iff_eq] at hv
+      rw [hv.2 a ha, hv.2 b hb, hv.2 c hc] at habc
+      exact habc (by unfold orientI; ring)
+    | [x, y], _ =>
+      rw [hH] at hv
+      simp only [checkHullI, Bool.and_eq_true, List.all_eq_true, bne_iff_ne,
+        List.contains_iff_mem] at hv
+      obtain ⟨⟨⟨hxy, -⟩, -⟩, hall⟩ := hv
+      have hz : ∀ s ∈ S, orientI x y s = 0 := fun s hs => by
+        have := hall s hs
+        simp only [onSegI, Bool.and_eq_true, decide_eq_true_eq] at this
+        exact this.1.1
+      exact habc (orientI_eq_zero_of_collinear hxy (hz a ha) (hz b hb) (hz c hc))
+    | _ :: _ :: _ :: _, h => exact h (by simp)
+
 end ComputationalGeometry

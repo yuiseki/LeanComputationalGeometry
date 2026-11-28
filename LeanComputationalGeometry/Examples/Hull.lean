@@ -107,4 +107,15 @@ example : (toRawPolygon (monotoneChainI scattered)).IsSimple ∧
 example : (toRawPolygon (monotoneChainI scattered)).region = convexHull ℝ (ptSet scattered) :=
   region_monotoneChainI _ (by decide +kernel)
 
+/-- Collinear input: fewer than three hull vertices, so no polygon. -/
+example : ¬ 3 ≤ (monotoneChainI [⟨2, 2⟩, ⟨0, 0⟩, ⟨3, 3⟩, ⟨1, 1⟩]).length := by decide +kernel
+
+/-- For any non-collinear input the hull is a simple counterclockwise polygon bounding the convex
+hull. -/
+example (S : List IPoint) (h : ∃ a ∈ S, ∃ b ∈ S, ∃ c ∈ S, orientI a b c ≠ 0) :
+    (toRawPolygon (monotoneChainI S)).IsSimple ∧ (toRawPolygon (monotoneChainI S)).IsCCW ∧
+      (toRawPolygon (monotoneChainI S)).region = convexHull ℝ (ptSet S) :=
+  have h3 := (three_le_monotoneChainI_iff S).mpr h
+  ⟨monotoneChainI_isSimple S h3, monotoneChainI_isCCW S h3, region_monotoneChainI S h3⟩
+
 end ComputationalGeometry.Examples.Hull
