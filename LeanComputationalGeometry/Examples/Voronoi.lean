@@ -1,4 +1,4 @@
-import LeanComputationalGeometry.ExactVoronoi
+import LeanComputationalGeometry.FarthestVoronoi
 
 /-!
 # Nearest neighbours, closest pairs and Delaunay certificates, worked
@@ -70,3 +70,16 @@ example : checkDelaunayI square [] = true := checkDelaunayI_nil _
 example : checkDelaunayI square [(0, 1, 2)] = true := by decide
 
 end ComputationalGeometry.Examples.Voronoi
+
+namespace ComputationalGeometry.Examples.FarthestVoronoi
+
+open ComputationalGeometry
+
+/-- The farthest of five sites from `(1, 1)` is `(4, 4)`, and `(1, 1)` is in its farthest cell. -/
+example : farthestI ⟨1, 1⟩ ComputationalGeometry.Examples.Voronoi.sites = some ⟨4, 4⟩ := by decide
+
+example : (IPoint.toPoint2D ⟨1, 1⟩) ∈
+    farCell (ptSet ComputationalGeometry.Examples.Voronoi.sites) (IPoint.toPoint2D ⟨4, 4⟩) :=
+  (farthestI_sound (q := ⟨1, 1⟩) (by decide)).2
+
+end ComputationalGeometry.Examples.FarthestVoronoi

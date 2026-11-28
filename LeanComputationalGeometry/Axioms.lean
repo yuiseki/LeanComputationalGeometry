@@ -1779,3 +1779,23 @@ builds it.
 /-- info: 'ComputationalGeometry.checkDelaunayI_sublist' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.checkDelaunayI_sublist
+
+/-- info: 'ComputationalGeometry.mem_farCell_iff_halfPlanes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.mem_farCell_iff_halfPlanes
+
+/-- info: 'ComputationalGeometry.convex_farCell' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.convex_farCell
+
+/-- info: 'ComputationalGeometry.isClosed_farCell' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.isClosed_farCell
+
+/-- info: 'ComputationalGeometry.farCell_tie_of_mem_convexHull' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.farCell_tie_of_mem_convexHull
+
+/-- info: 'ComputationalGeometry.farthestI_sound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.farthestI_sound

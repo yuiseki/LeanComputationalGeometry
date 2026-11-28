@@ -219,6 +219,9 @@ collinear, when the output is the segment between the extremes. Its comparison c
 | Exact brute-force closest pair over entries at two positions (duplicates give `0`) | `closestPairI S = some (a, b)` | `closestPairI_sound`, `closestPairI_eq_none_iff`, `mem_allPairs_iff` |
 | Delaunay certificate: every certified triple is a counterclockwise triangle of sites with an empty circumcircle, whose circumcenter is in the three cells | `checkDelaunayI S ts = true` | `checkDelaunayI_sound`, `checkDelaunayI_voronoi`, `emptyCircleI_iff` |
 
+| Farthest-point Voronoi cells: intersections of the far bisector half-planes, convex and closed; a site in the hull of other sites ties with one of them at every point of its cell; brute-force farthest site | none | `mem_farCell_iff_halfPlanes`, `convex_farCell`, `isClosed_farCell`, `farCell_tie_of_mem_convexHull`, `farthestI_sound` |
+| `checkDelaunayI` is a local check only: the empty list passes, and so does any sublist | none | `checkDelaunayI_nil`, `checkDelaunayI_sublist` |
+
 Cocircular sites are allowed (InCircle `= 0` passes), so a set can have several Delaunay
 triangulations (`Examples/Voronoi.lean`: both diagonals of a square pass). The certificate does
 not check that the triangles tile the convex hull.
@@ -826,6 +829,7 @@ import its examples, and runs the joint check against the sibling libraries.
 | `LeanComputationalGeometry/ExactDiameter.lean` | the diameter of a point set: brute force and through the hull |
 | `LeanComputationalGeometry/ExactHull.lean` | exact convex hull certificate `checkHullI`, Andrew's monotone chain, `convexHullI` |
 | `LeanComputationalGeometry/Voronoi.lean` | Voronoi cells, nearest sites, empty circles, Voronoi–Delaunay duality |
+| `LeanComputationalGeometry/FarthestVoronoi.lean` | farthest-point Voronoi cells, farthest site |
 | `LeanComputationalGeometry/ExactVoronoi.lean` | exact nearest neighbour, closest pair, Delaunay certificate |
 | `LeanComputationalGeometry/Search.lean` | binary search and one-dimensional range counting, with comparison-count bounds |
 | `LeanComputationalGeometry/Transform.lean` | linear maps, rotations and scaling against the predicates; point–line duality; the parabola lifting reduction |

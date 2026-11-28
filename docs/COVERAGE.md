@@ -124,7 +124,7 @@ handled and stated; Ex = worked examples in `Examples/`. `✓` done, `~` partial
 | 48 | Voronoi diagrams, nearest neighbours | Partial | ✓ | ✓ | ~ | ✓ | – | ✓ | ✓ | `voronoiCell`, `mem_voronoiCell_iff_halfPlanes`, `convex_voronoiCell`, `nearestI_sound` | cells only; the diagram as a planar subdivision and an `O(n log n)` construction are not formalised; nearest neighbour is brute force |
 | 49 | Closest pair | Partial | ✓ | ✓ | ✓ | ✓ | – | ✓ | ✓ | `closestPairI_sound`, `mem_allPairs_iff` | brute force `O(n²)`; divide-and-conquer `O(n log n)` not yet |
 | 50 | Delaunay triangulation, empty circle, duality | Partial | ✓ | ✓ | ~ | ✓ | – | ✓ | ✓ | `EmptyCircle`, `emptyCircle_iff_inCircle_nonpos`, `circumcenter_mem_voronoiCell`, `checkDelaunayI_sound`, `checkDelaunayI_voronoi` | certificate checks empty circles only, not that the triangles tile the hull; no construction algorithm (flips, incremental) yet |
-| 51 | Farthest-point Voronoi diagrams | Not Started | – | – | – | – | – | – | – | | |
+| 51 | Farthest-point Voronoi diagrams | Partial | ✓ | ✓ | ~ | ✓ | – | ✓ | ✓ | `farCell`, `mem_farCell_iff_halfPlanes`, `convex_farCell`, `farCell_tie_of_mem_convexHull`, `farthestI_sound` | cells and brute-force farthest site only; the diagram as a subdivision and its construction are not formalised |
 
 ### External memory
 
@@ -187,4 +187,4 @@ handled and stated; Ex = worked examples in `Examples/`. `✓` done, `~` partial
   8. row 52: the external-memory model;
   9. rows 20–22: polygons with holes, Boolean operations, DCEL.
 
-Status counts at this resume point: 10 Complete, 15 Partial, 27 Not Started.
+Status counts at this resume point: 10 Complete, 16 Partial, 26 Not Started.

@@ -44,6 +44,7 @@ Rust, related to the real definitions through `IPoint.toPoint2D` and
 
 | `ExactCircle.lean`: `dotI`, `sqDistI`, `inCircleI` | `-> Int` | `dot_toPoint2D`, `sqDist_toPoint2D`, `dist_lt_dist_iff_sqDistI`, `dist_le_dist_iff_sqDistI`, `inCircle_toPoint2D`, `inCircleI_pos_iff`, `inCircleI_eq_zero_iff`, `inCircleI_neg_iff` |
 
+| `FarthestVoronoi.lean`: `farthestI` | `-> Option<IPoint>` | `farthestI_sound` |
 | `ExactDiameter.lean`: `farthestPairI`, `diameterViaHullI` | `-> Option<(IPoint, IPoint)>` | `farthestPairI_sound`, `diam_ptSet_eq`, `diameterViaHullI_sound` |
 | `ExactSort.lean`: `lexLe`, `mergeF`, `mergeI`, `msortF`, `msortI`, `dedupAdj`, `sortedPts` | `Vec<IPoint> -> Vec<IPoint>` | `msortI_perm`, `pairwise_msortI`, `mem_sortedPts`, `pairwise_sortedPts` |
 | `ExactHull.lean`: `turnsLeftI`, `leftOfAllI`, `checkHullI`, `lexLe`, `popPush`, `halfChainI`, `monotoneChainI`, `convexHullI` | `Vec<IPoint> -> bool` / `-> Vec<IPoint>` / `-> Option<Vec<IPoint>>` | `turnsLeftI_iff`, `leftOfAllI_iff`, `checkHullI_sound`, `checkHullI_sound_polygon`, `convexHullI_sound`, and in `MonotoneChain/Complete.lean` `monotoneChainI_valid`, `convexHullI_eq`, `monotoneChainI_correct` |
@@ -82,7 +83,7 @@ Every definition in the real-number core reaches `ℝ` or a type built on it:
 | `SimplePolygon`, `SimplePolygon.reverse`, `SimplePolygon.removeEar` | `Subtype`, with a proof argument for `removeEar` |
 | `sideCount`, `edgeCount` | take a `RawPolygon` and indices in `Fin P.n` |
 | `mapTri` | type variables and a function argument (it would need `rust_instances`) |
-| `voronoiCell`, `halfPlanes`, `ptSet`, `region`, `openRegion`, `OnBoundary`, `toSet`, `offLines`, `leftSector`, `thinLeft` | sets |
+| `farCell`, `voronoiCell`, `halfPlanes`, `ptSet`, `region`, `openRegion`, `OnBoundary`, `toSet`, `offLines`, `leftSector`, `thinLeft` | sets |
 
 None of these is changed to make it exportable. Replacing `ℝ` by `Float` would
 make the definitions computable and the theorems false or unprovable, since
