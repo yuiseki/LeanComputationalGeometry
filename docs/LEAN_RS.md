@@ -40,7 +40,7 @@ Rust, related to the real definitions through `IPoint.toPoint2D` and
 | --- | --- | --- |
 | `Exact.lean`: `IPoint`, `ISegment`, `orientI`, `straddlesI`, `crossTestI`, `betweenI`, `onSegI`, `intersectTestI` | structs of `Int`; `-> Int` / `-> bool` | `orient_toPoint2D`, `straddlesI_iff`, `crossTestI_iff`, `betweenI_iff`, `onSegI_iff`, `intersectTestI_iff`, `properlyIntersect_iff_crossTestI`, `intersects_iff_intersectTestI` |
 | `ExactPolygon.lean`: `ITriangle`, `ITriangle.isCCW`, `containsTest`, `strictContainsTest`, `crossI`, `signedArea2I`, `edgeContributionI`, `windingNumberI`, `onBoundaryI`, `inRegionI`, `sideCountI`, `edgeCountI`, `checkTriangulationI` | structs / `Vec<IPoint>` / `Vec<(Nat, (Nat, Nat))>`; `-> Int` / `-> Nat` / `-> bool` | `ITriangle.isCCW_iff`, `ITriangle.mem_toSet_iff`, `ITriangle.mem_interior_toSet_iff`, `signedArea2_toRawPolygon`, `windingNumber_toRawPolygon`, `onBoundary_toRawPolygon`, `region_toRawPolygon`, `checkTriangulationI_sound` |
-| `ExactEarClip.lean`: `isSimpleI`, `isEarAtI`, `findEarI`, `earClipI` | `(ps: Vec<IPoint>) -> bool` / `-> Option<Vec<(Nat, (Nat, Nat))>>` | `isSimpleI_iff`, `earClipI_sound`, `earClipI_region_and_disjoint` |
+| `ExactEarClip.lean`: `isSimpleI`, `isEarAtI`, `findEarI`, `earClipI` | `(ps: Vec<IPoint>) -> bool` / `-> Option<Vec<(Nat, (Nat, Nat))>>` | `isSimpleI_iff`, `earClipI_sound`, `earClipI_region_and_disjoint`, and in `ExactEarClipComplete.lean` `isEarAtI_iff`, `findEarI_isSome`, `earClipI_complete`, `earClipI_isSome_iff` |
 
 All arithmetic in these modules is arbitrary-precision `Int`; narrowing to
 `i64` / `i128` or `usize` in Rust wrappers is ordinary Rust outside the Lean

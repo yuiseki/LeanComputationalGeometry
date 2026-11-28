@@ -485,6 +485,9 @@ to the real plane solely by `IPoint.toPoint2D` and `toRawPolygon`:
 | `isSimpleI` decides `RawPolygon.IsSimple` | none | `isSimpleI_iff` |
 | `checkTriangulationI` certifies a `RawPolygon.IsTriangulation` | `checkTriangulationI ps ts = true` | `checkTriangulationI_sound` |
 | Any triangulation returned by `earClipI` passes `checkTriangulationI`; together with `isSimpleI`, its triangles cover `(toRawPolygon ps).region` with pairwise disjoint interiors | `earClipI ps = some ts`; `isSimpleI ps = true` for region coverage | `earClipI_sound`, `earClipI_region_and_disjoint` |
+| `isEarAtI` decides `RawPolygon.IsEar` on the ring's polygon; `findEarI` finds an ear whenever there is one | `3 ≤ n` | `isEarAtI_iff`, `findEarI_isSome` |
+| Removing a list entry (`List.eraseIdx`) is `removeEar` up to a relabelling | none | `RawPolygon.relabelEraseIdx` |
+| Complete: on a simple counterclockwise ring `earClipI` returns `n - 2` triangles; on a simple ring it succeeds exactly when the ring is counterclockwise | `isSimpleI ps = true`, `0 < signedArea2I ps` | `earClipI_complete`, `earClipI_isSome_iff` |
 
 ### Examples
 
@@ -585,7 +588,8 @@ functions, is in [docs/LEAN_RS.md](docs/LEAN_RS.md).
 | a certificate checker for external triangulations | done: `IsTriangulation`, sound for simple polygons |
 | completeness of the checker | done: ear clipping's output passes, `n - 2` triangles |
 | exact integer layer for lean-rs | done: predicates, simplicity (`isSimpleI`), ear clipping (`earClipI`), certificate checker (`checkTriangulationI`) |
-| `n - 2` for every accepted list; completeness of `earClipI` | next |
+| completeness of `earClipI` | done: `n - 2` triangles on every simple counterclockwise ring (`earClipI_complete`) |
+| `n - 2` for every accepted list | open (see `docs/COVERAGE.md`) |
 | polygons with holes | later |
 | clipping | later |
 | convex hull | later |
@@ -697,6 +701,7 @@ import its examples, and runs the joint check against the sibling libraries.
 | `LeanComputationalGeometry/Polygon/EarRegion.lean` | the ear triangle inside the polygon, the region split, disjoint interiors, given `WindsZeroOrOne` |
 | `LeanComputationalGeometry/Polygon/WindingArea.lean` | the winding number integrates to half the shoelace sum |
 | `LeanComputationalGeometry/Polygon/Jordan.lean` | simple polygons wind `0` or `±1` times; `WindsZeroOrOne` from `IsCCW`; the ear theorems for counterclockwise polygons |
+| `LeanComputationalGeometry/Polygon/EraseVertex.lean` | removing a list entry is cutting off a vertex, up to relabelling |
 | `LeanComputationalGeometry/Polygon/Diagonal.lean` | chains, diagonals, the winding numbers, simplicity and open regions of the two sides of a diagonal |
 | `LeanComputationalGeometry/Polygon/TwoEars.lean` | a convex vertex, a diagonal, ear existence, the Two Ears Theorem |
 | `LeanComputationalGeometry/Polygon/EarClip.lean` | `earClip` and its correctness; every simple polygon counterclockwise or clockwise; `orientCCW`; the closed region as the closure of the open one |
@@ -704,6 +709,7 @@ import its examples, and runs the joint check against the sibling libraries.
 | `LeanComputationalGeometry/Exact.lean` | exact `Int` points and segments (`orientI`, `crossTestI`, `intersectTestI`, `onSegI`), proved equal to the real tests |
 | `LeanComputationalGeometry/ExactPolygon.lean` | exact `Int` triangles, polygon area, winding, boundary, region, and `checkTriangulationI` |
 | `LeanComputationalGeometry/ExactEarClip.lean` | decidable simplicity (`isSimpleI`) and executable ear clipping (`earClipI`), with soundness and region-coverage theorems |
+| `LeanComputationalGeometry/ExactEarClipComplete.lean` | completeness of `earClipI`: `n - 2` triangles on every simple counterclockwise ring |
 | `LeanComputationalGeometry/Examples/Basic.lean` | worked examples: segments, triangles, signed area |
 | `LeanComputationalGeometry/Examples/Polygons.lean` | worked examples: inside, outside and boundary points of three polygons |
 | `LeanComputationalGeometry/Examples/Ears.lean` | worked examples: ears of the square and the L, and cutting them off |

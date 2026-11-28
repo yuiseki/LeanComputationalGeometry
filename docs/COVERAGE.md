@@ -1,0 +1,153 @@
+# Coverage ledger
+
+This is the single ledger of what LeanComputationalGeometry covers of classical planar
+computational geometry. It is kept in step with the code: a row says only what is proved and
+built today.
+
+## How to read it
+
+The target is the technical part of a standard computational geometry textbook: 52 topics, the
+introductory overview and the implementation-library walkthrough excluded. The 52 rows below are
+grouped by the mission's phases; complexity and the difficulty of exact geometric computation are
+cross-cutting requirements tracked in the last section rather than as rows. The row titles name
+topics, not the textbook's section numbers.
+
+Status:
+
+- **Complete**: the row's Definition of Done holds: a specification over the real plane, the main
+  theorems, an executable algorithm where one is meant, its correctness, the degenerate cases
+  stated, examples, and complexity where complexity is essential to the topic.
+- **Partial**: some of that exists, and the Limitations column says what is missing.
+- **Not Started**: nothing beyond what other rows provide.
+
+Columns: Spec = mathematical semantics; Thm = main theorems; Alg = executable algorithm;
+Corr = correctness proof of the algorithm; Cplx = complexity proof; Degen = degenerate cases
+handled and stated; Ex = worked examples in `Examples/`. `✓` done, `~` partial, `–` none,
+`n/a` not applicable.
+
+## Definition of Done, per group
+
+| Group | Definition of Done |
+| --- | --- |
+| Primitives (1–11) | real-valued definition on `Point2D`; a decision procedure stated as a proposition with an `iff` theorem; an `Int` (or exact `ℚ`) executable version with a theorem relating it to the real one through `IPoint.toPoint2D`; degenerate configurations (equal, collinear, cocircular points) covered by theorems |
+| Polygons and convexity (12–22) | region/set semantics over `ℝ²`; algorithm on exact coordinates; soundness and completeness against the semantics (for hulls: output convex, contains every input, equals `convexHull ℝ` of the input, vertices from the input, termination); empty, singleton, duplicate and collinear inputs handled |
+| Design techniques (23–30) | at least one concrete geometric problem per technique, with an executable algorithm, its correctness, and (where the technique is about efficiency) a cost bound in an explicit cost model |
+| Randomized (31–36) | an explicit probability space (`PMF` / `MeasureTheory`), the randomness assumption, and for each algorithm which of correctness, success probability or expected cost is proved |
+| Data structures (37–41) | construction, query (and update where meaningful), invariants, query results equal to the set-theoretic answer, cost bounds in a stated model |
+| Techniques (42–47) | event order, sweep state and invariants formalised; output equals the specification (e.g. all intersecting pairs); degenerate cases and the scope of the theorems stated |
+| Voronoi and Delaunay (48–51) | cells as sets; Delaunay via the empty-circle criterion proved equivalent to the `inCircle` determinant; duality; certificate verifiers for external output; cocircular, duplicate, collinear inputs stated |
+| External memory (52) | the I/O model (`M`, `B`, block transfers) defined separately from the RAM model, with I/O bounds for representative algorithms |
+
+## Ledger
+
+### Primitives and geometric data types
+
+| # | Topic | Status | Spec | Thm | Alg | Corr | Cplx | Degen | Ex | Main names | Limitations |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | Points and vectors | Partial | ✓ | ~ | ✓ | ✓ | n/a | ✓ | ✓ | `Point2D`, `IPoint`, `IPoint.toPoint2D_injective`, `cross` | dot product, norms and squared distance on `IPoint` not yet exported |
+| 2 | Lines and rays | Not Started | – | – | – | – | – | – | – | | Mathlib `AffineSubspace`/`line[ℝ, p, q]` to be reused |
+| 3 | Segments and segment intersection | Complete | ✓ | ✓ | ✓ | ✓ | n/a (O(1)) | ✓ | ✓ | `intersects_iff_intersectTest`, `intersects_iff_intersectTestI`, `crossingPoint_mem_relInterior` | |
+| 4 | Circles | Not Started | – | – | – | – | – | – | – | | Mathlib `EuclideanGeometry.Sphere` to be reused |
+| 5 | Triangles | Complete | ✓ | ✓ | ✓ | ✓ | n/a | ✓ | ✓ | `Triangle.mem_toSet_iff_containsTest`, `ITriangle.mem_toSet_iff` | |
+| 6 | Orientation predicate | Complete | ✓ | ✓ | ✓ | ✓ | n/a | ✓ | ✓ | `orient_eq_zero_iff_collinear`, `orient_toPoint2D` | |
+| 7 | InCircle predicate | Not Started | – | – | – | – | – | – | – | | determinant vs. geometric circle membership to be proved |
+| 8 | Distance, squared distance, projection | Not Started | – | – | – | – | – | – | – | | |
+| 9 | Line intersection, circumcenter, circumcircle | Partial | ~ | ~ | – | – | – | ~ | ~ | `crossingPoint` (segments only) | circumcenter not defined |
+| 10 | Degeneracy and symbolic perturbation (SoS) | Not Started | – | – | – | – | – | – | – | | degenerate cases are handled by explicit hypotheses today |
+| 11 | Exact arithmetic and robustness | Partial | ✓ | ✓ | ✓ | ✓ | – | ✓ | ✓ | `Exact.lean`, `ExactPolygon.lean`, `ExactEarClip.lean` | `Int` only; no `ℚ` layer; bit complexity not modelled |
+
+### Polygons and convex geometry
+
+| # | Topic | Status | Spec | Thm | Alg | Corr | Cplx | Degen | Ex | Main names | Limitations |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 12 | Simple polygons, polygonal Jordan theorem | Partial | ✓ | ~ | ✓ | ✓ | – | ✓ | ✓ | `IsSimple`, `isSimpleI_iff`, `IsSimple.windingNumber_cases`, `IsSimple.closure_openRegion` | open region = interior of the closed one, and the two components, not proved |
+| 13 | Polygon area and orientation | Complete | ✓ | ✓ | ✓ | ✓ | n/a (one pass) | ✓ | ✓ | `signedArea2_toRawPolygon`, `IsSimple.isCCW_or_isCW` | |
+| 14 | Point in polygon (winding number) | Complete | ✓ | ✓ | ✓ | ✓ | n/a (one pass) | ✓ | ✓ | `windingNumber_toRawPolygon`, `region_toRawPolygon` | |
+| 15 | Polygon triangulation | Partial | ✓ | ✓ | ✓ | ✓ | – | ✓ | ✓ | `IsSimple.mem_region_iff_earClip`, `earClipI_sound`, `earClipI_complete`, `checkTriangulationI_sound` | every accepted certificate has `n - 2` triangles: open; no cost bound for `earClipI` |
+| 16 | Convex polygons, convexity predicates | Not Started | – | – | – | – | – | – | – | | |
+| 17 | Convex polygon containment, tangents, diameter | Not Started | – | – | – | – | – | – | – | | |
+| 18 | Convex hull (monotone chain, Graham scan) | Not Started | – | – | – | – | – | – | – | | |
+| 19 | Rotating calipers | Not Started | – | – | – | – | – | – | – | | |
+| 20 | Polygonal domains, polygons with holes | Not Started | – | – | – | – | – | – | – | | |
+| 21 | Polygon intersection, union, difference, clipping | Not Started | – | – | – | – | – | – | – | | |
+| 22 | Planar graphs, subdivisions, DCEL | Not Started | – | – | – | – | – | – | – | | |
+
+### Algorithm design techniques
+
+| # | Topic | Status | Spec | Thm | Alg | Corr | Cplx | Degen | Ex | Main names | Limitations |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 23 | Recursion | Partial | ✓ | ✓ | ✓ | ✓ | – | ✓ | ✓ | `earClip` (well-founded recursion on `n`) | no cost model |
+| 24 | Divide and conquer | Not Started | – | – | – | – | – | – | – | | |
+| 25 | Incremental construction | Not Started | – | – | – | – | – | – | – | | |
+| 26 | Greedy algorithms | Not Started | – | – | – | – | – | – | – | | |
+| 27 | Dynamic programming | Not Started | – | – | – | – | – | – | – | | |
+| 28 | Linear programming | Not Started | – | – | – | – | – | – | – | | |
+| 29 | Parametric search | Not Started | – | – | – | – | – | – | – | | |
+| 30 | Reduction | Not Started | – | – | – | – | – | – | – | | |
+
+### Randomized algorithms
+
+| # | Topic | Status | Spec | Thm | Alg | Corr | Cplx | Degen | Ex | Main names | Limitations |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 31 | Foundations of randomized algorithms | Not Started | – | – | – | – | – | – | – | | |
+| 32 | Monte Carlo algorithms | Not Started | – | – | – | – | – | – | – | | |
+| 33 | Las Vegas algorithms | Not Started | – | – | – | – | – | – | – | | |
+| 34 | Randomized rounding | Not Started | – | – | – | – | – | – | – | | |
+| 35 | Random sampling | Not Started | – | – | – | – | – | – | – | | |
+| 36 | Randomized incremental construction | Not Started | – | – | – | – | – | – | – | | |
+
+### Geometric data structures
+
+| # | Topic | Status | Spec | Thm | Alg | Corr | Cplx | Degen | Ex | Main names | Limitations |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 37 | One-dimensional searching | Not Started | – | – | – | – | – | – | – | | |
+| 38 | Segment tree | Not Started | – | – | – | – | – | – | – | | |
+| 39 | Interval tree | Not Started | – | – | – | – | – | – | – | | |
+| 40 | Range tree, orthogonal range searching | Not Started | – | – | – | – | – | – | – | | |
+| 41 | k-d tree, spatial indexing | Not Started | – | – | – | – | – | – | – | | |
+
+### Computational geometry techniques
+
+| # | Topic | Status | Spec | Thm | Alg | Corr | Cplx | Degen | Ex | Main names | Limitations |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 42 | Plane sweep, Bentley–Ottmann | Not Started | – | – | – | – | – | – | – | | |
+| 43 | Geometric transformations | Not Started | – | – | – | – | – | – | – | | |
+| 44 | Geometric duality | Not Started | – | – | – | – | – | – | – | | |
+| 45 | Fast and monotone matrix searching | Not Started | – | – | – | – | – | – | – | | |
+| 46 | Topological sweep | Not Started | – | – | – | – | – | – | – | | |
+| 47 | Topological walk | Not Started | – | – | – | – | – | – | – | | |
+
+### Voronoi diagrams and Delaunay triangulations
+
+| # | Topic | Status | Spec | Thm | Alg | Corr | Cplx | Degen | Ex | Main names | Limitations |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 48 | Voronoi diagrams, nearest neighbours | Not Started | – | – | – | – | – | – | – | | |
+| 49 | Closest pair | Not Started | – | – | – | – | – | – | – | | |
+| 50 | Delaunay triangulation, empty circle, duality | Not Started | – | – | – | – | – | – | – | | |
+| 51 | Farthest-point Voronoi diagrams | Not Started | – | – | – | – | – | – | – | | |
+
+### External memory
+
+| # | Topic | Status | Spec | Thm | Alg | Corr | Cplx | Degen | Ex | Main names | Limitations |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 52 | I/O model, external-memory algorithms, sweep and data structures | Not Started | – | – | – | – | – | – | – | | |
+
+## Cross-cutting requirements
+
+| Requirement | State |
+| --- | --- |
+| Asymptotic notation, recurrences | not started; Mathlib's `Asymptotics.IsBigO` to be reused |
+| Cost models (RAM operation counts vs. bit complexity vs. I/O) | not started; no algorithm carries a cost bound yet |
+| Exactness | all executable code is on `Int`; no floating point anywhere |
+| Trust boundary | no `sorry`, no `axiom`; `Axioms.lean` pins every main theorem to `propext`, `Classical.choice`, `Quot.sound` |
+
+## Open problems and resume point
+
+- **`n - 2` for every accepted certificate** (row 15). `IsTriangulation` is sound for simple
+  polygons, and ear clipping's certificate has `n - 2` triangles, but that *every* accepted list
+  has `n - 2` triangles needs an Euler-type count (or an angle-sum argument at the vertices) not
+  yet formalised. A polygon vertex cannot lie inside an internal side (both sides of it would be
+  covered, putting the vertex in the open region), which is the first lemma such a proof needs.
+- **Topological half of the polygonal Jordan theorem** (row 12).
+- **Next objective**: row 7 (InCircle determinant vs. circle membership) and row 8 (squared
+  distance), then rows 16–19 (convexity and convex hull).

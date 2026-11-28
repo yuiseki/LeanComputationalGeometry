@@ -21,3 +21,5 @@ import LeanComputationalGeometry.Polygon.Certificate
 import LeanComputationalGeometry.Exact
 import LeanComputationalGeometry.ExactPolygon
 import LeanComputationalGeometry.ExactEarClip
+import LeanComputationalGeometry.Polygon.EraseVertex
+import LeanComputationalGeometry.ExactEarClipComplete

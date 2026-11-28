@@ -6,6 +6,7 @@ import LeanComputationalGeometry.Examples.EarRegion
 import LeanComputationalGeometry.Examples.TwoEars
 import LeanComputationalGeometry.Examples.EarClip
 import LeanComputationalGeometry.Examples.Certificate
+import LeanComputationalGeometry.Examples.ExactComplete
 
 /-!
 # Axiom audit
@@ -1249,3 +1250,23 @@ builds it.
 /-- info: 'ComputationalGeometry.earClipI_region_and_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.earClipI_region_and_disjoint
+
+/-- info: 'ComputationalGeometry.RawPolygon.relabelEraseIdx' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.RawPolygon.relabelEraseIdx
+
+/-- info: 'ComputationalGeometry.isEarAtI_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.isEarAtI_iff
+
+/-- info: 'ComputationalGeometry.findEarI_isSome' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.findEarI_isSome
+
+/-- info: 'ComputationalGeometry.earClipI_complete' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.earClipI_complete
+
+/-- info: 'ComputationalGeometry.earClipI_isSome_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.earClipI_isSome_iff
