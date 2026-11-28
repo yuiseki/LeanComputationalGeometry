@@ -1637,3 +1637,27 @@ builds it.
 /-- info: 'ComputationalGeometry.monotoneChainI_correct' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.monotoneChainI_correct
+
+/-- info: 'ComputationalGeometry.mergeCostF_le' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.mergeCostF_le
+
+/-- info: 'ComputationalGeometry.msortCost_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.msortCost_le
+
+/-- info: 'ComputationalGeometry.dedupCost_le' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.dedupCost_le
+
+/-- info: 'ComputationalGeometry.popPushCost_add_length' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.popPushCost_add_length
+
+/-- info: 'ComputationalGeometry.chainCost_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.chainCost_le
+
+/-- info: 'ComputationalGeometry.monotoneChainCost_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.monotoneChainCost_le

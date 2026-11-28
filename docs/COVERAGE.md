@@ -66,7 +66,7 @@ handled and stated; Ex = worked examples in `Examples/`. `✓` done, `~` partial
 | 15 | Polygon triangulation | Partial | ✓ | ✓ | ✓ | ✓ | – | ✓ | ✓ | `IsSimple.mem_region_iff_earClip`, `earClipI_sound`, `earClipI_complete`, `checkTriangulationI_sound` | every accepted certificate has `n - 2` triangles: open; no cost bound for `earClipI` |
 | 16 | Convex polygons, convexity predicates | Partial | ✓ | ✓ | ✓ | ✓ | n/a | ✓ | ✓ | `LocallyConvex`, `VerticesLeft`, `halfPlanes_eq_convexHull`, `turnsLeftI_iff`, `leftOfAllI_iff` | convex polygons with collinear vertices (non-strict turns) not covered by the predicates; extreme-point characterisation not stated |
 | 17 | Convex polygon containment, tangents, diameter | Partial | ✓ | ✓ | ✓ | ✓ | – | ✓ | ✓ | `leftOfAllI_iff_mem_convexHull`, `halfPlanes_eq_convexHull` | containment only (linear scan; no `O(log n)` search); tangents and diameter not yet |
-| 18 | Convex hull (monotone chain, Graham scan) | Partial | ✓ | ✓ | ✓ | ✓ | – | ✓ | ✓ | `checkHullI_sound`, `monotoneChainI_valid`, `convexHullI_eq`, `monotoneChainI_correct`, `chainInv_halfChainI` | sound and complete for every input (empty, one point, duplicates, collinear, interior and edge points); the `O(n log n)` comparison bound is not proved yet; no Graham scan |
+| 18 | Convex hull (monotone chain, Graham scan) | Complete | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | `monotoneChainI_correct`, `monotoneChainI_valid`, `convexHullI_eq`, `monotoneChainCost_le`, `checkHullI_sound` | sound and complete for every input (empty, one point, duplicates, collinear, interior and edge points); `n ⌈log₂ n⌉ + 5 n` comparisons (unit-cost comparison model); Graham scan not formalised (the monotone chain is the representative algorithm) |
 | 19 | Rotating calipers | Not Started | – | – | – | – | – | – | – | | |
 | 20 | Polygonal domains, polygons with holes | Not Started | – | – | – | – | – | – | – | | |
 | 21 | Polygon intersection, union, difference, clipping | Not Started | – | – | – | – | – | – | – | | |
@@ -137,7 +137,7 @@ handled and stated; Ex = worked examples in `Examples/`. `✓` done, `~` partial
 | Requirement | State |
 | --- | --- |
 | Asymptotic notation, recurrences | not started; Mathlib's `Asymptotics.IsBigO` to be reused |
-| Cost models (RAM operation counts vs. bit complexity vs. I/O) | comparison-count model for binary search (`lowerBoundCost`), with `⌊log₂ n⌋ + 1`; no other algorithm carries a cost bound yet; bit complexity and I/O not modelled |
+| Cost models (RAM operation counts vs. bit complexity vs. I/O) | comparison-count model: binary search `⌊log₂ n⌋ + 1` (`lowerBoundCost_le`), merge sort `n ⌈log₂ n⌉` (`msortCost_le`), monotone chain `n ⌈log₂ n⌉ + 5 n` (`monotoneChainCost_le`); bit complexity and I/O not modelled |
 | Exactness | all executable code is on `Int`; no floating point anywhere |
 | Trust boundary | no `sorry`, no `axiom`; `Axioms.lean` pins every main theorem to `propext`, `Classical.choice`, `Quot.sound` |
 
@@ -166,4 +166,4 @@ handled and stated; Ex = worked examples in `Examples/`. `✓` done, `~` partial
   8. row 52: the external-memory model;
   9. rows 20–22: polygons with holes, Boolean operations, DCEL.
 
-Status counts at this resume point: 8 Complete, 17 Partial, 27 Not Started.
+Status counts at this resume point: 9 Complete, 16 Partial, 27 Not Started.

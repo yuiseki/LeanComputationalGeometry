@@ -179,6 +179,7 @@ through three points.
 | **Completeness**: for every input, the monotone chain's output passes `checkHullI`; so `convexHullI` never fails, and the output has the input's convex hull with vertices from the input, without any run-time check | none | `monotoneChainI_valid`, `convexHullI_eq`, `convexHullI_complete`, `monotoneChainI_correct` |
 | The stack invariant: strictly monotone, strict left turns, every pushed (and popped) point on the left of every chain edge | strictly increasing input | `popPush_spec`, `chainInv_halfChainI` |
 | Sorting is a verified merge sort (`msortI`), duplicates removed in one pass (`dedupAdj`) | none | `msortI_perm`, `pairwise_msortI`, `mem_sortedPts`, `pairwise_sortedPts` |
+| **Cost**: counting comparisons (`lexLe`, point equality, orientation tests) at unit cost, merge sort makes at most `n ⌈log₂ n⌉`, deduplication `n`, each chain `2 n` (each point pushed once, popped at most once); the whole monotone chain at most `n ⌈log₂ n⌉ + 5 n`. The run-time check of `convexHullI` is extra (`O(n h)`) and redundant (`convexHullI_eq`) | none | `msortCost_le`, `dedupCost_le`, `chainCost_le`, `monotoneChainCost_le` |
 | Point location: against a certified hull, the exact `O(n)` test `leftOfAllI` decides membership in the convex hull of the input | `checkHullI S H = true`, `3 ≤ H.length` | `leftOfAllI_iff_mem_convexHull` |
 
 The proof of the second row separates the point from the hull with Mathlib's
@@ -188,7 +189,7 @@ polygon (a pentagram turns left everywhere), which is why the certificate also c
 input point, hence every vertex, is on the left of every edge. That `monotoneChainI` always passes
 the check is proved (`monotoneChainI_valid`): the upper chain is the lower chain of the input
 reflected through the origin, and the turns at the two junctions are strict unless all points are
-collinear, when the output is the segment between the extremes. Its cost is not bounded yet.
+collinear, when the output is the segment between the extremes. Its comparison count is at most `n ⌈log₂ n⌉ + 5 n` (`monotoneChainCost_le`).
 
 ### Voronoi cells, nearest neighbours and Delaunay triangles
 
@@ -681,7 +682,7 @@ functions, is in [docs/LEAN_RS.md](docs/LEAN_RS.md).
 | `n - 2` for every accepted list | open (see `docs/COVERAGE.md`) |
 | polygons with holes | later |
 | clipping | later |
-| convex hull | monotone chain proved sound and complete (`monotoneChainI_correct`); cost bound open |
+| convex hull | monotone chain proved sound and complete (`monotoneChainI_correct`), `n ⌈log₂ n⌉ + 5 n` comparisons (`monotoneChainCost_le`) |
 
 The Jordan curve theorem for general continuous curves is not attempted, nor
 most of the topological half of the polygonal one (two components, the open

@@ -38,3 +38,4 @@ import LeanComputationalGeometry.MonotoneChain.Stack
 import LeanComputationalGeometry.ExactSort
 import LeanComputationalGeometry.MonotoneChain.Windows
 import LeanComputationalGeometry.MonotoneChain.Complete
+import LeanComputationalGeometry.MonotoneChain.Cost
