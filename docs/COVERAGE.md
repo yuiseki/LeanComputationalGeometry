@@ -44,15 +44,15 @@ handled and stated; Ex = worked examples in `Examples/`. `✓` done, `~` partial
 
 | # | Topic | Status | Spec | Thm | Alg | Corr | Cplx | Degen | Ex | Main names | Limitations |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Points and vectors | Partial | ✓ | ~ | ✓ | ✓ | n/a | ✓ | ✓ | `Point2D`, `IPoint`, `IPoint.toPoint2D_injective`, `cross` | dot product, norms and squared distance on `IPoint` not yet exported |
+| 1 | Points and vectors | Complete | ✓ | ✓ | ✓ | ✓ | n/a | ✓ | ✓ | `Point2D`, `IPoint`, `IPoint.toPoint2D_injective`, `cross`, `dot`, `inner_eq_dot`, `dotI` | |
 | 2 | Lines and rays | Not Started | – | – | – | – | – | – | – | | Mathlib `AffineSubspace`/`line[ℝ, p, q]` to be reused |
 | 3 | Segments and segment intersection | Complete | ✓ | ✓ | ✓ | ✓ | n/a (O(1)) | ✓ | ✓ | `intersects_iff_intersectTest`, `intersects_iff_intersectTestI`, `crossingPoint_mem_relInterior` | |
-| 4 | Circles | Not Started | – | – | – | – | – | – | – | | Mathlib `EuclideanGeometry.Sphere` to be reused |
+| 4 | Circles | Partial | ✓ | ✓ | ~ | ✓ | n/a | ✓ | ✓ | `circumsphere`, `existsUnique_sphere`, `center_eq_of_mem`, `not_exists_equidistant_of_collinear` | circles are Mathlib `Sphere`s; no exact rational circumcenter yet |
 | 5 | Triangles | Complete | ✓ | ✓ | ✓ | ✓ | n/a | ✓ | ✓ | `Triangle.mem_toSet_iff_containsTest`, `ITriangle.mem_toSet_iff` | |
 | 6 | Orientation predicate | Complete | ✓ | ✓ | ✓ | ✓ | n/a | ✓ | ✓ | `orient_eq_zero_iff_collinear`, `orient_toPoint2D` | |
-| 7 | InCircle predicate | Not Started | – | – | – | – | – | – | – | | determinant vs. geometric circle membership to be proved |
-| 8 | Distance, squared distance, projection | Not Started | – | – | – | – | – | – | – | | |
-| 9 | Line intersection, circumcenter, circumcircle | Partial | ~ | ~ | – | – | – | ~ | ~ | `crossingPoint` (segments only) | circumcenter not defined |
+| 7 | InCircle predicate | Complete | ✓ | ✓ | ✓ | ✓ | n/a (O(1)) | ✓ | ✓ | `inCircle_eq_mul`, `inCircle_pos_iff_sphere`, `inCircle_eq_zero_iff_sphere`, `inCircle_neg_iff_sphere`, `inCircleI_pos_iff` | collinear triples: no circle (`not_exists_equidistant_of_collinear`); the sign of `inCircle` there is not interpreted |
+| 8 | Distance, squared distance, projection | Partial | ✓ | ✓ | ~ | ✓ | n/a | ✓ | ✓ | `dist_sq_eq_sqDist`, `dist_lt_dist_iff_sqDistI`, `projLine_mem_line`, `dist_projLine_le` | projection is real-valued only (needs `ℚ` for exactness); point–segment distance not yet |
+| 9 | Line intersection, circumcenter, circumcircle | Partial | ✓ | ✓ | – | – | – | ✓ | ✓ | `crossingPoint`, `circumcenter`, `eq_circumcenter` | no exact (`ℚ`) construction; intersection of two lines (not segments) not stated |
 | 10 | Degeneracy and symbolic perturbation (SoS) | Not Started | – | – | – | – | – | – | – | | degenerate cases are handled by explicit hypotheses today |
 | 11 | Exact arithmetic and robustness | Partial | ✓ | ✓ | ✓ | ✓ | – | ✓ | ✓ | `Exact.lean`, `ExactPolygon.lean`, `ExactEarClip.lean` | `Int` only; no `ℚ` layer; bit complexity not modelled |
 
@@ -149,5 +149,5 @@ handled and stated; Ex = worked examples in `Examples/`. `✓` done, `~` partial
   yet formalised. A polygon vertex cannot lie inside an internal side (both sides of it would be
   covered, putting the vertex in the open region), which is the first lemma such a proof needs.
 - **Topological half of the polygonal Jordan theorem** (row 12).
-- **Next objective**: row 7 (InCircle determinant vs. circle membership) and row 8 (squared
-  distance), then rows 16–19 (convexity and convex hull).
+- **Next objective**: rows 16–19 (convexity and convex hull), then row 2 (lines) and an exact
+  `ℚ` layer for constructions (rows 8, 9).

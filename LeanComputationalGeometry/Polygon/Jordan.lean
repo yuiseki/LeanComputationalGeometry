@@ -1,5 +1,6 @@
 import LeanComputationalGeometry.Polygon.EarRegion
 import LeanComputationalGeometry.Polygon.WindingArea
+import LeanComputationalGeometry.Distance
 
 /-!
 # Winding numbers of simple polygons
@@ -275,9 +276,6 @@ Beside each edge, on its left, a thin open triangle with the edge as its base
 (`thinLeft`); around each vertex, on the left of the two edges there, a small
 sector (`leftSector`). Both avoid the boundary when small enough, both are
 preconnected, and each thin triangle meets the sectors at both its ends. -/
-
-/-- The dot product of two vectors of the plane. -/
-def dot (u w : Point2D) : ℝ := u.x * w.x + u.y * w.y
 
 theorem dist_le_abs_add_abs (q z : Point2D) : dist q z ≤ |q.x - z.x| + |q.y - z.y| := by
   rw [EuclideanSpace.dist_eq, Fin.sum_univ_two, Real.dist_eq, Real.dist_eq]
@@ -1178,6 +1176,11 @@ theorem disjoint_toOpenRegion_removeEar_of_isCCW (P : SimplePolygon) (hccw : P.1
 end SimplePolygon
 
 namespace RawPolygon
+
+/-- The dot product under its former name; it is now `ComputationalGeometry.dot`
+(`Distance.lean`). -/
+@[deprecated ComputationalGeometry.dot (since := "2026-11-28")]
+abbrev dot (u w : Point2D) : ℝ := ComputationalGeometry.dot u w
 
 end RawPolygon
 

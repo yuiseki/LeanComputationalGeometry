@@ -116,6 +116,24 @@ Each theorem states the cases it covers.
 | The classical test (strict test, or an endpoint on the other segment) decides intersection | none: endpoint touching and collinear overlap included | `intersects_iff_intersectTest` |
 | A point is on a segment exactly when it is collinear with the endpoints and each coordinate lies between theirs | none: degenerate segments included | `mem_toSet_iff` |
 
+### Distances and circles
+
+Distances are compared through squared distances, without square roots; the InCircle predicate is
+a 3×3 `Matrix.det`, and its sign is proved to say where a point lies relative to the unique circle
+through three points.
+
+| Result | Assumptions | Theorem |
+| --- | --- | --- |
+| `sqDist` is the square of Mathlib's distance, so distance comparisons are squared-distance comparisons | none | `dist_sq_eq_sqDist`, `dist_lt_dist_iff_sqDist`, `dist_le_dist_iff_sqDist`, `dist_eq_dist_iff_sqDist` |
+| `dot` is Mathlib's inner product | none | `inner_eq_dot` |
+| The projection onto the line through `a`, `b` lies on Mathlib's `line[ℝ, a, b]`, is orthogonal, and is the closest point of the line | `a ≠ b` for the last two | `projLine_mem_line`, `dot_sub_projLine`, `dist_projLine_le` |
+| The circumcenter is equidistant from the vertices and the only such point; exactly one Mathlib sphere passes through them | `orient a b c ≠ 0` | `sqDist_circumcenter_b`, `sqDist_circumcenter_c`, `eq_circumcenter`, `existsUnique_sphere`, `center_eq_of_mem` |
+| `inCircle a b c d = orient a b c * (R² - |d - u|²)` | `orient a b c ≠ 0` | `inCircle_eq_mul` |
+| For a counterclockwise triangle, `inCircle` is positive, zero, negative exactly when `d` is inside, on, outside any circle through the vertices; clockwise flips the sign | `0 < orient a b c` (or `≠ 0`, `< 0`) | `inCircle_pos_iff_sphere`, `inCircle_eq_zero_iff_sphere`, `inCircle_neg_iff_sphere`, `inCircle_pos_iff_of_cw` |
+| Three distinct collinear points lie on no circle | `orient a b c = 0`, distinct | `not_exists_equidistant_of_collinear` |
+| `inCircle` changes sign under a swap, is invariant under rotation and translation, and vanishes at the vertices | none | `inCircle_swap₁₂`, `inCircle_swap₂₃`, `inCircle_rotate`, `inCircle_add_vec`, `inCircle_self₁` |
+| Exact integer versions: `sqDistI`, `dotI`, `inCircleI` | none; `0 < orientI a b c` for the sphere statements | `sqDist_toPoint2D`, `dist_lt_dist_iff_sqDistI`, `inCircle_toPoint2D`, `inCircleI_pos_iff`, `inCircleI_eq_zero_iff`, `inCircleI_neg_iff` |
+
 ### Triangles
 
 | Result | Theorem |
@@ -688,6 +706,9 @@ import its examples, and runs the joint check against the sibling libraries.
 | `LeanComputationalGeometry/Point.lean` | `Point2D`, coordinates |
 | `LeanComputationalGeometry/Orientation.lean` | `cross`, `orient`, determinant, collinearity, affine independence |
 | `LeanComputationalGeometry/Segment.lean` | segments, intersection notions and tests, their correctness |
+| `LeanComputationalGeometry/Distance.lean` | dot product, squared distance, projection onto a line |
+| `LeanComputationalGeometry/Circle.lean` | circumcenter, circles through three points, the InCircle determinant and its meaning |
+| `LeanComputationalGeometry/ExactCircle.lean` | exact `sqDistI`, `dotI`, `inCircleI` |
 | `LeanComputationalGeometry/Triangle.lean` | triangles, signed area, barycentric coordinates, membership |
 | `LeanComputationalGeometry/TriangleCrossing.lean` | how a segment can meet a triangle |
 | `LeanComputationalGeometry/Polygon/Basic.lean` | raw rings, reversal, simple polygons |

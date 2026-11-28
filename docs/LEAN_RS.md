@@ -42,6 +42,8 @@ Rust, related to the real definitions through `IPoint.toPoint2D` and
 | `ExactPolygon.lean`: `ITriangle`, `ITriangle.isCCW`, `containsTest`, `strictContainsTest`, `crossI`, `signedArea2I`, `edgeContributionI`, `windingNumberI`, `onBoundaryI`, `inRegionI`, `sideCountI`, `edgeCountI`, `checkTriangulationI` | structs / `Vec<IPoint>` / `Vec<(Nat, (Nat, Nat))>`; `-> Int` / `-> Nat` / `-> bool` | `ITriangle.isCCW_iff`, `ITriangle.mem_toSet_iff`, `ITriangle.mem_interior_toSet_iff`, `signedArea2_toRawPolygon`, `windingNumber_toRawPolygon`, `onBoundary_toRawPolygon`, `region_toRawPolygon`, `checkTriangulationI_sound` |
 | `ExactEarClip.lean`: `isSimpleI`, `isEarAtI`, `findEarI`, `earClipI` | `(ps: Vec<IPoint>) -> bool` / `-> Option<Vec<(Nat, (Nat, Nat))>>` | `isSimpleI_iff`, `earClipI_sound`, `earClipI_region_and_disjoint`, and in `ExactEarClipComplete.lean` `isEarAtI_iff`, `findEarI_isSome`, `earClipI_complete`, `earClipI_isSome_iff` |
 
+| `ExactCircle.lean`: `dotI`, `sqDistI`, `inCircleI` | `-> Int` | `dot_toPoint2D`, `sqDist_toPoint2D`, `dist_lt_dist_iff_sqDistI`, `dist_le_dist_iff_sqDistI`, `inCircle_toPoint2D`, `inCircleI_pos_iff`, `inCircleI_eq_zero_iff`, `inCircleI_neg_iff` |
+
 All arithmetic in these modules is arbitrary-precision `Int`; narrowing to
 `i64` / `i128` or `usize` in Rust wrappers is ordinary Rust outside the Lean
 theorems.
@@ -52,8 +54,8 @@ Every definition in the real-number core reaches `ℝ` or a type built on it:
 
 | Definitions | What stops lean-rs |
 | --- | --- |
-| `Point2D.x`, `Point2D.y`, `cross`, `orient`, `Triangle.signedArea2`, `RawPolygon.signedArea2`, `dot` (`Polygon/Jordan.lean`) | arguments and results in `ℝ`, a quotient of Cauchy sequences, and `Point2D`, which wraps a function into it |
-| `Point2D.mk`, `Triangle.signedArea`, `RawPolygon.signedArea`, `crossingPoint`, `xL`, `yL`, `Triangle.toPolygon` | `noncomputable` |
+| `Point2D.x`, `Point2D.y`, `cross`, `orient`, `Triangle.signedArea2`, `RawPolygon.signedArea2`, `dot`, `sqDist`, `projLine` (`Distance.lean`) | arguments and results in `ℝ`, a quotient of Cauchy sequences, and `Point2D`, which wraps a function into it |
+| `Point2D.mk`, `inCircle`, `circumcenter`, `circumsphere`, `Triangle.signedArea`, `RawPolygon.signedArea`, `crossingPoint`, `xL`, `yL`, `Triangle.toPolygon` | `noncomputable` |
 | `Straddles`, `CrossTest`, `IntersectTest`, `Triangle.ContainsTest`, `Triangle.StrictContainsTest`, `IsCCW`, `IsCW`, `ConvexVertex`, `ReflexVertex`, `IsEar`, `IsSimple`, `IsTriangulation` | propositions; their decidability over `ℝ` is classical, so they compile to nothing |
 | `edgeContribution`, `windingNumber`, `atOrBelow`, `crossRight`, `crossSign`, `crossX`, `winding3` | `noncomputable` (comparisons of reals decided classically) |
 | `earClip`, `someEar`, `orientCCW`, `SimplePolygon.earClip` | `noncomputable`: they choose an ear, or an orientation, by `Classical.choice` |

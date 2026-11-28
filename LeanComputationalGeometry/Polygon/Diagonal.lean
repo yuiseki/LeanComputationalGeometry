@@ -328,7 +328,7 @@ theorem exists_left_near {a b d : Point2D} (hab : a ≠ b) (hd : orient a b d = 
   set nrm := Point2D.mk (-u.y) u.x
   have hu : 0 < cross u nrm := by
     have := dot_self_pos (sub_ne_zero.mpr hab.symm)
-    simp only [dot, cross, nrm, Point2D.x_mk, Point2D.y_mk] at this ⊢
+    simp only [ComputationalGeometry.dot, cross, nrm, Point2D.x_mk, Point2D.y_mk] at this ⊢
     linarith
   have hγ : Tendsto (fun ε : ℝ => d + ε • nrm) (𝓝[>] 0) (𝓝 d) := by
     have : Continuous fun ε : ℝ => d + ε • nrm := by fun_prop

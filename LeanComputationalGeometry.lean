@@ -23,3 +23,6 @@ import LeanComputationalGeometry.ExactPolygon
 import LeanComputationalGeometry.ExactEarClip
 import LeanComputationalGeometry.Polygon.EraseVertex
 import LeanComputationalGeometry.ExactEarClipComplete
+import LeanComputationalGeometry.Distance
+import LeanComputationalGeometry.Circle
+import LeanComputationalGeometry.ExactCircle

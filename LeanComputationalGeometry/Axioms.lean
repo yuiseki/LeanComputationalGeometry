@@ -7,6 +7,7 @@ import LeanComputationalGeometry.Examples.TwoEars
 import LeanComputationalGeometry.Examples.EarClip
 import LeanComputationalGeometry.Examples.Certificate
 import LeanComputationalGeometry.Examples.ExactComplete
+import LeanComputationalGeometry.Examples.Circle
 
 /-!
 # Axiom audit
@@ -1270,3 +1271,63 @@ builds it.
 /-- info: 'ComputationalGeometry.earClipI_isSome_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.earClipI_isSome_iff
+
+/-- info: 'ComputationalGeometry.dist_sq_eq_sqDist' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.dist_sq_eq_sqDist
+
+/-- info: 'ComputationalGeometry.dist_lt_dist_iff_sqDist' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.dist_lt_dist_iff_sqDist
+
+/-- info: 'ComputationalGeometry.dist_projLine_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.dist_projLine_le
+
+/-- info: 'ComputationalGeometry.dot_sub_projLine' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.dot_sub_projLine
+
+/-- info: 'ComputationalGeometry.inCircle_eq_mul' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.inCircle_eq_mul
+
+/-- info: 'ComputationalGeometry.eq_circumcenter' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.eq_circumcenter
+
+/-- info: 'ComputationalGeometry.existsUnique_sphere' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.existsUnique_sphere
+
+/-- info: 'ComputationalGeometry.inCircle_pos_iff_sphere' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.inCircle_pos_iff_sphere
+
+/-- info: 'ComputationalGeometry.inCircle_eq_zero_iff_sphere' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.inCircle_eq_zero_iff_sphere
+
+/-- info: 'ComputationalGeometry.inCircle_neg_iff_sphere' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.inCircle_neg_iff_sphere
+
+/-- info: 'ComputationalGeometry.inCircle_pos_iff_of_cw' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.inCircle_pos_iff_of_cw
+
+/-- info: 'ComputationalGeometry.not_exists_equidistant_of_collinear' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.not_exists_equidistant_of_collinear
+
+/-- info: 'ComputationalGeometry.inCircle_toPoint2D' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.inCircle_toPoint2D
+
+/-- info: 'ComputationalGeometry.inCircleI_pos_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.inCircleI_pos_iff
+
+/-- info: 'ComputationalGeometry.dist_lt_dist_iff_sqDistI' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.dist_lt_dist_iff_sqDistI
