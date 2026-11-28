@@ -79,7 +79,7 @@ handled and stated; Ex = worked examples in `Examples/`. `✓` done, `~` partial
 | 23 | Recursion | Partial | ✓ | ✓ | ✓ | ✓ | – | ✓ | ✓ | `earClip` (well-founded recursion on `n`) | no cost model |
 | 24 | Divide and conquer | Not Started | – | – | – | – | – | – | – | | |
 | 25 | Incremental construction | Not Started | – | – | – | – | – | – | – | | |
-| 26 | Greedy algorithms | Not Started | – | – | – | – | – | – | – | | |
+| 26 | Greedy algorithms | Partial | ✓ | ✓ | ✓ | ✓ | ~ | ✓ | ✓ | `greedyStab_stabs`, `greedyStab_optimal` | one representative (1D interval stabbing, sound and optimal); the scan is linear but its cost is not stated as a theorem; no planar greedy example yet |
 | 27 | Dynamic programming | Not Started | – | – | – | – | – | – | – | | |
 | 28 | Linear programming | Not Started | – | – | – | – | – | – | – | | |
 | 29 | Parametric search | Not Started | – | – | – | – | – | – | – | | |
@@ -187,4 +187,4 @@ handled and stated; Ex = worked examples in `Examples/`. `✓` done, `~` partial
   8. row 52: the external-memory model;
   9. rows 20–22: polygons with holes, Boolean operations, DCEL.
 
-Status counts at this resume point: 10 Complete, 17 Partial, 25 Not Started.
+Status counts at this resume point: 10 Complete, 18 Partial, 24 Not Started.

@@ -268,6 +268,13 @@ arithmetic is free and comparisons are unit cost, so this is not bit complexity.
 The last row is the classical reduction from sorting to convex hulls; the `Ω(n log n)` lower bound
 for sorting in the algebraic decision tree model is not formalised.
 
+### A greedy algorithm
+
+| Result | Assumptions | Theorem |
+| --- | --- | --- |
+| Greedy interval stabbing (sort by right end, take the right end of each interval the last point misses) meets every interval | nonempty intervals | `greedyStab_stabs`, `stabPass_stabs` |
+| ...with the fewest points: the chosen intervals are pairwise disjoint, so every stabbing set is at least as large | none | `stabPass_disjoint`, `greedyStab_optimal` |
+
 ### Winding numbers and regions
 
 | Result | Theorem |
@@ -849,6 +856,7 @@ import its examples, and runs the joint check against the sibling libraries.
 | `LeanComputationalGeometry/Voronoi.lean` | Voronoi cells, nearest sites, empty circles, Voronoi–Delaunay duality |
 | `LeanComputationalGeometry/FarthestVoronoi.lean` | farthest-point Voronoi cells, farthest site |
 | `LeanComputationalGeometry/ExactVoronoi.lean` | exact nearest neighbour, closest pair, Delaunay certificate |
+| `LeanComputationalGeometry/GreedyStab.lean` | greedy interval stabbing, sound and optimal |
 | `LeanComputationalGeometry/Search.lean` | binary search and one-dimensional range counting, with comparison-count bounds |
 | `LeanComputationalGeometry/Transform.lean` | linear maps, rotations and scaling against the predicates; point–line duality; the parabola lifting reduction |
 | `LeanComputationalGeometry/ExactEarClipComplete.lean` | completeness of `earClipI`: `n - 2` triangles on every simple counterclockwise ring |

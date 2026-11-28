@@ -16,6 +16,7 @@ import LeanComputationalGeometry.Examples.Line
 import LeanComputationalGeometry.Examples.Rational
 import LeanComputationalGeometry.Examples.Diameter
 import LeanComputationalGeometry.Examples.Perturbation
+import LeanComputationalGeometry.Examples.GreedyStab
 
 /-!
 # Axiom audit
@@ -1828,3 +1829,23 @@ builds it.
 /-- info: 'ComputationalGeometry.orientSoS_swap₁₂' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.orientSoS_swap₁₂
+
+/-- info: 'ComputationalGeometry.sortedR_sortByRight' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.sortedR_sortByRight
+
+/-- info: 'ComputationalGeometry.stabPass_stabs' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.stabPass_stabs
+
+/-- info: 'ComputationalGeometry.stabPass_disjoint' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.stabPass_disjoint
+
+/-- info: 'ComputationalGeometry.greedyStab_stabs' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.greedyStab_stabs
+
+/-- info: 'ComputationalGeometry.greedyStab_optimal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.greedyStab_optimal
