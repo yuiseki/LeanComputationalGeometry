@@ -11,6 +11,7 @@ import LeanComputationalGeometry.Examples.Circle
 import LeanComputationalGeometry.Examples.Hull
 import LeanComputationalGeometry.Examples.Voronoi
 import LeanComputationalGeometry.Examples.Search
+import LeanComputationalGeometry.Examples.Transform
 
 /-!
 # Axiom audit
@@ -1431,3 +1432,51 @@ builds it.
 /-- info: 'ComputationalGeometry.Examples.Search.rangeCount_3_13' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.Examples.Search.rangeCount_3_13
+
+/-- info: 'ComputationalGeometry.orient_linMap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.orient_linMap
+
+/-- info: 'ComputationalGeometry.orient_rotation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.orient_rotation
+
+/-- info: 'ComputationalGeometry.sqDist_rotation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.sqDist_rotation
+
+/-- info: 'ComputationalGeometry.inCircle_rotation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.inCircle_rotation
+
+/-- info: 'ComputationalGeometry.inCircle_scale' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.inCircle_scale
+
+/-- info: 'ComputationalGeometry.inCircle_eq_sqDist_orient' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.inCircle_eq_sqDist_orient
+
+/-- info: 'ComputationalGeometry.dual_aboveBy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.dual_aboveBy
+
+/-- info: 'ComputationalGeometry.dualPoint_dualLine' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.dualPoint_dualLine
+
+/-- info: 'ComputationalGeometry.orient_lift' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.orient_lift
+
+/-- info: 'ComputationalGeometry.liftRing_locallyConvex' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.liftRing_locallyConvex
+
+/-- info: 'ComputationalGeometry.liftRing_verticesLeft' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.liftRing_verticesLeft
+
+/-- info: 'ComputationalGeometry.liftRing_halfPlanes_eq_convexHull' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.liftRing_halfPlanes_eq_convexHull

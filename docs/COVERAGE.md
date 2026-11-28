@@ -83,7 +83,7 @@ handled and stated; Ex = worked examples in `Examples/`. `✓` done, `~` partial
 | 27 | Dynamic programming | Not Started | – | – | – | – | – | – | – | | |
 | 28 | Linear programming | Not Started | – | – | – | – | – | – | – | | |
 | 29 | Parametric search | Not Started | – | – | – | – | – | – | – | | |
-| 30 | Reduction | Not Started | – | – | – | – | – | – | – | | |
+| 30 | Reduction | Partial | ✓ | ✓ | n/a | ✓ | – | ✓ | ✓ | `orient_lift`, `liftRing_locallyConvex`, `liftRing_verticesLeft`, `liftRing_halfPlanes_eq_convexHull` | sorting → convex hull proved geometrically; the decision-tree lower bound is not formalised |
 
 ### Randomized algorithms
 
@@ -111,8 +111,8 @@ handled and stated; Ex = worked examples in `Examples/`. `✓` done, `~` partial
 | # | Topic | Status | Spec | Thm | Alg | Corr | Cplx | Degen | Ex | Main names | Limitations |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 42 | Plane sweep, Bentley–Ottmann | Not Started | – | – | – | – | – | – | – | | |
-| 43 | Geometric transformations | Not Started | – | – | – | – | – | – | – | | |
-| 44 | Geometric duality | Not Started | – | – | – | – | – | – | – | | |
+| 43 | Geometric transformations | Partial | ✓ | ✓ | n/a | n/a | n/a | ✓ | ✓ | `orient_linMap`, `orient_rotation`, `sqDist_rotation`, `inCircle_rotation`, `inCircle_scale` | general affine maps of InCircle (non-similarities) not stated; no exact rational transforms |
+| 44 | Geometric duality | Partial | ✓ | ✓ | n/a | n/a | n/a | ~ | ✓ | `dualLine`, `dualPoint`, `dual_aboveBy`, `dual_above_iff`, `dual_incident_iff` | vertical lines have no dual (slope form); duality of hulls and envelopes not yet |
 | 45 | Fast and monotone matrix searching | Not Started | – | – | – | – | – | – | – | | |
 | 46 | Topological sweep | Not Started | – | – | – | – | – | – | – | | |
 | 47 | Topological walk | Not Started | – | – | – | – | – | – | – | | |

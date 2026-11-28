@@ -204,6 +204,19 @@ arithmetic is free and comparisons are unit cost, so this is not bit complexity.
 | ...with at most `⌊log₂ len⌋ + 1` comparisons | none | `lowerBoundCost_le` |
 | Two searches count the entries in `[x₁, x₂]`, with at most `2 (⌊log₂ n⌋ + 1)` comparisons | nondecreasing | `rangeCount_eq_card`, `rangeCountCost_le` |
 
+### Transformations, duality and a reduction
+
+| Result | Assumptions | Theorem |
+| --- | --- | --- |
+| A linear map multiplies orientations by its determinant; a reflection reverses them | none | `orient_linMap`, `orient_reflectX` |
+| Rotations keep orientations, squared distances and InCircle; scaling by `k` multiplies InCircle by `k ^ 4` | none | `orient_rotation`, `sqDist_rotation`, `inCircle_rotation`, `inCircle_scale`, `inCircle_eq_sqDist_orient` |
+| Point–line duality keeps incidence and above/below, and is an involution | none | `dual_aboveBy`, `dual_above_iff`, `dual_incident_iff`, `dualPoint_dualLine` |
+| Lifted to the parabola, three increasing reals turn left: `orient (lift x) (lift y) (lift z) = (y - x)(z - x)(z - y)` | `x < y < z` for the sign | `orient_lift`, `orient_lift_pos` |
+| The lifted points of a strictly increasing sequence, in order, form a convex polygon whose region is their convex hull, so a hull algorithm listing vertices counterclockwise sorts | strictly increasing, `3 ≤ n` | `liftRing_locallyConvex`, `liftRing_verticesLeft`, `liftRing_halfPlanes_eq_convexHull` |
+
+The last row is the classical reduction from sorting to convex hulls; the `Ω(n log n)` lower bound
+for sorting in the algebraic decision tree model is not formalised.
+
 ### Winding numbers and regions
 
 | Result | Theorem |
@@ -780,6 +793,7 @@ import its examples, and runs the joint check against the sibling libraries.
 | `LeanComputationalGeometry/Voronoi.lean` | Voronoi cells, nearest sites, empty circles, Voronoi–Delaunay duality |
 | `LeanComputationalGeometry/ExactVoronoi.lean` | exact nearest neighbour, closest pair, Delaunay certificate |
 | `LeanComputationalGeometry/Search.lean` | binary search and one-dimensional range counting, with comparison-count bounds |
+| `LeanComputationalGeometry/Transform.lean` | linear maps, rotations and scaling against the predicates; point–line duality; the parabola lifting reduction |
 | `LeanComputationalGeometry/ExactEarClipComplete.lean` | completeness of `earClipI`: `n - 2` triangles on every simple counterclockwise ring |
 | `LeanComputationalGeometry/Examples/Basic.lean` | worked examples: segments, triangles, signed area |
 | `LeanComputationalGeometry/Examples/Polygons.lean` | worked examples: inside, outside and boundary points of three polygons |
