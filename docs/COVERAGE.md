@@ -174,20 +174,17 @@ handled and stated; Ex = worked examples in `Examples/`. `✓` done, `~` partial
 - **Delaunay tiling** (row 50): `checkDelaunayI` checks empty circles only; checking that the
   triangles tile the convex hull of the sites (a triangulation of a point set rather than of a
   polygon ring) is open.
-- **Resume order** (Mission 2 state; each item small enough for one commit):
-  1. row 17: rotating calipers on the monotone chain's hull (antipodal pairs; agreement with
-     `farthestPairI`; `O(h)` steps), tangents from an exterior point, `O(log n)` point location;
-  2. strictly convex polygon ⇒ simple and counterclockwise (the hull ring of `monotoneChainI`
-     has distinct vertices and strict turns), so that its winding region is `convexHull ℝ S`;
-     this unblocks the full Delaunay certificate (row 50) and polygon region statements for hulls;
-  3. row 15: every internal side of an accepted triangulation is an `IsDiagonal`, then the
-     diagonal-splitting induction for `n - 2`;
-  4. rows 24, 49: divide-and-conquer closest pair (strip lemma: at most 7 candidates), agreeing
-     with `closestPairI`, with an `O(n log n)` comparison bound;
-  5. rows 38, 40: segment tree (canonical decomposition) and 2-d range tree; balance and query
-     bounds for the interval and k-d trees;
-  6. rows 25, 27, 28: incremental hull, a DP example, 2-d LP;
-  7. row 42: Bentley–Ottmann; rows 31–36 randomized algorithms over `PMF`; row 52 external memory;
-  8. rows 20–22: polygons with holes, Boolean operations, DCEL; row 12 topological Jordan half.
+- **Resume order** (Mission 3 state):
+  1. Point-set triangulation certificate (row 50 prerequisite): triangles indexing the sorted
+     points `sortedPts S`, boundary = the hull ring subdivided at collinear input points on hull
+     edges; reuse `IsTriangulation.sum_sides_eq` with a boundary ring `ι : Fin P.n → Fin m`; the
+     region is now known (`region_monotoneChainI`) for the unsubdivided ring.
+  2. Row 15: every internal side of an accepted polygon triangulation is an `IsDiagonal`, then the
+     diagonal-splitting induction for `n - 2`.
+  3. Row 17: rotating calipers on the (now simple, strictly convex) hull ring; `O(log h)` point
+     location using `interior_convexHull_eq`; tangents.
+  4. Rows 24, 49: divide-and-conquer closest pair; rows 38, 40: segment and range trees; balance
+     of k-d trees.
+  5. Remaining Not Started rows as before (sweep, randomized, external memory, DCEL, Boolean ops).
 
 Status counts at this resume point: 10 Complete, 20 Partial, 22 Not Started.
