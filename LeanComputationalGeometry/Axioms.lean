@@ -14,6 +14,7 @@ import LeanComputationalGeometry.Examples.Search
 import LeanComputationalGeometry.Examples.Transform
 import LeanComputationalGeometry.Examples.Line
 import LeanComputationalGeometry.Examples.Rational
+import LeanComputationalGeometry.Examples.Diameter
 
 /-!
 # Axiom audit
@@ -1746,3 +1747,27 @@ builds it.
 /-- info: 'ComputationalGeometry.orientQ_affineQ' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.orientQ_affineQ
+
+/-- info: 'ComputationalGeometry.farthestPairI_sound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.farthestPairI_sound
+
+/-- info: 'ComputationalGeometry.sublist_pair_of_mem' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.sublist_pair_of_mem
+
+/-- info: 'ComputationalGeometry.diam_ptSet_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.diam_ptSet_eq
+
+/-- info: 'ComputationalGeometry.diam_ptSet_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.diam_ptSet_eq_zero
+
+/-- info: 'ComputationalGeometry.diam_ptSet_monotoneChainI' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.diam_ptSet_monotoneChainI
+
+/-- info: 'ComputationalGeometry.diameterViaHullI_sound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.diameterViaHullI_sound

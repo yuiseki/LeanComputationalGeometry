@@ -196,6 +196,7 @@ returns the real construction on the embedded points.
 | The stack invariant: strictly monotone, strict left turns, every pushed (and popped) point on the left of every chain edge | strictly increasing input | `popPush_spec`, `chainInv_halfChainI` |
 | Sorting is a verified merge sort (`msortI`), duplicates removed in one pass (`dedupAdj`) | none | `msortI_perm`, `pairwise_msortI`, `mem_sortedPts`, `pairwise_sortedPts` |
 | **Cost**: counting comparisons (`lexLe`, point equality, orientation tests) at unit cost, merge sort makes at most `n ⌈log₂ n⌉`, deduplication `n`, each chain `2 n` (each point pushed once, popped at most once); the whole monotone chain at most `n ⌈log₂ n⌉ + 5 n`. The run-time check of `convexHullI` is extra (`O(n h)`) and redundant (`convexHullI_eq`) | none | `msortCost_le`, `dedupCost_le`, `chainCost_le`, `monotoneChainCost_le` |
+| The diameter: the brute-force farthest pair realises Mathlib's `Metric.diam`; the monotone chain's hull has the same diameter, so the farthest pair of hull vertices does too | `farthestPairI S = some (a, b)` | `farthestPairI_sound`, `diam_ptSet_eq`, `diam_ptSet_eq_zero`, `diam_ptSet_monotoneChainI`, `diameterViaHullI_sound` |
 | Point location: against a certified hull, the exact `O(n)` test `leftOfAllI` decides membership in the convex hull of the input | `checkHullI S H = true`, `3 ≤ H.length` | `leftOfAllI_iff_mem_convexHull` |
 
 The proof of the second row separates the point from the hull with Mathlib's
@@ -822,6 +823,7 @@ import its examples, and runs the joint check against the sibling libraries.
 | `LeanComputationalGeometry/Exact.lean` | exact `Int` points and segments (`orientI`, `crossTestI`, `intersectTestI`, `onSegI`), proved equal to the real tests |
 | `LeanComputationalGeometry/ExactPolygon.lean` | exact `Int` triangles, polygon area, winding, boundary, region, and `checkTriangulationI` |
 | `LeanComputationalGeometry/ExactEarClip.lean` | decidable simplicity (`isSimpleI`) and executable ear clipping (`earClipI`), with soundness and region-coverage theorems |
+| `LeanComputationalGeometry/ExactDiameter.lean` | the diameter of a point set: brute force and through the hull |
 | `LeanComputationalGeometry/ExactHull.lean` | exact convex hull certificate `checkHullI`, Andrew's monotone chain, `convexHullI` |
 | `LeanComputationalGeometry/Voronoi.lean` | Voronoi cells, nearest sites, empty circles, Voronoi–Delaunay duality |
 | `LeanComputationalGeometry/ExactVoronoi.lean` | exact nearest neighbour, closest pair, Delaunay certificate |

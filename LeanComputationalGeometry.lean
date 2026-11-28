@@ -41,3 +41,4 @@ import LeanComputationalGeometry.MonotoneChain.Complete
 import LeanComputationalGeometry.MonotoneChain.Cost
 import LeanComputationalGeometry.SegmentDistance
 import LeanComputationalGeometry.ExactRational
+import LeanComputationalGeometry.ExactDiameter
