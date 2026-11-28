@@ -152,5 +152,20 @@ handled and stated; Ex = worked examples in `Examples/`. `✓` done, `~` partial
 - **Monotone chain completeness** (row 18): prove the stack invariant (strict left turns, every
   processed point on the left of every chain edge, chain increasing lexicographically) so that
   `convexHullI S` is never `none`.
-- **Next objective**: row 17 (point in convex polygon, tangents, diameter), row 19 (rotating
-  calipers), then row 2 (lines) and an exact `ℚ` layer for constructions (rows 8, 9).
+- **Delaunay tiling** (row 50): `checkDelaunayI` checks empty circles only; checking that the
+  triangles tile the convex hull of the sites (a triangulation of a point set rather than of a
+  polygon ring) is open.
+- **Resume order** (each item small enough for one commit):
+  1. row 17: point in convex polygon is `leftOfAllI` with `halfPlanes_eq_convexHull`; add
+     tangents and the diameter of a point set (exact `sqDistI`, Mathlib `Metric.diam`);
+  2. row 18: monotone chain completeness (above), then its `O(n log n)` comparison bound;
+  3. row 19: rotating calipers on a certified convex polygon;
+  4. rows 24–27: divide-and-conquer closest pair, incremental hull, a greedy and a DP example
+     (e.g. optimal polygon triangulation by DP over chains);
+  5. rows 38–41: segment, interval, range and k-d trees with invariants and query correctness;
+  6. row 42: Bentley–Ottmann (event order, sweep status, invariants);
+  7. rows 31–36: randomized algorithms over Mathlib `PMF`;
+  8. row 52: the external-memory model;
+  9. rows 20–22: polygons with holes, Boolean operations, DCEL.
+
+Status counts at this resume point: 8 Complete, 16 Partial, 28 Not Started.
