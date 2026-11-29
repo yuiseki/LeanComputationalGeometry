@@ -90,3 +90,4 @@ import LeanComputationalGeometry.Extremal.TriangulationFaces
 import LeanComputationalGeometry.Extremal.KEdge
 import LeanComputationalGeometry.Extremal.KEdgeHull
 import LeanComputationalGeometry.Extremal.Heilbronn
+import LeanComputationalGeometry.Extremal.HeilbronnFour

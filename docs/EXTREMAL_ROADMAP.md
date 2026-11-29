@@ -148,7 +148,8 @@ Point2D, orient (Orientation.lean), orientI (Exact.lean)
   and the equality of areas were closed in the fourth mission (4d).
 - `Δ(4)`: `≥ 1/3` (`triangle_lowerBound_4`); `≤ 1/3` when a point lies in
   the triangle of the others or three are collinear
-  (`triangle_le_of_mem_triangle`). Open: four points in convex position.
+  (`triangle_le_of_mem_triangle`). The convex case was closed in the fourth
+  mission (4d).
   Candidate lemma, numerically true on 263179 random convex quadrilaterals:
   the smallest vertex triangle has area at most `area(T) − area(Q)`; with
   `min ≤ area(Q)/2` it gives `1/3`.
@@ -202,6 +203,33 @@ Point2D, orient (Orientation.lean), orientI (Exact.lean)
   least 9 crossings, and the drawing of `exists_seven_le_nine` gives 9. This
   is a formalization of a known value, derived from the general k-edge
   theory rather than a case enumeration.
+
+- `Δ(4) = 1/3` (`Extremal/HeilbronnFour.lean`, `triangle_eq_4`). Inner
+  point: three sub-triangles. Convex position: Kai Jin's argument (arXiv
+  1711.00181, Lemma 1.2): for the ear `ABC` no larger than its neighbours,
+  `D' = A + C − B` is in triangle `ACD`, so the parallelogram `ABCD'` is in
+  the region, and a parallelogram in a triangle has at most half its area
+  (`parallelogram_le`, via the hexagonal-norm bound `|det| ≤ N(u) N(v)`).
+  This gives `≤ 1/4` in convex position (`triangle_convex_le`), attained
+  (`triangle_convex_example`). Jin's write-up takes "the smallest triangle"
+  without fixing its middle vertex; the containment needs the ear form, as
+  stated here. The earlier candidate lemma (`min ear ≤ area(T) − area(Q)`)
+  was not needed and remains unproved.
+
+- Literature on `E_{≤k}` (read only through the abstract and the
+  statement in Microsoft Research TR-2003-06, Lovász, Vesztergombi, Wagner,
+  Welzl, "Convex quadrilaterals and k-sets", Contemp. Math. 342 (2004)):
+  for `n` points in general position and `k < n/2`, the number of
+  `(≤ k)`-sets is at least `3 C(k + 1, 2)`. A `j`-set is cut off by a line
+  through two points with `j − 1` or `j` points on that side depending on the
+  convention; in the edge convention used here (an edge with `j` points on its
+  smaller side) this reads `E_{≤k} ≥ 3 C(k + 2, 2)` for `k < (n − 2)/2`,
+  proved independently by Ábrego and Fernández-Merchant (Graphs Combin. 21
+  (2005), "A lower bound for the rectilinear crossing number"). The two
+  conventions differ by one in `k`; this library proves the cases `k = 0`
+  (`e₀ = h ≥ 3`) and `k = 1` except `h = 4` (`ekLe_one_ge`), not the general
+  statement. The general proofs use rotation (allowable sequences); that is
+  the next barrier for `cr̄(K₈) = 19`, `cr̄(K₉) = 36`.
 
 ## 5. Next smallest steps
 

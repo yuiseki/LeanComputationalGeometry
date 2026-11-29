@@ -3629,3 +3629,47 @@ builds it.
 /-- info: 'ComputationalGeometry.rectilinearCrossing_seven' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.rectilinearCrossing_seven
+
+/-- info: 'ComputationalGeometry.Heilbronn.abs_det_le_mul' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.abs_det_le_mul
+
+/-- info: 'ComputationalGeometry.Heilbronn.side_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.side_bound
+
+/-- info: 'ComputationalGeometry.Heilbronn.parallelogram_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.parallelogram_le
+
+/-- info: 'ComputationalGeometry.Heilbronn.ear_le_quarter' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.ear_le_quarter
+
+/-- info: 'ComputationalGeometry.Heilbronn.convex_quad_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.convex_quad_le
+
+/-- info: 'ComputationalGeometry.Heilbronn.inner_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.inner_le
+
+/-- info: 'ComputationalGeometry.Heilbronn.le_of_spread' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.le_of_spread
+
+/-- info: 'ComputationalGeometry.Heilbronn.triangle_upperBound_4' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.triangle_upperBound_4
+
+/-- info: 'ComputationalGeometry.Heilbronn.triangle_eq_4' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.triangle_eq_4
+
+/-- info: 'ComputationalGeometry.Heilbronn.triangle_convex_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.triangle_convex_le
+
+/-- info: 'ComputationalGeometry.Heilbronn.triangle_convex_example' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.triangle_convex_example
