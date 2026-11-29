@@ -3105,3 +3105,15 @@ builds it.
 /-- info: 'ComputationalGeometry.crossings_six_ge_three' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.crossings_six_ge_three
+
+/-- info: 'ComputationalGeometry.mem_convexQuads' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.mem_convexQuads
+
+/-- info: 'ComputationalGeometry.quad_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.quad_iff
+
+/-- info: 'ComputationalGeometry.crossings_eq_card_convexQuads' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.crossings_eq_card_convexQuads

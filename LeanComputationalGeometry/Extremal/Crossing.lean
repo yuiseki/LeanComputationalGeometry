@@ -341,4 +341,108 @@ theorem crossings_six_ge_three (x : Fin 6 → Point2D) (hx : NoThreeCollinear x)
   unfold crossings
   omega
 
+/-! ## Crossings are convex quadruples -/
+
+/-- The increasing quadruples of indices whose points are in convex position. -/
+noncomputable def convexQuads {n : ℕ} (x : Fin n → Point2D) :
+    Finset (Fin n × Fin n × Fin n × Fin n) := by
+  classical
+  exact Finset.univ.filter fun q => q.1 < q.2.1 ∧ q.2.1 < q.2.2.1 ∧ q.2.2.1 < q.2.2.2 ∧
+    ConvexPosition4 (x q.1) (x q.2.1) (x q.2.2.1) (x q.2.2.2)
+
+theorem mem_convexQuads {n : ℕ} {x : Fin n → Point2D} {q : Fin n × Fin n × Fin n × Fin n} :
+    q ∈ convexQuads x ↔ q.1 < q.2.1 ∧ q.2.1 < q.2.2.1 ∧ q.2.2.1 < q.2.2.2 ∧
+      ConvexPosition4 (x q.1) (x q.2.1) (x q.2.2.1) (x q.2.2.2) := by
+  classical
+  simp [convexQuads]
+
+/-- The four ends of a crossing pair, in increasing order. -/
+def sortQuad {n : ℕ} (q : Fin n × Fin n × Fin n × Fin n) : Fin n × Fin n × Fin n × Fin n :=
+  if q.2.1 < q.2.2.1 then q
+  else if q.2.1 < q.2.2.2 then (q.1, q.2.2.1, q.2.1, q.2.2.2) else (q.1, q.2.2.1, q.2.2.2, q.2.1)
+
+/-- The crossing pairing of an increasing quadruple. -/
+noncomputable def pairOf {n : ℕ} (x : Fin n → Point2D) (q : Fin n × Fin n × Fin n × Fin n) :
+    Fin n × Fin n × Fin n × Fin n := by
+  classical
+  exact if Intersects (seg (x q.1) (x q.2.1)) (seg (x q.2.2.1) (x q.2.2.2)) then q
+    else if Intersects (seg (x q.1) (x q.2.2.1)) (seg (x q.2.1) (x q.2.2.2))
+      then (q.1, q.2.2.1, q.2.1, q.2.2.2) else (q.1, q.2.2.2, q.2.1, q.2.2.1)
+
+/-- `convexPosition4_iff` for an increasing quadruple of a configuration in
+general position. -/
+theorem quad_iff {n : ℕ} {x : Fin n → Point2D} (hx : NoThreeCollinear x) {w a b c : Fin n}
+    (h₁ : w < a) (h₂ : a < b) (h₃ : b < c) :
+    (ConvexPosition4 (x w) (x a) (x b) (x c) ↔ Intersects (seg (x w) (x a)) (seg (x b) (x c)) ∨
+        Intersects (seg (x w) (x b)) (seg (x a) (x c)) ∨
+        Intersects (seg (x w) (x c)) (seg (x a) (x b))) ∧
+      ¬ (Intersects (seg (x w) (x a)) (seg (x b) (x c)) ∧
+        Intersects (seg (x w) (x b)) (seg (x a) (x c))) ∧
+      ¬ (Intersects (seg (x w) (x a)) (seg (x b) (x c)) ∧
+        Intersects (seg (x w) (x c)) (seg (x a) (x b))) ∧
+      ¬ (Intersects (seg (x w) (x b)) (seg (x a) (x c)) ∧
+        Intersects (seg (x w) (x c)) (seg (x a) (x b))) :=
+  convexPosition4_iff (hx w a b h₁.ne (h₁.trans h₂).ne h₂.ne)
+    (hx w a c h₁.ne (h₁.trans (h₂.trans h₃)).ne (h₂.trans h₃).ne)
+    (hx w b c (h₁.trans h₂).ne (h₁.trans (h₂.trans h₃)).ne h₃.ne)
+    (hx a b c h₂.ne (h₂.trans h₃).ne h₃.ne)
+
+/-- **Crossings count convex quadruples.** In general position the number of
+crossing pairs of edges of the straight-line drawing of `Kₙ` is the number of
+4-point subconfigurations in convex position. -/
+theorem crossings_eq_card_convexQuads {n : ℕ} {x : Fin n → Point2D} (hx : NoThreeCollinear x) :
+    crossings x = (convexQuads x).card := by
+  classical
+  refine Finset.card_bij' (fun t _ => sortQuad t) (fun q _ => pairOf x q) ?_ ?_ ?_ ?_
+  · rintro ⟨a, b, c, d⟩ ht
+    obtain ⟨hab, hcd, hac, hbc, hbd, hI⟩ := mem_crossingPairs.mp ht
+    simp only at hab hcd hac hbc hbd hI
+    rw [mem_convexQuads]
+    unfold sortQuad
+    simp only
+    split_ifs with h1 h2
+    · exact ⟨hab, h1, hcd, ((quad_iff hx hab h1 hcd).1).mpr (Or.inl hI)⟩
+    · have h1' : c < b := lt_of_le_of_ne (not_lt.mp h1) (Ne.symm hbc)
+      exact ⟨hac, h1', h2, ((quad_iff hx hac h1' h2).1).mpr (Or.inr (Or.inl hI))⟩
+    · have h2' : d < b := lt_of_le_of_ne (not_lt.mp h2) (Ne.symm hbd)
+      exact ⟨hac, hcd, h2', ((quad_iff hx hac hcd h2').1).mpr (Or.inr (Or.inr hI))⟩
+  · rintro ⟨w, a, b, c⟩ hq
+    obtain ⟨h1, h2, h3, hcv⟩ := mem_convexQuads.mp hq
+    simp only at h1 h2 h3 hcv
+    have hI := ((quad_iff hx h1 h2 h3).1).mp hcv
+    rw [mem_crossingPairs]
+    unfold pairOf
+    simp only
+    split_ifs with k1 k2
+    · exact ⟨h1, h3, h1.trans h2, h2.ne, (h2.trans h3).ne, k1⟩
+    · exact ⟨h1.trans h2, h3.trans' h2, h1, h2.ne', h3.ne, k2⟩
+    · refine ⟨h1.trans (h2.trans h3), h2, h1, (h2.trans h3).ne', h3.ne', ?_⟩
+      rcases hI with h | h | h
+      · exact absurd h k1
+      · exact absurd h k2
+      · exact h
+  · rintro ⟨a, b, c, d⟩ ht
+    obtain ⟨hab, hcd, hac, hbc, hbd, hI⟩ := mem_crossingPairs.mp ht
+    simp only at hab hcd hac hbc hbd hI
+    by_cases h1 : b < c
+    · simp [sortQuad, h1, pairOf, hI]
+    · have h1' : c < b := lt_of_le_of_ne (not_lt.mp h1) (Ne.symm hbc)
+      by_cases h2 : b < d
+      · obtain ⟨-, n12, -, -⟩ := quad_iff hx hac h1' h2
+        have k1 : ¬ Intersects (seg (x a) (x c)) (seg (x b) (x d)) := fun k => n12 ⟨k, hI⟩
+        simp [sortQuad, h1, h2, pairOf, k1, hI]
+      · have h2' : d < b := lt_of_le_of_ne (not_lt.mp h2) (Ne.symm hbd)
+        obtain ⟨-, -, n13, n23⟩ := quad_iff hx hac hcd h2'
+        have k1 : ¬ Intersects (seg (x a) (x c)) (seg (x d) (x b)) := fun k => n13 ⟨k, hI⟩
+        have k2 : ¬ Intersects (seg (x a) (x d)) (seg (x c) (x b)) := fun k => n23 ⟨k, hI⟩
+        simp [sortQuad, h1, h2, pairOf, k1, k2]
+  · rintro ⟨w, a, b, c⟩ hq
+    obtain ⟨h1, h2, h3, -⟩ := mem_convexQuads.mp hq
+    simp only at h1 h2 h3
+    unfold pairOf
+    split_ifs with k1 k2
+    · simp [sortQuad, h2]
+    · simp [sortQuad, not_lt.mpr h2.le, h3]
+    · simp [sortQuad, not_lt.mpr (h2.trans h3).le, not_lt.mpr h3.le]
+
 end ComputationalGeometry
