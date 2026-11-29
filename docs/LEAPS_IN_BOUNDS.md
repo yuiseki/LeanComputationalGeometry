@@ -1,0 +1,109 @@
+# Research ledger: Leaps in Bounds targets
+
+Constants tracked by [Leaps in Bounds](https://leapsinbounds.org) that this
+library's geometry bears on, what is verified, and where the gaps are. The
+proofs that certify bounds live in the Leaps in Bounds fork
+(`yuiseki/leaps-in-bounds`, `formal/LeapsInBounds/Proofs/`), because a
+certificate must be a theorem of that project, which pins Lean and Mathlib
+v4.35.0 and accepts only Mathlib and its own trusted statements as imports.
+This library (v4.34.0) can't be imported there, so the few formulas needed
+(the orientation determinant, the triangle area) are restated there and
+bridged back here in `LeanComputationalGeometry/Extremal.lean`.
+
+Search code and its raw results are in `research/extremal/`. Nothing found
+by a search is a bound until an exact checker accepts it.
+
+Data as of 2026-11-29: `open_targets.json` and `unverified_bounds.json` from
+leapsinbounds.org, upstream commit `819c422`.
+
+## Status of evidence
+
+| Kind | Meaning here |
+| --- | --- |
+| Lean, verified | a theorem whose type is the trusted statement, passing `scripts/verify_certificates.py --dry-run` (kernel replay, standard axioms only) |
+| Witness | an explicit configuration accepted by the family's Python checker in exact arithmetic |
+| Numerical | floating point; never a bound |
+
+## Heilbronn triangle problem: `heilbronn-square-{n}`, `heilbronn-triangle-{n}`, n = 3..36
+
+- Definition (trusted, `Statements/Heilbronn.lean`): `H(n)` is the largest
+  least area of a triangle on `n` points of `[0, 1]²`; `Δ(n)` the same in the
+  triangle `(0,0), (1,0), (0,1)` as a fraction of its area `1/2`. Points may
+  coincide; the area is `|det| / 2`, the same formula as `orient` here
+  (`heilbronnArea_eq_orient`).
+- Lower bounds: all 68 certified as witnesses from Stead's tables before this
+  work. Rechecked independently by a Lean-verified checker
+  (`Proofs/HeilbronnCheck.lean`, `Proofs/HeilbronnRecords.lean`).
+- Upper bounds known: `H(3) = H(4) = 1/2`, `H(5..8)` exact (long case
+  analyses, blocked as out of reach), `H(n) ≤ 1/(n - 1)` for `n ≥ 9`
+  (Schwartz for odd `n`, Goldberg's sketch for even `n`), `Δ(3) = 1`,
+  `Δ(4) = 1/3`, `Δ(5..7)` exact (blocked), `Δ(8) ≤ 35555/2^19`.
+- Verified in Lean in this work (certificates pending maintainer
+  verification): `H(3), H(4) ≤ 1/2`; `H(n) ≤ 1/(n - 1)` for odd
+  `n = 9, 11, …, 35`; `Δ(3) ≤ 1`. With the witnesses, `H(3)`, `H(4)` and
+  `Δ(3)` are settled.
+- General theorems (`Proofs/HeilbronnBasic.lean`): invariance under
+  relabelling and the symmetries of the square, `H(n + 1) ≤ H(n)` in the form
+  of bounds, existence of an optimal configuration for every `n ≥ 3` on any
+  nonempty compact region.
+- Gaps and barriers:
+  - Even `n ≥ 10`, `H(n) ≤ 1/(n - 1)`: Goldberg's argument (an interior
+    point, lines through the others) is incomplete as printed: when the
+    points are in convex position, the rays from an interior point span less
+    than a half turn and give only `n - 2` disjoint triangles. A complete
+    proof: if some point is not a hull vertex of the others, a star
+    triangulation from the leftmost point plus a pocket triangle at a reflex
+    vertex gives `n - 1` disjoint triangles; in convex position, the hull's
+    L1 perimeter is at most 4, so some ear has area at most `8/n² ≤ 1/(n - 1)`
+    for `n ≥ 7`. Formalizing needs angular order, star polygons and convex
+    position: not done.
+  - `Δ(4) ≤ 1/3`: the non-convex case is three sub-triangles summing to one
+    triangle, each at most the whole by `abs_det2_le_one_of_triangle`; the
+    convex-quadrilateral case needs an inequality not found yet.
+    Numerically (Nelder–Mead from 3000 starts) a convex quadrilateral in the
+    triangle has some vertex triangle of at most `1/4` of its area, attained
+    by `(1, 0), (1/2, 0), (0, 1/2), (t, 1 - t)`: the convex case has room, and
+    the optimum `1/3` comes only from a point inside the triangle of the
+    others (observation, not a proof).
+  - `n = 5..8`: the published proofs are case analyses with symbolic
+    computation; a certified branch and bound over boxes with interval
+    arithmetic would be the route.
+- Improving lower bounds: see the search section below.
+
+## Rectilinear crossing number: `rectilinear-crossing-{n}`, n = 5..100
+
+- Definition (trusted): `n` points, injective and no three collinear; pairs of
+  disjoint edges whose closed segments meet, each pair once.
+- Upper bounds: all certified as witnesses (Aichholzer's point sets). Lower
+  bounds: none verified before this work.
+- Verified in Lean in this work: `cr̄(K₅) ≥ 1` (Klein's theorem via a
+  `decide` over the 2^10 orientation patterns of five points allowed by the
+  three-term Grassmann–Plücker sign conditions: 384 patterns, each with a
+  crossing pair), `cr̄(K₆) ≥ 3` (double counting over the six 5-subsets).
+  With the witnesses (and the Lean upper bounds `upper_5`, `upper_6`),
+  `cr̄(K₅) = 1` and `cr̄(K₆) = 3` are settled.
+- `crossing_iff` (`Proofs/RectilinearCrossingCheck.lean`): in general
+  position, two disjoint edges cross exactly when each separates the ends of
+  the other, so the count depends only on the orientations; `crossCount`
+  computes it from integer orientations, with `upperBound_of_check`.
+- Gaps: `n ≥ 7` needs the Ábrego–Fernández-Merchant k-edge machinery (or a
+  bridge to OpenAI's Harary–Hill formalization, see `notes/rectilinear-crossing.md`
+  upstream); averaging gives only 7 for `n = 7`. Witness improvements for
+  `n ≥ 28` would need long annealing runs (upstream notes list what failed).
+
+## No-three-in-line: `no-three-in-line-{n}`
+
+- Definition (trusted): `D(n)`, the most points of the `n × n` grid with no
+  three collinear; `D(n) ≤ 2n` is verified for all `n` upstream.
+- Open: `n = 75, 77` (lower 148 and 152 against 150 and 154). As of upstream
+  notes no 2n-point solution is known there.
+- In this work: a Lean-verified checker (`Proofs/NoThreeInLineCheck.lean`);
+  a solver comparison and symmetric SAT attempts (below).
+
+## Packing and covering (Priority 4), not started
+
+`circle-in-square`, `disk-covering`, `square-packing`, `kissing-number` have
+witness checkers upstream. A continuous-region certificate for disk covering
+would combine a Voronoi or power-diagram partition (this library has exact
+Voronoi cells) with a check that each cell lies in its disk, which for
+polygonal cells reduces to vertex tests.

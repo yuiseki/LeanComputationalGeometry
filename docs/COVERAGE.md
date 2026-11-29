@@ -188,3 +188,11 @@ handled and stated; Ex = worked examples in `Examples/`. `✓` done, `~` partial
   7. Remaining Not Started rows (sweep, randomized, external memory).
 
 Status counts at this resume point: 11 Complete, 22 Partial, 19 Not Started.
+
+## Beyond the textbook: extremal problems
+
+Not one of the 52 rows. `Extremal.lean` bridges `orient` and `orientI` to the Heilbronn area of
+Leaps in Bounds' statements (`heilbronnArea_eq_orient`, `heilbronnArea_toPoint2D`); the bounds
+themselves are proved in the Leaps in Bounds fork, which pins its own toolchain. The research
+ledger for those constants, with what is verified and what blocks the rest, is
+[`LEAPS_IN_BOUNDS.md`](LEAPS_IN_BOUNDS.md); the searches are in `research/extremal/`.

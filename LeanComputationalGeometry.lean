@@ -76,3 +76,4 @@ import LeanComputationalGeometry.Sphere.Basic
 import LeanComputationalGeometry.Sphere.Hull
 import LeanComputationalGeometry.Sphere.Intersects
 import LeanComputationalGeometry.Sphere.Triangle
+import LeanComputationalGeometry.Extremal

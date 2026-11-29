@@ -25,6 +25,7 @@ import LeanComputationalGeometry.Examples.Delaunay
 import LeanComputationalGeometry.Examples.Space3D
 import LeanComputationalGeometry.Examples.SpatialIndex
 import LeanComputationalGeometry.Examples.Sphere
+import LeanComputationalGeometry.Examples.Extremal
 
 /-!
 # Axiom audit
@@ -2801,3 +2802,18 @@ builds it.
 /-- info: 'ComputationalGeometry.not_intersectsS2_iff_of_equator' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.not_intersectsS2_iff_of_equator
+/-- info: 'ComputationalGeometry.heilbronnArea_eq_orient' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.heilbronnArea_eq_orient
+
+/-- info: 'ComputationalGeometry.heilbronnArea_toPoint2D' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.heilbronnArea_toPoint2D
+
+/-- info: 'ComputationalGeometry.heilbronnArea_perm₁₂' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.heilbronnArea_perm₁₂
+
+/-- info: 'ComputationalGeometry.heilbronnArea_perm₂₃' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.heilbronnArea_perm₂₃
