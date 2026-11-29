@@ -23,6 +23,9 @@ can be cherry-picked onto upstream `main` on its own (B and D depend on A's
   <files>` and `sh scripts/build.sh check` are the CI checks. All pass; the
   new certificates show as awaiting verification, as expected until a
   maintainer runs the checkers.
+- Palomar: not needed. Every proof builds inside `formal/` against the
+  trusted statements, so the certificates are verifiable here rather than
+  attested; a Palomar entry would only duplicate the in-repository check.
 - Statements and checkers: unchanged. All new files are under
   `formal/LeapsInBounds/Proofs/` and `certificates/`, plus notes.
 - AI use: the proofs, the generators of the finite parts and these notes were

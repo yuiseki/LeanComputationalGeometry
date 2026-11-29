@@ -16,6 +16,19 @@ by a search is a bound until an exact checker accepts it.
 Data as of 2026-11-29: `open_targets.json` and `unverified_bounds.json` from
 leapsinbounds.org, upstream commit `819c422`.
 
+## What this library's results contribute
+
+| Result here | Use for these targets | Status |
+| --- | --- | --- |
+| `orient`, `orientI`, exact rational predicates | the Heilbronn area and the crossing criterion are the same determinant; the Leaps proofs restate it (`D`, `idet`, `det2`) because they can't import this library | bridged by `heilbronnArea_eq_orient` |
+| collinearity, segment crossing (`properlyIntersect_iff_crossTestI`) | the crossing criterion; Leaps' `crossing_iff` proves the closed-segment version against its own statement | same mathematics, proved again there |
+| Simulation of Simplicity (`orientSoS`) | would make general position automatic in a search; the certified objects must be in true general position, so it is not used in any certificate | not used |
+| convex hull, extreme points | needed for the even-`n` Heilbronn bound (convex position case) and `Δ(n) ≤ 1/(n - 2)` | not yet usable there (toolchain) |
+| ear clipping, triangulation certificates | the `n - 2` triangles of a triangulation are the core of `1/(n - 2)` bounds | not yet usable there |
+| Voronoi–Delaunay duality, exact Voronoi cells | a covering certificate for disk covering that stays exact at tight points (cells inside their disks) | idea only |
+| half-plane clipping, convex polygon intersection | the regions of a branch and bound over configurations | idea only |
+| `orient3d`, 3-D predicates, sphere, gnomonic reduction | kissing numbers and Tammes-type problems live on the sphere; the gnomonic reduction turns spherical caps into planar regions | not used here (Tammes is handled in LeanGeodesy and left untouched) |
+
 ## Status of evidence
 
 | Kind | Meaning here |
