@@ -1,0 +1,344 @@
+import LeanComputationalGeometry.Extremal.OrderType
+import LeanComputationalGeometry.Extremal.Fan
+
+/-!
+# The rectilinear crossing number
+
+A straight-line drawing of `Kₙ` on points `x : Fin n → Point2D` with no three
+on a line (`NoThreeCollinear`); two edges cross when they share no vertex and
+their closed segments meet (`Intersects`, from `Segment.lean`), each pair of
+edges counted once (`crossingPairs`). This restates Leaps in Bounds'
+`RectilinearCrossing` statement for this library's plane.
+
+- In general position a pair of disjoint edges crosses exactly when each
+  separates the ends of the other (`intersects_seg_iff`, from
+  `intersects_iff_crossTest_of_generalPosition`), so the crossings depend only
+  on the order type; and four points give a crossing exactly when they are in
+  convex position, with at most one crossing pair (`convexPosition4_iff`).
+- `klein`: among five points two disjoint pairs cross. It is reduced to signs:
+  the three-term Grassmann–Plücker relation (`orient_plucker`) forbids its
+  three nonzero terms from sharing a sign, and `klein_bool` checks by `decide`
+  that the resulting five conditions on the `2^10` sign assignments of the ten
+  triples force a crossing pair. The reduction is sound because every real
+  configuration satisfies the conditions (`gp_of`); the converse
+  (realizability of the 384 admissible assignments) is not needed or claimed.
+- `crossings_ge_one`: `cr̄(K₅) ≥ 1`; `crossings_six_ge_three`: `cr̄(K₆) ≥ 3`,
+  by double counting over the six 5-point subconfigurations.
+-/
+
+namespace ComputationalGeometry
+
+open Point2D
+
+/-- The sign of a real number, as a boolean. -/
+noncomputable def sg (x : ℝ) : Bool := decide (0 < x)
+
+/-- Three nonzero terms with sum 0 don't all have the same sign. -/
+def gpClause (t₁ t₂ t₃ : Bool) : Bool := !(t₁ && t₂ && t₃) && !(!t₁ && !t₂ && !t₃)
+
+/-- Two pairs of opposite signs. -/
+def crossCond (u v w z : Bool) : Bool := (u != v) && (w != z)
+
+theorem sg_neg {x : ℝ} (hx : x ≠ 0) : sg (-x) = !sg x := by
+  unfold sg
+  rcases lt_or_gt_of_ne hx with h | h
+  · simp [h.le, neg_pos.mpr h]
+  · simp [h, not_lt.mpr (neg_nonpos.mpr h.le)]
+
+theorem sg_mul {x y : ℝ} (hx : x ≠ 0) (hy : y ≠ 0) : sg (x * y) = (sg x == sg y) := by
+  unfold sg
+  rcases lt_or_gt_of_ne hx with h | h <;> rcases lt_or_gt_of_ne hy with k | k
+  · simp [mul_pos_of_neg_of_neg h k, not_lt.mpr h.le, not_lt.mpr k.le]
+  · simp [not_lt.mpr (mul_nonpos_of_nonpos_of_nonneg h.le k.le), not_lt.mpr h.le, k]
+  · simp [not_lt.mpr (mul_nonpos_of_nonneg_of_nonpos h.le k.le), h, not_lt.mpr k.le]
+  · simp [mul_pos h k, h, k]
+
+theorem gp_bool {u v w : ℝ} (hu : u ≠ 0) (hv : v ≠ 0) (hw : w ≠ 0) (h : u + v + w = 0) :
+    gpClause (sg u) (sg v) (sg w) = true := by
+  unfold gpClause sg
+  rcases lt_or_gt_of_ne hu with a | a <;> rcases lt_or_gt_of_ne hv with b | b <;>
+    rcases lt_or_gt_of_ne hw with c | c <;>
+    simp [a, b, c, not_lt.mpr a.le, not_lt.mpr b.le, not_lt.mpr c.le] <;> linarith
+
+/-- The three-term Grassmann–Plücker relation as a sign condition. -/
+theorem gp_of (a b c d e : Point2D) (h₁ : orient a b c ≠ 0) (h₂ : orient a d e ≠ 0)
+    (h₃ : orient a b d ≠ 0) (h₄ : orient a c e ≠ 0) (h₅ : orient a b e ≠ 0)
+    (h₆ : orient a c d ≠ 0) :
+    gpClause (sg (orient a b c) == sg (orient a d e)) (!(sg (orient a b d) == sg (orient a c e)))
+      (sg (orient a b e) == sg (orient a c d)) = true := by
+  have id : orient a b c * orient a d e + -(orient a b d * orient a c e) +
+      orient a b e * orient a c d = 0 := by linear_combination orient_plucker a b c d e
+  have := gp_bool (mul_ne_zero h₁ h₂) (neg_ne_zero.mpr (mul_ne_zero h₃ h₄))
+    (mul_ne_zero h₅ h₆) id
+  rwa [sg_neg (mul_ne_zero h₃ h₄), sg_mul h₁ h₂, sg_mul h₃ h₄, sg_mul h₅ h₆] at this
+
+theorem neg_of_sg_ne {x y : ℝ} (hx : x ≠ 0) (hy : y ≠ 0) (h : (sg x != sg y) = true) :
+    x * y < 0 := by
+  have : sg (x * y) = false := by rw [sg_mul hx hy]; simpa using h
+  unfold sg at this
+  simp only [decide_eq_false_iff_not, not_lt] at this
+  exact lt_of_le_of_ne this (mul_ne_zero hx hy)
+
+/-- Segments `ab` and `cd` meet when each separates the ends of the other. -/
+theorem cross_of (a b c d : Point2D) (h₁ : orient a b c ≠ 0) (h₂ : orient a b d ≠ 0)
+    (h₃ : orient c d a ≠ 0) (h₄ : orient c d b ≠ 0)
+    (h : crossCond (sg (orient a b c)) (sg (orient a b d)) (sg (orient c d a))
+      (sg (orient c d b)) = true) :
+    Intersects (seg a b) (seg c d) := by
+  simp only [crossCond, Bool.and_eq_true] at h
+  exact (intersects_seg_iff h₁ h₂ h₃ h₄).mpr ⟨neg_of_sg_ne h₁ h₂ h.1, neg_of_sg_ne h₃ h₄ h.2⟩
+
+/-- The finite core of Klein's theorem: every assignment of signs to the ten
+triples of five points that satisfies the five three-term Grassmann–Plücker
+sign conditions has two disjoint pairs that separate each other (checked over
+all `2^10` assignments; 384 of them satisfy the conditions). -/
+theorem klein_bool : ∀ s012 s013 s014 s023 s024 s034 s123 s124 s134 s234 : Bool,
+    gpClause (s012 == s034) (!(s013 == s024)) (s014 == s023) = true →
+    gpClause ((!s012) == s134) (!((!s013) == s124)) ((!s014) == s123) = true →
+    gpClause (s012 == s234) (!((!s023) == (!s124))) ((!s024) == (!s123)) = true →
+    gpClause (s013 == (!s234)) (!(s023 == (!s134))) ((!s034) == s123) = true →
+    gpClause (s014 == s234) (!(s024 == s134)) (s034 == s124) = true →
+    (crossCond s012 s013 s023 s123 ||
+      (crossCond s012 s014 s024 s124 ||
+      (crossCond s013 s014 s034 s134 ||
+      (crossCond (!s012) s023 s013 (!s123) ||
+      (crossCond (!s012) s024 s014 (!s124) ||
+      (crossCond s023 s024 s034 s234 ||
+      (crossCond (!s013) (!s023) s012 s123 ||
+      (crossCond (!s013) s034 s014 (!s134) ||
+      (crossCond (!s023) s034 s024 (!s234) ||
+      (crossCond (!s014) (!s024) s012 s124 ||
+      (crossCond (!s014) (!s034) s013 s134 ||
+      (crossCond (!s024) (!s034) s023 s234 ||
+      (crossCond s123 s124 s134 s234 ||
+      (crossCond (!s123) s134 s124 (!s234) ||
+      (crossCond (!s124) (!s134) s123 s234))))))))))))))) = true := by
+  decide
+
+set_option maxHeartbeats 2000000 in
+/-- **Klein's theorem.** Among five points with no three on a line, two
+disjoint pairs span crossing segments. -/
+theorem klein (x : Fin 5 → Point2D) (hx : NoThreeCollinear x) :
+    ∃ a b c d : Fin 5, a < b ∧ c < d ∧ a < c ∧ b ≠ c ∧ b ≠ d ∧
+      Intersects (seg (x a) (x b)) (seg (x c) (x d)) := by
+  have r021 : sg (orient (x 0) (x 2) (x 1)) = !sg (orient (x 0) (x 1) (x 2)) := by
+    rw [show orient (x 0) (x 2) (x 1) = -orient (x 0) (x 1) (x 2) by simp only [orient_def]; ring, sg_neg (hx 0 1 2 (by decide) (by decide) (by decide))]
+  have r031 : sg (orient (x 0) (x 3) (x 1)) = !sg (orient (x 0) (x 1) (x 3)) := by
+    rw [show orient (x 0) (x 3) (x 1) = -orient (x 0) (x 1) (x 3) by simp only [orient_def]; ring, sg_neg (hx 0 1 3 (by decide) (by decide) (by decide))]
+  have r032 : sg (orient (x 0) (x 3) (x 2)) = !sg (orient (x 0) (x 2) (x 3)) := by
+    rw [show orient (x 0) (x 3) (x 2) = -orient (x 0) (x 2) (x 3) by simp only [orient_def]; ring, sg_neg (hx 0 2 3 (by decide) (by decide) (by decide))]
+  have r041 : sg (orient (x 0) (x 4) (x 1)) = !sg (orient (x 0) (x 1) (x 4)) := by
+    rw [show orient (x 0) (x 4) (x 1) = -orient (x 0) (x 1) (x 4) by simp only [orient_def]; ring, sg_neg (hx 0 1 4 (by decide) (by decide) (by decide))]
+  have r042 : sg (orient (x 0) (x 4) (x 2)) = !sg (orient (x 0) (x 2) (x 4)) := by
+    rw [show orient (x 0) (x 4) (x 2) = -orient (x 0) (x 2) (x 4) by simp only [orient_def]; ring, sg_neg (hx 0 2 4 (by decide) (by decide) (by decide))]
+  have r043 : sg (orient (x 0) (x 4) (x 3)) = !sg (orient (x 0) (x 3) (x 4)) := by
+    rw [show orient (x 0) (x 4) (x 3) = -orient (x 0) (x 3) (x 4) by simp only [orient_def]; ring, sg_neg (hx 0 3 4 (by decide) (by decide) (by decide))]
+  have r102 : sg (orient (x 1) (x 0) (x 2)) = !sg (orient (x 0) (x 1) (x 2)) := by
+    rw [show orient (x 1) (x 0) (x 2) = -orient (x 0) (x 1) (x 2) by simp only [orient_def]; ring, sg_neg (hx 0 1 2 (by decide) (by decide) (by decide))]
+  have r103 : sg (orient (x 1) (x 0) (x 3)) = !sg (orient (x 0) (x 1) (x 3)) := by
+    rw [show orient (x 1) (x 0) (x 3) = -orient (x 0) (x 1) (x 3) by simp only [orient_def]; ring, sg_neg (hx 0 1 3 (by decide) (by decide) (by decide))]
+  have r104 : sg (orient (x 1) (x 0) (x 4)) = !sg (orient (x 0) (x 1) (x 4)) := by
+    rw [show orient (x 1) (x 0) (x 4) = -orient (x 0) (x 1) (x 4) by simp only [orient_def]; ring, sg_neg (hx 0 1 4 (by decide) (by decide) (by decide))]
+  have r120 : sg (orient (x 1) (x 2) (x 0)) = sg (orient (x 0) (x 1) (x 2)) := by
+    rw [show orient (x 1) (x 2) (x 0) = orient (x 0) (x 1) (x 2) by simp only [orient_def]; ring]
+  have r130 : sg (orient (x 1) (x 3) (x 0)) = sg (orient (x 0) (x 1) (x 3)) := by
+    rw [show orient (x 1) (x 3) (x 0) = orient (x 0) (x 1) (x 3) by simp only [orient_def]; ring]
+  have r132 : sg (orient (x 1) (x 3) (x 2)) = !sg (orient (x 1) (x 2) (x 3)) := by
+    rw [show orient (x 1) (x 3) (x 2) = -orient (x 1) (x 2) (x 3) by simp only [orient_def]; ring, sg_neg (hx 1 2 3 (by decide) (by decide) (by decide))]
+  have r140 : sg (orient (x 1) (x 4) (x 0)) = sg (orient (x 0) (x 1) (x 4)) := by
+    rw [show orient (x 1) (x 4) (x 0) = orient (x 0) (x 1) (x 4) by simp only [orient_def]; ring]
+  have r142 : sg (orient (x 1) (x 4) (x 2)) = !sg (orient (x 1) (x 2) (x 4)) := by
+    rw [show orient (x 1) (x 4) (x 2) = -orient (x 1) (x 2) (x 4) by simp only [orient_def]; ring, sg_neg (hx 1 2 4 (by decide) (by decide) (by decide))]
+  have r143 : sg (orient (x 1) (x 4) (x 3)) = !sg (orient (x 1) (x 3) (x 4)) := by
+    rw [show orient (x 1) (x 4) (x 3) = -orient (x 1) (x 3) (x 4) by simp only [orient_def]; ring, sg_neg (hx 1 3 4 (by decide) (by decide) (by decide))]
+  have r201 : sg (orient (x 2) (x 0) (x 1)) = sg (orient (x 0) (x 1) (x 2)) := by
+    rw [show orient (x 2) (x 0) (x 1) = orient (x 0) (x 1) (x 2) by simp only [orient_def]; ring]
+  have r203 : sg (orient (x 2) (x 0) (x 3)) = !sg (orient (x 0) (x 2) (x 3)) := by
+    rw [show orient (x 2) (x 0) (x 3) = -orient (x 0) (x 2) (x 3) by simp only [orient_def]; ring, sg_neg (hx 0 2 3 (by decide) (by decide) (by decide))]
+  have r204 : sg (orient (x 2) (x 0) (x 4)) = !sg (orient (x 0) (x 2) (x 4)) := by
+    rw [show orient (x 2) (x 0) (x 4) = -orient (x 0) (x 2) (x 4) by simp only [orient_def]; ring, sg_neg (hx 0 2 4 (by decide) (by decide) (by decide))]
+  have r213 : sg (orient (x 2) (x 1) (x 3)) = !sg (orient (x 1) (x 2) (x 3)) := by
+    rw [show orient (x 2) (x 1) (x 3) = -orient (x 1) (x 2) (x 3) by simp only [orient_def]; ring, sg_neg (hx 1 2 3 (by decide) (by decide) (by decide))]
+  have r214 : sg (orient (x 2) (x 1) (x 4)) = !sg (orient (x 1) (x 2) (x 4)) := by
+    rw [show orient (x 2) (x 1) (x 4) = -orient (x 1) (x 2) (x 4) by simp only [orient_def]; ring, sg_neg (hx 1 2 4 (by decide) (by decide) (by decide))]
+  have r230 : sg (orient (x 2) (x 3) (x 0)) = sg (orient (x 0) (x 2) (x 3)) := by
+    rw [show orient (x 2) (x 3) (x 0) = orient (x 0) (x 2) (x 3) by simp only [orient_def]; ring]
+  have r231 : sg (orient (x 2) (x 3) (x 1)) = sg (orient (x 1) (x 2) (x 3)) := by
+    rw [show orient (x 2) (x 3) (x 1) = orient (x 1) (x 2) (x 3) by simp only [orient_def]; ring]
+  have r240 : sg (orient (x 2) (x 4) (x 0)) = sg (orient (x 0) (x 2) (x 4)) := by
+    rw [show orient (x 2) (x 4) (x 0) = orient (x 0) (x 2) (x 4) by simp only [orient_def]; ring]
+  have r241 : sg (orient (x 2) (x 4) (x 1)) = sg (orient (x 1) (x 2) (x 4)) := by
+    rw [show orient (x 2) (x 4) (x 1) = orient (x 1) (x 2) (x 4) by simp only [orient_def]; ring]
+  have r243 : sg (orient (x 2) (x 4) (x 3)) = !sg (orient (x 2) (x 3) (x 4)) := by
+    rw [show orient (x 2) (x 4) (x 3) = -orient (x 2) (x 3) (x 4) by simp only [orient_def]; ring, sg_neg (hx 2 3 4 (by decide) (by decide) (by decide))]
+  have r301 : sg (orient (x 3) (x 0) (x 1)) = sg (orient (x 0) (x 1) (x 3)) := by
+    rw [show orient (x 3) (x 0) (x 1) = orient (x 0) (x 1) (x 3) by simp only [orient_def]; ring]
+  have r302 : sg (orient (x 3) (x 0) (x 2)) = sg (orient (x 0) (x 2) (x 3)) := by
+    rw [show orient (x 3) (x 0) (x 2) = orient (x 0) (x 2) (x 3) by simp only [orient_def]; ring]
+  have r304 : sg (orient (x 3) (x 0) (x 4)) = !sg (orient (x 0) (x 3) (x 4)) := by
+    rw [show orient (x 3) (x 0) (x 4) = -orient (x 0) (x 3) (x 4) by simp only [orient_def]; ring, sg_neg (hx 0 3 4 (by decide) (by decide) (by decide))]
+  have r312 : sg (orient (x 3) (x 1) (x 2)) = sg (orient (x 1) (x 2) (x 3)) := by
+    rw [show orient (x 3) (x 1) (x 2) = orient (x 1) (x 2) (x 3) by simp only [orient_def]; ring]
+  have r314 : sg (orient (x 3) (x 1) (x 4)) = !sg (orient (x 1) (x 3) (x 4)) := by
+    rw [show orient (x 3) (x 1) (x 4) = -orient (x 1) (x 3) (x 4) by simp only [orient_def]; ring, sg_neg (hx 1 3 4 (by decide) (by decide) (by decide))]
+  have r324 : sg (orient (x 3) (x 2) (x 4)) = !sg (orient (x 2) (x 3) (x 4)) := by
+    rw [show orient (x 3) (x 2) (x 4) = -orient (x 2) (x 3) (x 4) by simp only [orient_def]; ring, sg_neg (hx 2 3 4 (by decide) (by decide) (by decide))]
+  have r340 : sg (orient (x 3) (x 4) (x 0)) = sg (orient (x 0) (x 3) (x 4)) := by
+    rw [show orient (x 3) (x 4) (x 0) = orient (x 0) (x 3) (x 4) by simp only [orient_def]; ring]
+  have r341 : sg (orient (x 3) (x 4) (x 1)) = sg (orient (x 1) (x 3) (x 4)) := by
+    rw [show orient (x 3) (x 4) (x 1) = orient (x 1) (x 3) (x 4) by simp only [orient_def]; ring]
+  have r342 : sg (orient (x 3) (x 4) (x 2)) = sg (orient (x 2) (x 3) (x 4)) := by
+    rw [show orient (x 3) (x 4) (x 2) = orient (x 2) (x 3) (x 4) by simp only [orient_def]; ring]
+  have r401 : sg (orient (x 4) (x 0) (x 1)) = sg (orient (x 0) (x 1) (x 4)) := by
+    rw [show orient (x 4) (x 0) (x 1) = orient (x 0) (x 1) (x 4) by simp only [orient_def]; ring]
+  have r402 : sg (orient (x 4) (x 0) (x 2)) = sg (orient (x 0) (x 2) (x 4)) := by
+    rw [show orient (x 4) (x 0) (x 2) = orient (x 0) (x 2) (x 4) by simp only [orient_def]; ring]
+  have r403 : sg (orient (x 4) (x 0) (x 3)) = sg (orient (x 0) (x 3) (x 4)) := by
+    rw [show orient (x 4) (x 0) (x 3) = orient (x 0) (x 3) (x 4) by simp only [orient_def]; ring]
+  have r412 : sg (orient (x 4) (x 1) (x 2)) = sg (orient (x 1) (x 2) (x 4)) := by
+    rw [show orient (x 4) (x 1) (x 2) = orient (x 1) (x 2) (x 4) by simp only [orient_def]; ring]
+  have r413 : sg (orient (x 4) (x 1) (x 3)) = sg (orient (x 1) (x 3) (x 4)) := by
+    rw [show orient (x 4) (x 1) (x 3) = orient (x 1) (x 3) (x 4) by simp only [orient_def]; ring]
+  have r423 : sg (orient (x 4) (x 2) (x 3)) = sg (orient (x 2) (x 3) (x 4)) := by
+    rw [show orient (x 4) (x 2) (x 3) = orient (x 2) (x 3) (x 4) by simp only [orient_def]; ring]
+  have g0 := gp_of (x 0) (x 1) (x 2) (x 3) (x 4) (hx 0 1 2 (by decide) (by decide) (by decide)) (hx 0 3 4 (by decide) (by decide) (by decide)) (hx 0 1 3 (by decide) (by decide) (by decide))
+    (hx 0 2 4 (by decide) (by decide) (by decide)) (hx 0 1 4 (by decide) (by decide) (by decide)) (hx 0 2 3 (by decide) (by decide) (by decide))
+  have g1 := gp_of (x 1) (x 0) (x 2) (x 3) (x 4) (hx 1 0 2 (by decide) (by decide) (by decide)) (hx 1 3 4 (by decide) (by decide) (by decide)) (hx 1 0 3 (by decide) (by decide) (by decide))
+    (hx 1 2 4 (by decide) (by decide) (by decide)) (hx 1 0 4 (by decide) (by decide) (by decide)) (hx 1 2 3 (by decide) (by decide) (by decide))
+  rw [r102, r103, r104] at g1
+  have g2 := gp_of (x 2) (x 0) (x 1) (x 3) (x 4) (hx 2 0 1 (by decide) (by decide) (by decide)) (hx 2 3 4 (by decide) (by decide) (by decide)) (hx 2 0 3 (by decide) (by decide) (by decide))
+    (hx 2 1 4 (by decide) (by decide) (by decide)) (hx 2 0 4 (by decide) (by decide) (by decide)) (hx 2 1 3 (by decide) (by decide) (by decide))
+  rw [r201, r203, r214, r204, r213] at g2
+  have g3 := gp_of (x 3) (x 0) (x 1) (x 2) (x 4) (hx 3 0 1 (by decide) (by decide) (by decide)) (hx 3 2 4 (by decide) (by decide) (by decide)) (hx 3 0 2 (by decide) (by decide) (by decide))
+    (hx 3 1 4 (by decide) (by decide) (by decide)) (hx 3 0 4 (by decide) (by decide) (by decide)) (hx 3 1 2 (by decide) (by decide) (by decide))
+  rw [r301, r324, r302, r314, r304, r312] at g3
+  have g4 := gp_of (x 4) (x 0) (x 1) (x 2) (x 3) (hx 4 0 1 (by decide) (by decide) (by decide)) (hx 4 2 3 (by decide) (by decide) (by decide)) (hx 4 0 2 (by decide) (by decide) (by decide))
+    (hx 4 1 3 (by decide) (by decide) (by decide)) (hx 4 0 3 (by decide) (by decide) (by decide)) (hx 4 1 2 (by decide) (by decide) (by decide))
+  rw [r401, r423, r402, r413, r403, r412] at g4
+  have key := klein_bool (sg (orient (x 0) (x 1) (x 2))) (sg (orient (x 0) (x 1) (x 3))) (sg (orient (x 0) (x 1) (x 4))) (sg (orient (x 0) (x 2) (x 3))) (sg (orient (x 0) (x 2) (x 4))) (sg (orient (x 0) (x 3) (x 4))) (sg (orient (x 1) (x 2) (x 3))) (sg (orient (x 1) (x 2) (x 4))) (sg (orient (x 1) (x 3) (x 4))) (sg (orient (x 2) (x 3) (x 4))) g0 g1 g2 g3 g4
+  have c0 := cross_of (x 0) (x 1) (x 2) (x 3) (hx 0 1 2 (by decide) (by decide) (by decide)) (hx 0 1 3 (by decide) (by decide) (by decide)) (hx 2 3 0 (by decide) (by decide) (by decide)) (hx 2 3 1 (by decide) (by decide) (by decide))
+  rw [r230, r231] at c0
+  have c1 := cross_of (x 0) (x 1) (x 2) (x 4) (hx 0 1 2 (by decide) (by decide) (by decide)) (hx 0 1 4 (by decide) (by decide) (by decide)) (hx 2 4 0 (by decide) (by decide) (by decide)) (hx 2 4 1 (by decide) (by decide) (by decide))
+  rw [r240, r241] at c1
+  have c2 := cross_of (x 0) (x 1) (x 3) (x 4) (hx 0 1 3 (by decide) (by decide) (by decide)) (hx 0 1 4 (by decide) (by decide) (by decide)) (hx 3 4 0 (by decide) (by decide) (by decide)) (hx 3 4 1 (by decide) (by decide) (by decide))
+  rw [r340, r341] at c2
+  have c3 := cross_of (x 0) (x 2) (x 1) (x 3) (hx 0 2 1 (by decide) (by decide) (by decide)) (hx 0 2 3 (by decide) (by decide) (by decide)) (hx 1 3 0 (by decide) (by decide) (by decide)) (hx 1 3 2 (by decide) (by decide) (by decide))
+  rw [r021, r130, r132] at c3
+  have c4 := cross_of (x 0) (x 2) (x 1) (x 4) (hx 0 2 1 (by decide) (by decide) (by decide)) (hx 0 2 4 (by decide) (by decide) (by decide)) (hx 1 4 0 (by decide) (by decide) (by decide)) (hx 1 4 2 (by decide) (by decide) (by decide))
+  rw [r021, r140, r142] at c4
+  have c5 := cross_of (x 0) (x 2) (x 3) (x 4) (hx 0 2 3 (by decide) (by decide) (by decide)) (hx 0 2 4 (by decide) (by decide) (by decide)) (hx 3 4 0 (by decide) (by decide) (by decide)) (hx 3 4 2 (by decide) (by decide) (by decide))
+  rw [r340, r342] at c5
+  have c6 := cross_of (x 0) (x 3) (x 1) (x 2) (hx 0 3 1 (by decide) (by decide) (by decide)) (hx 0 3 2 (by decide) (by decide) (by decide)) (hx 1 2 0 (by decide) (by decide) (by decide)) (hx 1 2 3 (by decide) (by decide) (by decide))
+  rw [r031, r032, r120] at c6
+  have c7 := cross_of (x 0) (x 3) (x 1) (x 4) (hx 0 3 1 (by decide) (by decide) (by decide)) (hx 0 3 4 (by decide) (by decide) (by decide)) (hx 1 4 0 (by decide) (by decide) (by decide)) (hx 1 4 3 (by decide) (by decide) (by decide))
+  rw [r031, r140, r143] at c7
+  have c8 := cross_of (x 0) (x 3) (x 2) (x 4) (hx 0 3 2 (by decide) (by decide) (by decide)) (hx 0 3 4 (by decide) (by decide) (by decide)) (hx 2 4 0 (by decide) (by decide) (by decide)) (hx 2 4 3 (by decide) (by decide) (by decide))
+  rw [r032, r240, r243] at c8
+  have c9 := cross_of (x 0) (x 4) (x 1) (x 2) (hx 0 4 1 (by decide) (by decide) (by decide)) (hx 0 4 2 (by decide) (by decide) (by decide)) (hx 1 2 0 (by decide) (by decide) (by decide)) (hx 1 2 4 (by decide) (by decide) (by decide))
+  rw [r041, r042, r120] at c9
+  have c10 := cross_of (x 0) (x 4) (x 1) (x 3) (hx 0 4 1 (by decide) (by decide) (by decide)) (hx 0 4 3 (by decide) (by decide) (by decide)) (hx 1 3 0 (by decide) (by decide) (by decide)) (hx 1 3 4 (by decide) (by decide) (by decide))
+  rw [r041, r043, r130] at c10
+  have c11 := cross_of (x 0) (x 4) (x 2) (x 3) (hx 0 4 2 (by decide) (by decide) (by decide)) (hx 0 4 3 (by decide) (by decide) (by decide)) (hx 2 3 0 (by decide) (by decide) (by decide)) (hx 2 3 4 (by decide) (by decide) (by decide))
+  rw [r042, r043, r230] at c11
+  have c12 := cross_of (x 1) (x 2) (x 3) (x 4) (hx 1 2 3 (by decide) (by decide) (by decide)) (hx 1 2 4 (by decide) (by decide) (by decide)) (hx 3 4 1 (by decide) (by decide) (by decide)) (hx 3 4 2 (by decide) (by decide) (by decide))
+  rw [r341, r342] at c12
+  have c13 := cross_of (x 1) (x 3) (x 2) (x 4) (hx 1 3 2 (by decide) (by decide) (by decide)) (hx 1 3 4 (by decide) (by decide) (by decide)) (hx 2 4 1 (by decide) (by decide) (by decide)) (hx 2 4 3 (by decide) (by decide) (by decide))
+  rw [r132, r241, r243] at c13
+  have c14 := cross_of (x 1) (x 4) (x 2) (x 3) (hx 1 4 2 (by decide) (by decide) (by decide)) (hx 1 4 3 (by decide) (by decide) (by decide)) (hx 2 3 1 (by decide) (by decide) (by decide)) (hx 2 3 4 (by decide) (by decide) (by decide))
+  rw [r142, r143, r231] at c14
+  simp only [Bool.or_eq_true] at key
+  rcases key with h | key
+  · exact ⟨0, 1, 2, 3, by decide, by decide, by decide, by decide, by decide, c0 h⟩
+  rcases key with h | key
+  · exact ⟨0, 1, 2, 4, by decide, by decide, by decide, by decide, by decide, c1 h⟩
+  rcases key with h | key
+  · exact ⟨0, 1, 3, 4, by decide, by decide, by decide, by decide, by decide, c2 h⟩
+  rcases key with h | key
+  · exact ⟨0, 2, 1, 3, by decide, by decide, by decide, by decide, by decide, c3 h⟩
+  rcases key with h | key
+  · exact ⟨0, 2, 1, 4, by decide, by decide, by decide, by decide, by decide, c4 h⟩
+  rcases key with h | key
+  · exact ⟨0, 2, 3, 4, by decide, by decide, by decide, by decide, by decide, c5 h⟩
+  rcases key with h | key
+  · exact ⟨0, 3, 1, 2, by decide, by decide, by decide, by decide, by decide, c6 h⟩
+  rcases key with h | key
+  · exact ⟨0, 3, 1, 4, by decide, by decide, by decide, by decide, by decide, c7 h⟩
+  rcases key with h | key
+  · exact ⟨0, 3, 2, 4, by decide, by decide, by decide, by decide, by decide, c8 h⟩
+  rcases key with h | key
+  · exact ⟨0, 4, 1, 2, by decide, by decide, by decide, by decide, by decide, c9 h⟩
+  rcases key with h | key
+  · exact ⟨0, 4, 1, 3, by decide, by decide, by decide, by decide, by decide, c10 h⟩
+  rcases key with h | key
+  · exact ⟨0, 4, 2, 3, by decide, by decide, by decide, by decide, by decide, c11 h⟩
+  rcases key with h | key
+  · exact ⟨1, 2, 3, 4, by decide, by decide, by decide, by decide, by decide, c12 h⟩
+  rcases key with h | key
+  · exact ⟨1, 3, 2, 4, by decide, by decide, by decide, by decide, by decide, c13 h⟩
+  exact ⟨1, 4, 2, 3, by decide, by decide, by decide, by decide, by decide, c14 key⟩
+
+/-- The pairs of crossing edges of the drawing, each listed once as
+`(a, b, c, d)` with `a < b`, `c < d`, `a < c`, the edges sharing no vertex. -/
+noncomputable def crossingPairs {n : ℕ} (x : Fin n → Point2D) :
+    Finset (Fin n × Fin n × Fin n × Fin n) := by
+  classical
+  exact Finset.univ.filter fun q => q.1 < q.2.1 ∧ q.2.2.1 < q.2.2.2 ∧ q.1 < q.2.2.1 ∧
+    q.2.1 ≠ q.2.2.1 ∧ q.2.1 ≠ q.2.2.2 ∧ Intersects (seg (x q.1) (x q.2.1)) (seg (x q.2.2.1) (x q.2.2.2))
+
+/-- The number of crossings. -/
+noncomputable def crossings {n : ℕ} (x : Fin n → Point2D) : ℕ := (crossingPairs x).card
+
+theorem mem_crossingPairs {n : ℕ} {x : Fin n → Point2D} {q : Fin n × Fin n × Fin n × Fin n} :
+    q ∈ crossingPairs x ↔ q.1 < q.2.1 ∧ q.2.2.1 < q.2.2.2 ∧ q.1 < q.2.2.1 ∧
+      q.2.1 ≠ q.2.2.1 ∧ q.2.1 ≠ q.2.2.2 ∧
+        Intersects (seg (x q.1) (x q.2.1)) (seg (x q.2.2.1) (x q.2.2.2)) := by
+  classical
+  simp [crossingPairs]
+
+/-- `cr̄(K₅) ≥ 1`. -/
+theorem crossings_ge_one (x : Fin 5 → Point2D) (hx : NoThreeCollinear x) : 1 ≤ crossings x := by
+  obtain ⟨a, b, c, d, h⟩ := klein x hx
+  exact Finset.card_pos.mpr ⟨(a, b, c, d), mem_crossingPairs.mpr h⟩
+
+/-- Leaving out one of six points leaves a crossing pair among the other five. -/
+theorem cross_avoiding (x : Fin 6 → Point2D) (hx : NoThreeCollinear x) (v : Fin 6) :
+    ∃ q ∈ crossingPairs x, q.1 ≠ v ∧ q.2.1 ≠ v ∧ q.2.2.1 ≠ v ∧ q.2.2.2 ≠ v := by
+  let e : Fin 5 → Fin 6 := v.succAbove
+  have he : StrictMono e := Fin.strictMono_succAbove v
+  have hx' : NoThreeCollinear (x ∘ e) := fun i j k hij hik hjk =>
+    hx (e i) (e j) (e k) (he.injective.ne hij) (he.injective.ne hik) (he.injective.ne hjk)
+  obtain ⟨a, b, c, d, hab, hcd, hac, hbc, hbd, hI⟩ := klein (x ∘ e) hx'
+  exact ⟨(e a, e b, e c, e d), mem_crossingPairs.mpr ⟨he hab, he hcd, he hac,
+    he.injective.ne hbc, he.injective.ne hbd, hI⟩, Fin.succAbove_ne v a, Fin.succAbove_ne v b,
+    Fin.succAbove_ne v c, Fin.succAbove_ne v d⟩
+
+theorem card_avoid_le : ∀ a b c d : Fin 6, a < b → c < d → a < c → b ≠ c → b ≠ d →
+    (Finset.univ.filter (fun v : Fin 6 => v ≠ a ∧ v ≠ b ∧ v ≠ c ∧ v ≠ d)).card ≤ 2 := by
+  decide
+
+/-- `cr̄(K₆) ≥ 3`: each crossing pair, with four distinct ends, is found
+avoiding at most two of the six points. -/
+theorem crossings_six_ge_three (x : Fin 6 → Point2D) (hx : NoThreeCollinear x) :
+    3 ≤ crossings x := by
+  choose f hf using cross_avoiding x hx
+  have hsub : Finset.univ.image f ⊆ crossingPairs x := by
+    intro q hq
+    obtain ⟨v, -, rfl⟩ := Finset.mem_image.mp hq
+    exact (hf v).1
+  have hcard : (Finset.univ : Finset (Fin 6)).card ≤ 2 * (Finset.univ.image f).card := by
+    apply Finset.card_le_mul_card_image
+    intro q hq
+    obtain ⟨v₀, -, rfl⟩ := Finset.mem_image.mp hq
+    obtain ⟨h1, h2, h3, h4, h5, -⟩ := mem_crossingPairs.mp (hf v₀).1
+    refine (Finset.card_le_card ?_).trans (card_avoid_le _ _ _ _ h1 h2 h3 h4 h5)
+    intro v hv
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hv ⊢
+    obtain ⟨-, a, b, c, d⟩ := hf v
+    rw [hv] at a b c d
+    exact ⟨a.symm, b.symm, c.symm, d.symm⟩
+  have := Finset.card_le_card hsub
+  simp only [Finset.card_univ, Fintype.card_fin] at hcard
+  unfold crossings
+  omega
+
+end ComputationalGeometry

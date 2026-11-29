@@ -3053,3 +3053,55 @@ builds it.
 /-- info: 'ComputationalGeometry.convexPosition4_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.convexPosition4_iff
+
+/-- info: 'ComputationalGeometry.sg_neg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.sg_neg
+
+/-- info: 'ComputationalGeometry.sg_mul' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.sg_mul
+
+/-- info: 'ComputationalGeometry.gp_bool' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.gp_bool
+
+/-- info: 'ComputationalGeometry.gp_of' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.gp_of
+
+/-- info: 'ComputationalGeometry.neg_of_sg_ne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.neg_of_sg_ne
+
+/-- info: 'ComputationalGeometry.cross_of' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.cross_of
+
+/-- info: 'ComputationalGeometry.klein_bool' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.klein_bool
+
+/-- info: 'ComputationalGeometry.klein' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.klein
+
+/-- info: 'ComputationalGeometry.mem_crossingPairs' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.mem_crossingPairs
+
+/-- info: 'ComputationalGeometry.crossings_ge_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.crossings_ge_one
+
+/-- info: 'ComputationalGeometry.cross_avoiding' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.cross_avoiding
+
+/-- info: 'ComputationalGeometry.card_avoid_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.card_avoid_le
+
+/-- info: 'ComputationalGeometry.crossings_six_ge_three' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.crossings_six_ge_three
