@@ -1024,4 +1024,102 @@ theorem exists_small_triangle_hull {n : ℕ} (x : Fin n → Point2D) (hn : 3 ≤
   rw [← this]
   simpa [triOf, Triangle.signedArea2] using hk
 
+/-- **The hull vertices form a convex chain.** For `n ≥ 3` points with no three
+on a line, the `h = hullCount x` hull vertices, suitably enumerated, are a
+`ConvexChain`: a convex polygon in order. -/
+theorem exists_hull_chain {n : ℕ} (x : Fin n → Point2D) (hn : 3 ≤ n)
+    (hx : NoThreeCollinear x) :
+    ∃ σ : Fin (hullCount x) → Fin n, Function.Injective σ ∧ ConvexChain (x ∘ σ) := by
+  classical
+  obtain ⟨i₀, q, inH, hq0, hord⟩ := exists_angular_order x hn hx
+  have hlex : ∀ a, a < n - 1 → LexAfter (x i₀) (x (q a)) := fun a ha => inH (hq0 ha)
+  have hq0' : ∀ a, a < n - 1 → q a ≠ i₀ := fun a ha => hq0 ha
+  have hsurj : ∀ i, i ≠ i₀ → ∃ a, a < n - 1 ∧ q a = i := by
+    have := Finset.surj_on_of_inj_on_of_card_le (s := Finset.range (n - 1))
+      (t := Finset.univ.erase i₀) (fun a _ => q a)
+      (fun a ha => Finset.mem_erase.mpr ⟨hq0' a (Finset.mem_range.mp ha), Finset.mem_univ _⟩)
+      (fun a b ha hb h => by
+        by_contra hne
+        exact q_ne hord hne (Finset.mem_range.mp ha) (Finset.mem_range.mp hb) h)
+      (by simp [Finset.card_erase_of_mem])
+    intro i hi
+    obtain ⟨a, ha, h⟩ := this i (Finset.mem_erase.mpr ⟨hi, Finset.mem_univ _⟩)
+    exact ⟨a, Finset.mem_range.mp ha, h.symm⟩
+  set G₀ := (Finset.range (n - 2)).image fun a => (i₀, q a, q (a + 1))
+  have hG₀ : G₀.card = n - 2 := by
+    rw [Finset.card_image_of_injOn, Finset.card_range]
+    intro a ha b hb h
+    simp only [Finset.coe_range, Set.mem_Iio] at ha hb
+    simp only [Prod.mk.injEq] at h
+    by_contra hne
+    exact q_ne hord hne (by omega) (by omega) h.2.1
+  -- the fan triangles cover the fan
+  have hcov₀ : ∀ p, FanCover x i₀ q (Finset.range (n - 1)) p → ∃ t ∈ G₀, p ∈ (triOf x t).toSet := by
+    rintro p ⟨a, ha, ⟨c, hc, hac⟩, hpa⟩
+    rw [Finset.mem_range] at ha hc
+    rw [nxt_range (by omega)] at hpa
+    exact ⟨_, Finset.mem_image.mpr ⟨a, Finset.mem_range.mpr (by omega), rfl⟩, hpa⟩
+  obtain ⟨S', G', hsub, hGG, hinv, hcard, hrem, hnr, hcov⟩ :=
+    scan hx hlex hord _ (Finset.range (n - 1)) G₀ rfl
+      (fun a ha => Finset.mem_range.mp ha) (scanInv_fan hlex hord hq0' hsurj) hcov₀
+  obtain ⟨hccw, hdisj, hfan, hhull⟩ := hinv
+  have hS' : ∀ a ∈ S', a < n - 1 := fun a ha => Finset.mem_range.mp (hsub ha)
+  -- the two ends are never removed
+  have h0 : 0 ∈ S' := by
+    by_contra h
+    obtain ⟨-, ⟨c, -, hc⟩, -⟩ := hrem 0 (Finset.mem_range.mpr (by omega)) h
+    omega
+  have hlast : n - 2 ∈ S' := by
+    by_contra h
+    obtain ⟨-, -, ⟨c, hc, hc'⟩⟩ := hrem (n - 2) (Finset.mem_range.mpr (by omega)) h
+    have := Finset.mem_range.mp hc
+    omega
+  have h2 : 2 ≤ S'.card := by
+    have : ({0, n - 2} : Finset ℕ) ⊆ S' := by
+      intro a ha; simp only [Finset.mem_insert, Finset.mem_singleton] at ha
+      rcases ha with rfl | rfl <;> assumption
+    have := Finset.card_le_card this
+    rwa [Finset.card_pair (by omega)] at this
+  have hh := hullCount_eq hn hx hord hq0' hsurj hS' h2 hnr hhull
+    (fun b hb hbS => (hrem b (Finset.mem_range.mpr hb) hbS).1)
+  rw [hh]
+  set m := S'.card with hm
+  set e := S'.orderEmbOfFin hm.symm
+  have he : ∀ t : Fin m, e t ∈ S' := fun t => S'.orderEmbOfFin_mem hm.symm t
+  let σ : Fin (m + 1) → Fin n := fun k =>
+    if h : k.val = 0 then i₀ else q (e ⟨k.val - 1, by have := k.isLt; omega⟩)
+  have hσs : ∀ (a : ℕ) (ha : a < m), σ ⟨a + 1, by omega⟩ = q (e ⟨a, ha⟩) := by
+    intro a ha; simp [σ]
+  refine ⟨σ, ?_, ?_⟩
+  · intro k l hkl
+    simp only [σ] at hkl
+    split_ifs at hkl with h1 h2 h2
+    · exact Fin.ext (by omega)
+    · exact absurd hkl.symm (hq0' _ (hS' _ (he _)))
+    · exact absurd hkl (hq0' _ (hS' _ (he _)))
+    · have : e ⟨k.val - 1, by have := k.isLt; omega⟩ = e ⟨l.val - 1, by have := l.isLt; omega⟩ := by
+        by_contra hne
+        exact q_ne hord hne (hS' _ (he _)) (hS' _ (he _)) hkl
+      have := congrArg Fin.val (e.injective this)
+      exact Fin.ext (by simp at this; omega)
+  · refine ⟨⟨0, by omega⟩, fun a => if h : a + 1 < m + 1 then ⟨a + 1, h⟩ else ⟨0, by omega⟩,
+      ?_, ?_, ?_⟩
+    · intro a ha h
+      simp only [show a + 1 < m + 1 by omega, ↓reduceDIte, Fin.mk.injEq] at h
+      omega
+    · intro a b hab hb
+      simp only [Function.comp, show a + 1 < m + 1 by omega, show b + 1 < m + 1 by omega,
+        ↓reduceDIte]
+      rw [hσs a (by omega), hσs b (by omega)]
+      simp only [σ, ↓reduceDIte]
+      exact hord _ _ (e.strictMono (show (⟨a, by omega⟩ : Fin m) < ⟨b, by omega⟩ from hab))
+        (hS' _ (he _))
+    · intro a ha
+      simp only [Function.comp, show a + 1 < m + 1 by omega, show a + 1 + 1 < m + 1 by omega,
+        show a + 2 + 1 < m + 1 by omega, ↓reduceDIte]
+      rw [hσs a (by omega), hσs (a + 1) (by omega), hσs (a + 2) (by omega)]
+      exact noReflex_convex hord hS' hnr _ (he _) _ (he _) _ (he _)
+        (e.strictMono (show (⟨a, by omega⟩ : Fin m) < ⟨a + 1, by omega⟩ from Fin.mk_lt_mk.mpr (by omega)))
+        (e.strictMono (show (⟨a + 1, by omega⟩ : Fin m) < ⟨a + 2, by omega⟩ from Fin.mk_lt_mk.mpr (by omega)))
+
 end ComputationalGeometry

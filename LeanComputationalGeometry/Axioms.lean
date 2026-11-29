@@ -4158,3 +4158,43 @@ builds it.
 /-- info: 'ComputationalGeometry.Camera.quatRot_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.Camera.quatRot_eq_iff
+
+/-- info: 'ComputationalGeometry.exists_hull_chain' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.exists_hull_chain
+
+/-- info: 'ComputationalGeometry.Heilbronn.abs_cross_le_hexn' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.abs_cross_le_hexn
+
+/-- info: 'ComputationalGeometry.Heilbronn.hexn_perimeter_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.hexn_perimeter_le
+
+/-- info: 'ComputationalGeometry.Heilbronn.square_le_hull' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.square_le_hull
+
+/-- info: 'ComputationalGeometry.Heilbronn.triangle_le_hull' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.triangle_le_hull
+
+/-- info: 'ComputationalGeometry.Heilbronn.square_upperBound_hull' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.square_upperBound_hull
+
+/-- info: 'ComputationalGeometry.Heilbronn.triangle_upperBound_hull' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.triangle_upperBound_hull
+
+/-- info: 'ComputationalGeometry.Heilbronn.square_upper_10' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.square_upper_10
+
+/-- info: 'ComputationalGeometry.Heilbronn.square_upper_36' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.square_upper_36
+
+/-- info: 'ComputationalGeometry.Heilbronn.triangle_upper_9' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.triangle_upper_9

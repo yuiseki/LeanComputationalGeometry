@@ -99,4 +99,5 @@ import LeanComputationalGeometry.Extremal.KEdge
 import LeanComputationalGeometry.Extremal.KEdgeHull
 import LeanComputationalGeometry.Extremal.Heilbronn
 import LeanComputationalGeometry.Extremal.HeilbronnFour
+import LeanComputationalGeometry.Extremal.HeilbronnHull
 import LeanComputationalGeometry.Extremal.Width
