@@ -3829,3 +3829,47 @@ builds it.
 /-- info: 'ComputationalGeometry.Meshes.bowtie_not_manifold' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.Meshes.bowtie_not_manifold
+
+/-- info: 'ComputationalGeometry.measurableSet_ordSimplex' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.measurableSet_ordSimplex
+
+/-- info: 'ComputationalGeometry.volume_cubeV' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.volume_cubeV
+
+/-- info: 'ComputationalGeometry.volume_ordSimplex' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.volume_ordSimplex
+
+/-- info: 'ComputationalGeometry.volume_ord_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.volume_ord_one
+
+/-- info: 'ComputationalGeometry.measurableSet_stdSimplexV' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.measurableSet_stdSimplexV
+
+/-- info: 'ComputationalGeometry.volume_stdSimplexV' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.volume_stdSimplexV
+
+/-- info: 'ComputationalGeometry.stdTetra_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.stdTetra_eq
+
+/-- info: 'ComputationalGeometry.volume_stdTetra' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.volume_stdTetra
+
+/-- info: 'ComputationalGeometry.det_tripleLin' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.det_tripleLin
+
+/-- info: 'ComputationalGeometry.volume_tetrahedron' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.volume_tetrahedron
+
+/-- info: 'ComputationalGeometry.volume_tetrahedron_signedVolume' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.volume_tetrahedron_signedVolume

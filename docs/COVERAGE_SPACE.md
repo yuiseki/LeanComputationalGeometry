@@ -26,7 +26,7 @@ reducible abbreviations, equal by `rfl` to LeanGeodesy's `E2` and `E3` (checked 
 | R3 | Coplanarity | Complete | `orient3d_eq_zero_iff_coplanar`, `orient3d_ne_zero_iff_affineIndependent`, `coplanar_iff_coplanarI` | |
 | R4 | Planes, half-spaces | Complete | `plane_eq_affineSpan`, `plane_eq_univ_of_collinear`, `convex_halfSpace`, `isClosed_halfSpace` | metric facts (unit normal, distance to a plane) not formalised |
 | R5 | Triangles, tetrahedra, barycentric coordinates | Complete | `bary_sum`, `bary_smul_sum`, `mem_convexHull_iff_tetraContainsTest`, `mem_convexHull_iff_tetraContainsTestI`, `mem_convexHull_triple_iff` | degenerate (coplanar) tetrahedra: the test accepts the whole plane (example recorded) |
-| R6 | Signed volume | Partial | `signedVolume`, `orient3d_eq_six_mul_signedVolume` | that `|signedVolume|` is the Lebesgue measure is not proved |
+| R6 | Signed volume | Complete | `signedVolume`, `orient3d_eq_six_mul_signedVolume`, `volume_tetrahedron`, `volume_tetrahedron_signedVolume` (`Space3D/Volume.lean`) | the Lebesgue measure of `conv {a,b,c,d}` is `|orient3d a b c d| / 6`; proved via the six ordered simplices of the unit cube |
 | R7 | InSphere predicate | Complete | `insphere_eq_det`, `insphere_eq_of_dist_eq`, `insphere_pos_iff`, `insphere_eq_zero_iff_cospherical`, `insphere_toPoint3D` | nothing is claimed for coplanar `a, b, c, d` |
 | R8 | Triangle–triangle intersection | Partial | `not_intersect_of_pos`, `not_intersect_of_separatedI` | sound separation filter only; counterexample to completeness recorded; Devillers–Guigue interval and coplanar steps not formalised |
 | R9 | Ray–triangle intersection | Partial | `mt_solves`, `mt_unique`, `rayHitsTriangle_iff`, `rayHitsTriangle_iff_rayHitsTriangleQ`, `not_rayHits_of_mtDet_eq_zero` | exact for non-parallel rays and parallel rays off the plane; a ray lying in the triangle's plane is not decided (the executable test answers `false`, counterexample recorded) |
@@ -42,7 +42,7 @@ reference for the topics below; only what is listed in "Main names" is proved.
 
 | # | Topic | Status | Main names | Limitations |
 | --- | --- | --- | --- | --- |
-| C1 | Rigid motions `R x + t`: composition, inverse, distance, orientation (`det R`) | Partial | `rigid_comp`, `rigid_inv_left`, `dot_orthogonal`, `dist_rigid`, `orient3d_linear` | not yet on `Point3D`/`orient3d` directly; SE(3) as a group not packaged; volume change (`|det|`) needs R6 |
+| C1 | Rigid motions `R x + t`: composition, inverse, distance, orientation (`det R`) | Partial | `rigid_comp`, `rigid_inv_left`, `dot_orthogonal`, `dist_rigid`, `orient3d_linear` | not yet on `Point3D`/`orient3d` directly; SE(3) as a group not packaged; volume change (`|det|`) is Mathlib's `addHaar_image_linearMap`, used in R6 |
 | C2 | Affine ≠ rigid | Counterexample | `scale_not_isometry`, `shear_det_one_not_isometry` | |
 | C3 | Euler angles, gimbal lock | Partial | `rotZ_mul`, `euler_gimbal_lock` | only the z–y–z degeneracy at middle angle 0 |
 | C4 | Quaternions, double cover | Partial | `quaternion_double_cover` | `q ↦ (v ↦ q v q⁻¹)` onto SO(3) not proved |
@@ -58,7 +58,7 @@ reference for the topics below; only what is listed in "Main names" is proved.
 | --- | --- | --- | --- | --- |
 | M1 | Combinatorial triangle meshes: closed, oriented, vertex-manifold, Euler characteristic as separate executable tests | Partial | `Meshes.Closed`, `Meshes.Oriented`, `Meshes.vertexManifold`, `Meshes.eulerChar`, `Meshes.tetra_valid`, `Meshes.octa_valid` | tests checked on examples by `decide`; no general theorem (e.g. closed + oriented + manifold + connected ⇒ χ even) |
 | M2 | Closed ⇏ oriented; closed + oriented ⇏ manifold | Counterexample | `Meshes.tetra_flipped`, `Meshes.bowtie_not_manifold` | |
-| M3 | Geometric validity: no self-intersection, inside/outside, volume of a polyhedron | Not Started | | needs R6 (signed volume as Lebesgue measure) and R8 completeness |
+| M3 | Geometric validity: no self-intersection, inside/outside, volume of a polyhedron | Not Started | | R6 now gives tetrahedron volume; polyhedron volume by signed-tetrahedron sums needs a decomposition theorem and R8 completeness |
 | M4 | Simplicial complexes, polytopes, CSG, Minkowski sums, (signed) distance functions, Hausdorff distance | Not Started | | |
 
 ## Spherical geometry
