@@ -3917,3 +3917,55 @@ builds it.
 /-- info: 'ComputationalGeometry.Camera.quaternion_conj_re' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.Camera.quaternion_conj_re
+
+/-- info: 'ComputationalGeometry.Camera.image_of_depth_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Camera.image_of_depth_zero
+
+/-- info: 'ComputationalGeometry.Camera.image_neg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Camera.image_neg
+
+/-- info: 'ComputationalGeometry.Camera.project?_eq_none_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Camera.project?_eq_none_iff
+
+/-- info: 'ComputationalGeometry.Camera.project?_eq_some_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Camera.project?_eq_some_iff
+
+/-- info: 'ComputationalGeometry.Camera.image_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Camera.image_two
+
+/-- info: 'ComputationalGeometry.Camera.depth_smul_image' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Camera.depth_smul_image
+
+/-- info: 'ComputationalGeometry.Camera.transpose_mul_of_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Camera.transpose_mul_of_orthogonal
+
+/-- info: 'ComputationalGeometry.Camera.world_of_camCoords' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Camera.world_of_camCoords
+
+/-- info: 'ComputationalGeometry.Camera.unproject_project' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Camera.unproject_project
+
+/-- info: 'ComputationalGeometry.Camera.image_of_pixel' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Camera.image_of_pixel
+
+/-- info: 'ComputationalGeometry.Camera.InFrustum.smul' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Camera.InFrustum.smul
+
+/-- info: 'ComputationalGeometry.Camera.InFrustum.add' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Camera.InFrustum.add
+
+/-- info: 'ComputationalGeometry.Camera.inFrustum_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Camera.inFrustum_iff

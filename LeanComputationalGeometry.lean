@@ -67,6 +67,7 @@ import LeanComputationalGeometry.Space3D.RayTriangle
 import LeanComputationalGeometry.Space3D.Box
 import LeanComputationalGeometry.Space3D.TriTri
 import LeanComputationalGeometry.Space3D.Camera
+import LeanComputationalGeometry.Space3D.Pinhole
 import LeanComputationalGeometry.Space3D.Mesh
 import LeanComputationalGeometry.Space3D.Volume
 import LeanComputationalGeometry.Space3D.KuhnVolume
