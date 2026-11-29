@@ -283,6 +283,87 @@ theorem pocket_cover {S : Finset ℕ} (hS : ∀ a ∈ S, a < n - 1)
   · exact subset_convexHull ℝ _ (by simp)
   · exact hQb
 
+/-- **Splitting a triangle at an inner point.** If `B` is strictly inside the
+counterclockwise triangle `P A C`, the triangle is the union of `P A B`,
+`P B C` and `A C B`. -/
+theorem tri_split {P A B C p : Point2D} (hPAB : 0 < orient P A B) (hPBC : 0 < orient P B C)
+    (hACB : 0 < orient A C B) (hPAC : 0 < orient P A C) (hp : p ∈ convexHull ℝ {P, A, C}) :
+    p ∈ convexHull ℝ {P, A, B} ∨ p ∈ convexHull ℝ {P, B, C} ∨ p ∈ convexHull ℝ {A, C, B} := by
+  obtain ⟨h1, h2, h3⟩ := (mem_tri_of_ccw hPAC).mp hp
+  rw [mem_tri_of_ccw hPAB, mem_tri_of_ccw hPBC, mem_tri_of_ccw hACB]
+  -- the three orientations at `B` are tied by positive weights
+  have id : orient A C B * orient B P p + orient P B C * orient B A p +
+      orient P A B * orient B C p = 0 := by simp only [orient_def]; ring
+  have e1 : orient A B p = -orient B A p := by simp only [orient_def]; ring
+  have e2 : orient P B p = -orient B P p := by simp only [orient_def]; ring
+  have e3 : orient C B p = -orient B C p := by simp only [orient_def]; ring
+  rw [e1, e2, e3]
+  by_cases c1 : 0 ≤ orient B P p ∧ orient B A p ≤ 0
+  · exact Or.inl ⟨h1, by linarith [c1.2], c1.1⟩
+  by_cases c2 : orient B P p ≤ 0 ∧ 0 ≤ orient B C p
+  · exact Or.inr (Or.inl ⟨by linarith [c2.1], c2.2, h3⟩)
+  by_cases c3 : 0 ≤ orient B A p ∧ orient B C p ≤ 0
+  · exact Or.inr (Or.inr ⟨h2, by linarith [c3.2], c3.1⟩)
+  exfalso
+  simp only [not_and, not_le] at c1 c2 c3
+  rcases lt_trichotomy (orient B P p) 0 with hu | hu | hu
+  · have hw := c2 hu.le
+    have hv : orient B A p < 0 := by
+      by_contra h; push Not at h; linarith [c3 h]
+    nlinarith [mul_pos hACB (neg_pos.mpr hu), mul_pos hPBC (neg_pos.mpr hv),
+      mul_pos hPAB (neg_pos.mpr hw)]
+  · have hv := c1 hu.ge
+    have hw := c2 hu.le
+    linarith [c3 hv.le]
+  · have hv := c1 hu.le
+    have hw : 0 < orient B C p := by
+      by_contra h; push Not at h; linarith [c3 hv.le, h]
+    nlinarith [mul_pos hACB hu, mul_pos hPBC hv, mul_pos hPAB hw]
+
+/-- **The fan is exactly covered.** If the triangles `G` cover the fan of `S`,
+then after removing the reflex vertex `b` the triangles `G` and the pocket
+cover the new fan: the new triangle at `prv S b` splits at `Q_b` into the two
+old fan triangles and the pocket. -/
+theorem cover_step {S : Finset ℕ} (hS : ∀ a ∈ S, a < n - 1)
+    (hord : ∀ a b, a < b → b < n - 1 → 0 < orient (x i₀) (x (q a)) (x (q b)))
+    {b : ℕ} (hb : b ∈ S) (hu : ∃ c ∈ S, c < b) (hw : ∃ c ∈ S, b < c)
+    (hrefl : orient (x (q (prv S b))) (x (q b)) (x (q (nxt S b))) < 0)
+    {G : Finset (Fin n × Fin n × Fin n)}
+    (hcov : ∀ p, FanCover x i₀ q S p → ∃ t ∈ G, p ∈ (triOf x t).toSet) :
+    ∀ p, FanCover x i₀ q (S.erase b) p →
+      ∃ t ∈ insert (q (prv S b), q (nxt S b), q b) G, p ∈ (triOf x t).toSet := by
+  obtain ⟨cu, hcu, hcub⟩ := hu
+  obtain ⟨cw, hcw, hbcw⟩ := hw
+  obtain ⟨u1, u2, -, -⟩ := prv_spec hcu hcub
+  obtain ⟨w1, w2, -, -⟩ := nxt_spec hcw hbcw
+  have hwn := hS _ w1
+  have hbn := hS _ hb
+  have hw' : nxt S b ∈ S.erase b := Finset.mem_erase.mpr ⟨w2.ne', w1⟩
+  have hnub : nxt S (prv S b) = b := nxt_prv hb ⟨cu, hcu, hcub⟩
+  have hnu : nxt (S.erase b) (prv S b) = nxt S b := by
+    rw [nxt_erase ⟨_, hw', u2.trans w2⟩]
+    simp only [hnub, ↓reduceIte]
+  have hACB : 0 < orient (x (q (prv S b))) (x (q (nxt S b))) (x (q b)) := by
+    rw [orient_swap₂₃]; linarith
+  rintro p ⟨a, ha, ⟨c, hc, hac⟩, hpa⟩
+  have haS := Finset.mem_of_mem_erase ha
+  by_cases hau : a = prv S b
+  · rw [hau, hnu] at hpa
+    rcases tri_split (hord _ _ u2 hbn) (hord _ _ w2 hwn) hACB (hord _ _ (u2.trans w2) hwn) hpa
+      with h | h | h
+    · obtain ⟨t, ht, hpt⟩ := hcov p ⟨prv S b, u1, ⟨b, hb, u2⟩, by rw [hnub]; exact h⟩
+      exact ⟨t, Finset.mem_insert_of_mem ht, hpt⟩
+    · obtain ⟨t, ht, hpt⟩ := hcov p ⟨b, hb, ⟨_, w1, w2⟩, h⟩
+      exact ⟨t, Finset.mem_insert_of_mem ht, hpt⟩
+    · exact ⟨_, Finset.mem_insert_self _ _, h⟩
+  · have hcS : c ∈ S := Finset.mem_of_mem_erase hc
+    have hn1 := nxt_spec hcS hac
+    have hnb : nxt S a ≠ b := fun h => hau (prv_of_nxt haS (h ▸ hn1.2.1) h).symm
+    rw [nxt_erase ⟨c, hc, hac⟩] at hpa
+    simp only [hnb, ↓reduceIte] at hpa
+    obtain ⟨t, ht, hpt⟩ := hcov p ⟨a, haS, ⟨c, hcS, hac⟩, hpa⟩
+    exact ⟨t, Finset.mem_insert_of_mem ht, hpt⟩
+
 end Scan
 
 /-- A counterclockwise triangle has an interior point (its centroid). -/
@@ -302,11 +383,11 @@ section Scan
 variable {n : ℕ} {x : Fin n → Point2D} {i₀ : Fin n} {q : ℕ → Fin n}
 
 variable (x i₀ q) in
-/-- The invariant of the scan: triangles on three distinct points, pairwise
+/-- The invariant of the scan: counterclockwise triangles, pairwise
 interior-disjoint, inside the fan of the current polygon `S`, and all points
 in the hull of `P` and the polygon's vertices. -/
 def ScanInv (S : Finset ℕ) (G : Finset (Fin n × Fin n × Fin n)) : Prop :=
-  (∀ t ∈ G, t.1 ≠ t.2.1 ∧ t.1 ≠ t.2.2 ∧ t.2.1 ≠ t.2.2) ∧
+  (∀ t ∈ G, 0 < orient (x t.1) (x t.2.1) (x t.2.2)) ∧
     (G : Set (Fin n × Fin n × Fin n)).PairwiseDisjoint (fun t => interior (triOf x t).toSet) ∧
     (∀ t ∈ G, ∀ p ∈ (triOf x t).toSet, FanCover x i₀ q S p) ∧
     (∀ i, x i ∈ convexHull ℝ (insert (x i₀) ((fun a => x (q a)) '' (S : Set ℕ))))
@@ -337,15 +418,16 @@ theorem scan (hx : NoThreeCollinear x)
     (hord : ∀ a b, a < b → b < n - 1 → 0 < orient (x i₀) (x (q a)) (x (q b))) :
     ∀ k (S : Finset ℕ) (G : Finset (Fin n × Fin n × Fin n)), S.card = k →
       (∀ a ∈ S, a < n - 1) → ScanInv x i₀ q S G →
-      ∃ S' G', S' ⊆ S ∧ ScanInv x i₀ q S' G' ∧ G'.card + S'.card = G.card + S.card ∧
+      (∀ p, FanCover x i₀ q S p → ∃ t ∈ G, p ∈ (triOf x t).toSet) →
+      ∃ S' G', S' ⊆ S ∧ G ⊆ G' ∧ ScanInv x i₀ q S' G' ∧ G'.card + S'.card = G.card + S.card ∧
         (∀ b ∈ S, b ∉ S' → NonVertexAt x i₀ q b ∧ (∃ c ∈ S, c < b) ∧ ∃ c ∈ S, b < c) ∧
-        NoReflex x q S' := by
+        NoReflex x q S' ∧ (∀ p, FanCover x i₀ q S' p → ∃ t ∈ G', p ∈ (triOf x t).toSet) := by
   intro k
   induction k using Nat.strong_induction_on with
   | _ k ih =>
-  intro S G hk hS hinv
+  intro S G hk hS hinv hcovG
   by_cases hr : NoReflex x q S
-  · exact ⟨S, G, subset_rfl, hinv, rfl, fun b hb hb' => absurd hb hb', hr⟩
+  · exact ⟨S, G, subset_rfl, subset_rfl, hinv, rfl, fun b hb hb' => absurd hb hb', hr, hcovG⟩
   simp only [NoReflex, not_forall, not_lt] at hr
   obtain ⟨b, hb, hu, hw, hle⟩ := hr
   obtain ⟨cu, hcu, hcub⟩ := hu
@@ -373,8 +455,7 @@ theorem scan (hx : NoThreeCollinear x)
     refine ⟨?_, ?_, ?_, ?_⟩
     · intro t' ht'
       rcases Finset.mem_insert.mp ht' with rfl | ht'
-      · exact ⟨q_ne hord (u2.trans w2).ne hun hwn, q_ne hord u2.ne hun hbn,
-          q_ne hord w2.ne' hwn hbn⟩
+      · exact hccw
       · exact hdist t' ht'
     · rw [Finset.coe_insert]
       refine hdisj.insert fun t' ht' _ => ?_
@@ -403,9 +484,11 @@ theorem scan (hx : NoThreeCollinear x)
   have hcard : (S.erase b).card < k := by
     have := Finset.card_pos.mpr ⟨b, hb⟩
     rw [Finset.card_erase_of_mem hb, ← hk]; omega
-  obtain ⟨S', G', hsub, hinv'', hc, hnv, hnr⟩ := ih _ hcard (S.erase b) (insert t G) rfl
+  obtain ⟨S', G', hsub, hGG, hinv'', hc, hnv, hnr, hcov'⟩ := ih _ hcard (S.erase b) (insert t G) rfl
     (fun a ha => hS a (Finset.mem_of_mem_erase ha)) hinv'
-  refine ⟨S', G', hsub.trans (Finset.erase_subset _ _), hinv'', ?_, ?_, hnr⟩
+    (cover_step hS hord hb ⟨cu, hcu, hcub⟩ ⟨cw, hcw, hbcw⟩ hrefl hcovG)
+  refine ⟨S', G', hsub.trans (Finset.erase_subset _ _),
+    (Finset.subset_insert _ _).trans hGG, hinv'', ?_, ?_, hnr, hcov'⟩
   · rw [hc, Finset.card_insert_of_notMem htG, Finset.card_erase_of_mem hb]
     have := Finset.card_pos.mpr ⟨b, hb⟩
     omega
@@ -438,8 +521,7 @@ theorem scanInv_fan (hlex : ∀ a, a < n - 1 → LexAfter (x i₀) (x (q a)))
   · intro t ht
     obtain ⟨a, ha, rfl⟩ := Finset.mem_image.mp ht
     rw [Finset.mem_range] at ha
-    exact ⟨(hq0 a (by omega)).symm, (hq0 (a + 1) (by omega)).symm,
-      q_ne hord (by omega) (by omega) (by omega)⟩
+    exact hord a (a + 1) (by omega) (by omega)
   · intro t ht t' ht' hne
     obtain ⟨a, ha, rfl⟩ := Finset.mem_image.mp ht
     obtain ⟨a', ha', rfl⟩ := Finset.mem_image.mp ht'
@@ -683,15 +765,137 @@ theorem hullCount_eq (hn : 3 ≤ n) (hx : NoThreeCollinear x)
 
 end Scan
 
-/-- **A triangulation with `2n − h − 2` triangles.** For `n ≥ 3` points with no
-three on a line and `h` hull vertices (`hullCount`), there are `2n − h − 2`
-triangles on three distinct points each, with pairwise disjoint interiors,
-inside the convex hull. -/
-theorem exists_triangulation {n : ℕ} (x : Fin n → Point2D) (hn : 3 ≤ n) (hx : NoThreeCollinear x) :
+section Scan
+
+variable {n : ℕ} {x : Fin n → Point2D} {i₀ : Fin n} {q : ℕ → Fin n}
+
+/-- **No reflex vertex means convex.** A polygon read in angular order around
+`P` that turns left at each vertex turns left at every triple of its vertices
+(`chain_convex` on the increasing enumeration of `S`). -/
+theorem noReflex_convex (hord : ∀ a b, a < b → b < n - 1 → 0 < orient (x i₀) (x (q a)) (x (q b)))
+    {S : Finset ℕ} (hS : ∀ a ∈ S, a < n - 1) (hnr : NoReflex x q S) :
+    ∀ a ∈ S, ∀ b ∈ S, ∀ c ∈ S, a < b → b < c → 0 < orient (x (q a)) (x (q b)) (x (q c)) := by
+  classical
+  set m := S.card
+  set e := S.orderEmbOfFin rfl
+  have he : ∀ t : Fin m, e t ∈ S := fun t => S.orderEmbOfFin_mem rfl t
+  let eN : ℕ → ℕ := fun t => if h : t < m then e ⟨t, h⟩ else 0
+  have heN : ∀ t (h : t < m), eN t = e ⟨t, h⟩ := fun t h => by simp [eN, h]
+  have hmono : ∀ a b, a < b → b < m → eN a < eN b := fun a b hab hb => by
+    rw [heN a (by omega), heN b hb]; exact e.strictMono (by simp [Fin.lt_def, hab])
+  have hlt : ∀ a, a < m → eN a < n - 1 := fun a ha => by rw [heN a ha]; exact hS _ (he _)
+  have hang : ∀ a b, a < b → b < m → 0 < orient (x i₀) (x (q (eN a))) (x (q (eN b))) :=
+    fun a b hab hb => hord _ _ (hmono a b hab hb) (hlt b hb)
+  have hloc : ∀ a, a + 2 < m →
+      0 < orient (x (q (eN a))) (x (q (eN (a + 1)))) (x (q (eN (a + 2)))) := by
+    intro a ha
+    have hn1 := nxt_orderEmb (S := S) rfl (t := a + 1) (by omega)
+    have hn0 := nxt_orderEmb (S := S) rfl (t := a) (by omega)
+    have hp := prv_of_nxt (he ⟨a, by omega⟩) (e.strictMono (by simp [Fin.lt_def])) hn0
+    have := hnr (e ⟨a + 1, by omega⟩) (he _) ⟨e ⟨a, by omega⟩, he _, e.strictMono (by simp [Fin.lt_def])⟩
+      ⟨e ⟨a + 2, by omega⟩, he _, e.strictMono (by simp [Fin.lt_def])⟩
+    rw [hp, hn1] at this
+    rwa [heN a (by omega), heN (a + 1) (by omega), heN (a + 2) (by omega)]
+  have hconvQ := chain_convex (O := x i₀) (m := m) (fun t => x (q (eN t))) hang hloc
+  have hr : ∀ d ∈ S, ∃ t : Fin m, e t = d := fun d hd => by
+    have : d ∈ Set.range e := by rw [Finset.range_orderEmbOfFin]; exact hd
+    exact this
+  intro a ha b hb c hc hab hbc
+  obtain ⟨i, rfl⟩ := hr a ha
+  obtain ⟨j, rfl⟩ := hr b hb
+  obtain ⟨k, rfl⟩ := hr c hc
+  have := hconvQ i j k (e.lt_iff_lt.mp hab) (e.lt_iff_lt.mp hbc) k.isLt
+  rw [heN i i.isLt, heN j j.isLt, heN k k.isLt] at this
+  exact this
+
+/-- **The fan of a convex polygon is its convex hull.** For a polygon with no
+reflex vertex and at least two vertices besides `P`, every point of the convex
+hull of `P` and the vertices lies in a fan triangle. The hull is cut out by the
+half-planes of the polygon's edges, and the fan triangle is found as the last
+one whose first ray has the point on its left. -/
+theorem fanCover_of_mem_hull
+    (hord : ∀ a b, a < b → b < n - 1 → 0 < orient (x i₀) (x (q a)) (x (q b)))
+    {S : Finset ℕ} (hS : ∀ a ∈ S, a < n - 1) (h2 : 2 ≤ S.card) (hnr : NoReflex x q S)
+    {p : Point2D} (hp : p ∈ convexHull ℝ (insert (x i₀) ((fun a => x (q a)) '' (S : Set ℕ)))) :
+    FanCover x i₀ q S p := by
+  classical
+  have hne : S.Nonempty := Finset.card_pos.mp (by omega)
+  have hs₀ : S.min' hne ∈ S := S.min'_mem hne
+  have hl : S.max' hne ∈ S := S.max'_mem hne
+  have hs₀l : S.min' hne < S.max' hne := S.min'_lt_max'_of_card (by omega)
+  set s₀ := S.min' hne
+  set l := S.max' hne
+  have hconv := noReflex_convex hord hS hnr
+  have hsub : ∀ {A B : Point2D}, 0 ≤ orient A B (x i₀) → (∀ a ∈ S, 0 ≤ orient A B (x (q a))) →
+      0 ≤ orient A B p := by
+    intro A B hP hQ
+    refine convexHull_min ?_ (convex_left A B) hp
+    rintro _ (rfl | ⟨a, ha, rfl⟩)
+    · exact hP
+    · exact hQ a ha
+  -- the first ray, the last ray and the edges bound the hull
+  have k1 : 0 ≤ orient (x i₀) (x (q s₀)) p := by
+    refine hsub (by simp) fun a ha => ?_
+    rcases (S.min'_le a ha).lt_or_eq with h | h
+    · exact (hord _ _ h (hS a ha)).le
+    · have e : x (q a) = x (q s₀) := by rw [← h]
+      rw [e]; simp
+  have k2 : 0 ≤ orient (x (q l)) (x i₀) p := by
+    refine hsub (by simp) fun a ha => ?_
+    rcases (S.le_max' a ha).lt_or_eq with h | h
+    · rw [← orient_rotate]; exact (hord _ _ h (hS _ hl)).le
+    · have e : x (q a) = x (q l) := by rw [h]
+      rw [e]; simp
+  have k3 : ∀ a ∈ S, a < l → 0 ≤ orient (x (q a)) (x (q (nxt S a))) p := by
+    intro a ha hal
+    obtain ⟨n1, n2, -, n4⟩ := nxt_spec hl hal
+    refine hsub ?_ fun d hd => ?_
+    · rw [orient_rotate]; exact (hord _ _ n2 (hS _ n1)).le
+    rcases lt_trichotomy d a with h | rfl | h
+    · rw [orient_rotate]; exact (hconv d hd a ha _ n1 h n2).le
+    · simp
+    · rcases (n4 d hd h).lt_or_eq with h' | h'
+      · exact (hconv a ha _ n1 d hd n2 h').le
+      · rw [← h']; simp
+  -- the last vertex whose ray has `p` on its left
+  set A := S.filter (fun a => a < l ∧ 0 ≤ orient (x i₀) (x (q a)) p)
+  have hA : A.Nonempty := ⟨s₀, Finset.mem_filter.mpr ⟨hs₀, hs₀l, k1⟩⟩
+  obtain ⟨haS, hal, hpa⟩ := Finset.mem_filter.mp (A.max'_mem hA)
+  obtain ⟨n1, n2, n3, -⟩ := nxt_spec hl hal
+  refine ⟨A.max' hA, haS, ⟨l, hl, hal⟩,
+    (mem_tri_of_ccw (hord _ _ n2 (hS _ n1))).mpr ⟨hpa, k3 _ haS hal, ?_⟩⟩
+  rcases n3.lt_or_eq with hlt | heq
+  · have hnot : nxt S (A.max' hA) ∉ A := fun h => absurd (A.le_max' _ h) (not_le.mpr n2)
+    have : orient (x i₀) (x (q (nxt S (A.max' hA)))) p < 0 := by
+      by_contra hc; push Not at hc; exact hnot (Finset.mem_filter.mpr ⟨n1, hlt, hc⟩)
+    have e : orient (x (q (nxt S (A.max' hA)))) (x i₀) p =
+        -orient (x i₀) (x (q (nxt S (A.max' hA)))) p := by simp only [orient_def]; ring
+    rw [e]; linarith
+  · rw [heq]; exact k2
+
+end Scan
+
+/-- A counterclockwise triangle has three distinct vertices. -/
+theorem ne_of_ccw {n : ℕ} {x : Fin n → Point2D} {t : Fin n × Fin n × Fin n}
+    (h : 0 < orient (x t.1) (x t.2.1) (x t.2.2)) : t.1 ≠ t.2.1 ∧ t.1 ≠ t.2.2 ∧ t.2.1 ≠ t.2.2 := by
+  refine ⟨fun e => ?_, fun e => ?_, fun e => ?_⟩ <;> rw [e] at h <;> simp at h
+
+/-- **Triangulation of a point set in general position.** For `n ≥ 3` points
+with no three on a line and `h = hullCount x` hull vertices, there is a set `G`
+of `2n − h − 2` index triples such that
+* every triangle is counterclockwise (in particular non-degenerate),
+* every input point is a vertex of some triangle,
+* the interiors are pairwise disjoint,
+* the triangles cover exactly the convex hull, and
+* their areas add up to the Lebesgue measure of the convex hull. -/
+theorem exists_triangulation_complete {n : ℕ} (x : Fin n → Point2D) (hn : 3 ≤ n)
+    (hx : NoThreeCollinear x) :
     ∃ G : Finset (Fin n × Fin n × Fin n), G.card + hullCount x + 2 = 2 * n ∧
-      (∀ t ∈ G, t.1 ≠ t.2.1 ∧ t.1 ≠ t.2.2 ∧ t.2.1 ≠ t.2.2) ∧
+      (∀ t ∈ G, 0 < orient (x t.1) (x t.2.1) (x t.2.2)) ∧
+      (∀ i, ∃ t ∈ G, i = t.1 ∨ i = t.2.1 ∨ i = t.2.2) ∧
       (G : Set (Fin n × Fin n × Fin n)).PairwiseDisjoint (fun t => interior (triOf x t).toSet) ∧
-      (∀ t ∈ G, (triOf x t).toSet ⊆ convexHull ℝ (Set.range x)) := by
+      (⋃ t ∈ G, (triOf x t).toSet) = convexHull ℝ (Set.range x) ∧
+      ∑ t ∈ G, volume (triOf x t).toSet = volume (convexHull ℝ (Set.range x)) := by
   classical
   obtain ⟨i₀, q, inH, hq0, hord⟩ := exists_angular_order x hn hx
   have hlex : ∀ a, a < n - 1 → LexAfter (x i₀) (x (q a)) := fun a ha => inH (hq0 ha)
@@ -715,9 +919,16 @@ theorem exists_triangulation {n : ℕ} (x : Fin n → Point2D) (hn : 3 ≤ n) (h
     simp only [Prod.mk.injEq] at h
     by_contra hne
     exact q_ne hord hne (by omega) (by omega) h.2.1
-  obtain ⟨S', G', hsub, hinv, hcard, hrem, hnr⟩ := scan hx hlex hord _ (Finset.range (n - 1)) G₀ rfl
-    (fun a ha => Finset.mem_range.mp ha) (scanInv_fan hlex hord hq0' hsurj)
-  obtain ⟨hdist, hdisj, -, hhull⟩ := hinv
+  -- the fan triangles cover the fan
+  have hcov₀ : ∀ p, FanCover x i₀ q (Finset.range (n - 1)) p → ∃ t ∈ G₀, p ∈ (triOf x t).toSet := by
+    rintro p ⟨a, ha, ⟨c, hc, hac⟩, hpa⟩
+    rw [Finset.mem_range] at ha hc
+    rw [nxt_range (by omega)] at hpa
+    exact ⟨_, Finset.mem_image.mpr ⟨a, Finset.mem_range.mpr (by omega), rfl⟩, hpa⟩
+  obtain ⟨S', G', hsub, hGG, hinv, hcard, hrem, hnr, hcov⟩ :=
+    scan hx hlex hord _ (Finset.range (n - 1)) G₀ rfl
+      (fun a ha => Finset.mem_range.mp ha) (scanInv_fan hlex hord hq0' hsurj) hcov₀
+  obtain ⟨hccw, hdisj, hfan, hhull⟩ := hinv
   have hS' : ∀ a ∈ S', a < n - 1 := fun a ha => Finset.mem_range.mp (hsub ha)
   -- the two ends are never removed
   have h0 : 0 ∈ S' := by
@@ -737,13 +948,47 @@ theorem exists_triangulation {n : ℕ} (x : Fin n → Point2D) (hn : 3 ≤ n) (h
     rwa [Finset.card_pair (by omega)] at this
   have hh := hullCount_eq hn hx hord hq0' hsurj hS' h2 hnr hhull
     (fun b hb hbS => (hrem b (Finset.mem_range.mpr hb) hbS).1)
-  refine ⟨G', ?_, hdist, hdisj, fun t _ => convexHull_min ?_ (convex_convexHull ℝ _)⟩
+  have hin : ∀ t ∈ G', (triOf x t).toSet ⊆ convexHull ℝ (Set.range x) := fun t _ =>
+    convexHull_min (by
+      intro p hp
+      simp only [triOf, mem_insert_iff, mem_singleton_iff] at hp
+      rcases hp with rfl | rfl | rfl <;> exact subset_convexHull ℝ _ ⟨_, rfl⟩)
+      (convex_convexHull ℝ _)
+  have hunion : (⋃ t ∈ G', (triOf x t).toSet) = convexHull ℝ (Set.range x) := by
+    refine subset_antisymm (iUnion₂_subset hin) fun p hp => ?_
+    have hp' : p ∈ convexHull ℝ (insert (x i₀) ((fun a => x (q a)) '' (S' : Set ℕ))) :=
+      convexHull_min (by rintro _ ⟨i, rfl⟩; exact hhull i) (convex_convexHull ℝ _) hp
+    obtain ⟨t, ht, hpt⟩ := hcov p (fanCover_of_mem_hull hord hS' h2 hnr hp')
+    exact mem_iUnion₂.mpr ⟨t, ht, hpt⟩
+  refine ⟨G', ?_, hccw, ?_, hdisj, hunion, ?_⟩
   · rw [hh]
     rw [Finset.card_range, hG₀] at hcard
     omega
-  · intro p hp
-    simp only [triOf, mem_insert_iff, mem_singleton_iff] at hp
-    rcases hp with rfl | rfl | rfl <;> exact subset_convexHull ℝ _ ⟨_, rfl⟩
+  · -- every point is a vertex of a fan triangle
+    intro i
+    by_cases hi : i = i₀
+    · exact ⟨_, hGG (Finset.mem_image.mpr ⟨0, Finset.mem_range.mpr (by omega), rfl⟩), Or.inl hi⟩
+    obtain ⟨a, ha, rfl⟩ := hsurj i hi
+    rcases Nat.lt_or_ge a (n - 2) with h | h
+    · exact ⟨_, hGG (Finset.mem_image.mpr ⟨a, Finset.mem_range.mpr h, rfl⟩), Or.inr (Or.inl rfl)⟩
+    · refine ⟨_, hGG (Finset.mem_image.mpr ⟨n - 3, Finset.mem_range.mpr (by omega), rfl⟩),
+        Or.inr (Or.inr ?_)⟩
+      show q a = q (n - 3 + 1)
+      congr 1; omega
+  · refine le_antisymm (sum_volume_le G' (triOf x) hin hdisj) ?_
+    rw [← hunion]
+    exact measure_biUnion_finset_le G' _
+
+/-- **A triangulation with `2n − h − 2` triangles** (the weaker form used for
+area bounds): distinct vertices, disjoint interiors, inside the convex hull. -/
+theorem exists_triangulation {n : ℕ} (x : Fin n → Point2D) (hn : 3 ≤ n) (hx : NoThreeCollinear x) :
+    ∃ G : Finset (Fin n × Fin n × Fin n), G.card + hullCount x + 2 = 2 * n ∧
+      (∀ t ∈ G, t.1 ≠ t.2.1 ∧ t.1 ≠ t.2.2 ∧ t.2.1 ≠ t.2.2) ∧
+      (G : Set (Fin n × Fin n × Fin n)).PairwiseDisjoint (fun t => interior (triOf x t).toSet) ∧
+      (∀ t ∈ G, (triOf x t).toSet ⊆ convexHull ℝ (Set.range x)) := by
+  obtain ⟨G, hcard, hccw, -, hdisj, hunion, -⟩ := exists_triangulation_complete x hn hx
+  exact ⟨G, hcard, fun t ht => ne_of_ccw (hccw t ht), hdisj, fun t ht => by
+    rw [← hunion]; exact subset_iUnion₂ (s := fun t _ => (triOf x t).toSet) t ht⟩
 
 /-- **A small triangle from the triangulation.** Among `n ≥ 3` points with no
 three on a line and `h` hull vertices, some three span area at most the area

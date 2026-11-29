@@ -3381,3 +3381,55 @@ builds it.
 /-- info: 'ComputationalGeometry.Heilbronn.triangle_le_of_mem_triangle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.Heilbronn.triangle_le_of_mem_triangle
+
+/-- info: 'ComputationalGeometry.tri_split' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.tri_split
+
+/-- info: 'ComputationalGeometry.cover_step' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.cover_step
+
+/-- info: 'ComputationalGeometry.noReflex_convex' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.noReflex_convex
+
+/-- info: 'ComputationalGeometry.fanCover_of_mem_hull' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.fanCover_of_mem_hull
+
+/-- info: 'ComputationalGeometry.ne_of_ccw' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.ne_of_ccw
+
+/-- info: 'ComputationalGeometry.exists_triangulation_complete' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.exists_triangulation_complete
+
+/-- info: 'ComputationalGeometry.triOf_toSet_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.triOf_toSet_eq
+
+/-- info: 'ComputationalGeometry.mem_convexHull_face' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.mem_convexHull_face
+
+/-- info: 'ComputationalGeometry.orient_eq_zero_of_level' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.orient_eq_zero_of_level
+
+/-- info: 'ComputationalGeometry.exists_separating_line' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.exists_separating_line
+
+/-- info: 'ComputationalGeometry.inter_eq_convexHull_shared' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.inter_eq_convexHull_shared
+
+/-- info: 'ComputationalGeometry.inter_trichotomy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.inter_trichotomy
+
+/-- info: 'ComputationalGeometry.exists_triangulation_full' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.exists_triangulation_full

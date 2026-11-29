@@ -144,9 +144,8 @@ Point2D, orient (Orientation.lean), orientI (Exact.lean)
   hull vertices (`hullCount`: points not in the hull of the others) carry
   `2n − h − 2` interior-disjoint triangles inside the hull.
   `exists_small_triangle_hull`: `A_min ≤ area(conv X)/(2n − h − 2)`;
-  `Heilbronn.le_of_hullCount`: `b ≤ volume K / (2n − h − 2)`. Not proved:
-  that the triangles cover the hull, hence the equality of areas; only the
-  inequality direction is needed.
+  `Heilbronn.le_of_hullCount`: `b ≤ volume K / (2n − h − 2)`. Covering
+  and the equality of areas were closed in the fourth mission (4d).
 - `Δ(4)`: `≥ 1/3` (`triangle_lowerBound_4`); `≤ 1/3` when a point lies in
   the triangle of the others or three are collinear
   (`triangle_le_of_mem_triangle`). Open: four points in convex position.
@@ -159,6 +158,25 @@ Point2D, orient (Orientation.lean), orientI (Exact.lean)
   bound `E_{≤k} ≥ 3 binom(k + 2, 2)` (Lovász, Vesztergombi, Wagner, Welzl;
   Ábrego, Fernández-Merchant) or an order-type enumeration; neither is
   formalized, and no k-edge definitions were added.
+
+## 4d. Fourth mission: triangulation, convex geometry, k-edges
+
+- Complete triangulation in general position
+  (`exists_triangulation_full`, `Extremal/TriangulationFaces.lean`): for
+  `n ≥ 3` points with no three collinear, `2n − h − 2` counterclockwise
+  triangles on the points, every point a vertex, disjoint interiors, union
+  equal to the convex hull, areas adding up to its Lebesgue measure, and any
+  two meeting in the empty set, one shared vertex or one shared edge.
+  Ingredients: the scan now carries "the triangles cover the current fan"
+  (`cover_step`: the new fan triangle at `prv b` splits at `Q_b` into two old
+  fan triangles and the pocket, `tri_split`); the final polygon is convex
+  (`noReflex_convex`, from `chain_convex`) and its fan is its hull
+  (`fanCover_of_mem_hull`); the hull of all points is the hull of `P` and the
+  final vertices (the scan invariant). Edge to edge: a separating line
+  (Hahn–Banach on the interiors, `exists_separating_line`), faces of a convex
+  hull (`mem_convexHull_face`), at most two points on a line
+  (`orient_eq_zero_of_level`). Degenerate inputs (three collinear points,
+  repeated points) are not covered.
 
 ## 5. Next smallest steps
 
