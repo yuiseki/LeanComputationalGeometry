@@ -34,6 +34,24 @@ reducible abbreviations, equal by `rfl` to LeanGeodesy's `E2` and `E3` (checked 
 | R11 | 3-D convex hull | Not Started | | |
 | R12 | Tetrahedral decomposition | Partial | `kuhn_orient3dI`, `kuhn_sum_orient3dI`, `cube_eq_iUnion_kuhn` | one certificate (Kuhn split of the cube): covering and volume count; disjoint interiors and a general tetrahedralisation checker not formalised |
 
+## Rigid motions and camera geometry
+
+Normalized cameras (no intrinsics matrix yet), vectors `Fin 3 → ℝ`, module
+`Space3D/Camera.lean`. Hartley & Zisserman, *Multiple View Geometry*, is the
+reference for the topics below; only what is listed in "Main names" is proved.
+
+| # | Topic | Status | Main names | Limitations |
+| --- | --- | --- | --- | --- |
+| C1 | Rigid motions `R x + t`: composition, inverse, distance, orientation (`det R`) | Partial | `rigid_comp`, `rigid_inv_left`, `dot_orthogonal`, `dist_rigid`, `orient3d_linear` | not yet on `Point3D`/`orient3d` directly; SE(3) as a group not packaged; volume change (`|det|`) needs R6 |
+| C2 | Affine ≠ rigid | Counterexample | `scale_not_isometry`, `shear_det_one_not_isometry` | |
+| C3 | Euler angles, gimbal lock | Partial | `rotZ_mul`, `euler_gimbal_lock` | only the z–y–z degeneracy at middle angle 0 |
+| C4 | Quaternions, double cover | Partial | `quaternion_double_cover` | `q ↦ (v ↦ q v q⁻¹)` onto SO(3) not proved |
+| C5 | Pinhole projection, cheirality | Partial | `image` | intrinsics, frustum, distortion not formalised; cheirality appears only as a hypothesis |
+| C6 | Epipolar constraint (essential matrix `[t]ₓ R`) | Complete (normalized cameras) | `epipolar` | fundamental matrix with intrinsics not formalised |
+| C7 | Homography of a plane | Complete (normalized cameras) | `homography` | |
+| C8 | Triangulation: uniqueness for non-parallel rays | Partial | `eq_zero_of_smul_eq`, `triangulation_unique` | existence and reprojection error not formalised |
+| C9 | Degeneracies: pure rotation, scale, similarity gauge | Complete | `pure_rotation_depth`, `image_scale`, `image_similarity` | |
+
 ## Spherical geometry
 
 | # | Topic | Status | Main names | Limitations |

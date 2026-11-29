@@ -3745,3 +3745,71 @@ builds it.
 /-- info: 'ComputationalGeometry.crossings_eight_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.crossings_eight_eq
+
+/-- info: 'ComputationalGeometry.Camera.rigid_comp' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Camera.rigid_comp
+
+/-- info: 'ComputationalGeometry.Camera.rigid_inv_left' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Camera.rigid_inv_left
+
+/-- info: 'ComputationalGeometry.Camera.dot_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Camera.dot_orthogonal
+
+/-- info: 'ComputationalGeometry.Camera.dist_rigid' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Camera.dist_rigid
+
+/-- info: 'ComputationalGeometry.Camera.orient3d_linear' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Camera.orient3d_linear
+
+/-- info: 'ComputationalGeometry.Camera.scale_not_isometry' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Camera.scale_not_isometry
+
+/-- info: 'ComputationalGeometry.Camera.shear_det_one_not_isometry' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Camera.shear_det_one_not_isometry
+
+/-- info: 'ComputationalGeometry.Camera.rotZ_mul' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Camera.rotZ_mul
+
+/-- info: 'ComputationalGeometry.Camera.euler_gimbal_lock' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Camera.euler_gimbal_lock
+
+/-- info: 'ComputationalGeometry.Camera.quaternion_double_cover' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Camera.quaternion_double_cover
+
+/-- info: 'ComputationalGeometry.Camera.epipolar' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Camera.epipolar
+
+/-- info: 'ComputationalGeometry.Camera.homography' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Camera.homography
+
+/-- info: 'ComputationalGeometry.Camera.eq_zero_of_smul_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Camera.eq_zero_of_smul_eq
+
+/-- info: 'ComputationalGeometry.Camera.triangulation_unique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Camera.triangulation_unique
+
+/-- info: 'ComputationalGeometry.Camera.pure_rotation_depth' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Camera.pure_rotation_depth
+
+/-- info: 'ComputationalGeometry.Camera.image_scale' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Camera.image_scale
+
+/-- info: 'ComputationalGeometry.Camera.image_similarity' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Camera.image_similarity
