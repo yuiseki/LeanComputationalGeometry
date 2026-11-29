@@ -26,6 +26,7 @@ import LeanComputationalGeometry.Examples.Space3D
 import LeanComputationalGeometry.Examples.SpatialIndex
 import LeanComputationalGeometry.Examples.Sphere
 import LeanComputationalGeometry.Examples.Extremal
+import LeanComputationalGeometry.Examples.Intersection
 
 /-!
 # Axiom audit
@@ -3969,3 +3970,143 @@ builds it.
 /-- info: 'ComputationalGeometry.Camera.inFrustum_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.Camera.inFrustum_iff
+
+/-- info: 'ComputationalGeometry.Hull.mem_incTuples' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Hull.mem_incTuples
+
+/-- info: 'ComputationalGeometry.Hull.InSimplex.mem' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Hull.InSimplex.mem
+
+/-- info: 'ComputationalGeometry.Hull.InHull.mem' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Hull.InHull.mem
+
+/-- info: 'ComputationalGeometry.Hull.mulVec_gram' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Hull.mulVec_gram
+
+/-- info: 'ComputationalGeometry.Hull.gram_det_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Hull.gram_det_ne_zero
+
+/-- info: 'ComputationalGeometry.Hull.coords_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Hull.coords_eq
+
+/-- info: 'ComputationalGeometry.Hull.InHull.of_mem' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Hull.InHull.of_mem
+
+/-- info: 'ComputationalGeometry.Hull.inHull_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Hull.inHull_iff
+
+/-- info: 'ComputationalGeometry.Hull.gram_map' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Hull.gram_map
+
+/-- info: 'ComputationalGeometry.Hull.coords_map' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Hull.coords_map
+
+/-- info: 'ComputationalGeometry.Hull.inSimplex_map_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Hull.inSimplex_map_iff
+
+/-- info: 'ComputationalGeometry.Hull.inHull_map_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Hull.inHull_map_iff
+
+/-- info: 'ComputationalGeometry.Hull.inHull_rat_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Hull.inHull_rat_iff
+
+/-- info: 'ComputationalGeometry.range_diffs' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.range_diffs
+
+/-- info: 'ComputationalGeometry.hulls_meet_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.hulls_meet_iff
+
+/-- info: 'ComputationalGeometry.mem_convexHull_vec' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.mem_convexHull_vec
+
+/-- info: 'ComputationalGeometry.inter_nonempty_vec' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.inter_nonempty_vec
+
+/-- info: 'ComputationalGeometry.convexHull_inter_vec' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.convexHull_inter_vec
+
+/-- info: 'ComputationalGeometry.cast_qvec' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.cast_qvec
+
+/-- info: 'ComputationalGeometry.image_triple_vec' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.image_triple_vec
+
+/-- info: 'ComputationalGeometry.image_pair_vec' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.image_pair_vec
+
+/-- info: 'ComputationalGeometry.range_cast_diffs' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.range_cast_diffs
+
+/-- info: 'ComputationalGeometry.inHull_diffs_rat_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.inHull_diffs_rat_iff
+
+/-- info: 'ComputationalGeometry.triTriQ_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.triTriQ_iff
+
+/-- info: 'ComputationalGeometry.rayReach_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.rayReach_nonneg
+
+/-- info: 'ComputationalGeometry.inner_le_of_mem' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.inner_le_of_mem
+
+/-- info: 'ComputationalGeometry.rayHits_iff_segment' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.rayHits_iff_segment
+
+/-- info: 'ComputationalGeometry.rayHits_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.rayHits_zero_iff
+
+/-- info: 'ComputationalGeometry.hitSet_convex' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.hitSet_convex
+
+/-- info: 'ComputationalGeometry.hitSet_isClosed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.hitSet_isClosed
+
+/-- info: 'ComputationalGeometry.hitSet_subset_Icc' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.hitSet_subset_Icc
+
+/-- info: 'ComputationalGeometry.exists_first_hit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.exists_first_hit
+
+/-- info: 'ComputationalGeometry.inner_eq_qvec' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.inner_eq_qvec
+
+/-- info: 'ComputationalGeometry.rayReachQ_cast' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.rayReachQ_cast
+
+/-- info: 'ComputationalGeometry.rayTriQ_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.rayTriQ_iff

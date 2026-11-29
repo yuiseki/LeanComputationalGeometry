@@ -16,6 +16,7 @@ reducible abbreviations, equal by `rfl` to LeanGeodesy's `E2` and `E3` (checked 
 | --- | --- | --- | --- | --- |
 | F1 | Points of ℝⁿ, ℝ², ℝ³ as one type family | Complete | `PointN`, `Point2D`, `Point3D` | |
 | F2 | n-dimensional orientation, 2-D and 3-D as specialisations | Complete | `orientN`, `orient_eq_orientN`, `orient3d_eq_orientN`, `orientN_ne_zero_iff_affineIndependent`, `orientN_eq_zero_iff_not_affineIndependent` | `orientN n p ≠ 0 ↔ AffineIndependent ℝ p` for every `n`; the earlier `n = 2, 3` proofs remain |
+| F3 | Membership in the convex hull of finitely many points, any dimension | Complete | `Hull.InHull`, `Hull.inHull_iff`, `Hull.InHull.mem`, `Hull.InHull.of_mem`, `Hull.gram_det_ne_zero`, `Hull.coords_eq`, `Hull.inHull_map_iff`, `Hull.inHull_rat_iff` (`HullDecision.lean`) | sound and complete without general-position assumptions (Carathéodory); exact over `ℚ` and equal to the real condition; exponential in the dimension |
 
 ## Three-dimensional geometry
 
@@ -28,10 +29,10 @@ reducible abbreviations, equal by `rfl` to LeanGeodesy's `E2` and `E3` (checked 
 | R5 | Triangles, tetrahedra, barycentric coordinates | Complete | `bary_sum`, `bary_smul_sum`, `mem_convexHull_iff_tetraContainsTest`, `mem_convexHull_iff_tetraContainsTestI`, `mem_convexHull_triple_iff` | degenerate (coplanar) tetrahedra: the test accepts the whole plane (example recorded) |
 | R6 | Signed volume | Complete | `signedVolume`, `orient3d_eq_six_mul_signedVolume`, `volume_tetrahedron`, `volume_tetrahedron_signedVolume` (`Space3D/Volume.lean`) | the Lebesgue measure of `conv {a,b,c,d}` is `|orient3d a b c d| / 6`; proved via the six ordered simplices of the unit cube |
 | R7 | InSphere predicate | Complete | `insphere_eq_det`, `insphere_eq_of_dist_eq`, `insphere_pos_iff`, `insphere_eq_zero_iff_cospherical`, `insphere_toPoint3D` | nothing is claimed for coplanar `a, b, c, d` |
-| R8 | Triangle–triangle intersection | Partial | `not_intersect_of_pos`, `not_intersect_of_separatedI` | sound separation filter only; counterexample to completeness recorded; Devillers–Guigue interval and coplanar steps not formalised |
-| R9 | Ray–triangle intersection | Partial | `mt_solves`, `mt_unique`, `rayHitsTriangle_iff`, `rayHitsTriangle_iff_rayHitsTriangleQ`, `not_rayHits_of_mtDet_eq_zero` | exact for non-parallel rays and parallel rays off the plane; a ray lying in the triangle's plane is not decided (the executable test answers `false`, counterexample recorded) |
+| R8 | Triangle–triangle intersection | Complete | `triTriQ`, `triTriQ_iff`, `hulls_meet_iff`, `diffs` (`Space3D/Intersection.lean`); filter: `not_intersect_of_pos`, `not_intersect_of_separatedI` | sound and complete exact test on rational points, by reduction to `0 ∈ conv(A − B)` and the hull decision F3; covers coplanar, vertex and edge contact, overlap, containment and degenerate triangles (examples in `Examples/Intersection.lean`); exponential-size enumeration, not the Devillers–Guigue algorithm; the separation filter remains a fast sufficient test |
+| R9 | Ray–triangle intersection | Complete | `rayTriQ`, `rayTriQ_iff`, `rayHits_iff_segment`, `rayReach`, `rayHits_zero_iff`, `hitSet_convex`, `hitSet_isClosed`, `hitSet_subset_Icc`, `exists_first_hit`; Möller–Trumbore: `mt_solves`, `mt_unique`, `rayHitsTriangle_iff`, `not_rayHits_of_mtDet_eq_zero` | sound and complete exact test for every configuration (parallel, coplanar, degenerate triangle, origin inside or on the boundary); the zero direction is a valid ray equal to `{o}`; hit parameters form a closed convex set, bounded for nonzero direction, with a first hit exactly when there is a hit; unique hit for non-parallel rays; the executable result is a Boolean, not yet the interval or the first parameter as a rational number |
 | R10 | AABB (any dimension) | Complete | `IBox.intersects_iff_overlapTest`, `bbox_least`, `IBox.toSet_inter_nonempty_iff` | |
-| R11 | 3-D convex hull | Not Started | | |
+| R11 | 3-D convex hull | Partial | `Hull.InHull`, `Hull.inHull_iff`, `Hull.inHull_rat_iff` | exact decision of membership in the convex hull of finitely many rational points in any dimension (so a candidate vertex set `V ⊆ S` has the same hull as `S` iff every point of `S` passes); supporting planes, facets and H-representation certificates not formalised |
 | R12 | Tetrahedral decomposition | Partial | `kuhn_orient3dI`, `kuhn_sum_orient3dI`, `cube_eq_iUnion_kuhn`, `volume_kuhn`, `volume_unitCube`, `kuhn_aedisjoint`, `measure_inter_eq_zero_of_sum_eq` (`Space3D/KuhnVolume.lean`) | Kuhn split complete as a decomposition up to null sets (covering + volume sum ⇒ null pairwise intersections, a general certificate principle); a general executable tetrahedralisation checker not formalised |
 
 ## Rigid motions and camera geometry
@@ -46,7 +47,7 @@ reference for the topics below; only what is listed in "Main names" is proved.
 | C2 | Affine ≠ rigid | Counterexample | `scale_not_isometry`, `shear_det_one_not_isometry` | |
 | C3 | Euler angles, gimbal lock | Partial | `rotZ_mul`, `euler_gimbal_lock` | only the z–y–z degeneracy at middle angle 0 |
 | C4 | Quaternions, double cover | Partial | `quaternion_double_cover`, `quaternion_conj_normSq`, `quaternion_conj_re` | `v ↦ q v q⁻¹` preserves norm and real part (an isometry of `ℝ³`); orientation preservation and surjectivity onto SO(3) not proved |
-| C5 | Pinhole projection, cheirality | Partial | `image` | intrinsics, frustum, distortion not formalised; cheirality appears only as a hypothesis |
+| C5 | Pinhole projection, cheirality | Partial | `image`, `project?`, `project?_eq_some_iff`, `image_of_depth_zero`, `image_neg`, `camCoords`, `unproject_project`, `Intrinsics`, `pixel`, `image_of_pixel`, `InFrustum`, `inFrustum_iff`, `InFrustum.smul`, `InFrustum.add` (`Space3D/Pinhole.lean`) | the valid projection is defined only for positive depth; the formula's value at depth zero and its blindness to the sign of depth are counterexamples; distortion and multi-camera intrinsics (fundamental matrix) not formalised |
 | C6 | Epipolar constraint (essential matrix `[t]ₓ R`) | Complete (normalized cameras) | `epipolar` | fundamental matrix with intrinsics not formalised |
 | C7 | Homography of a plane | Complete (normalized cameras) | `homography` | |
 | C8 | Triangulation: uniqueness for non-parallel rays | Partial | `eq_zero_of_smul_eq`, `triangulation_unique` | existence and reprojection error not formalised |
@@ -77,14 +78,16 @@ reference for the topics below; only what is listed in "Main names" is proved.
 
 ## Maps between ℝ², ℝ³ and S²
 
+Rows renumbered P1–P6 (formerly M1–M6) so that the IDs do not clash with the mesh rows M1–M4 above; contents unchanged.
+
 | # | Map | Status | Main names | Limitations |
 | --- | --- | --- | --- | --- |
-| M1 | ℝ² → ℝ³ plane embedding, ℝ³ → ℝ² orthogonal projection | Complete | `embed`, `proj`, `proj_embed`, `orient3d_embed`, `orient3d_embed_eq_zero` | |
-| M2 | S² → ℝ³ inclusion | Complete | `S2` is a subset of `Point3D` | |
-| M3 | ℝ³ \ {0} → S² radial projection | Complete | `radial`, `radial_mem`, `orientS_radial` | |
-| M4 | Gnomonic projection of the open hemisphere | Complete | `gnomonic`, `gnomonicInv`, `gnomonic_injOn`, `gnomonic_image_upperHemi`, `orient_gnomonic`, `orient_gnomonic_pos_iff`, `gnomonic_image_arc` | upper hemisphere `z > 0`; other hemispheres by a rotation (not stated) |
-| M5 | Stereographic projection of S² minus a point | Complete | `stereoS2` (Mathlib `stereographic'`), `stereoS2_source`, `stereoS2_target` | |
-| M6 | No global flattening | Complete | `not_exists_continuous_surjective` | |
+| P1 | ℝ² → ℝ³ plane embedding, ℝ³ → ℝ² orthogonal projection | Complete | `embed`, `proj`, `proj_embed`, `orient3d_embed`, `orient3d_embed_eq_zero` | |
+| P2 | S² → ℝ³ inclusion | Complete | `S2` is a subset of `Point3D` | |
+| P3 | ℝ³ \ {0} → S² radial projection | Complete | `radial`, `radial_mem`, `orientS_radial` | |
+| P4 | Gnomonic projection of the open hemisphere | Complete | `gnomonic`, `gnomonicInv`, `gnomonic_injOn`, `gnomonic_image_upperHemi`, `orient_gnomonic`, `orient_gnomonic_pos_iff`, `gnomonic_image_arc` | upper hemisphere `z > 0`; other hemispheres by a rotation (not stated) |
+| P5 | Stereographic projection of S² minus a point | Complete | `stereoS2` (Mathlib `stereographic'`), `stereoS2_source`, `stereoS2_target` | |
+| P6 | No global flattening | Complete | `not_exists_continuous_surjective` | |
 
 ## Spatial indexes in any dimension
 
