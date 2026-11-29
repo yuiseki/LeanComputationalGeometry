@@ -3813,3 +3813,19 @@ builds it.
 /-- info: 'ComputationalGeometry.Camera.image_similarity' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.Camera.image_similarity
+
+/-- info: 'ComputationalGeometry.Meshes.tetra_valid' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Meshes.tetra_valid
+
+/-- info: 'ComputationalGeometry.Meshes.octa_valid' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Meshes.octa_valid
+
+/-- info: 'ComputationalGeometry.Meshes.tetra_flipped' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Meshes.tetra_flipped
+
+/-- info: 'ComputationalGeometry.Meshes.bowtie_not_manifold' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Meshes.bowtie_not_manifold

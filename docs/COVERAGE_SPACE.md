@@ -52,6 +52,15 @@ reference for the topics below; only what is listed in "Main names" is proved.
 | C8 | Triangulation: uniqueness for non-parallel rays | Partial | `eq_zero_of_smul_eq`, `triangulation_unique` | existence and reprojection error not formalised |
 | C9 | Degeneracies: pure rotation, scale, similarity gauge | Complete | `pure_rotation_depth`, `image_scale`, `image_similarity` | |
 
+## Meshes and polyhedra
+
+| # | Topic | Status | Main names | Limitations |
+| --- | --- | --- | --- | --- |
+| M1 | Combinatorial triangle meshes: closed, oriented, vertex-manifold, Euler characteristic as separate executable tests | Partial | `Meshes.Closed`, `Meshes.Oriented`, `Meshes.vertexManifold`, `Meshes.eulerChar`, `Meshes.tetra_valid`, `Meshes.octa_valid` | tests checked on examples by `decide`; no general theorem (e.g. closed + oriented + manifold + connected ⇒ χ even) |
+| M2 | Closed ⇏ oriented; closed + oriented ⇏ manifold | Counterexample | `Meshes.tetra_flipped`, `Meshes.bowtie_not_manifold` | |
+| M3 | Geometric validity: no self-intersection, inside/outside, volume of a polyhedron | Not Started | | needs R6 (signed volume as Lebesgue measure) and R8 completeness |
+| M4 | Simplicial complexes, polytopes, CSG, Minkowski sums, (signed) distance functions, Hausdorff distance | Not Started | | |
+
 ## Spherical geometry
 
 | # | Topic | Status | Main names | Limitations |
