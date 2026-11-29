@@ -68,6 +68,7 @@ import LeanComputationalGeometry.Space3D.Box
 import LeanComputationalGeometry.Space3D.TriTri
 import LeanComputationalGeometry.Space3D.Camera
 import LeanComputationalGeometry.Space3D.Pinhole
+import LeanComputationalGeometry.Space3D.Rotation
 import LeanComputationalGeometry.HullDecision
 import LeanComputationalGeometry.Space3D.Intersection
 import LeanComputationalGeometry.Space3D.Mesh

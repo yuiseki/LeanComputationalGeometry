@@ -4110,3 +4110,51 @@ builds it.
 /-- info: 'ComputationalGeometry.rayTriQ_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.rayTriQ_iff
+
+/-- info: 'ComputationalGeometry.Camera.quatRot_mulVec' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Camera.quatRot_mulVec
+
+/-- info: 'ComputationalGeometry.Camera.re_conj_pure' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Camera.re_conj_pure
+
+/-- info: 'ComputationalGeometry.Camera.quatRot_mul' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Camera.quatRot_mul
+
+/-- info: 'ComputationalGeometry.Camera.quatRot_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Camera.quatRot_one
+
+/-- info: 'ComputationalGeometry.Camera.quatRot_star' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Camera.quatRot_star
+
+/-- info: 'ComputationalGeometry.Camera.quatRot_neg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Camera.quatRot_neg
+
+/-- info: 'ComputationalGeometry.Camera.quatRot_transpose_mul' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Camera.quatRot_transpose_mul
+
+/-- info: 'ComputationalGeometry.Camera.quatRot_mul_transpose' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Camera.quatRot_mul_transpose
+
+/-- info: 'ComputationalGeometry.Camera.det_quatRot' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Camera.det_quatRot
+
+/-- info: 'ComputationalGeometry.Camera.quatRot_mem_SO3' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Camera.quatRot_mem_SO3
+
+/-- info: 'ComputationalGeometry.Camera.quatRot_eq_one_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Camera.quatRot_eq_one_iff
+
+/-- info: 'ComputationalGeometry.Camera.quatRot_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Camera.quatRot_eq_iff
