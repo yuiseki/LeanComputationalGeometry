@@ -242,6 +242,32 @@ Point2D, orient (Orientation.lean), orientI (Exact.lean)
   `K₇`). The known value 19 is out of reach of `E_{≤k} ≥ 3 C(k + 2, 2)`
   alone: in `cr = −42 + 5 E_{≤0} + 3 E_{≤1} + E_{≤2}` it gives 18.
 
+## 4e. Fifth mission: hull vertex count against the triangulation
+
+- `exists_hull_chain` (`Extremal/Triangulation.lean`): the `h = hullCount x`
+  hull vertices of `n ≥ 3` points in general position, enumerated from the
+  scan's base point, form a `ConvexChain`.
+- `Extremal/HeilbronnHull.lean`: with `b > 0` the least area,
+  `b ≤ area(K)/(2n − h − 2)` (triangulation, `le_of_hullCount`) and the hull
+  polygon has an ear of area at most `8/h²` in the unit square (L1 perimeter
+  `≤ 4`) or `9/(2h²)` in the unit triangle (hexagonal norm
+  `N(u) = (|u.x| + |u.y| + |u.x + u.y|)/2`, the norm whose unit ball is the
+  difference body of the triangle: perimeter `≤ 3` by unimodality of `x`, `y`
+  and `x + y`, and `|det(u, v)| ≤ N(u) N(v)`, `abs_cross_le_hexn`).
+  `square_upperBound_hull` / `triangle_upperBound_hull` turn a finite check
+  over `h ∈ [3, n]` (`decide` on naturals) into `H(n) ≤ p/q`, `Δ(n) ≤ p/q`.
+- Values `max_h min(1/(2n − h − 2), 8/h²)` (square) and
+  `max_h min(1/(2n − h − 2), 9/h²)` (triangle, as a fraction of its area):
+  square `n = 9`: `1/8` (Kung's value), `n = 10`: `1/10`, `12`: `2/25`,
+  `14`: `8/121`, …, `36`: `1/50`; below `1/(n − 1)` for every `n ≥ 10`, of
+  order `1/(2n − √(16 n))`. Triangle `n = 9`: `1/8`, …, `36`: `1/49`; no
+  upper bound was listed for `Δ(n)`, `n ≥ 9`, on Leaps in Bounds.
+- Literature check (2026-11-30): Leaps in Bounds' completed Heilbronn
+  reviews list `1/(n − 1)` (Kung 1970, Goldberg 1972) as the best upper bound
+  for the square, `n = 9..36`; a web search found only asymptotic
+  improvements (Roth, Komlós–Pintz–Szemerédi, Cohen–Pohoata–Zakharov 2023).
+  The argument is elementary, so prior appearance cannot be excluded.
+
 ## 5. Next smallest steps
 
 1. Done (`exists_fan_pocket_or_convex`).
