@@ -120,3 +120,23 @@ witness checkers upstream. A continuous-region certificate for disk covering
 would combine a Voronoi or power-diagram partition (this library has exact
 Voronoi cells) with a check that each cell lies in its disk, which for
 polygonal cells reduces to vertex tests.
+
+## Searches and their results (2026-11-29)
+
+Full parameters are in the family notes of the Leaps in Bounds fork
+(`notes/heilbronn-square.md`, `notes/heilbronn-triangle.md`,
+`notes/no-three-in-line.md`). Budget: about 40 CPU-hours in all.
+
+| Method | Targets | Outcome |
+| --- | --- | --- |
+| SLP from random starts, 10 min per n | Heilbronn, both regions, n = 8..36 | record reached only for square n = 8, 9 and triangle n = 8; elsewhere short by 1e-3 to 8e-3 |
+| SLP from the record perturbed by 0.02 | same | returns to the record for square n ≤ 21, triangle n ≤ 16; the basins are narrower beyond |
+| soft-min continuation, basin hopping from random starts | square n = 10, 12, 13; triangle n = 12 | no better than random starts (square n = 10 always ends at 0.0424906 against 0.0465374) |
+| basin hopping from the record, 15 min per n | both regions, n = 14..36 | every run ends at the record: no improvement, none worse |
+| SAT / CP-SAT / MILP, no symmetry, 300 s | no-three-in-line, n = 10..24 | CaDiCaL to n = 16, CP-SAT and HiGHS to n = 12 |
+| SAT, quarter-turn symmetry | n = 16..52 | n ≤ 36 within 123 s; n = 40..52 not within 20 min |
+| SAT, half-turn symmetry | open n = 75, 77 | no solution in 80 min each; stopped |
+
+No candidate exceeded a record by more than the rounding of the certified
+values (1e-11), and no lower bound was improved. The exact recheck caught
+one modelling bug (diagonals with `n` points skipped as if they were rows).
