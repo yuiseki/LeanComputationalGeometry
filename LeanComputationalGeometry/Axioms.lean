@@ -3350,9 +3350,9 @@ builds it.
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.noThreeCollinear_of_gpI
 
-/-- info: 'ComputationalGeometry.intersects_iff_crossI' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'ComputationalGeometry.intersects_iff_sepI' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
-#print axioms ComputationalGeometry.intersects_iff_crossI
+#print axioms ComputationalGeometry.intersects_iff_sepI
 
 /-- info: 'ComputationalGeometry.crossings_eq_countI' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in

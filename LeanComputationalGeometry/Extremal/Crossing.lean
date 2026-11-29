@@ -538,14 +538,14 @@ theorem crossings_seven_ge_seven (x : Fin 7 → Point2D) (hx : NoThreeCollinear 
 /-! ## Counting the crossings of an integer drawing exactly -/
 
 /-- Segments `ab`, `cd` separate each other, by integer orientations. -/
-def crossI (a b c d : IPoint) : Bool :=
+def sepI (a b c d : IPoint) : Bool :=
   decide (orientI a b c * orientI a b d < 0 ∧ orientI c d a * orientI c d b < 0)
 
 /-- The increasing quadruple `q` has a crossing pairing, by integer orientations. -/
 def convexB {n : ℕ} (z : Fin n → IPoint) (q : Fin n × Fin n × Fin n × Fin n) : Bool :=
-  crossI (z q.1) (z q.2.1) (z q.2.2.1) (z q.2.2.2) ||
-    crossI (z q.1) (z q.2.2.1) (z q.2.1) (z q.2.2.2) ||
-    crossI (z q.1) (z q.2.2.2) (z q.2.1) (z q.2.2.1)
+  sepI (z q.1) (z q.2.1) (z q.2.2.1) (z q.2.2.2) ||
+    sepI (z q.1) (z q.2.2.1) (z q.2.1) (z q.2.2.2) ||
+    sepI (z q.1) (z q.2.2.2) (z q.2.1) (z q.2.2.1)
 
 /-- The crossings of an integer drawing, counted as convex quadruples. -/
 def countI {n : ℕ} (z : Fin n → IPoint) : ℕ :=
@@ -578,14 +578,14 @@ theorem noThreeCollinear_of_gpI {n : ℕ} {z : Fin n → IPoint} (h : gpI z = tr
 
 /-- In general position, segment intersection of an integer drawing is the
 integer sign test. -/
-theorem intersects_iff_crossI {n : ℕ} {z : Fin n → IPoint}
+theorem intersects_iff_sepI {n : ℕ} {z : Fin n → IPoint}
     (hx : NoThreeCollinear (fun i => (z i).toPoint2D)) {a b c d : Fin n}
     (hab : a ≠ b) (hac : a ≠ c) (had : a ≠ d) (hbc : b ≠ c) (hbd : b ≠ d) (hcd : c ≠ d) :
     Intersects (seg (z a).toPoint2D (z b).toPoint2D) (seg (z c).toPoint2D (z d).toPoint2D) ↔
-      crossI (z a) (z b) (z c) (z d) = true := by
+      sepI (z a) (z b) (z c) (z d) = true := by
   rw [intersects_seg_iff (hx a b c hab hac hbc) (hx a b d hab had hbd) (hx c d a hcd hac.symm had.symm)
     (hx c d b hcd hbc.symm hbd.symm)]
-  simp only [orient_toPoint2D, crossI, decide_eq_true_eq]
+  simp only [orient_toPoint2D, sepI, decide_eq_true_eq]
   constructor <;> rintro ⟨h1, h2⟩ <;> constructor <;> first | exact_mod_cast h1 | exact_mod_cast h2
 
 /-- **The verified counter.** In general position the crossings of an integer
@@ -602,21 +602,21 @@ theorem crossings_eq_countI {n : ℕ} {z : Fin n → IPoint} (h : gpI z = true) 
   · rintro ⟨h1, h2, h3, hcv⟩
     refine ⟨h1, h2, h3, ?_⟩
     rcases ((quad_iff hx h1 h2 h3).1).mp hcv with k | k | k
-    · simp [convexB, (intersects_iff_crossI hx h1.ne (h1.trans h2).ne (h1.trans (h2.trans h3)).ne
+    · simp [convexB, (intersects_iff_sepI hx h1.ne (h1.trans h2).ne (h1.trans (h2.trans h3)).ne
         h2.ne (h2.trans h3).ne h3.ne).mp k]
-    · simp [convexB, (intersects_iff_crossI hx (h1.trans h2).ne h1.ne (h1.trans (h2.trans h3)).ne
+    · simp [convexB, (intersects_iff_sepI hx (h1.trans h2).ne h1.ne (h1.trans (h2.trans h3)).ne
         h2.ne' h3.ne (h2.trans h3).ne).mp k]
-    · simp [convexB, (intersects_iff_crossI hx (h1.trans (h2.trans h3)).ne h1.ne (h1.trans h2).ne
+    · simp [convexB, (intersects_iff_sepI hx (h1.trans (h2.trans h3)).ne h1.ne (h1.trans h2).ne
         (h2.trans h3).ne' h3.ne' h2.ne).mp k]
   · rintro ⟨h1, h2, h3, hb⟩
     refine ⟨h1, h2, h3, ((quad_iff hx h1 h2 h3).1).mpr ?_⟩
     simp only [convexB, Bool.or_eq_true] at hb
     rcases hb with (k | k) | k
-    · exact Or.inl ((intersects_iff_crossI hx h1.ne (h1.trans h2).ne (h1.trans (h2.trans h3)).ne
+    · exact Or.inl ((intersects_iff_sepI hx h1.ne (h1.trans h2).ne (h1.trans (h2.trans h3)).ne
         h2.ne (h2.trans h3).ne h3.ne).mpr k)
-    · exact Or.inr (Or.inl ((intersects_iff_crossI hx (h1.trans h2).ne h1.ne
+    · exact Or.inr (Or.inl ((intersects_iff_sepI hx (h1.trans h2).ne h1.ne
         (h1.trans (h2.trans h3)).ne h2.ne' h3.ne (h2.trans h3).ne).mpr k))
-    · exact Or.inr (Or.inr ((intersects_iff_crossI hx (h1.trans (h2.trans h3)).ne h1.ne
+    · exact Or.inr (Or.inr ((intersects_iff_sepI hx (h1.trans (h2.trans h3)).ne h1.ne
         (h1.trans h2).ne (h2.trans h3).ne' h3.ne' h2.ne).mpr k))
 
 /-- `cr̄(K₅) ≤ 1`: a triangle with two points inside. With `crossings_ge_one`,
