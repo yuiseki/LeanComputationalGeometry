@@ -3313,3 +3313,35 @@ builds it.
 /-- info: 'ComputationalGeometry.scan' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.scan
+
+/-- info: 'ComputationalGeometry.nxt_range' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.nxt_range
+
+/-- info: 'ComputationalGeometry.scanInv_fan' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.scanInv_fan
+
+/-- info: 'ComputationalGeometry.StrictlyConvexSeq.not_mem_convexHull' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.StrictlyConvexSeq.not_mem_convexHull
+
+/-- info: 'ComputationalGeometry.nxt_orderEmb' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.nxt_orderEmb
+
+/-- info: 'ComputationalGeometry.hullCount_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.hullCount_eq
+
+/-- info: 'ComputationalGeometry.exists_triangulation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.exists_triangulation
+
+/-- info: 'ComputationalGeometry.exists_small_triangle_hull' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.exists_small_triangle_hull
+
+/-- info: 'ComputationalGeometry.Heilbronn.le_of_hullCount' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.le_of_hullCount

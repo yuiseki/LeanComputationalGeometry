@@ -1,4 +1,5 @@
 import LeanComputationalGeometry.Extremal.ConvexPolygon
+import LeanComputationalGeometry.Clip
 
 /-!
 # Triangulating a finite point set: `2n − h − 2` triangles
@@ -100,6 +101,12 @@ theorem nxt_erase {S : Finset ℕ} {a b : ℕ} (hc : ∃ c ∈ S.erase b, a < c)
     · exact n4 _ (Finset.mem_of_mem_erase e1) e2
 
 /-! ## One step of the scan -/
+
+open Classical in
+/-- The number of points not in the convex hull of the others: the vertices of
+the convex hull. -/
+noncomputable def hullCount {n : ℕ} (x : Fin n → Point2D) : ℕ :=
+  (Finset.univ.filter fun i => x i ∉ convexHull ℝ (x '' {j | j ≠ i})).card
 
 section Scan
 
@@ -331,7 +338,8 @@ theorem scan (hx : NoThreeCollinear x)
     ∀ k (S : Finset ℕ) (G : Finset (Fin n × Fin n × Fin n)), S.card = k →
       (∀ a ∈ S, a < n - 1) → ScanInv x i₀ q S G →
       ∃ S' G', S' ⊆ S ∧ ScanInv x i₀ q S' G' ∧ G'.card + S'.card = G.card + S.card ∧
-        (∀ b ∈ S, b ∉ S' → NonVertexAt x i₀ q b) ∧ NoReflex x q S' := by
+        (∀ b ∈ S, b ∉ S' → NonVertexAt x i₀ q b ∧ (∃ c ∈ S, c < b) ∧ ∃ c ∈ S, b < c) ∧
+        NoReflex x q S' := by
   intro k
   induction k using Nat.strong_induction_on with
   | _ k ih =>
@@ -404,9 +412,363 @@ theorem scan (hx : NoThreeCollinear x)
   · intro b' hb' hb''
     by_cases hbb : b' = b
     · subst hbb
-      exact ⟨prv S b', nxt S b', u2.ne, w2.ne', hun, hwn, reflex_mem hord u2 w2 hwn hrefl⟩
-    · exact hnv b' (Finset.mem_erase.mpr ⟨hbb, hb'⟩) hb''
+      exact ⟨⟨prv S b', nxt S b', u2.ne, w2.ne', hun, hwn, reflex_mem hord u2 w2 hwn hrefl⟩,
+        ⟨cu, hcu, hcub⟩, ⟨cw, hcw, hbcw⟩⟩
+    · obtain ⟨h1, ⟨c1, hc1, hc1'⟩, ⟨c2, hc2, hc2'⟩⟩ := hnv b' (Finset.mem_erase.mpr ⟨hbb, hb'⟩) hb''
+      exact ⟨h1, ⟨c1, Finset.mem_of_mem_erase hc1, hc1'⟩, ⟨c2, Finset.mem_of_mem_erase hc2, hc2'⟩⟩
+
+theorem nxt_range {m a : ℕ} (ha : a + 1 < m) : nxt (Finset.range m) a = a + 1 := by
+  obtain ⟨-, h2, h3, -⟩ := nxt_spec (Finset.mem_range.mpr ha) (Nat.lt_succ_self a)
+  omega
+
+/-- **The fan satisfies the invariant.** -/
+theorem scanInv_fan (hlex : ∀ a, a < n - 1 → LexAfter (x i₀) (x (q a)))
+    (hord : ∀ a b, a < b → b < n - 1 → 0 < orient (x i₀) (x (q a)) (x (q b)))
+    (hq0 : ∀ a, a < n - 1 → q a ≠ i₀) (hsurj : ∀ i, i ≠ i₀ → ∃ a, a < n - 1 ∧ q a = i) :
+    ScanInv x i₀ q (Finset.range (n - 1))
+      ((Finset.range (n - 2)).image fun a => (i₀, q a, q (a + 1))) := by
+  have mem : ∀ a, a + 1 < n - 1 → ∀ {p}, p ∈ interior (triOf x (i₀, q a, q (a + 1))).toSet →
+      0 < orient (x i₀) (x (q a)) p ∧ 0 < orient (x i₀) p (x (q (a + 1))) := by
+    intro a ha p hp
+    obtain ⟨h1, -, h3⟩ := (Triangle.mem_interior_toSet_iff
+      (show (triOf x (i₀, q a, q (a + 1))).IsCCW from hord a (a + 1) (by omega) ha) p).mp hp
+    have h3' : 0 < orient (x (q (a + 1))) (x i₀) p := h3
+    exact ⟨h1, by rw [orient_rotate]; exact h3'⟩
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · intro t ht
+    obtain ⟨a, ha, rfl⟩ := Finset.mem_image.mp ht
+    rw [Finset.mem_range] at ha
+    exact ⟨(hq0 a (by omega)).symm, (hq0 (a + 1) (by omega)).symm,
+      q_ne hord (by omega) (by omega) (by omega)⟩
+  · intro t ht t' ht' hne
+    obtain ⟨a, ha, rfl⟩ := Finset.mem_image.mp ht
+    obtain ⟨a', ha', rfl⟩ := Finset.mem_image.mp ht'
+    rw [Finset.mem_range] at ha ha'
+    have haa : a ≠ a' := fun h => hne (by rw [h])
+    rw [Function.onFun, Set.disjoint_left]
+    have key : ∀ a a', a < a' → a' < n - 2 → ∀ p,
+        p ∈ interior (triOf x (i₀, q a, q (a + 1))).toSet →
+        p ∉ interior (triOf x (i₀, q a', q (a' + 1))).toSet := by
+      intro a a' hlt ha' p hp hp'
+      obtain ⟨-, k2⟩ := mem a (by omega) hp
+      obtain ⟨m1, m2⟩ := mem a' (by omega) hp'
+      have hpH := lexAfter_of_between (hlex a' (by omega)) (hlex (a' + 1) (by omega))
+        (hord a' (a' + 1) (by omega) (by omega)) m1 m2
+      rcases Nat.lt_or_ge (a + 1) a' with h | h
+      · have := orient_trans hpH (hlex (a + 1) (by omega)) (hlex a' (by omega)) k2
+          (hord (a + 1) a' h (by omega))
+        rw [orient_swap₂₃] at this; linarith
+      · have : a' = a + 1 := by omega
+        rw [this] at m1; rw [orient_swap₂₃] at k2; linarith
+    intro p hp hp'
+    rcases lt_or_gt_of_ne haa with h | h
+    · exact key a a' h ha' p hp hp'
+    · exact key a' a h ha p hp' hp
+  · intro t ht p hp
+    obtain ⟨a, ha, rfl⟩ := Finset.mem_image.mp ht
+    rw [Finset.mem_range] at ha
+    refine ⟨a, Finset.mem_range.mpr (by omega), ⟨a + 1, Finset.mem_range.mpr (by omega), by omega⟩, ?_⟩
+    rw [nxt_range (by omega)]
+    exact hp
+  · intro i
+    by_cases hi : i = i₀
+    · subst hi; exact subset_convexHull ℝ _ (Set.mem_insert _ _)
+    · obtain ⟨a, ha, rfl⟩ := hsurj i hi
+      exact subset_convexHull ℝ _ (Set.mem_insert_of_mem _ ⟨a, by simp [ha], rfl⟩)
+
+/-- **A vertex of a strictly convex polygon is a vertex of the hull.** If `B` is
+inside the polygon's convex hull and does not contain the vertex `V j`, then
+`V j` is not in the convex hull of `B`. (The line through the two neighbours of
+`V j` has `V j` strictly on one side and every other vertex on the other side
+or on it; the half-plane beyond, with `V j` added, is convex.) -/
+theorem StrictlyConvexSeq.not_mem_convexHull {k : ℕ} {V : Fin k → Point2D} (hk : 3 ≤ k)
+    (hV : StrictlyConvexSeq V) (j : Fin k) {B : Set Point2D}
+    (hB : B ⊆ convexHull ℝ (Set.range V)) (hvB : V j ∉ B) : V j ∉ convexHull ℝ B := by
+  set W := rotSeq V j
+  have hpos : 0 < k := by omega
+  have hjl := j.isLt
+  have hW0 : W 0 = V j := by simp [W, rotSeq, Nat.mod_eq_of_lt hjl]
+  set f : Point2D → ℝ := fun p => orient (W (k - 1)) (W 1) p
+  have hf0 : f (W 0) < 0 := by
+    have := rotSeq_convex hV j (show 0 < 1 by omega) (show 1 < k - 1 by omega) (by omega)
+    have e : f (W 0) = -orient (W 0) (W 1) (W (k - 1)) := by
+      simp only [f, orient_def]; ring
+    rw [e]; linarith
+  have hfm : ∀ m, 0 < m → m < k → 0 ≤ f (W m) := by
+    intro m hm hmk
+    rcases Nat.lt_or_ge 1 m with h1 | h1
+    · rcases Nat.lt_or_ge m (k - 1) with h2 | h2
+      · have := rotSeq_convex hV j h1 h2 (by omega)
+        have e : f (W m) = orient (W 1) (W m) (W (k - 1)) := by simp only [f, orient_def]; ring
+        rw [e]; exact this.le
+      · have : m = k - 1 := by omega
+        subst this; simp [f, orient_def]
+    · have : m = 1 := by omega
+      subst this; simp only [f, orient_def]; nlinarith
+  -- every vertex is some `W m`
+  have hsurj : ∀ i : Fin k, ∃ m, m < k ∧ W m = V i := by
+    intro i
+    refine ⟨(i + k - j) % k, Nat.mod_lt _ hpos, ?_⟩
+    simp only [W, rotSeq]; congr 1; ext
+    simp only
+    rw [Nat.mod_add_mod, show i + k - j + j = i + k by omega, Nat.add_mod_right,
+      Nat.mod_eq_of_lt i.isLt]
+  set C : Set Point2D := {p | f (W 0) < f p} ∪ {W 0}
+  have hC : Convex ℝ C := by
+    intro p hp p' hp' a b ha hb hab
+    have hcomb : f (a • p + b • p') = a * f p + b * f p' := orient_comb _ _ p p' hab
+    rcases hp with hp | hp <;> rcases hp' with hp' | hp'
+    · left; show f (W 0) < f (a • p + b • p'); rw [hcomb]
+      simp only [Set.mem_ofPred_eq] at hp hp'
+      rcases ha.lt_or_eq with ha' | ha'
+      · nlinarith [mul_lt_mul_of_pos_left hp ha']
+      · subst ha'; simp at hab; subst hab; simpa using hp'
+    · rw [Set.mem_singleton_iff] at hp'; subst hp'
+      rcases hb.lt_or_eq with hb' | hb'
+      · rcases ha.lt_or_eq with ha' | ha'
+        · left; show f (W 0) < f (a • p + b • W 0); rw [hcomb]
+          simp only [Set.mem_ofPred_eq] at hp
+          nlinarith [mul_lt_mul_of_pos_left hp ha']
+        · right; subst ha'; simp at hab; subst hab; simp
+      · left; subst hb'; simp at hab; subst hab; simpa using hp
+    · rw [Set.mem_singleton_iff] at hp; subst hp
+      rcases ha.lt_or_eq with ha' | ha'
+      · rcases hb.lt_or_eq with hb' | hb'
+        · left; show f (W 0) < f (a • W 0 + b • p'); rw [hcomb]
+          simp only [Set.mem_ofPred_eq] at hp'
+          nlinarith [mul_lt_mul_of_pos_left hp' hb']
+        · right; subst hb'; simp at hab; subst hab; simp
+      · left; subst ha'; simp at hab; subst hab; simpa using hp'
+    · rw [Set.mem_singleton_iff] at hp hp'; subst hp hp'
+      right; rw [Set.mem_singleton_iff, ← add_smul, hab, one_smul]
+  have hrange : Set.range V ⊆ C := by
+    rintro _ ⟨i, rfl⟩
+    obtain ⟨m, hm, hWm⟩ := hsurj i
+    rw [← hWm]
+    rcases Nat.eq_zero_or_pos m with rfl | hm0
+    · exact Or.inr rfl
+    · exact Or.inl (lt_of_lt_of_le hf0 (hfm m hm0 hm))
+  have hBC : B ⊆ {p | f (W 0) < f p} := by
+    intro p hp
+    rcases convexHull_min hrange hC (hB hp) with h | h
+    · exact h
+    · exact absurd (hW0 ▸ (Set.mem_singleton_iff.mp h) ▸ hp) hvB
+  have hhalf : Convex ℝ {p | f (W 0) < f p} := by
+    intro p hp p' hp' a b ha hb hab
+    show f (W 0) < f (a • p + b • p')
+    rw [show f (a • p + b • p') = a * f p + b * f p' from orient_comb _ _ p p' hab]
+    simp only [Set.mem_ofPred_eq] at hp hp'
+    rcases ha.lt_or_eq with ha' | ha'
+    · nlinarith [mul_lt_mul_of_pos_left hp ha']
+    · subst ha'; simp at hab; subst hab; simpa using hp'
+  intro hv
+  have := convexHull_min hBC hhalf hv
+  rw [← hW0] at this
+  have h' : f (W 0) < f (W 0) := this
+  exact lt_irrefl _ h'
+
+/-- Consecutive elements of a finite set of positions, in increasing order, are
+successor and predecessor of each other. -/
+theorem nxt_orderEmb {S : Finset ℕ} {c : ℕ} (h : S.card = c) {t : ℕ} (ht : t + 1 < c) :
+    nxt S (S.orderEmbOfFin h ⟨t, by omega⟩) = S.orderEmbOfFin h ⟨t + 1, ht⟩ := by
+  set e := S.orderEmbOfFin h
+  have hlt : e ⟨t, by omega⟩ < e ⟨t + 1, ht⟩ := e.strictMono (by simp [Fin.lt_def])
+  obtain ⟨n1, n2, n3, n4⟩ := nxt_spec (S.orderEmbOfFin_mem h ⟨t + 1, ht⟩) hlt
+  refine le_antisymm n3 ?_
+  have hmem : nxt S (e ⟨t, by omega⟩) ∈ Set.range e := by rw [Finset.range_orderEmbOfFin]; exact n1
+  obtain ⟨r, hr⟩ := hmem
+  rw [← hr] at n2 ⊢
+  have : t < r.val := by
+    by_contra hcon; push Not at hcon
+    have := e.monotone (show r ≤ ⟨t, by omega⟩ from Fin.le_def.mpr hcon)
+    omega
+  exact e.monotone (Fin.le_def.mpr (by simp; omega))
+
+
+/-- **The final polygon.** A polygon with no reflex vertex, read from `P`, is
+strictly convex, and its vertices together with `P` are exactly the hull
+vertices, given that every point is in its hull and every other position was
+removed as a non-vertex. -/
+theorem hullCount_eq (hn : 3 ≤ n) (hx : NoThreeCollinear x)
+    (hord : ∀ a b, a < b → b < n - 1 → 0 < orient (x i₀) (x (q a)) (x (q b)))
+    (hq0 : ∀ a, a < n - 1 → q a ≠ i₀) (hsurj : ∀ i, i ≠ i₀ → ∃ a, a < n - 1 ∧ q a = i)
+    {S : Finset ℕ} (hS : ∀ a ∈ S, a < n - 1) (h2 : 2 ≤ S.card) (hnr : NoReflex x q S)
+    (hhull : ∀ i, x i ∈ convexHull ℝ (insert (x i₀) ((fun a => x (q a)) '' (S : Set ℕ))))
+    (hrem : ∀ b, b < n - 1 → b ∉ S → NonVertexAt x i₀ q b) :
+    hullCount x = S.card + 1 := by
+  classical
+  set c := S.card
+  set e := S.orderEmbOfFin rfl
+  have he : ∀ t : Fin c, e t ∈ S := fun t => S.orderEmbOfFin_mem rfl t
+  -- the closed polygon `P, Q_{e 0}, …, Q_{e (c-1)}`
+  let eN : ℕ → ℕ := fun t => if h : t < c then e ⟨t, h⟩ else 0
+  let V : Fin (c + 1) → Point2D := fun j => if j.val = 0 then x i₀ else x (q (eN (j.val - 1)))
+  have heN : ∀ t (h : t < c), eN t = e ⟨t, h⟩ := fun t h => by simp [eN, h]
+  have hmono : ∀ a b, a < b → b < c → eN a < eN b := fun a b hab hb => by
+    rw [heN a (by omega), heN b hb]; exact e.strictMono (by simp [Fin.lt_def, hab])
+  have hlt : ∀ a, a < c → eN a < n - 1 := fun a ha => by rw [heN a ha]; exact hS _ (he _)
+  have hang : ∀ a b, a < b → b < c → 0 < orient (x i₀) (x (q (eN a))) (x (q (eN b))) :=
+    fun a b hab hb => hord _ _ (hmono a b hab hb) (hlt b hb)
+  have hloc : ∀ a, a + 2 < c →
+      0 < orient (x (q (eN a))) (x (q (eN (a + 1)))) (x (q (eN (a + 2)))) := by
+    intro a ha
+    have hn1 := nxt_orderEmb (S := S) rfl (t := a + 1) (by omega)
+    have hn0 := nxt_orderEmb (S := S) rfl (t := a) (by omega)
+    have hp := prv_of_nxt (he ⟨a, by omega⟩) (e.strictMono (by simp [Fin.lt_def])) hn0
+    have := hnr (e ⟨a + 1, by omega⟩) (he _) ⟨e ⟨a, by omega⟩, he _, e.strictMono (by simp [Fin.lt_def])⟩
+      ⟨e ⟨a + 2, by omega⟩, he _, e.strictMono (by simp [Fin.lt_def])⟩
+    rw [hp, hn1] at this
+    rwa [heN a (by omega), heN (a + 1) (by omega), heN (a + 2) (by omega)]
+  have hconvQ := chain_convex (O := x i₀) (m := c) (fun t => x (q (eN t))) hang hloc
+  have hV : StrictlyConvexSeq V := by
+    intro i j k hij hjk
+    have hij' := Fin.lt_def.mp hij
+    have hjk' := Fin.lt_def.mp hjk
+    have hk := k.isLt
+    have hj0 : j.val ≠ 0 := by omega
+    have hk0 : k.val ≠ 0 := by omega
+    simp only [V, hj0, hk0, ↓reduceIte]
+    split_ifs with hi0
+    · exact hang _ _ (by omega) (by omega)
+    · exact hconvQ _ _ _ (by omega) (by omega) (by omega)
+  have hrange : insert (x i₀) ((fun a => x (q a)) '' (S : Set ℕ)) ⊆ Set.range V := by
+    intro p hp
+    rcases Set.mem_insert_iff.mp hp with rfl | ⟨a, ha, rfl⟩
+    · exact ⟨0, by simp [V]⟩
+    · have : a ∈ Set.range e := by rw [Finset.range_orderEmbOfFin]; exact ha
+      obtain ⟨t, rfl⟩ := this
+      refine ⟨⟨t.val + 1, by omega⟩, ?_⟩
+      simp [V, heN t.val t.isLt]
+  have hinj : Function.Injective x := fun i j h => by
+    by_contra hne; exact distinct_of_noThree hx hn hne h
+  -- the hull vertices are `i₀` and the `q a`, `a ∈ S`
+  have hset : (Finset.univ.filter fun i => x i ∉ convexHull ℝ (x '' {j | j ≠ i})) =
+      insert i₀ (S.image q) := by
+    ext i
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_insert, Finset.mem_image]
+    constructor
+    · intro hv
+      by_contra hcon
+      push Not at hcon
+      obtain ⟨b, hb, rfl⟩ := hsurj i hcon.1
+      have hbS : b ∉ S := fun h => hcon.2 b h rfl
+      obtain ⟨u, w, hu, hw, hun, hwn, hmem⟩ := hrem b hb hbS
+      apply hv
+      refine convexHull_mono ?_ hmem
+      intro z hz
+      simp only [mem_insert_iff, mem_singleton_iff] at hz
+      rcases hz with rfl | rfl | rfl
+      · exact ⟨i₀, (hq0 b hb).symm, rfl⟩
+      · exact ⟨q u, q_ne hord hu hun hb, rfl⟩
+      · exact ⟨q w, q_ne hord hw hwn hb, rfl⟩
+    · intro hi
+      have hB : x '' {j | j ≠ i} ⊆ convexHull ℝ (Set.range V) := by
+        rintro _ ⟨j, -, rfl⟩
+        exact convexHull_mono hrange (hhull j)
+      have hvi : ∃ jv, V jv = x i := by
+        rcases hi with rfl | ⟨a, ha, rfl⟩
+        · exact ⟨0, by simp [V]⟩
+        · obtain ⟨jv, hjv⟩ := hrange (Set.mem_insert_of_mem _ ⟨a, ha, rfl⟩)
+          exact ⟨jv, hjv⟩
+      obtain ⟨jv, hjv⟩ := hvi
+      have := hV.not_mem_convexHull (by omega) jv hB (by
+        rw [hjv]; rintro ⟨j, hj, hji⟩; exact hj (hinj hji))
+      rwa [hjv] at this
+  unfold hullCount
+  rw [hset, Finset.card_insert_of_notMem (by
+      simp only [Finset.mem_image, not_exists, not_and]
+      exact fun a ha => hq0 a (hS a ha)),
+    Finset.card_image_of_injOn (fun a ha b hb hab => by
+      by_contra hne; exact q_ne hord hne (hS a ha) (hS b hb) hab)]
 
 end Scan
+
+/-- **A triangulation with `2n − h − 2` triangles.** For `n ≥ 3` points with no
+three on a line and `h` hull vertices (`hullCount`), there are `2n − h − 2`
+triangles on three distinct points each, with pairwise disjoint interiors,
+inside the convex hull. -/
+theorem exists_triangulation {n : ℕ} (x : Fin n → Point2D) (hn : 3 ≤ n) (hx : NoThreeCollinear x) :
+    ∃ G : Finset (Fin n × Fin n × Fin n), G.card + hullCount x + 2 = 2 * n ∧
+      (∀ t ∈ G, t.1 ≠ t.2.1 ∧ t.1 ≠ t.2.2 ∧ t.2.1 ≠ t.2.2) ∧
+      (G : Set (Fin n × Fin n × Fin n)).PairwiseDisjoint (fun t => interior (triOf x t).toSet) ∧
+      (∀ t ∈ G, (triOf x t).toSet ⊆ convexHull ℝ (Set.range x)) := by
+  classical
+  obtain ⟨i₀, q, inH, hq0, hord⟩ := exists_angular_order x hn hx
+  have hlex : ∀ a, a < n - 1 → LexAfter (x i₀) (x (q a)) := fun a ha => inH (hq0 ha)
+  have hq0' : ∀ a, a < n - 1 → q a ≠ i₀ := fun a ha => hq0 ha
+  have hsurj : ∀ i, i ≠ i₀ → ∃ a, a < n - 1 ∧ q a = i := by
+    have := Finset.surj_on_of_inj_on_of_card_le (s := Finset.range (n - 1))
+      (t := Finset.univ.erase i₀) (fun a _ => q a)
+      (fun a ha => Finset.mem_erase.mpr ⟨hq0' a (Finset.mem_range.mp ha), Finset.mem_univ _⟩)
+      (fun a b ha hb h => by
+        by_contra hne
+        exact q_ne hord hne (Finset.mem_range.mp ha) (Finset.mem_range.mp hb) h)
+      (by simp [Finset.card_erase_of_mem])
+    intro i hi
+    obtain ⟨a, ha, h⟩ := this i (Finset.mem_erase.mpr ⟨hi, Finset.mem_univ _⟩)
+    exact ⟨a, Finset.mem_range.mp ha, h.symm⟩
+  set G₀ := (Finset.range (n - 2)).image fun a => (i₀, q a, q (a + 1))
+  have hG₀ : G₀.card = n - 2 := by
+    rw [Finset.card_image_of_injOn, Finset.card_range]
+    intro a ha b hb h
+    simp only [Finset.coe_range, Set.mem_Iio] at ha hb
+    simp only [Prod.mk.injEq] at h
+    by_contra hne
+    exact q_ne hord hne (by omega) (by omega) h.2.1
+  obtain ⟨S', G', hsub, hinv, hcard, hrem, hnr⟩ := scan hx hlex hord _ (Finset.range (n - 1)) G₀ rfl
+    (fun a ha => Finset.mem_range.mp ha) (scanInv_fan hlex hord hq0' hsurj)
+  obtain ⟨hdist, hdisj, -, hhull⟩ := hinv
+  have hS' : ∀ a ∈ S', a < n - 1 := fun a ha => Finset.mem_range.mp (hsub ha)
+  -- the two ends are never removed
+  have h0 : 0 ∈ S' := by
+    by_contra h
+    obtain ⟨-, ⟨c, -, hc⟩, -⟩ := hrem 0 (Finset.mem_range.mpr (by omega)) h
+    omega
+  have hlast : n - 2 ∈ S' := by
+    by_contra h
+    obtain ⟨-, -, ⟨c, hc, hc'⟩⟩ := hrem (n - 2) (Finset.mem_range.mpr (by omega)) h
+    have := Finset.mem_range.mp hc
+    omega
+  have h2 : 2 ≤ S'.card := by
+    have : ({0, n - 2} : Finset ℕ) ⊆ S' := by
+      intro a ha; simp only [Finset.mem_insert, Finset.mem_singleton] at ha
+      rcases ha with rfl | rfl <;> assumption
+    have := Finset.card_le_card this
+    rwa [Finset.card_pair (by omega)] at this
+  have hh := hullCount_eq hn hx hord hq0' hsurj hS' h2 hnr hhull
+    (fun b hb hbS => (hrem b (Finset.mem_range.mpr hb) hbS).1)
+  refine ⟨G', ?_, hdist, hdisj, fun t _ => convexHull_min ?_ (convex_convexHull ℝ _)⟩
+  · rw [hh]
+    rw [Finset.card_range, hG₀] at hcard
+    omega
+  · intro p hp
+    simp only [triOf, mem_insert_iff, mem_singleton_iff] at hp
+    rcases hp with rfl | rfl | rfl <;> exact subset_convexHull ℝ _ ⟨_, rfl⟩
+
+/-- **A small triangle from the triangulation.** Among `n ≥ 3` points with no
+three on a line and `h` hull vertices, some three span area at most the area
+of their convex hull divided by `2n − h − 2`. -/
+theorem exists_small_triangle_hull {n : ℕ} (x : Fin n → Point2D) (hn : 3 ≤ n)
+    (hx : NoThreeCollinear x) :
+    ∃ i j k, i ≠ j ∧ i ≠ k ∧ j ≠ k ∧
+      |orient (x i) (x j) (x k)| / 2 ≤
+        (volume (convexHull ℝ (Set.range x))).toReal / (2 * n - hullCount x - 2 : ℕ) := by
+  obtain ⟨G, hcard, hdist, hdisj, hsub⟩ := exists_triangulation x hn hx
+  have hfin : volume (convexHull ℝ (Set.range x)) ≠ ⊤ :=
+    ((Set.finite_range x).isCompact_convexHull (𝕜 := ℝ)).measure_lt_top.ne
+  have hne : G.Nonempty := by
+    rw [← Finset.card_pos]
+    have : hullCount x ≤ n := by
+      classical
+      unfold hullCount
+      exact (Finset.card_filter_le _ _).trans (by simp)
+    omega
+  obtain ⟨t, ht, hk⟩ := exists_area_le G hne (fun t => triOf x t) hfin (fun t ht => hsub t ht)
+    hdisj
+  refine ⟨t.1, t.2.1, t.2.2, (hdist t ht).1, (hdist t ht).2.1, (hdist t ht).2.2, ?_⟩
+  have : (G.card : ℝ) = (2 * n - hullCount x - 2 : ℕ) := by
+    congr 1; omega
+  rw [← this]
+  simpa [triOf, Triangle.signedArea2] using hk
 
 end ComputationalGeometry

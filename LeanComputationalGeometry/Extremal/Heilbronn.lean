@@ -2,6 +2,7 @@ import LeanComputationalGeometry.Extremal
 import LeanComputationalGeometry.Extremal.Fan
 import LeanComputationalGeometry.Extremal.Maximin
 import LeanComputationalGeometry.Extremal.ConvexPolygon
+import LeanComputationalGeometry.Extremal.Triangulation
 
 /-!
 # The Heilbronn triangle problem
@@ -262,5 +263,26 @@ theorem triangle_upperBound_sub_one {n : ℕ} (hn : 15 ≤ n) :
     have hnR : (15 : ℝ) ≤ n := by exact_mod_cast hn
     rw [Nat.cast_sub (by omega), Nat.cast_one, div_div, div_le_div_iff₀ (by positivity) (by linarith)]
     nlinarith
+
+/-- **The hull-aware bound.** On a convex region `K` of finite measure, a
+configuration of `n ≥ 3` points with every triangle of area at least `b > 0`
+and `h` hull vertices has `b ≤ volume K / (2n − h − 2)`. For points in convex
+position (`h = n`) this is the fan's `1/(n − 2)`; each point inside the hull
+adds one more triangle. -/
+theorem le_of_hullCount {K : Set Point2D} (hK : Convex ℝ K) (hfin : volume K ≠ ⊤) {n : ℕ}
+    (hn : 3 ≤ n) {b : ℝ} (hb : 0 < b) {x : Fin n → Point2D} (h : IsSpread K b x) :
+    b ≤ (volume K).toReal / (2 * n - hullCount x - 2 : ℕ) := by
+  have hx : NoThreeCollinear x := fun i j k hij hik hjk h0 => by
+    have := h.2 i j k hij hjk hik
+    rw [heilbronnArea_eq_orient, h0, abs_zero, zero_div] at this
+    linarith
+  obtain ⟨i, j, k, hij, hik, hjk, hs⟩ := exists_small_triangle_hull x hn hx
+  have hsub : convexHull ℝ (Set.range x) ⊆ K := convexHull_min (by rintro _ ⟨i, rfl⟩; exact h.1 i) hK
+  have hmono : (volume (convexHull ℝ (Set.range x))).toReal ≤ (volume K).toReal :=
+    ENNReal.toReal_mono hfin (measure_mono hsub)
+  calc b ≤ heilbronnArea (x i) (x j) (x k) := h.2 i j k hij hjk hik
+    _ = |orient (x i) (x j) (x k)| / 2 := heilbronnArea_eq_orient _ _ _
+    _ ≤ _ := hs
+    _ ≤ _ := div_le_div_of_nonneg_right hmono (Nat.cast_nonneg _)
 
 end ComputationalGeometry.Heilbronn
