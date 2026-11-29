@@ -59,8 +59,16 @@ Point2D, orient (Orientation.lean), orientI (Exact.lean)
   triangulation covering the hull (`2n − h − 2` triangles), and the audit of
   the existing combinatorial triangulation certificates (`Certificate.lean`)
   against measure; the fan does not need either.
-- P3 convex polygons: not started. Needed for the convex-position case of
-  `H(n) ≤ 1/(n − 1)` (below).
+- P3 convex polygons: partly. `exists_small_ear` (any closed polygon with
+  L1 perimeter at most `L` has an ear of area at most `L²/(2n²)`, from
+  `|u_x v_y − u_y v_x| ≤ ‖u‖₁ ‖v‖₁` and averaging) is proved. Missing: the
+  L1 perimeter bound `2(w + h)` for a convex polygon in a `w × h` box
+  (unimodality of the coordinates), which with it would give `8/n²` in the
+  unit square and close the convex case of `H(n) ≤ 1/(n − 1)` for `n ≥ 7`.
+  The `8/n²` bound was also tested numerically (SLSQP, 60 starts per `n`):
+  the largest smallest ear of a convex `n`-gon in the unit square is at most
+  `0.6 · 8/n²` for `n = 5..16` (`1/128 = 2/16²` at `n = 16`); no
+  counterexample.
 - P4 order types: done to the extent used. `orient_plucker`, `orient_four`,
   `orderType` with its invariances, `convexPosition4_iff` (a 16-case sign
   analysis; numerically the 14 sign patterns allowed by `orient_four` are

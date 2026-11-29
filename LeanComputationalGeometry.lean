@@ -83,4 +83,5 @@ import LeanComputationalGeometry.Extremal.Maximin
 import LeanComputationalGeometry.Extremal.OrderType
 import LeanComputationalGeometry.Extremal.Crossing
 import LeanComputationalGeometry.Extremal.NoThreeInLine
+import LeanComputationalGeometry.Extremal.Ear
 import LeanComputationalGeometry.Extremal.Heilbronn

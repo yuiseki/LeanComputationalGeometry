@@ -3177,3 +3177,15 @@ builds it.
 /-- info: 'ComputationalGeometry.Heilbronn.square_le_of_not_convex' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.Heilbronn.square_le_of_not_convex
+
+/-- info: 'ComputationalGeometry.l1_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.l1_nonneg
+
+/-- info: 'ComputationalGeometry.abs_cross_le_l1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.abs_cross_le_l1
+
+/-- info: 'ComputationalGeometry.exists_small_ear' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.exists_small_ear
