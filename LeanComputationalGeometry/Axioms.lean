@@ -3189,3 +3189,71 @@ builds it.
 /-- info: 'ComputationalGeometry.exists_small_ear' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.exists_small_ear
+
+/-- info: 'ComputationalGeometry.four_convex' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.four_convex
+
+/-- info: 'ComputationalGeometry.chain_convex' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.chain_convex
+
+/-- info: 'ComputationalGeometry.no_valley' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.no_valley
+
+/-- info: 'ComputationalGeometry.sum_abs_sub_of_no_valley' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.sum_abs_sub_of_no_valley
+
+/-- info: 'ComputationalGeometry.rotSeq_convex' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.rotSeq_convex
+
+/-- info: 'ComputationalGeometry.sum_abs_lf_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.sum_abs_lf_eq
+
+/-- info: 'ComputationalGeometry.l1_perimeter_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.l1_perimeter_eq
+
+/-- info: 'ComputationalGeometry.l1_perimeter_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.l1_perimeter_le
+
+/-- info: 'ComputationalGeometry.StrictlyConvexSeq.injective' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.StrictlyConvexSeq.injective
+
+/-- info: 'ComputationalGeometry.ConvexChain.exists_seq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.ConvexChain.exists_seq
+
+/-- info: 'ComputationalGeometry.fin_three_consecutive' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.fin_three_consecutive
+
+/-- info: 'ComputationalGeometry.exists_small_triangle_of_convexChain' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.exists_small_triangle_of_convexChain
+
+/-- info: 'ComputationalGeometry.Heilbronn.le_of_not_convex' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.le_of_not_convex
+
+/-- info: 'ComputationalGeometry.Heilbronn.le_of_convexChain' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.le_of_convexChain
+
+/-- info: 'ComputationalGeometry.Heilbronn.unitTriangle_subset' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.unitTriangle_subset
+
+/-- info: 'ComputationalGeometry.Heilbronn.square_upperBound_sub_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.square_upperBound_sub_one
+
+/-- info: 'ComputationalGeometry.Heilbronn.triangle_upperBound_sub_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.triangle_upperBound_sub_one

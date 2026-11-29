@@ -1,6 +1,7 @@
 import LeanComputationalGeometry.Extremal
 import LeanComputationalGeometry.Extremal.Fan
 import LeanComputationalGeometry.Extremal.Maximin
+import LeanComputationalGeometry.Extremal.ConvexPolygon
 
 /-!
 # The Heilbronn triangle problem
@@ -192,5 +193,74 @@ theorem square_le_of_not_convex {n : ℕ} (hn : 3 ≤ n) {b : ℝ} (hb : 0 < b)
       _ = |orient (x i) (x j) (x k)| / 2 := heilbronnArea_eq_orient _ _ _
       _ ≤ _ := hs
   · exact Or.inr hc
+
+/-- On a convex region of finite measure, a configuration with every triangle of
+area at least `b > 0` has `b ≤ volume K / (n − 1)` unless it is a convex chain. -/
+theorem le_of_not_convex {K : Set Point2D} (hK : Convex ℝ K) (hfin : volume K ≠ ⊤) {n : ℕ}
+    (hn : 3 ≤ n) {b : ℝ} (hb : 0 < b) {x : Fin n → Point2D} (h : IsSpread K b x) :
+    b ≤ (volume K).toReal / (n - 1 : ℕ) ∨ ConvexChain x := by
+  have hx : NoThreeCollinear x := fun i j k hij hik hjk h0 => by
+    have := h.2 i j k hij hjk hik
+    rw [heilbronnArea_eq_orient, h0, abs_zero, zero_div] at this
+    linarith
+  rcases exists_small_triangle_or_convex hK hfin hn x h.1 hx with ⟨i, j, k, hij, hik, hjk, hs⟩ | hc
+  · left
+    calc b ≤ heilbronnArea (x i) (x j) (x k) := h.2 i j k hij hjk hik
+      _ = |orient (x i) (x j) (x k)| / 2 := heilbronnArea_eq_orient _ _ _
+      _ ≤ _ := hs
+  · exact Or.inr hc
+
+/-- A convex chain in the unit square, or in the triangle, has a triangle of
+area at most `8 / n²` (an ear, from the L1 perimeter `≤ 4`). -/
+theorem le_of_convexChain {K : Set Point2D} (hKsq : K ⊆ unitSquare) {n : ℕ} (hn : 3 ≤ n)
+    {b : ℝ} {x : Fin n → Point2D} (h : IsSpread K b x) (hc : ConvexChain x) :
+    b ≤ 8 / (n : ℝ) ^ 2 := by
+  obtain ⟨i, j, k, hij, hik, hjk, hs⟩ := exists_small_triangle_of_convexChain hn hc
+    (x₀ := 0) (y₀ := 0) (w := 1) (h := 1) (fun i => by
+      obtain ⟨h1, h2, h3, h4⟩ := hKsq (h.1 i)
+      exact ⟨h1, by simpa [Point2D.x] using h2, h3, by simpa [Point2D.y] using h4⟩)
+  calc b ≤ heilbronnArea (x i) (x j) (x k) := h.2 i j k hij hjk hik
+    _ = |orient (x i) (x j) (x k)| / 2 := heilbronnArea_eq_orient _ _ _
+    _ ≤ (2 * (1 + 1)) ^ 2 / (2 * n ^ 2) := hs
+    _ = 8 / (n : ℝ) ^ 2 := by ring
+
+theorem unitTriangle_subset : unitTriangle ⊆ unitSquare := fun p ⟨h1, h2, h3⟩ =>
+  ⟨h1, by linarith, h2, by linarith⟩
+
+/-- **`H(n) ≤ 1/(n − 1)` for every `n ≥ 7`.** Outside convex position from the
+fan plus a pocket (`n − 1` disjoint triangles); in convex position from an ear
+of area at most `8/n² ≤ 1/(n − 1)`. -/
+theorem square_upperBound_sub_one {n : ℕ} (hn : 7 ≤ n) :
+    UpperBound unitSquare n (1 / (n - 1 : ℕ)) := by
+  intro b x h
+  have hn1 : (0 : ℝ) < (n - 1 : ℕ) := by exact_mod_cast (show 0 < n - 1 by omega)
+  rcases le_or_gt b 0 with hb | hb
+  · exact hb.trans (by positivity)
+  rcases le_of_not_convex convex_unitSquare (by rw [volume_unitSquare]; simp) (by omega) hb h
+    with h1 | hc
+  · rwa [volume_unitSquare, ENNReal.toReal_one] at h1
+  · refine (le_of_convexChain subset_rfl (by omega) h hc).trans ?_
+    have hnR : (7 : ℝ) ≤ n := by exact_mod_cast hn
+    rw [Nat.cast_sub (by omega), Nat.cast_one, div_le_div_iff₀ (by positivity) (by linarith)]
+    nlinarith
+
+/-- **`Δ(n) ≤ 1/(n − 1)` for every `n ≥ 15`** (areas as fractions of the
+triangle's area `1/2`). In convex position the ear bound `8/n²` is at most
+`(1/2)/(n − 1)` only from `n = 15` on. -/
+theorem triangle_upperBound_sub_one {n : ℕ} (hn : 15 ≤ n) :
+    UpperBound unitTriangle n ((1 / (n - 1 : ℕ)) / 2) := by
+  intro b x h
+  have hn1 : (0 : ℝ) < (n - 1 : ℕ) := by exact_mod_cast (show 0 < n - 1 by omega)
+  rcases le_or_gt b 0 with hb | hb
+  · exact hb.trans (by positivity)
+  rcases le_of_not_convex convex_unitTriangle (by rw [volume_unitTriangle]; simp) (by omega) hb h
+    with h1 | hc
+  · rw [volume_unitTriangle, ENNReal.toReal_div, ENNReal.toReal_one, ENNReal.toReal_ofNat] at h1
+    calc b ≤ 1 / 2 / (n - 1 : ℕ) := h1
+      _ = 1 / (n - 1 : ℕ) / 2 := by ring
+  · refine (le_of_convexChain unitTriangle_subset (by omega) h hc).trans ?_
+    have hnR : (15 : ℝ) ≤ n := by exact_mod_cast hn
+    rw [Nat.cast_sub (by omega), Nat.cast_one, div_div, div_le_div_iff₀ (by positivity) (by linarith)]
+    nlinarith
 
 end ComputationalGeometry.Heilbronn
