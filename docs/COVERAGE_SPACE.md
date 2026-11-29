@@ -45,7 +45,7 @@ reference for the topics below; only what is listed in "Main names" is proved.
 | C1 | Rigid motions `R x + t`: composition, inverse, distance, orientation (`det R`) | Partial | `rigid_comp`, `rigid_inv_left`, `dot_orthogonal`, `dist_rigid`, `orient3d_linear` | not yet on `Point3D`/`orient3d` directly; SE(3) as a group not packaged; volume change (`|det|`) is Mathlib's `addHaar_image_linearMap`, used in R6 |
 | C2 | Affine ≠ rigid | Counterexample | `scale_not_isometry`, `shear_det_one_not_isometry` | |
 | C3 | Euler angles, gimbal lock | Partial | `rotZ_mul`, `euler_gimbal_lock` | only the z–y–z degeneracy at middle angle 0 |
-| C4 | Quaternions, double cover | Partial | `quaternion_double_cover` | `q ↦ (v ↦ q v q⁻¹)` onto SO(3) not proved |
+| C4 | Quaternions, double cover | Partial | `quaternion_double_cover`, `quaternion_conj_normSq`, `quaternion_conj_re` | `v ↦ q v q⁻¹` preserves norm and real part (an isometry of `ℝ³`); orientation preservation and surjectivity onto SO(3) not proved |
 | C5 | Pinhole projection, cheirality | Partial | `image` | intrinsics, frustum, distortion not formalised; cheirality appears only as a hypothesis |
 | C6 | Epipolar constraint (essential matrix `[t]ₓ R`) | Complete (normalized cameras) | `epipolar` | fundamental matrix with intrinsics not formalised |
 | C7 | Homography of a plane | Complete (normalized cameras) | `homography` | |

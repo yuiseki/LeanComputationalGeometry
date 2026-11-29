@@ -20,7 +20,10 @@ Vectors are `Fin 3 → ℝ` (Mathlib's cross product `⨯₃` and dot product `�
 * **Euler angles degenerate** (gimbal lock): `R_z(α) R_y(0) R_z(γ)` depends only
   on `α + γ` (`euler_gimbal_lock`).
 * **Quaternions**: `q` and `−q` define the same rotation `v ↦ q v q⁻¹`
-  (`quaternion_double_cover`); that every rotation arises is not proved.
+  (`quaternion_double_cover`); for `q ≠ 0` the map preserves the norm and the
+  real part (`quaternion_conj_normSq`, `quaternion_conj_re`), so it is an
+  isometry of the pure quaternions `ℝ³`; that every rotation arises is not
+  proved.
 
 ## Two views (normalized cameras)
 
@@ -138,6 +141,23 @@ theorem quaternion_double_cover (q v : Quaternion ℝ) : (-q) * v * (-q)⁻¹ = 
     change (Quaternion.normSq (-q))⁻¹ • star (-q) = -((Quaternion.normSq q)⁻¹ • star q)
     rw [Quaternion.normSq_neg, star_neg, smul_neg]
   rw [this]; simp
+
+/-- `re (a b) = re (b a)`. -/
+theorem quaternion_re_mul_comm (a b : Quaternion ℝ) : (a * b).re = (b * a).re := by
+  simp only [Quaternion.re_mul]; ring
+
+/-- **Conjugation preserves the norm**: `|q v q⁻¹|² = |v|²` for `q ≠ 0`. -/
+theorem quaternion_conj_normSq {q : Quaternion ℝ} (hq : q ≠ 0) (v : Quaternion ℝ) :
+    Quaternion.normSq (q * v * q⁻¹) = Quaternion.normSq v := by
+  have h0 : Quaternion.normSq q ≠ 0 := by rwa [Ne, Quaternion.normSq_eq_zero]
+  rw [map_mul, map_mul, map_inv₀]
+  field_simp
+
+/-- **Conjugation preserves the real part**, so it maps pure quaternions
+(vectors of `ℝ³`) to pure quaternions, isometrically. -/
+theorem quaternion_conj_re {q : Quaternion ℝ} (hq : q ≠ 0) (v : Quaternion ℝ) :
+    (q * v * q⁻¹).re = v.re := by
+  rw [quaternion_re_mul_comm, ← mul_assoc, inv_mul_cancel₀ hq, one_mul]
 
 /-! ## Two views -/
 

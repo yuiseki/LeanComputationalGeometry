@@ -3905,3 +3905,15 @@ builds it.
 /-- info: 'ComputationalGeometry.kuhn_aedisjoint' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.kuhn_aedisjoint
+
+/-- info: 'ComputationalGeometry.Camera.quaternion_re_mul_comm' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Camera.quaternion_re_mul_comm
+
+/-- info: 'ComputationalGeometry.Camera.quaternion_conj_normSq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Camera.quaternion_conj_normSq
+
+/-- info: 'ComputationalGeometry.Camera.quaternion_conj_re' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Camera.quaternion_conj_re
