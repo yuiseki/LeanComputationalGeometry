@@ -3433,3 +3433,99 @@ builds it.
 /-- info: 'ComputationalGeometry.exists_triangulation_full' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.exists_triangulation_full
+
+/-- info: 'ComputationalGeometry.leftCount_swap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.leftCount_swap
+
+/-- info: 'ComputationalGeometry.leftCount_add_leftCount' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.leftCount_add_leftCount
+
+/-- info: 'ComputationalGeometry.two_mul_edgeLevel_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.two_mul_edgeLevel_le
+
+/-- info: 'ComputationalGeometry.leftCount_mul_leftCount' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.leftCount_mul_leftCount
+
+/-- info: 'ComputationalGeometry.sum_ek' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.sum_ek
+
+/-- info: 'ComputationalGeometry.two_mul_ek' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.two_mul_ek
+
+/-- info: 'ComputationalGeometry.leftCount_of_orient_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.leftCount_of_orient_iff
+
+/-- info: 'ComputationalGeometry.ek_of_orient_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.ek_of_orient_iff
+
+/-- info: 'ComputationalGeometry.ek_of_orient_iff_neg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.ek_of_orient_iff_neg
+
+/-- info: 'ComputationalGeometry.ek_comp_equiv' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.ek_comp_equiv
+
+/-- info: 'ComputationalGeometry.ek_affine' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.ek_affine
+
+/-- info: 'ComputationalGeometry.convexPosition4_iff_products' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.convexPosition4_iff_products
+
+/-- info: 'ComputationalGeometry.sep_count' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.sep_count
+
+/-- info: 'ComputationalGeometry.sorted_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.sorted_eq
+
+/-- info: 'ComputationalGeometry.card_sortedQuads' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.card_sortedQuads
+
+/-- info: 'ComputationalGeometry.ent_cand' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.ent_cand
+
+/-- info: 'ComputationalGeometry.cand_injective' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.cand_injective
+
+/-- info: 'ComputationalGeometry.exists_cand' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.exists_cand
+
+/-- info: 'ComputationalGeometry.card_sepTuples' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.card_sepTuples
+
+/-- info: 'ComputationalGeometry.sepTuples_eq_biUnion' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.sepTuples_eq_biUnion
+
+/-- info: 'ComputationalGeometry.disjoint_cand' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.disjoint_cand
+
+/-- info: 'ComputationalGeometry.sep_count_points' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.sep_count_points
+
+/-- info: 'ComputationalGeometry.card_sep_quad' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.card_sep_quad
+
+/-- info: 'ComputationalGeometry.crossings_add_sum_ek' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.crossings_add_sum_ek

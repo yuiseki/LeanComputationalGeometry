@@ -178,6 +178,18 @@ Point2D, orient (Orientation.lean), orientI (Exact.lean)
   (`orient_eq_zero_of_level`). Degenerate inputs (three collinear points,
   repeated points) are not covered.
 
+- k-edges (`Extremal/KEdge.lean`): `leftCount x i j` (points strictly left
+  of `x i → x j`), `edgeLevel` (the smaller side), `kEdges`, `ek`, `ekLe`.
+  General position is a hypothesis of the theorems, not of the definitions;
+  each undirected edge is listed once (`i < j`). Proved: the two sides hold
+  `n − 2` points; `2k ≤ n − 2`; `Σₖ e_k = C(n, 2)`; invariance under
+  relabelling, reflection and affine maps. `crossings_add_sum_ek`:
+  `crossings + Σₖ k (n − 2 − k) e_k = 3 C(n, 4)` in general position, by
+  counting arrangements `(i, j, k, l)` with `k`, `l` on the two sides of
+  `ij`: a 4-subset in convex position arises twice, any other three times
+  (`sep_count`, a 16-case sign check with `orient_four`), reusing
+  `crossings_eq_card_convexQuads` and `convexPosition4_iff`.
+
 ## 5. Next smallest steps
 
 1. Done (`exists_fan_pocket_or_convex`).
