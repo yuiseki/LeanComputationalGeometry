@@ -3161,3 +3161,19 @@ builds it.
 /-- info: 'ComputationalGeometry.gridCollinear_rot' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.gridCollinear_rot
+
+/-- info: 'ComputationalGeometry.exists_angular_order' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.exists_angular_order
+
+/-- info: 'ComputationalGeometry.exists_fan_pocket_or_convex' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.exists_fan_pocket_or_convex
+
+/-- info: 'ComputationalGeometry.exists_small_triangle_or_convex' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.exists_small_triangle_or_convex
+
+/-- info: 'ComputationalGeometry.Heilbronn.square_le_of_not_convex' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.square_le_of_not_convex

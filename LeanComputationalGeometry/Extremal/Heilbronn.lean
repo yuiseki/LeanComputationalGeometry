@@ -172,4 +172,25 @@ theorem isSpread_swap {n : ℕ} {a : ℝ} {x : Fin n → Point2D} (h : IsSpread 
     simp [Point2D.mk]
     rw [← abs_neg]; congr 2; ring
 
+/-- **`H(n) ≤ 1/(n − 1)` outside convex position.** A configuration of `n ≥ 3`
+points in the unit square with every triangle of area at least `b > 0` has
+`b ≤ 1/(n − 1)`, unless its points form a convex chain. (With `b > 0` no three
+points are on a line.) The convex case is open here: see
+`docs/EXTREMAL_ROADMAP.md`. -/
+theorem square_le_of_not_convex {n : ℕ} (hn : 3 ≤ n) {b : ℝ} (hb : 0 < b)
+    {x : Fin n → Point2D} (h : IsSpread unitSquare b x) :
+    b ≤ 1 / (n - 1 : ℕ) ∨ ConvexChain x := by
+  have hx : NoThreeCollinear x := fun i j k hij hik hjk h0 => by
+    have := h.2 i j k hij hjk hik
+    rw [heilbronnArea_eq_orient, h0, abs_zero, zero_div] at this
+    linarith
+  rcases exists_small_triangle_or_convex convex_unitSquare (by rw [volume_unitSquare]; simp) hn x
+    h.1 hx with ⟨i, j, k, hij, hik, hjk, hs⟩ | hc
+  · left
+    rw [volume_unitSquare, ENNReal.toReal_one] at hs
+    calc b ≤ heilbronnArea (x i) (x j) (x k) := h.2 i j k hij hjk hik
+      _ = |orient (x i) (x j) (x k)| / 2 := heilbronnArea_eq_orient _ _ _
+      _ ≤ _ := hs
+  · exact Or.inr hc
+
 end ComputationalGeometry.Heilbronn

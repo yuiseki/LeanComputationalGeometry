@@ -156,13 +156,13 @@ theorem angRank_lt (hn : 3 ≤ n) {j : Fin n} (hj : j ≠ i₀) : angRank x i₀
 end Fan
 
 
-/-- **A fan of `n - 2` triangles.** For `n ≥ 3` points with no three on a line
-there are `n - 2` triangles on three distinct points each, with pairwise
-disjoint interiors. -/
-theorem exists_fan {n : ℕ} (x : Fin n → Point2D) (hn : 3 ≤ n) (hx : NoThreeCollinear x) :
-    ∃ t : Fin (n - 2) → Fin n × Fin n × Fin n,
-      (∀ k, (t k).1 ≠ (t k).2.1 ∧ (t k).1 ≠ (t k).2.2 ∧ (t k).2.1 ≠ (t k).2.2) ∧
-      (univ : Set (Fin (n - 2))).PairwiseDisjoint fun k => interior (triOf x (t k)).toSet := by
+/-- **Angular order.** For `n ≥ 3` points with no three on a line there is a
+point `x i₀` with all others in its half-plane, and an enumeration `q` of the
+others in strictly increasing orientation order around it. -/
+theorem exists_angular_order {n : ℕ} (x : Fin n → Point2D) (hn : 3 ≤ n) (hx : NoThreeCollinear x) :
+    ∃ (i₀ : Fin n) (q : ℕ → Fin n), (∀ {m}, m ≠ i₀ → LexAfter (x i₀) (x m)) ∧
+      (∀ {a}, a < n - 1 → q a ≠ i₀) ∧
+      (∀ a b, a < b → b < n - 1 → 0 < orient (x i₀) (x (q a)) (x (q b))) := by
   obtain ⟨i₀, hP⟩ := exists_lexMin (by omega) x
   have inH : ∀ {m}, m ≠ i₀ → LexAfter (x i₀) (x m) := fun hm => hP _ (distinct_of_noThree hx hn hm)
   set S := Finset.univ.erase i₀ with hS
@@ -196,6 +196,16 @@ theorem exists_fan {n : ℕ} (x : Fin n → Point2D) (hn : 3 ≤ n) (hx : NoThre
     · have := angRank_lt_angRank hx hP hn (hq0 hb) (hq0 (by omega)) (flip h1)
       rw [hqr a (by omega), hqr b hb] at this; omega
     · exact h1
+  exact ⟨i₀, q, inH, hq0, hord⟩
+
+/-- **A fan of `n - 2` triangles.** For `n ≥ 3` points with no three on a line
+there are `n - 2` triangles on three distinct points each, with pairwise
+disjoint interiors. -/
+theorem exists_fan {n : ℕ} (x : Fin n → Point2D) (hn : 3 ≤ n) (hx : NoThreeCollinear x) :
+    ∃ t : Fin (n - 2) → Fin n × Fin n × Fin n,
+      (∀ k, (t k).1 ≠ (t k).2.1 ∧ (t k).1 ≠ (t k).2.2 ∧ (t k).2.1 ≠ (t k).2.2) ∧
+      (univ : Set (Fin (n - 2))).PairwiseDisjoint fun k => interior (triOf x (t k)).toSet := by
+  obtain ⟨i₀, q, inH, hq0, hord⟩ := exists_angular_order x hn hx
   have hccw : ∀ k : Fin (n - 2), (triOf x (i₀, q k, q (k + 1))).IsCCW := fun k =>
     hord k (k + 1) (by omega) (by omega)
   refine ⟨fun k => (i₀, q k, q (k + 1)), fun k => ⟨Ne.symm (hq0 (by omega)),
@@ -259,5 +269,163 @@ theorem exists_small_triangle {K : Set Point2D} (hK : Convex ℝ K) (hfin : volu
     rw [not_not] at h
     rw [h, abs_zero, zero_div]
     positivity
+
+/-- **A fan plus a pocket, or a convex chain.** For `n ≥ 3` points with no three
+on a line, either there are `n - 1` triangles on three distinct points each
+with pairwise disjoint interiors, or the points, enumerated in angular order
+around the lexicographically first one, turn left at every consecutive triple
+(they are the vertices of a convex polygon in that order). In the first case
+the extra triangle is the pocket `Q_{a} Q_{a+2} Q_{a+1}` at a reflex vertex of
+the fan polygon. -/
+theorem exists_fan_pocket_or_convex {n : ℕ} (x : Fin n → Point2D) (hn : 3 ≤ n)
+    (hx : NoThreeCollinear x) :
+    (∃ t : Fin (n - 1) → Fin n × Fin n × Fin n,
+      (∀ k, (t k).1 ≠ (t k).2.1 ∧ (t k).1 ≠ (t k).2.2 ∧ (t k).2.1 ≠ (t k).2.2) ∧
+      (univ : Set (Fin (n - 1))).PairwiseDisjoint fun k => interior (triOf x (t k)).toSet) ∨
+    (∃ (i₀ : Fin n) (q : ℕ → Fin n), (∀ {a}, a < n - 1 → q a ≠ i₀) ∧
+      (∀ a b, a < b → b < n - 1 → 0 < orient (x i₀) (x (q a)) (x (q b))) ∧
+      (∀ a, a + 2 < n - 1 → 0 < orient (x (q a)) (x (q (a + 1))) (x (q (a + 2))))) := by
+  obtain ⟨i₀, q, inH, hq0, hord⟩ := exists_angular_order x hn hx
+  by_cases hconv : ∀ a, a + 2 < n - 1 → 0 < orient (x (q a)) (x (q (a + 1))) (x (q (a + 2)))
+  · exact Or.inr ⟨i₀, q, hq0, hord, hconv⟩
+  left
+  push Not at hconv
+  obtain ⟨a, ha, hle⟩ := hconv
+  set P := x i₀
+  set A := x (q a); set B := x (q (a + 1)); set C := x (q (a + 2))
+  have hneq : ∀ {u v}, u < v → v < n - 1 → q u ≠ q v := fun huv hv h => by
+    have := hord _ _ huv hv; rw [h] at this; simp at this
+  have hABC : orient A B C < 0 := lt_of_le_of_ne hle
+    (hx _ _ _ (hneq (by omega) (by omega)) (hneq (by omega) (by omega)) (hneq (by omega) ha))
+  have hD : 0 < orient A C B := by rw [orient_swap₂₃]; linarith
+  -- the fan triangles' interiors
+  have fanMem : ∀ m, m + 1 < n - 1 → ∀ {p}, p ∈ interior (triOf x (i₀, q m, q (m + 1))).toSet →
+      0 < orient P (x (q m)) p ∧ 0 < orient (x (q m)) (x (q (m + 1))) p ∧
+        0 < orient P p (x (q (m + 1))) := by
+    intro m hm p hp
+    obtain ⟨h1, h2, h3⟩ := (Triangle.mem_interior_toSet_iff
+      (show (triOf x (i₀, q m, q (m + 1))).IsCCW from hord m (m + 1) (by omega) hm) p).mp hp
+    have h3' : 0 < orient (x (q (m + 1))) P p := h3
+    exact ⟨h1, h2, by rw [orient_rotate]; exact h3'⟩
+  have fanH : ∀ m, m + 1 < n - 1 → ∀ {p}, p ∈ interior (triOf x (i₀, q m, q (m + 1))).toSet →
+      LexAfter P p := fun m hm p hp =>
+    lexAfter_of_between (inH (hq0 (by omega))) (inH (hq0 hm)) (hord m (m + 1) (by omega) hm)
+      (fanMem m hm hp).1 (fanMem m hm hp).2.2
+  -- the pocket's interior lies strictly inside the angle from `A` to `C`
+  have pocketMem : ∀ {p}, p ∈ interior (triOf x (q a, q (a + 2), q (a + 1))).toSet →
+      0 < orient A C p ∧ 0 < orient C B p ∧ 0 < orient B A p ∧ 0 < orient P A p ∧
+        0 < orient P p C := by
+    intro p hp
+    obtain ⟨h1, h2, h3⟩ := (Triangle.mem_interior_toSet_iff
+      (show (triOf x (q a, q (a + 2), q (a + 1))).IsCCW from hD) p).mp hp
+    have hPAB := hord a (a + 1) (by omega) (by omega)
+    have hPAC := hord a (a + 2) (by omega) ha
+    have hPBC := hord (a + 1) (a + 2) (by omega) ha
+    have i1 : orient A C B * orient P A p =
+        orient A C p * orient P A B + orient B A p * orient P A C := by
+      simp only [orient_def]; ring
+    have i2 : orient A C B * orient P p C =
+        orient C B p * orient P A C + orient A C p * orient P B C := by
+      simp only [orient_def]; ring
+    refine ⟨h1, h2, h3, ?_, ?_⟩
+    · have : 0 < orient A C B * orient P A p := by rw [i1]; positivity
+      exact pos_of_mul_pos_right this hD.le
+    · have : 0 < orient A C B * orient P p C := by rw [i2]; positivity
+      exact pos_of_mul_pos_right this hD.le
+  -- two fan triangles
+  have fanFan : ∀ m m', m < m' → m' + 1 < n - 1 → ∀ p,
+      p ∈ interior (triOf x (i₀, q m, q (m + 1))).toSet →
+      p ∉ interior (triOf x (i₀, q m', q (m' + 1))).toSet := by
+    intro m m' hlt hm' p hk hm
+    have hk2 := (fanMem m (by omega) hk).2.2
+    have hm1 := (fanMem m' hm' hm).1
+    rcases Nat.lt_or_ge (m + 1) m' with h | h
+    · have := orient_trans (fanH m' hm' hm) (inH (hq0 (by omega))) (inH (hq0 (by omega))) hk2
+        (hord (m + 1) m' h (by omega))
+      rw [orient_swap₂₃] at this; linarith
+    · have hm'' : m' = m + 1 := by omega
+      rw [hm''] at hm1
+      rw [orient_swap₂₃] at hk2; linarith
+  -- a fan triangle and the pocket
+  have fanPocket : ∀ m, m + 1 < n - 1 → ∀ p,
+      p ∈ interior (triOf x (i₀, q m, q (m + 1))).toSet →
+      p ∉ interior (triOf x (q a, q (a + 2), q (a + 1))).toSet := by
+    intro m hm p hf hpk
+    obtain ⟨k1, k2, k3, k4, k5⟩ := pocketMem hpk
+    obtain ⟨f1, f2, f3⟩ := fanMem m hm hf
+    have hpH := fanH m hm hf
+    rcases Nat.lt_or_ge (m + 1) a with h | h
+    · have := orient_trans hpH (inH (hq0 (by omega))) (inH (hq0 (by omega))) f3
+        (hord (m + 1) a h (by omega))
+      rw [orient_swap₂₃] at this; linarith
+    rcases Nat.lt_or_ge m a with h' | h'
+    · have : m + 1 = a := by omega
+      rw [this] at f3; rw [orient_swap₂₃] at f3; linarith
+    rcases Nat.lt_or_ge m (a + 1) with h'' | h''
+    · have : m = a := by omega
+      subst this
+      have : orient B A p = -orient A B p := by rw [orient_swap₁₂]
+      linarith
+    rcases Nat.lt_or_ge m (a + 2) with h3 | h3
+    · have : m = a + 1 := by omega
+      subst this
+      have : orient C B p = -orient B C p := by rw [orient_swap₁₂]
+      linarith
+    rcases Nat.lt_or_ge (a + 2) m with h4 | h4
+    · have := orient_trans hpH (inH (hq0 ha)) (inH (hq0 (by omega))) k5
+        (hord (a + 2) m h4 (by omega))
+      rw [orient_swap₂₃] at this; linarith
+    · have : m = a + 2 := by omega
+      subst this
+      rw [orient_swap₂₃] at k5; linarith
+  let t : Fin (n - 1) → Fin n × Fin n × Fin n := fun m =>
+    if m.val < n - 2 then (i₀, q m, q (m + 1)) else (q a, q (a + 2), q (a + 1))
+  refine ⟨t, fun m => ?_, ?_⟩
+  · simp only [t]
+    split_ifs with h
+    · refine ⟨Ne.symm (hq0 (by omega)), Ne.symm (hq0 (by omega)), hneq (by omega) (by omega)⟩
+    · exact ⟨hneq (by omega) ha, hneq (by omega) (by omega),
+        fun e => hneq (show a + 1 < a + 2 by omega) ha e.symm⟩
+  intro m _ m' _ hmm
+  rw [Function.onFun, Set.disjoint_left]
+  intro p hp hp'
+  simp only [t] at hp hp'
+  have hne := Fin.val_ne_of_ne hmm
+  split_ifs at hp hp' with h1 h2 h2
+  · rcases lt_or_gt_of_ne hne with h | h
+    · exact fanFan m m' h (by omega) p hp hp'
+    · exact fanFan m' m h (by omega) p hp' hp
+  · exact fanPocket m (by omega) p hp hp'
+  · exact fanPocket m' (by omega) p hp' hp
+  · omega
+
+/-- Points enumerated in angular order around `x i₀` that turn left at every
+consecutive triple: the vertices of a convex polygon, in order. -/
+def ConvexChain {n : ℕ} (x : Fin n → Point2D) : Prop :=
+  ∃ (i₀ : Fin n) (q : ℕ → Fin n), (∀ {a}, a < n - 1 → q a ≠ i₀) ∧
+    (∀ a b, a < b → b < n - 1 → 0 < orient (x i₀) (x (q a)) (x (q b))) ∧
+    (∀ a, a + 2 < n - 1 → 0 < orient (x (q a)) (x (q (a + 1))) (x (q (a + 2))))
+
+/-- **A smaller triangle unless the points are in convex position.** For `n ≥ 3`
+points of a convex set `K` of finite measure, no three on a line, either some
+three span area at most `volume K / (n - 1)`, or the points form a convex
+chain. -/
+theorem exists_small_triangle_or_convex {K : Set Point2D} (hK : Convex ℝ K)
+    (hfin : volume K ≠ ⊤) {n : ℕ} (hn : 3 ≤ n) (x : Fin n → Point2D) (hxK : ∀ i, x i ∈ K)
+    (hx : NoThreeCollinear x) :
+    (∃ i j k, i ≠ j ∧ i ≠ k ∧ j ≠ k ∧
+      |orient (x i) (x j) (x k)| / 2 ≤ (volume K).toReal / (n - 1 : ℕ)) ∨ ConvexChain x := by
+  rcases exists_fan_pocket_or_convex x hn hx with ⟨t, hdist, hdisj⟩ | h
+  · left
+    have hne : (Finset.univ : Finset (Fin (n - 1))).Nonempty := ⟨⟨0, by omega⟩, Finset.mem_univ _⟩
+    obtain ⟨k, -, hk⟩ := exists_area_le Finset.univ hne (fun k => triOf x (t k)) hfin
+      (fun k _ => convexHull_min (by
+        intro p hp
+        simp only [mem_insert_iff, mem_singleton_iff] at hp
+        rcases hp with rfl | rfl | rfl <;> exact hxK _) hK)
+      (by simpa using hdisj)
+    refine ⟨(t k).1, (t k).2.1, (t k).2.2, (hdist k).1, (hdist k).2.1, (hdist k).2.2, ?_⟩
+    simpa [triOf, Triangle.signedArea2] using hk
+  · exact Or.inr h
 
 end ComputationalGeometry

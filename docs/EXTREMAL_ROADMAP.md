@@ -73,7 +73,9 @@ Point2D, orient (Orientation.lean), orientI (Exact.lean)
 - P6 Heilbronn: definitions restated from Leaps in Bounds; existence,
   invariance, monotonicity derived from P5 by `Iff.rfl`; `H(n) ≤ 1/(n − 2)`
   and `Δ(n) ≤ 1/(n − 2)` for all `n ≥ 3`, and `volume K / (n − 2)` on any
-  convex `K`, from P2. Not done: `H(n) ≤ 1/(n − 1)`, `Δ(4) = 1/3`, `H(5..8)`.
+  convex `K`, from P2; `H(n) ≤ 1/(n − 1)` for every configuration that is not
+  a convex chain (`square_le_of_not_convex`, any `n ≥ 3`). Not done: the
+  convex-chain case of `H(n) ≤ 1/(n − 1)`, `Δ(4) = 1/3`, `H(5..8)`.
 - P7 crossing number: `crossings_eq_card_convexQuads`, Klein, `K₅ ≥ 1`,
   `K₆ ≥ 3`, `crossings_lower_succ`, `K₇ ≥ 7` (true value 9). Upper bounds
   by explicit drawings are in the Leaps fork, not ported.
@@ -93,14 +95,14 @@ Point2D, orient (Orientation.lean), orientI (Exact.lean)
   proof yet. Area counting cannot give it: a convex quadrilateral can have
   area close to the region's, so a proof must use where the quadrilateral
   sits, not only its area.
-- `H(n) ≤ 1/(n − 1)`. Not in convex position: the fan polygon has a reflex
-  vertex `Q_k` (`orient Q_{k−1} Q_k Q_{k+1} < 0`), and the triangle
-  `Q_{k−1} Q_k Q_{k+1}` lies outside the two fan triangles at `Q_k` (opposite
-  signs at the shared edges) and inside their angular wedge, so it is
-  interior-disjoint from all `n − 2` fan triangles: `n − 1` triangles. This
-  argument is checked here by hand, not yet in Lean, and needs the converse
-  step "no reflex vertex ⇒ convex position" only in the other case. In
-  convex position: the L1 perimeter of a convex polygon in `[0,1]²` is at
+- `H(n) ≤ 1/(n − 1)`. Outside convex position it is now proved
+  (`exists_fan_pocket_or_convex`, `square_le_of_not_convex`): either the fan
+  polygon has a reflex vertex and the pocket triangle there is
+  interior-disjoint from all `n − 2` fan triangles (it lies across the two
+  shared edges, and strictly inside the angle from `Q_{k−1}` to `Q_{k+1}` by
+  two barycentric identities), giving `n − 1` triangles, or every
+  consecutive triple turns left (`ConvexChain`). The convex-chain case
+  remains. In convex position: the L1 perimeter of a convex polygon in `[0,1]²` is at
   most 4 (each coordinate goes up and down once), an ear's area is at most
   half the product of the L1 lengths of its two sides
   (`|u_x v_y − u_y v_x| ≤ ‖u‖₁ ‖v‖₁`), and averaging over consecutive pairs
@@ -115,10 +117,8 @@ Point2D, orient (Orientation.lean), orientI (Exact.lean)
 
 ## 5. Next smallest steps
 
-1. Lean: the pocket triangle at a reflex vertex of the fan, giving `n − 1`
-   triangles when the fan polygon is not convex (all ingredients exist in
-   `Extremal/Fan.lean`).
-2. Lean: unimodality of `x` along a polygon whose consecutive turns are all
+1. Done (`exists_fan_pocket_or_convex`).
+2. Lean: for a `ConvexChain`, unimodality of `x` along a polygon whose consecutive turns are all
    left (orientation positive), then the L1 perimeter bound `2(w + h)`.
 3. A proof (on paper first) of the convex case of `Δ(4) ≤ 1/3`.
 4. Port the executable Heilbronn checker to `IPoint`/`orientI` with a
