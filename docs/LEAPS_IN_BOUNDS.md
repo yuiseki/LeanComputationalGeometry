@@ -60,16 +60,22 @@ leapsinbounds.org, upstream commit `819c422`.
   of bounds, existence of an optimal configuration for every `n ≥ 3` on any
   nonempty compact region.
 - Gaps and barriers:
-  - Even `n ≥ 10`, `H(n) ≤ 1/(n - 1)`: Goldberg's argument (an interior
-    point, lines through the others) is incomplete as printed: when the
-    points are in convex position, the rays from an interior point span less
-    than a half turn and give only `n - 2` disjoint triangles. A complete
-    proof: if some point is not a hull vertex of the others, a star
-    triangulation from the leftmost point plus a pocket triangle at a reflex
-    vertex gives `n - 1` disjoint triangles; in convex position, the hull's
-    L1 perimeter is at most 4, so some ear has area at most `8/n² ≤ 1/(n - 1)`
-    for `n ≥ 7`. Formalizing needs angular order, star polygons and convex
-    position: not done.
+  - Even `n ≥ 10`, `H(n) ≤ 1/(n - 1)`: not formalized. Correction
+    (2026-11-29): an earlier version of this ledger said Goldberg's printed
+    argument is incomplete. That was based only on the one-sentence summary
+    in Leaps in Bounds' `literature/sources.yml` (an interior point, and the
+    lines from it through the others cut the square into `n - 1` regions);
+    Goldberg 1972 itself (Mathematics Magazine 45(3), 135-144) has not been
+    read here. What is established is narrower: the argument as summarized
+    does not by itself cover points in convex position, where the rays from an
+    interior point span less than a half turn and the fan gives `n - 2`
+    triangles. Whether the paper handles that case is unknown, so no error
+    in it is claimed. A proof route that does cover it: if the points are not
+    in convex position, the fan of `Extremal/Fan.lean` plus a pocket triangle
+    at a reflex vertex of the fan polygon gives `n - 1` disjoint triangles; in
+    convex position, the hull's L1 perimeter is at most 4 and some ear has
+    area at most `8/n² ≤ 1/(n - 1)` for `n ≥ 7` (the inequality is not yet
+    proved in Lean; it was checked by hand, see `EXTREMAL_ROADMAP.md`).
   - `Δ(4) ≤ 1/3`: the non-convex case is three sub-triangles summing to one
     triangle, each at most the whole by `abs_det2_le_one_of_triangle`; the
     convex-quadrilateral case needs an inequality not found yet.
@@ -140,3 +146,30 @@ Full parameters are in the family notes of the Leaps in Bounds fork
 No candidate exceeded a record by more than the rounding of the certified
 values (1e-11), and no lower bound was improved. The exact recheck caught
 one modelling bug (diagonals with `n` points skipped as if they were rows).
+
+## Results proved in this library (2026-11-29, extremal foundations)
+
+All theorems below depend only on `propext`, `Classical.choice` and
+`Quot.sound` (`klein_bool` on none), pinned in `Axioms.lean`. The definitions
+of `Extremal/Heilbronn.lean` and `Extremal/Crossing.lean` restate Leaps in
+Bounds' statements on this library's plane (`EuclideanSpace ℝ (Fin 2)` for
+both; Leaps' crossing statement uses `ℝ × ℝ` and `Collinear`, equivalent to
+`NoThreeCollinear` by `Triangle.nondegenerate_iff_not_collinear`). To submit
+any of them, the proofs have to be moved into Leaps' `formal/` tree
+(Lean v4.35.0, Mathlib only) against its trusted statements; that port is
+not done.
+
+| Constant | Proved here | Known best | Kind | Theorem | Commit |
+| --- | --- | --- | --- | --- | --- |
+| `heilbronn-square-{n}`, `n ≥ 3` | `H(n) ≤ 1/(n − 2)` | `1/(n − 1)` for `n ≥ 9` (Schwartz, Goldberg); exact for `n ≤ 8` | weaker than known: formalization of a classical elementary bound | `Heilbronn.square_upperBound` | `aed5889` |
+| `heilbronn-triangle-{n}`, `n ≥ 3` | `Δ(n) ≤ 1/(n − 2)` | none listed for `n ≥ 9`; the Lean strip bounds of the fork (`f524ce0`) are weaker for every `n ≥ 9` | elementary, folklore; stronger than any certified bound for `n ≥ 9` | `Heilbronn.triangle_upperBound` | `aed5889` |
+| both families | optimum attained; relabelling, square symmetries, `n ↦ n + 1` | — | general facts | `exists_optimal_square`, `exists_optimal_triangle`, `isSpread_*`, `UpperBound.succ` | `7247ea7` |
+| `rectilinear-crossing-5`, `-6` | `≥ 1`, `≥ 3` (exact with the known drawings) | `= 1`, `= 3` | formalization of known values | `crossings_ge_one`, `crossings_six_ge_three` | `be944ae` |
+| `rectilinear-crossing-7` | `≥ 7` | `= 9` | weaker than known | `crossings_seven_ge_seven` | `d23f858` |
+| `rectilinear-crossing-{n}` | crossings = convex quadruples; `(n+1) c ≤ (n−3) cr̄` from `c` for `n` | — | general theorems | `crossings_eq_card_convexQuads`, `crossings_lower_succ` | `3812ee3`, `d23f858` |
+| `no-three-in-line-{n}` | `D(n) ≤ 2n`, validity of subsets and symmetric images | `2n` (verified) | formalization of the trivial bound | `NoThreeInLine.card_le` | `47985df` |
+
+No new record: nothing above improves a bound that Leaps in Bounds lists as
+known. `Δ(n) ≤ 1/(n − 2)` would be the first upper bound on the site for
+`n ≥ 9` stronger than the fork's strip bounds, but it is elementary and
+should be recorded as such.

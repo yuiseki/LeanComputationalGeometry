@@ -1,0 +1,126 @@
+# Foundations of extremal geometry: audit and roadmap
+
+What this library proves about finite point configurations and extremal
+problems, how it depends on the rest of the library, what was taken from the
+Leaps in Bounds fork (`yuiseki/leaps-in-bounds`), and what is missing. The
+modules are in `LeanComputationalGeometry/Extremal/`. Leaps in Bounds is not a
+dependency; its definitions are restated where needed.
+
+## 1. Results from yuiseki/leaps-in-bounds, classified
+
+| Commit | Content there | Class | Here |
+| --- | --- | --- | --- |
+| `3de8333` | rectangle bound `area ≤ wh/2`, strips, `H(2m+1) ≤ 1/(2m)`, `Δ(3) ≤ 1` | 3 (problem-specific), with a general lemma (box bound) not yet added | the general route here is the fan (`Extremal/Fan.lean`); the strip and box lemmas stay specific |
+| `daf7e02` | Klein's theorem by `decide`, `cr̄(K₅) ≥ 1`, `cr̄(K₆) ≥ 3` | 2 (general: Grassmann–Plücker sign conditions) + 3 (the counts) | `orient_plucker`, `gp_of`, `klein`, `crossings_ge_one`, `crossings_six_ge_three` |
+| `c5306f6` | executable Heilbronn lower-bound checker with soundness | 2 (exact predicate ↔ real statement) | partly: `heilbronnArea_toPoint2D` connects `orientI`; the checker itself is not ported |
+| `def89fc` | 68 certified lower bounds rechecked by that checker | 3 | not ported (certificate data) |
+| `11f79d5` | shared triple loop; no-three-in-line checker | 2 (the triple loop) + 3 | `Extremal/NoThreeInLine.lean` (validity, subsets, `2n`, symmetries); the loop is not needed here yet |
+| `1f6a8d0` | invariance, monotonicity in `n`, existence of the optimum | 2 | `Extremal/Maximin.lean`, generalized to any continuous triple score |
+| `5bb47b7` | `crossing_iff`, integer crossing counter | 1 (already here as `intersects_iff_crossTest_of_generalPosition`) + 3 (counter) | reused, not reproved |
+| `f524ce0` | strip upper bounds for `Δ(9..36)` | 3 | superseded by `Δ(n) ≤ 1/(n − 2)` (`triangle_upperBound`), stronger for every `n ≥ 9` |
+| `38402ce` | search notes | records | summarized in `LEAPS_IN_BOUNDS.md` |
+
+Class 1: already a general theorem here. Class 2: general mathematics now
+added here. Class 3: specific to one problem or its certificates.
+
+## 2. Dependency structure
+
+```
+Point2D, orient (Orientation.lean), orientI (Exact.lean)
+ ├─ Triangle.toSet, interior by signs (Triangle.lean)
+ │   ├─ Extremal/Area      volume of a triangle = |orient| / 2; area additivity; averaging
+ │   │   └─ Extremal/Fan   n − 2 interior-disjoint triangles; small triangle in convex K
+ │   │       └─ Extremal/Heilbronn  H(n), Δ(n) ≤ 1/(n − 2)
+ │   └─ Extremal/OrderType  Grassmann–Plücker, order type, 4 points convex ⇔ one crossing
+ │       └─ Extremal/Crossing  Klein, K5, K6, crossings = convex quadruples, double counting
+ ├─ Segment (intersects_iff_crossTest_of_generalPosition) ──┘
+ ├─ Extremal/Maximin  existence, relabelling, deletion, maps (any continuous triple score)
+ │   └─ Extremal/Heilbronn (basic facts by Iff.rfl)
+ └─ Extremal/NoThreeInLine (orientI on the grid)
+```
+
+## 3. Status by priority
+
+- P1 finite configurations: configurations are `Fin n → Point2D`; general
+  position is the problem's own hypothesis (`NoThreeCollinear` for fans and
+  crossings, `GridCollinear` on the grid, `Segment.GeneralPosition` for two
+  segments), deliberately not unified. Relabelling, restriction and deletion
+  are reindexings (`orderType_comp`, `IsSpread3.of_succ`,
+  `crossings_succAbove`). Transformations: orientation scales by the
+  determinant of a linear map (`orient_linear_map`), translations keep it.
+  Missing: the configuration's diameter and hull as named objects, distances
+  under similarity (Transform.lean has rotations).
+- P2 triangulation and area: done as needed for the bounds. The volume of a
+  closed triangle is `|orient| / 2` (`volume_toSet`, degenerate included);
+  interior-disjoint triangles in `K` have total area at most `volume K`
+  (`sum_volume_le`, boundaries may be shared); one of `m` has area at most
+  `volume K / m` (`exists_area_le`); `n ≥ 3` points with no three on a line
+  carry `n − 2` interior-disjoint triangles (`exists_fan`). Missing: a
+  triangulation covering the hull (`2n − h − 2` triangles), and the audit of
+  the existing combinatorial triangulation certificates (`Certificate.lean`)
+  against measure; the fan does not need either.
+- P3 convex polygons: not started. Needed for the convex-position case of
+  `H(n) ≤ 1/(n − 1)` (below).
+- P4 order types: done to the extent used. `orient_plucker`, `orient_four`,
+  `orderType` with its invariances, `convexPosition4_iff` (a 16-case sign
+  analysis; numerically the 14 sign patterns allowed by `orient_four` are
+  exactly the realizable ones). Point-in-triangle by signs
+  (`mem_toSet_iff_signs`). Chirotope axioms beyond the three-term relation
+  and realizability are not formalized and not claimed.
+- P5 maximin: `Extremal/Maximin.lean` (existence on compact regions,
+  relabelling, deletion, maps). Discrete problems (crossings, grid sets) use
+  their own finite counting, not this theory.
+- P6 Heilbronn: definitions restated from Leaps in Bounds; existence,
+  invariance, monotonicity derived from P5 by `Iff.rfl`; `H(n) ≤ 1/(n − 2)`
+  and `Δ(n) ≤ 1/(n − 2)` for all `n ≥ 3`, and `volume K / (n − 2)` on any
+  convex `K`, from P2. Not done: `H(n) ≤ 1/(n − 1)`, `Δ(4) = 1/3`, `H(5..8)`.
+- P7 crossing number: `crossings_eq_card_convexQuads`, Klein, `K₅ ≥ 1`,
+  `K₆ ≥ 3`, `crossings_lower_succ`, `K₇ ≥ 7` (true value 9). Upper bounds
+  by explicit drawings are in the Leaps fork, not ported.
+- P8 no-three-in-line: validity, subsets, `2n`, symmetry maps. The SAT
+  encoding is not formalized.
+- P9 packing and covering: not started (see `LEAPS_IN_BOUNDS.md` for the
+  Voronoi idea for disk covering).
+
+## 4. Barriers found
+
+- `Δ(4) ≤ 1/3`. If one point is in the triangle of the other three, the
+  three small triangles add up to it, and one has at most a third of an area
+  at most the region's. For four points in convex position the fan gives
+  only two triangles (bound `1/2`). Numerically (Nelder–Mead, 3000 starts)
+  some vertex triangle of a convex quadrilateral in the triangle has at most
+  `1/4` of its area, attained by `(1,0), (1/2,0), (0,1/2), (t,1−t)`; no
+  proof yet. Area counting cannot give it: a convex quadrilateral can have
+  area close to the region's, so a proof must use where the quadrilateral
+  sits, not only its area.
+- `H(n) ≤ 1/(n − 1)`. Not in convex position: the fan polygon has a reflex
+  vertex `Q_k` (`orient Q_{k−1} Q_k Q_{k+1} < 0`), and the triangle
+  `Q_{k−1} Q_k Q_{k+1}` lies outside the two fan triangles at `Q_k` (opposite
+  signs at the shared edges) and inside their angular wedge, so it is
+  interior-disjoint from all `n − 2` fan triangles: `n − 1` triangles. This
+  argument is checked here by hand, not yet in Lean, and needs the converse
+  step "no reflex vertex ⇒ convex position" only in the other case. In
+  convex position: the L1 perimeter of a convex polygon in `[0,1]²` is at
+  most 4 (each coordinate goes up and down once), an ear's area is at most
+  half the product of the L1 lengths of its two sides
+  (`|u_x v_y − u_y v_x| ≤ ‖u‖₁ ‖v‖₁`), and averaging over consecutive pairs
+  gives an ear of area at most `8/n²`, which is at most `1/(n − 1)` when
+  `n² − 8n + 8 ≥ 0`, that is `n ≥ 7`. Needs P3 (unimodality of coordinates
+  along a convex polygon).
+- Goldberg's even-`n` argument: see the correction in `LEAPS_IN_BOUNDS.md`;
+  the paper has not been read, so no error is claimed.
+- Crossing number `n ≥ 7`: averaging from smaller `n` is too weak (`K₇ ≥ 7`
+  against 9); the known values need k-edge bounds or exhaustive order-type
+  enumeration.
+
+## 5. Next smallest steps
+
+1. Lean: the pocket triangle at a reflex vertex of the fan, giving `n − 1`
+   triangles when the fan polygon is not convex (all ingredients exist in
+   `Extremal/Fan.lean`).
+2. Lean: unimodality of `x` along a polygon whose consecutive turns are all
+   left (orientation positive), then the L1 perimeter bound `2(w + h)`.
+3. A proof (on paper first) of the convex case of `Δ(4) ≤ 1/3`.
+4. Port the executable Heilbronn checker to `IPoint`/`orientI` with a
+   soundness theorem against `Heilbronn.LowerBound`, for rational lower
+   bounds proved here.
