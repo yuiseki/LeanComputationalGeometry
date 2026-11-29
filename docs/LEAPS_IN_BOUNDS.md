@@ -161,6 +161,8 @@ not done.
 
 | Constant | Proved here | Known best | Kind | Theorem | Commit |
 | --- | --- | --- | --- | --- | --- |
+| `heilbronn-square-{n}`, `n ≥ 7` | `H(n) ≤ 1/(n − 1)` | same (Schwartz for odd `n`; Goldberg for even `n`, whose paper is not read here) | formalization of the known bound, both parities, with a complete proof (fan plus pocket outside convex position, L1-perimeter ear inside) | `Heilbronn.square_upperBound_sub_one` | `a84d7ad` |
+| `heilbronn-triangle-{n}`, `n ≥ 15` | `Δ(n) ≤ 1/(n − 1)` | none listed for `n ≥ 9` | elementary; stronger than any certified bound | `Heilbronn.triangle_upperBound_sub_one` | `a84d7ad` |
 | `heilbronn-square-{n}`, `n ≥ 3` | `H(n) ≤ 1/(n − 2)` | `1/(n − 1)` for `n ≥ 9` (Schwartz, Goldberg); exact for `n ≤ 8` | weaker than known: formalization of a classical elementary bound | `Heilbronn.square_upperBound` | `aed5889` |
 | `heilbronn-triangle-{n}`, `n ≥ 3` | `Δ(n) ≤ 1/(n − 2)` | none listed for `n ≥ 9`; the Lean strip bounds of the fork (`f524ce0`) are weaker for every `n ≥ 9` | elementary, folklore; stronger than any certified bound for `n ≥ 9` | `Heilbronn.triangle_upperBound` | `aed5889` |
 | both families | optimum attained; relabelling, square symmetries, `n ↦ n + 1` | — | general facts | `exists_optimal_square`, `exists_optimal_triangle`, `isSpread_*`, `UpperBound.succ` | `7247ea7` |

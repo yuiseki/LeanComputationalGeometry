@@ -59,7 +59,12 @@ Point2D, orient (Orientation.lean), orientI (Exact.lean)
   triangulation covering the hull (`2n − h − 2` triangles), and the audit of
   the existing combinatorial triangulation certificates (`Certificate.lean`)
   against measure; the fan does not need either.
-- P3 convex polygons: partly. `exists_small_ear` (any closed polygon with
+- P3 convex polygons: done for the bounds (second mission, `a84d7ad`):
+  `chain_convex` (local left turns plus angular order give left turns at
+  every triple), `sum_abs_lf_eq` (every linear functional is unimodal: total
+  variation = 2 × range), `l1_perimeter_eq` (L1 perimeter = 2(width +
+  height)), `l1_perimeter_le`, `exists_small_triangle_of_convexChain`.
+  Earlier state: `exists_small_ear` (any closed polygon with
   L1 perimeter at most `L` has an ear of area at most `L²/(2n²)`, from
   `|u_x v_y − u_y v_x| ≤ ‖u‖₁ ‖v‖₁` and averaging) is proved. Missing: the
   L1 perimeter bound `2(w + h)` for a convex polygon in a `w × h` box
@@ -122,6 +127,14 @@ Point2D, orient (Orientation.lean), orientI (Exact.lean)
 - Crossing number `n ≥ 7`: averaging from smaller `n` is too weak (`K₇ ≥ 7`
   against 9); the known values need k-edge bounds or exhaustive order-type
   enumeration.
+
+## 4b. Closed in the second mission
+
+- `H(n) ≤ 1/(n − 1)` for every `n ≥ 7` (`square_upperBound_sub_one`) and
+  `Δ(n) ≤ 1/(n − 1)` for every `n ≥ 15` (`triangle_upperBound_sub_one`):
+  `le_of_not_convex` (fan plus pocket) or `le_of_convexChain` (ear of area
+  `≤ 8/n²`). `8/n² ≤ 1/(n − 1)` needs `n ≥ 7`; `8/n² ≤ (1/2)/(n − 1)` needs
+  `n ≥ 15`. For `n ≤ 6` (square) the exact values are the literature's.
 
 ## 5. Next smallest steps
 
