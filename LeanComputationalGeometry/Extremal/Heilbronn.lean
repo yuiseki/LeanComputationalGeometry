@@ -285,4 +285,60 @@ theorem le_of_hullCount {K : Set Point2D} (hK : Convex ℝ K) (hfin : volume K �
     _ ≤ _ := hs
     _ ≤ _ := div_le_div_of_nonneg_right hmono (Nat.cast_nonneg _)
 
+/-- `Δ(4) ≥ 1/3`: the vertices and the centroid. -/
+theorem triangle_lowerBound_4 : LowerBound unitTriangle 4 ((1 / 3) / 2) := by
+  refine ⟨![Point2D.mk 0 0, Point2D.mk 1 0, Point2D.mk 0 1, Point2D.mk (1 / 3) (1 / 3)], ?_, ?_⟩
+  · intro i
+    fin_cases i <;> norm_num [unitTriangle, Point2D.mk]
+  · intro i j k hij hjk hik
+    fin_cases i <;> fin_cases j <;> fin_cases k <;> simp_all [heilbronnArea, Point2D.mk] <;>
+      norm_num [abs_of_pos, abs_of_neg]
+
+/-- A triangle inside the unit triangle has area at most `1/2`. -/
+theorem area_le_of_unitTriangle {a b c : Point2D} (ha : a ∈ unitTriangle) (hb : b ∈ unitTriangle)
+    (hc : c ∈ unitTriangle) : |orient a b c| / 2 ≤ 1 / 2 := by
+  have hsub : (⟨a, b, c⟩ : Triangle).toSet ⊆ unitTriangle :=
+    convexHull_min (by
+      intro p hp; simp only [mem_insert_iff, mem_singleton_iff] at hp
+      rcases hp with rfl | rfl | rfl <;> assumption) convex_unitTriangle
+  have := measure_mono (μ := volume) hsub
+  rw [volume_toSet, volume_unitTriangle] at this
+  have h := (ENNReal.ofReal_le_iff_le_toReal (by simp)).mp this
+  simpa [Triangle.signedArea2] using h
+
+/-- **`Δ(4) ≤ 1/3` when one point is in the triangle of the other three.** The
+three triangles at the inner point add up to the outer one, so one of them has
+at most a third of its area, which is at most the region's. -/
+theorem triangle_le_of_mem_triangle {b : ℝ} {x : Fin 4 → Point2D}
+    (h : IsSpread unitTriangle b x) {i j k l : Fin 4} (hij : i ≠ j) (hik : i ≠ k) (hil : i ≠ l)
+    (hjk : j ≠ k) (hjl : j ≠ l) (hkl : k ≠ l)
+    (hin : x l ∈ convexHull ℝ {x i, x j, x k}) : b ≤ (1 / 3) / 2 := by
+  have hsum : orient (x i) (x j) (x l) + orient (x j) (x k) (x l) + orient (x k) (x i) (x l) =
+      orient (x i) (x j) (x k) := by simp only [orient_def]; ring
+  have hbig := area_le_of_unitTriangle (h.1 i) (h.1 j) (h.1 k)
+  have h1 := h.2 i j l hij hjl hil
+  have h2 := h.2 j k l hjk hkl hjl
+  have h3 := h.2 k i l hik.symm hil hkl
+  rw [heilbronnArea_eq_orient] at h1 h2 h3
+  -- the three inner orientations share the outer one's sign
+  rcases lt_trichotomy (orient (x i) (x j) (x k)) 0 with hneg | hzero | hpos
+  · have hT : (⟨x i, x k, x j⟩ : Triangle).IsCCW := by
+      show 0 < orient (x i) (x k) (x j); rw [orient_swap₂₃]; linarith
+    have hin' : x l ∈ (⟨x i, x k, x j⟩ : Triangle).toSet := by
+      simp only [Triangle.toSet]; rwa [Set.pair_comm (x k) (x j)]
+    obtain ⟨c1, c2, c3⟩ := (Triangle.mem_toSet_iff_containsTest hT _).mp hin'
+    simp only at c1 c2 c3
+    rw [orient_swap₁₂] at c1 c2 c3
+    rw [abs_of_nonpos (by linarith)] at h1 h2 h3
+    rw [abs_of_neg hneg] at hbig
+    nlinarith
+  · have := h.2 i j k hij hjk hik
+    rw [heilbronnArea_eq_orient, hzero, abs_zero, zero_div] at this
+    linarith
+  · obtain ⟨c1, c2, c3⟩ := (Triangle.mem_toSet_iff_containsTest (T := ⟨x i, x j, x k⟩) hpos _).mp hin
+    simp only at c1 c2 c3
+    rw [abs_of_nonneg c1, abs_of_nonneg c2, abs_of_nonneg c3] at *
+    rw [abs_of_pos hpos] at hbig
+    nlinarith
+
 end ComputationalGeometry.Heilbronn

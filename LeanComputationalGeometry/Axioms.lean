@@ -3369,3 +3369,15 @@ builds it.
 /-- info: 'ComputationalGeometry.exists_seven_le_nine' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.exists_seven_le_nine
+
+/-- info: 'ComputationalGeometry.Heilbronn.triangle_lowerBound_4' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.triangle_lowerBound_4
+
+/-- info: 'ComputationalGeometry.Heilbronn.area_le_of_unitTriangle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.area_le_of_unitTriangle
+
+/-- info: 'ComputationalGeometry.Heilbronn.triangle_le_of_mem_triangle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.triangle_le_of_mem_triangle
