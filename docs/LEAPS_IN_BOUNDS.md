@@ -168,6 +168,8 @@ not done.
 | both families | optimum attained; relabelling, square symmetries, `n ↦ n + 1` | — | general facts | `exists_optimal_square`, `exists_optimal_triangle`, `isSpread_*`, `UpperBound.succ` | `7247ea7` |
 | `rectilinear-crossing-5`, `-6` | `≥ 1`, `≥ 3` (exact with the known drawings) | `= 1`, `= 3` | formalization of known values | `crossings_ge_one`, `crossings_six_ge_three` | `be944ae` |
 | `rectilinear-crossing-7` | `≥ 7` | `= 9` | weaker than known | `crossings_seven_ge_seven` | `d23f858` |
+| `rectilinear-crossing-5`, `-6`, `-7` | `≤ 1`, `≤ 3`, `≤ 9` (drawings checked by the verified counter) | `= 1`, `= 3`, `= 9` | formalization; K5 and K6 now exact in this library | `exists_five_le_one`, `exists_six_le_three`, `exists_seven_le_nine` | `75de8b2`, `52cf83c` |
+| `heilbronn-triangle-4` | `≥ 1/3`; `≤ 1/3` outside convex position | `= 1/3` | formalization, upper bound partial | `triangle_lowerBound_4`, `triangle_le_of_mem_triangle` | `7f321e1` |
 | `rectilinear-crossing-{n}` | crossings = convex quadruples; `(n+1) c ≤ (n−3) cr̄` from `c` for `n` | — | general theorems | `crossings_eq_card_convexQuads`, `crossings_lower_succ` | `3812ee3`, `d23f858` |
 | `no-three-in-line-{n}` | `D(n) ≤ 2n`, validity of subsets and symmetric images | `2n` (verified) | formalization of the trivial bound | `NoThreeInLine.card_le` | `47985df` |
 

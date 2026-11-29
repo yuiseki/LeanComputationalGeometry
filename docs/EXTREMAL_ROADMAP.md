@@ -136,6 +136,30 @@ Point2D, orient (Orientation.lean), orientI (Exact.lean)
   `≤ 8/n²`). `8/n² ≤ 1/(n − 1)` needs `n ≥ 7`; `8/n² ≤ (1/2)/(n − 1)` needs
   `n ≥ 15`. For `n ≤ 6` (square) the exact values are the literature's.
 
+## 4c. Closed or advanced in the third mission
+
+- Triangulation (P2/P3 of the third mission): `exists_triangulation` (Graham
+  scan: fan from the lexicographically first point, then a pocket triangle
+  per removed reflex vertex): `n ≥ 3` points with no three collinear and `h`
+  hull vertices (`hullCount`: points not in the hull of the others) carry
+  `2n − h − 2` interior-disjoint triangles inside the hull.
+  `exists_small_triangle_hull`: `A_min ≤ area(conv X)/(2n − h − 2)`;
+  `Heilbronn.le_of_hullCount`: `b ≤ volume K / (2n − h − 2)`. Not proved:
+  that the triangles cover the hull, hence the equality of areas; only the
+  inequality direction is needed.
+- `Δ(4)`: `≥ 1/3` (`triangle_lowerBound_4`); `≤ 1/3` when a point lies in
+  the triangle of the others or three are collinear
+  (`triangle_le_of_mem_triangle`). Open: four points in convex position.
+  Candidate lemma, numerically true on 263179 random convex quadrilaterals:
+  the smallest vertex triangle has area at most `area(T) − area(Q)`; with
+  `min ≤ area(Q)/2` it gives `1/3`.
+- Crossing number: verified integer counter (`crossings_eq_countI`) and
+  explicit drawings: `cr̄(K₅) = 1`, `cr̄(K₆) = 3` now fully in this library;
+  `7 ≤ cr̄(K₇) ≤ 9`. Not done: `cr̄(K₇) ≥ 9`, which needs the `≤k`-edge
+  bound `E_{≤k} ≥ 3 binom(k + 2, 2)` (Lovász, Vesztergombi, Wagner, Welzl;
+  Ábrego, Fernández-Merchant) or an order-type enumeration; neither is
+  formalized, and no k-edge definitions were added.
+
 ## 5. Next smallest steps
 
 1. Done (`exists_fan_pocket_or_convex`).
