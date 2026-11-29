@@ -51,14 +51,14 @@ theorem stdTriangle_toSet :
   · rintro ⟨h1, h2, h3⟩; refine ⟨by nlinarith, by nlinarith, by nlinarith⟩
 
 /-- The half turn about `(1/2, 1/2)`. -/
-noncomputable def flip (p : Point2D) : Point2D := mk 1 1 - p
+noncomputable def halfTurn (p : Point2D) : Point2D := mk 1 1 - p
 
-theorem volume_image_flip (s : Set Point2D) : volume (flip '' s) = volume s := by
-  have h1 : flip '' s =
+theorem volume_image_halfTurn (s : Set Point2D) : volume (halfTurn '' s) = volume s := by
+  have h1 : halfTurn '' s =
       (fun q => mk 1 1 + q) '' (((-1 : ℝ) • LinearMap.id : Point2D →ₗ[ℝ] Point2D) '' s) := by
     rw [image_image]
     refine image_congr fun p _ => ?_
-    simp [flip, sub_eq_add_neg]
+    simp [halfTurn, sub_eq_add_neg]
   rw [h1, image_add_left, measure_preimage_add, Measure.addHaar_image_linearMap,
     LinearMap.det_smul, LinearMap.det_id, finrank_euclideanSpace_fin]
   simp
@@ -82,10 +82,10 @@ theorem volume_antidiagonal : volume {p : Point2D | p.x + p.y = 1} = 0 := by
 
 theorem volume_stdTriangle : volume stdTriangle.toSet = 1 / 2 := by
   set S := stdTriangle.toSet
-  have hS : MeasurableSet (flip '' S) := by
-    have : flip '' S = {p : Point2D | p.x ≤ 1 ∧ p.y ≤ 1 ∧ 1 ≤ p.x + p.y} := by
+  have hS : MeasurableSet (halfTurn '' S) := by
+    have : halfTurn '' S = {p : Point2D | p.x ≤ 1 ∧ p.y ≤ 1 ∧ 1 ≤ p.x + p.y} := by
       ext p
-      simp only [S, stdTriangle_toSet, mem_image, mem_ofPred_eq, flip]
+      simp only [S, stdTriangle_toSet, mem_image, mem_ofPred_eq, halfTurn]
       constructor
       · rintro ⟨q, ⟨h1, h2, h3⟩, rfl⟩; simp; refine ⟨by linarith, by linarith, by linarith⟩
       · rintro ⟨h1, h2, h3⟩
@@ -94,9 +94,9 @@ theorem volume_stdTriangle : volume stdTriangle.toSet = 1 / 2 := by
     exact (measurableSet_le continuous_x.measurable measurable_const).inter
       ((measurableSet_le continuous_y.measurable measurable_const).inter
         (measurableSet_le measurable_const (continuous_x.add continuous_y).measurable))
-  have hunion : S ∪ flip '' S = unitSquareSet := by
+  have hunion : S ∪ halfTurn '' S = unitSquareSet := by
     ext p
-    simp only [S, stdTriangle_toSet, mem_union, mem_image, mem_ofPred_eq, flip, unitSquareSet]
+    simp only [S, stdTriangle_toSet, mem_union, mem_image, mem_ofPred_eq, halfTurn, unitSquareSet]
     constructor
     · rintro (⟨h1, h2, h3⟩ | ⟨q, ⟨h1, h2, h3⟩, rfl⟩)
       · refine ⟨h1, by linarith, h2, by linarith⟩
@@ -105,14 +105,14 @@ theorem volume_stdTriangle : volume stdTriangle.toSet = 1 / 2 := by
       by_cases h : p.x + p.y ≤ 1
       · exact Or.inl ⟨h1, h3, h⟩
       · exact Or.inr ⟨mk 1 1 - p, by simp; refine ⟨by linarith, by linarith, by linarith⟩, by simp⟩
-  have hinter : S ∩ flip '' S ⊆ {p : Point2D | p.x + p.y = 1} := by
+  have hinter : S ∩ halfTurn '' S ⊆ {p : Point2D | p.x + p.y = 1} := by
     rintro p ⟨hp, q, hq, rfl⟩
-    simp only [S, stdTriangle_toSet, mem_ofPred_eq, flip] at hp hq ⊢
+    simp only [S, stdTriangle_toSet, mem_ofPred_eq, halfTurn] at hp hq ⊢
     simp at hp ⊢
     linarith [hq.2.2, hp.2.2]
   have key := measure_union_add_inter (μ := volume) S hS
   rw [hunion, volume_unitSquareSet, measure_mono_null hinter volume_antidiagonal, add_zero,
-    volume_image_flip] at key
+    volume_image_halfTurn] at key
   -- 1 = 2 · volume S
   have hfin : volume S ≠ ⊤ := by
     intro h; rw [h] at key; simp at key

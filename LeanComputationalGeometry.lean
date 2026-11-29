@@ -78,3 +78,5 @@ import LeanComputationalGeometry.Sphere.Intersects
 import LeanComputationalGeometry.Sphere.Triangle
 import LeanComputationalGeometry.Extremal
 import LeanComputationalGeometry.Extremal.Area
+import LeanComputationalGeometry.Extremal.Fan
+import LeanComputationalGeometry.Extremal.Heilbronn

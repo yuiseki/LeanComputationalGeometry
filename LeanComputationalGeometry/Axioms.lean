@@ -2845,3 +2845,67 @@ builds it.
 /-- info: 'ComputationalGeometry.exists_area_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.exists_area_le
+
+/-- info: 'ComputationalGeometry.orient_trans' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.orient_trans
+
+/-- info: 'ComputationalGeometry.lexAfter_of_between' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.lexAfter_of_between
+
+/-- info: 'ComputationalGeometry.exists_lexMin' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.exists_lexMin
+
+/-- info: 'ComputationalGeometry.distinct_of_noThree' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.distinct_of_noThree
+
+/-- info: 'ComputationalGeometry.angRank_lt_angRank' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.angRank_lt_angRank
+
+/-- info: 'ComputationalGeometry.angRank_lt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.angRank_lt
+
+/-- info: 'ComputationalGeometry.exists_fan' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.exists_fan
+
+/-- info: 'ComputationalGeometry.exists_small_triangle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.exists_small_triangle
+
+/-- info: 'ComputationalGeometry.Heilbronn.unitTriangle_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.unitTriangle_eq
+
+/-- info: 'ComputationalGeometry.Heilbronn.volume_unitSquare' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.volume_unitSquare
+
+/-- info: 'ComputationalGeometry.Heilbronn.volume_unitTriangle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.volume_unitTriangle
+
+/-- info: 'ComputationalGeometry.Heilbronn.convex_unitSquare' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.convex_unitSquare
+
+/-- info: 'ComputationalGeometry.Heilbronn.convex_unitTriangle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.convex_unitTriangle
+
+/-- info: 'ComputationalGeometry.Heilbronn.upperBound_of_convex' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.upperBound_of_convex
+
+/-- info: 'ComputationalGeometry.Heilbronn.square_upperBound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.square_upperBound
+
+/-- info: 'ComputationalGeometry.Heilbronn.triangle_upperBound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.triangle_upperBound

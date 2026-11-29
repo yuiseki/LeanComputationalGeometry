@@ -1,5 +1,6 @@
 import LeanComputationalGeometry.Extremal
 import LeanComputationalGeometry.Extremal.Area
+import LeanComputationalGeometry.Extremal.Heilbronn
 
 /-!
 # Extremal problems: the Heilbronn area through `orientI`
@@ -46,3 +47,19 @@ example : volume (⟨0, Point2D.mk 1 1, Point2D.mk 2 2⟩ : Triangle).toSet = 0 
   simp [Triangle.signedArea2, orient_def]
 
 end ComputationalGeometry.Examples.ExtremalArea
+
+/-! ## Heilbronn bounds from the fan -/
+
+namespace ComputationalGeometry.Examples.HeilbronnFan
+
+open ComputationalGeometry Heilbronn
+
+/-- `H(4) ≤ 1/2`, from `H(n) ≤ 1/(n - 2)`. -/
+example : UpperBound unitSquare 4 (1 / 2) := by
+  simpa using square_upperBound (n := 4) (by norm_num)
+
+/-- `Δ(5) ≤ 1/3` (as a fraction of the triangle's area). -/
+example : UpperBound unitTriangle 5 ((1 / 3) / 2) := by
+  simpa using triangle_upperBound (n := 5) (by norm_num)
+
+end ComputationalGeometry.Examples.HeilbronnFan
