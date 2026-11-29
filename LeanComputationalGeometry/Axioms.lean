@@ -3137,3 +3137,27 @@ builds it.
 /-- info: 'ComputationalGeometry.crossings_seven_ge_seven' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.crossings_seven_ge_seven
+
+/-- info: 'ComputationalGeometry.collinear_iff_orientI' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.collinear_iff_orientI
+
+/-- info: 'ComputationalGeometry.NoThreeInLine.subset' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.NoThreeInLine.subset
+
+/-- info: 'ComputationalGeometry.gridCollinear_of_row' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.gridCollinear_of_row
+
+/-- info: 'ComputationalGeometry.NoThreeInLine.card_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.NoThreeInLine.card_le
+
+/-- info: 'ComputationalGeometry.NoThreeInLine.image_symm' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.NoThreeInLine.image_symm
+
+/-- info: 'ComputationalGeometry.gridCollinear_rot' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.gridCollinear_rot
