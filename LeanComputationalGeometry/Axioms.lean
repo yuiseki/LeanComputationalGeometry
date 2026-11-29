@@ -3345,3 +3345,27 @@ builds it.
 /-- info: 'ComputationalGeometry.Heilbronn.le_of_hullCount' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.Heilbronn.le_of_hullCount
+
+/-- info: 'ComputationalGeometry.noThreeCollinear_of_gpI' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.noThreeCollinear_of_gpI
+
+/-- info: 'ComputationalGeometry.intersects_iff_crossI' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.intersects_iff_crossI
+
+/-- info: 'ComputationalGeometry.crossings_eq_countI' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.crossings_eq_countI
+
+/-- info: 'ComputationalGeometry.exists_five_le_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.exists_five_le_one
+
+/-- info: 'ComputationalGeometry.exists_six_le_three' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.exists_six_le_three
+
+/-- info: 'ComputationalGeometry.exists_seven_le_nine' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.exists_seven_le_nine

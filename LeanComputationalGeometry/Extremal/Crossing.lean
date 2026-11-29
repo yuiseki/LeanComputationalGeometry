@@ -1,5 +1,6 @@
 import LeanComputationalGeometry.Extremal.OrderType
 import LeanComputationalGeometry.Extremal.Fan
+import LeanComputationalGeometry.Exact
 
 /-!
 # The rectilinear crossing number
@@ -533,5 +534,108 @@ theorem crossings_seven_ge_seven (x : Fin 7 → Point2D) (hx : NoThreeCollinear 
     7 ≤ crossings x := by
   have := crossings_lower_succ (n := 6) (c := 3) crossings_six_ge_three x hx
   omega
+
+/-! ## Counting the crossings of an integer drawing exactly -/
+
+/-- Segments `ab`, `cd` separate each other, by integer orientations. -/
+def crossI (a b c d : IPoint) : Bool :=
+  decide (orientI a b c * orientI a b d < 0 ∧ orientI c d a * orientI c d b < 0)
+
+/-- The increasing quadruple `q` has a crossing pairing, by integer orientations. -/
+def convexB {n : ℕ} (z : Fin n → IPoint) (q : Fin n × Fin n × Fin n × Fin n) : Bool :=
+  crossI (z q.1) (z q.2.1) (z q.2.2.1) (z q.2.2.2) ||
+    crossI (z q.1) (z q.2.2.1) (z q.2.1) (z q.2.2.2) ||
+    crossI (z q.1) (z q.2.2.2) (z q.2.1) (z q.2.2.1)
+
+/-- The crossings of an integer drawing, counted as convex quadruples. -/
+def countI {n : ℕ} (z : Fin n → IPoint) : ℕ :=
+  (Finset.univ.filter fun q : Fin n × Fin n × Fin n × Fin n =>
+    q.1 < q.2.1 ∧ q.2.1 < q.2.2.1 ∧ q.2.2.1 < q.2.2.2 ∧ convexB z q = true).card
+
+/-- No three points of an integer drawing on a line, as a computation. -/
+def gpI {n : ℕ} (z : Fin n → IPoint) : Bool :=
+  decide (∀ i j k : Fin n, i < j → j < k → orientI (z i) (z j) (z k) ≠ 0)
+
+theorem noThreeCollinear_of_gpI {n : ℕ} {z : Fin n → IPoint} (h : gpI z = true) :
+    NoThreeCollinear (fun i => (z i).toPoint2D) := by
+  simp only [gpI, decide_eq_true_eq] at h
+  intro i j k hij hik hjk h0
+  simp only [orient_toPoint2D, Int.cast_eq_zero] at h0
+  have s12 : ∀ a b c : IPoint, orientI b a c = -orientI a b c := by
+    intro a b c; simp only [orientI]; ring
+  have s23 : ∀ a b c : IPoint, orientI a c b = -orientI a b c := by
+    intro a b c; simp only [orientI]; ring
+  rcases lt_or_gt_of_ne hij with h1 | h1 <;> rcases lt_or_gt_of_ne hjk with h2 | h2 <;>
+    rcases lt_or_gt_of_ne hik with h3 | h3
+  · exact h i j k h1 h2 h0
+  · exact absurd (h1.trans h2) (not_lt.mpr h3.le)
+  · exact h i k j h3 h2 (by rw [s23]; simp [h0])
+  · exact h k i j h3 h1 (by rw [s12, s23]; simp [h0])
+  · exact h j i k h1 h3 (by rw [s12]; simp [h0])
+  · exact h j k i h2 h3 (by rw [s23, s12]; simp [h0])
+  · exact absurd (h2.trans h1) (not_lt.mpr h3.le)
+  · exact h k j i h2 h1 (by rw [s12, s23, s12]; simp [h0])
+
+/-- In general position, segment intersection of an integer drawing is the
+integer sign test. -/
+theorem intersects_iff_crossI {n : ℕ} {z : Fin n → IPoint}
+    (hx : NoThreeCollinear (fun i => (z i).toPoint2D)) {a b c d : Fin n}
+    (hab : a ≠ b) (hac : a ≠ c) (had : a ≠ d) (hbc : b ≠ c) (hbd : b ≠ d) (hcd : c ≠ d) :
+    Intersects (seg (z a).toPoint2D (z b).toPoint2D) (seg (z c).toPoint2D (z d).toPoint2D) ↔
+      crossI (z a) (z b) (z c) (z d) = true := by
+  rw [intersects_seg_iff (hx a b c hab hac hbc) (hx a b d hab had hbd) (hx c d a hcd hac.symm had.symm)
+    (hx c d b hcd hbc.symm hbd.symm)]
+  simp only [orient_toPoint2D, crossI, decide_eq_true_eq]
+  constructor <;> rintro ⟨h1, h2⟩ <;> constructor <;> first | exact_mod_cast h1 | exact_mod_cast h2
+
+/-- **The verified counter.** In general position the crossings of an integer
+drawing are `countI`. -/
+theorem crossings_eq_countI {n : ℕ} {z : Fin n → IPoint} (h : gpI z = true) :
+    crossings (fun i => (z i).toPoint2D) = countI z := by
+  classical
+  have hx := noThreeCollinear_of_gpI h
+  rw [crossings_eq_card_convexQuads hx, convexQuads, countI]
+  congr 1
+  ext ⟨w, a, b, c⟩
+  simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+  constructor
+  · rintro ⟨h1, h2, h3, hcv⟩
+    refine ⟨h1, h2, h3, ?_⟩
+    rcases ((quad_iff hx h1 h2 h3).1).mp hcv with k | k | k
+    · simp [convexB, (intersects_iff_crossI hx h1.ne (h1.trans h2).ne (h1.trans (h2.trans h3)).ne
+        h2.ne (h2.trans h3).ne h3.ne).mp k]
+    · simp [convexB, (intersects_iff_crossI hx (h1.trans h2).ne h1.ne (h1.trans (h2.trans h3)).ne
+        h2.ne' h3.ne (h2.trans h3).ne).mp k]
+    · simp [convexB, (intersects_iff_crossI hx (h1.trans (h2.trans h3)).ne h1.ne (h1.trans h2).ne
+        (h2.trans h3).ne' h3.ne' h2.ne).mp k]
+  · rintro ⟨h1, h2, h3, hb⟩
+    refine ⟨h1, h2, h3, ((quad_iff hx h1 h2 h3).1).mpr ?_⟩
+    simp only [convexB, Bool.or_eq_true] at hb
+    rcases hb with (k | k) | k
+    · exact Or.inl ((intersects_iff_crossI hx h1.ne (h1.trans h2).ne (h1.trans (h2.trans h3)).ne
+        h2.ne (h2.trans h3).ne h3.ne).mpr k)
+    · exact Or.inr (Or.inl ((intersects_iff_crossI hx (h1.trans h2).ne h1.ne
+        (h1.trans (h2.trans h3)).ne h2.ne' h3.ne (h2.trans h3).ne).mpr k))
+    · exact Or.inr (Or.inr ((intersects_iff_crossI hx (h1.trans (h2.trans h3)).ne h1.ne
+        (h1.trans h2).ne (h2.trans h3).ne' h3.ne' h2.ne).mpr k))
+
+/-- `cr̄(K₅) ≤ 1`: a triangle with two points inside. With `crossings_ge_one`,
+`cr̄(K₅) = 1`. -/
+theorem exists_five_le_one : ∃ x : Fin 5 → Point2D, NoThreeCollinear x ∧ crossings x ≤ 1 := by
+  let z : Fin 5 → IPoint := ![⟨0, 0⟩, ⟨6, 0⟩, ⟨3, 6⟩, ⟨2, 2⟩, ⟨4, 3⟩]
+  have hgp : gpI z = true := by decide +kernel
+  exact ⟨_, noThreeCollinear_of_gpI hgp, by rw [crossings_eq_countI hgp]; decide +kernel⟩
+
+/-- `cr̄(K₆) ≤ 3`. With `crossings_six_ge_three`, `cr̄(K₆) = 3`. -/
+theorem exists_six_le_three : ∃ x : Fin 6 → Point2D, NoThreeCollinear x ∧ crossings x ≤ 3 := by
+  let z : Fin 6 → IPoint := ![⟨0, 0⟩, ⟨12, 0⟩, ⟨6, 11⟩, ⟨5, 3⟩, ⟨7, 3⟩, ⟨6, 6⟩]
+  have hgp : gpI z = true := by decide +kernel
+  exact ⟨_, noThreeCollinear_of_gpI hgp, by rw [crossings_eq_countI hgp]; decide +kernel⟩
+
+/-- `cr̄(K₇) ≤ 9` (the known value; the lower bound proved here is only 7). -/
+theorem exists_seven_le_nine : ∃ x : Fin 7 → Point2D, NoThreeCollinear x ∧ crossings x ≤ 9 := by
+  let z : Fin 7 → IPoint := ![⟨12, 8⟩, ⟨12, 6⟩, ⟨20, 2⟩, ⟨7, 4⟩, ⟨14, 3⟩, ⟨16, 14⟩, ⟨5, 3⟩]
+  have hgp : gpI z = true := by decide +kernel
+  exact ⟨_, noThreeCollinear_of_gpI hgp, by rw [crossings_eq_countI hgp]; decide +kernel⟩
 
 end ComputationalGeometry
