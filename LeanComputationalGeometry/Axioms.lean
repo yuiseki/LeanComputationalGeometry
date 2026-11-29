@@ -3257,3 +3257,59 @@ builds it.
 /-- info: 'ComputationalGeometry.Heilbronn.triangle_upperBound_sub_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.Heilbronn.triangle_upperBound_sub_one
+
+/-- info: 'ComputationalGeometry.orient_trans_nonstrict' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.orient_trans_nonstrict
+
+/-- info: 'ComputationalGeometry.nxt_spec' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.nxt_spec
+
+/-- info: 'ComputationalGeometry.prv_spec' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.prv_spec
+
+/-- info: 'ComputationalGeometry.nxt_erase' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.nxt_erase
+
+/-- info: 'ComputationalGeometry.mem_tri_of_ccw' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.mem_tri_of_ccw
+
+/-- info: 'ComputationalGeometry.reflex_mem' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.reflex_mem
+
+/-- info: 'ComputationalGeometry.pocket_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.pocket_disjoint
+
+/-- info: 'ComputationalGeometry.nxt_prv' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.nxt_prv
+
+/-- info: 'ComputationalGeometry.prv_of_nxt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.prv_of_nxt
+
+/-- info: 'ComputationalGeometry.cover_erase' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.cover_erase
+
+/-- info: 'ComputationalGeometry.pocket_cover' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.pocket_cover
+
+/-- info: 'ComputationalGeometry.exists_mem_interior_of_ccw' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.exists_mem_interior_of_ccw
+
+/-- info: 'ComputationalGeometry.q_ne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.q_ne
+
+/-- info: 'ComputationalGeometry.scan' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.scan
