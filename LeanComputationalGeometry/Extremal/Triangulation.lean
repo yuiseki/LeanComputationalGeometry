@@ -887,10 +887,12 @@ of `2n − h − 2` index triples such that
 * every input point is a vertex of some triangle,
 * the interiors are pairwise disjoint,
 * the triangles cover exactly the convex hull, and
-* their areas add up to the Lebesgue measure of the convex hull. -/
+* their areas add up to the Lebesgue measure of the convex hull.
+
+Along the way, the hull has at least three vertices. -/
 theorem exists_triangulation_complete {n : ℕ} (x : Fin n → Point2D) (hn : 3 ≤ n)
     (hx : NoThreeCollinear x) :
-    ∃ G : Finset (Fin n × Fin n × Fin n), G.card + hullCount x + 2 = 2 * n ∧
+    3 ≤ hullCount x ∧ ∃ G : Finset (Fin n × Fin n × Fin n), G.card + hullCount x + 2 = 2 * n ∧
       (∀ t ∈ G, 0 < orient (x t.1) (x t.2.1) (x t.2.2)) ∧
       (∀ i, ∃ t ∈ G, i = t.1 ∨ i = t.2.1 ∨ i = t.2.2) ∧
       (G : Set (Fin n × Fin n × Fin n)).PairwiseDisjoint (fun t => interior (triOf x t).toSet) ∧
@@ -960,7 +962,7 @@ theorem exists_triangulation_complete {n : ℕ} (x : Fin n → Point2D) (hn : 3 
       convexHull_min (by rintro _ ⟨i, rfl⟩; exact hhull i) (convex_convexHull ℝ _) hp
     obtain ⟨t, ht, hpt⟩ := hcov p (fanCover_of_mem_hull hord hS' h2 hnr hp')
     exact mem_iUnion₂.mpr ⟨t, ht, hpt⟩
-  refine ⟨G', ?_, hccw, ?_, hdisj, hunion, ?_⟩
+  refine ⟨by omega, G', ?_, hccw, ?_, hdisj, hunion, ?_⟩
   · rw [hh]
     rw [Finset.card_range, hG₀] at hcard
     omega
@@ -979,6 +981,12 @@ theorem exists_triangulation_complete {n : ℕ} (x : Fin n → Point2D) (hn : 3 
     rw [← hunion]
     exact measure_biUnion_finset_le G' _
 
+/-- **The convex hull of `n ≥ 3` points in general position has at least three
+vertices.** -/
+theorem three_le_hullCount {n : ℕ} {x : Fin n → Point2D} (hn : 3 ≤ n) (hx : NoThreeCollinear x) :
+    3 ≤ hullCount x :=
+  (exists_triangulation_complete x hn hx).1
+
 /-- **A triangulation with `2n − h − 2` triangles** (the weaker form used for
 area bounds): distinct vertices, disjoint interiors, inside the convex hull. -/
 theorem exists_triangulation {n : ℕ} (x : Fin n → Point2D) (hn : 3 ≤ n) (hx : NoThreeCollinear x) :
@@ -986,7 +994,7 @@ theorem exists_triangulation {n : ℕ} (x : Fin n → Point2D) (hn : 3 ≤ n) (h
       (∀ t ∈ G, t.1 ≠ t.2.1 ∧ t.1 ≠ t.2.2 ∧ t.2.1 ≠ t.2.2) ∧
       (G : Set (Fin n × Fin n × Fin n)).PairwiseDisjoint (fun t => interior (triOf x t).toSet) ∧
       (∀ t ∈ G, (triOf x t).toSet ⊆ convexHull ℝ (Set.range x)) := by
-  obtain ⟨G, hcard, hccw, -, hdisj, hunion, -⟩ := exists_triangulation_complete x hn hx
+  obtain ⟨-, G, hcard, hccw, -, hdisj, hunion, -⟩ := exists_triangulation_complete x hn hx
   exact ⟨G, hcard, fun t ht => ne_of_ccw (hccw t ht), hdisj, fun t ht => by
     rw [← hunion]; exact subset_iUnion₂ (s := fun t _ => (triOf x t).toSet) t ht⟩
 

@@ -3529,3 +3529,103 @@ builds it.
 /-- info: 'ComputationalGeometry.crossings_add_sum_ek' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.crossings_add_sum_ek
+
+/-- info: 'ComputationalGeometry.three_le_hullCount' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.three_le_hullCount
+
+/-- info: 'ComputationalGeometry.leftCount_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.leftCount_eq_zero_iff
+
+/-- info: 'ComputationalGeometry.edgeLevel_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.edgeLevel_eq_zero_iff
+
+/-- info: 'ComputationalGeometry.not_isHullEdge_both' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.not_isHullEdge_both
+
+/-- info: 'ComputationalGeometry.isHullEdge_unique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.isHullEdge_unique
+
+/-- info: 'ComputationalGeometry.crossL_apply' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.crossL_apply
+
+/-- info: 'ComputationalGeometry.not_mem_convexHull_of_isHullEdge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.not_mem_convexHull_of_isHullEdge
+
+/-- info: 'ComputationalGeometry.angle_trans' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.angle_trans
+
+/-- info: 'ComputationalGeometry.exists_sep_functional' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.exists_sep_functional
+
+/-- info: 'ComputationalGeometry.exists_isHullEdge_out' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.exists_isHullEdge_out
+
+/-- info: 'ComputationalGeometry.exists_isHullEdge_in' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.exists_isHullEdge_in
+
+/-- info: 'ComputationalGeometry.ek_zero_eq_card_hullEdges' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.ek_zero_eq_card_hullEdges
+
+/-- info: 'ComputationalGeometry.ek_zero_eq_hullCount' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.ek_zero_eq_hullCount
+
+/-- info: 'ComputationalGeometry.three_le_ek_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.three_le_ek_zero
+
+/-- info: 'ComputationalGeometry.hullCount_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.hullCount_le
+
+/-- info: 'ComputationalGeometry.ek_eq_zero_of_lt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.ek_eq_zero_of_lt
+
+/-- info: 'ComputationalGeometry.leftCount_succAbove' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.leftCount_succAbove
+
+/-- info: 'ComputationalGeometry.noThreeCollinear_succAbove' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.noThreeCollinear_succAbove
+
+/-- info: 'ComputationalGeometry.hullCount_le_succAbove' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.hullCount_le_succAbove
+
+/-- info: 'ComputationalGeometry.disjoint_loneEdges' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.disjoint_loneEdges
+
+/-- info: 'ComputationalGeometry.hullCount_succAbove_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.hullCount_succAbove_le
+
+/-- info: 'ComputationalGeometry.ek_one_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.ek_one_bound
+
+/-- info: 'ComputationalGeometry.ekLe_one_ge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.ekLe_one_ge
+
+/-- info: 'ComputationalGeometry.crossings_seven_ge_nine' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.crossings_seven_ge_nine
+
+/-- info: 'ComputationalGeometry.rectilinearCrossing_seven' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.rectilinearCrossing_seven

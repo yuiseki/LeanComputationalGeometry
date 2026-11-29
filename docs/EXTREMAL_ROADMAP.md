@@ -154,10 +154,7 @@ Point2D, orient (Orientation.lean), orientI (Exact.lean)
   `min ≤ area(Q)/2` it gives `1/3`.
 - Crossing number: verified integer counter (`crossings_eq_countI`) and
   explicit drawings: `cr̄(K₅) = 1`, `cr̄(K₆) = 3` now fully in this library;
-  `7 ≤ cr̄(K₇) ≤ 9`. Not done: `cr̄(K₇) ≥ 9`, which needs the `≤k`-edge
-  bound `E_{≤k} ≥ 3 binom(k + 2, 2)` (Lovász, Vesztergombi, Wagner, Welzl;
-  Ábrego, Fernández-Merchant) or an order-type enumeration; neither is
-  formalized, and no k-edge definitions were added.
+  `7 ≤ cr̄(K₇) ≤ 9`; `cr̄(K₇) = 9` was closed in the fourth mission (4d).
 
 ## 4d. Fourth mission: triangulation, convex geometry, k-edges
 
@@ -189,6 +186,22 @@ Point2D, orient (Orientation.lean), orientI (Exact.lean)
   `ij`: a 4-subset in convex position arises twice, any other three times
   (`sep_count`, a 16-case sign check with `orient_four`), reusing
   `crossings_eq_card_convexQuads` and `convexPosition4_iff`.
+
+- 0-edges and `cr̄(K₇) = 9` (`Extremal/KEdgeHull.lean`): `e₀ = h`
+  (`ek_zero_eq_hullCount`; directed hull edges leave hull vertices, one per
+  vertex, found by separating the vertex from the others and taking the
+  angularly last point); `e₀ ≥ 3` (`three_le_ek_zero`). For `n ≥ 5`,
+  `h (max 3 (h − 1) + 2) ≤ e₁ + h²` (`ek_one_bound`: the 0-edges of the set
+  without a hull vertex `v` are 0-edges or 1-edges whose lone point is `v`).
+  Consequently `E_{≤1} ≥ 9` for `h = 3` and `h ≥ 5`, and `E_{≤1} ≥ 8` for
+  `h = 4` (`ekLe_one_ge`); the full `E_{≤1} ≥ 9` (Lovász–Vesztergombi–
+  Wagner–Welzl, Ábrego–Fernández-Merchant) is not proved for `h = 4`.
+  It is not needed for `K₇`: with `crossings = −21 + 6h + 2e₁` (from
+  `crossings_add_sum_ek` and `Σ e_k = 21`), `h = 4` needs only `e₁ ≥ 3`.
+  `rectilinearCrossing_seven`: every 7 points in general position give at
+  least 9 crossings, and the drawing of `exists_seven_le_nine` gives 9. This
+  is a formalization of a known value, derived from the general k-edge
+  theory rather than a case enumeration.
 
 ## 5. Next smallest steps
 

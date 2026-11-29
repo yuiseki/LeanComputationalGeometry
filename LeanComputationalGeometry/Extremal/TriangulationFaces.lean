@@ -251,7 +251,7 @@ theorem exists_triangulation_full {n : ℕ} (x : Fin n → Point2D) (hn : 3 ≤ 
         (∃ i ∈ verts t ∩ verts t', (triOf x t).toSet ∩ (triOf x t').toSet = {x i}) ∨
         (∃ i ∈ verts t ∩ verts t', ∃ j ∈ verts t ∩ verts t', i ≠ j ∧
           (triOf x t).toSet ∩ (triOf x t').toSet = segment ℝ (x i) (x j)) := by
-  obtain ⟨G, hcard, hccw, hv, hdisj, hunion, harea⟩ := exists_triangulation_complete x hn hx
+  obtain ⟨-, G, hcard, hccw, hv, hdisj, hunion, harea⟩ := exists_triangulation_complete x hn hx
   refine ⟨G, hcard, hccw, fun i => ?_, hdisj, hunion, harea, fun t ht t' ht' hne =>
     inter_trichotomy hn hx (hccw t ht) (hccw t' ht') (hdisj ht ht' hne)⟩
   obtain ⟨t, ht, h⟩ := hv i
