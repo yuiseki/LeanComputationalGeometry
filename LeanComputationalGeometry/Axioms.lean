@@ -2817,3 +2817,31 @@ builds it.
 /-- info: 'ComputationalGeometry.heilbronnArea_perm₂₃' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.heilbronnArea_perm₂₃
+
+/-- info: 'ComputationalGeometry.volume_unitSquareSet' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.volume_unitSquareSet
+
+/-- info: 'ComputationalGeometry.volume_stdTriangle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.volume_stdTriangle
+
+/-- info: 'ComputationalGeometry.volume_toSet' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.volume_toSet
+
+/-- info: 'ComputationalGeometry.volume_interior_of_convex' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.volume_interior_of_convex
+
+/-- info: 'ComputationalGeometry.sum_volume_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.sum_volume_le
+
+/-- info: 'ComputationalGeometry.sum_area_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.sum_area_le
+
+/-- info: 'ComputationalGeometry.exists_area_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.exists_area_le

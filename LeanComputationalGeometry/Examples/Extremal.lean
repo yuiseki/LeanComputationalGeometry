@@ -1,4 +1,5 @@
 import LeanComputationalGeometry.Extremal
+import LeanComputationalGeometry.Extremal.Area
 
 /-!
 # Extremal problems: the Heilbronn area through `orientI`
@@ -27,3 +28,21 @@ example : heilbronnArea (IPoint.toPoint2D ⟨6, 0⟩) (IPoint.toPoint2D ⟨12, 0
   norm_num
 
 end ComputationalGeometry.Examples.Extremal
+
+/-! ## Area as measure -/
+
+namespace ComputationalGeometry.Examples.ExtremalArea
+
+open ComputationalGeometry MeasureTheory
+
+/-- The triangle `(0,0), (2,0), (0,3)` has Lebesgue measure 3. -/
+example : volume (⟨0, Point2D.mk 2 0, Point2D.mk 0 3⟩ : Triangle).toSet = 3 := by
+  rw [volume_toSet]
+  simp [Triangle.signedArea2, orient_def]
+
+/-- A degenerate triangle has measure 0. -/
+example : volume (⟨0, Point2D.mk 1 1, Point2D.mk 2 2⟩ : Triangle).toSet = 0 := by
+  rw [volume_toSet]
+  simp [Triangle.signedArea2, orient_def]
+
+end ComputationalGeometry.Examples.ExtremalArea
