@@ -2985,3 +2985,71 @@ builds it.
 /-- info: 'ComputationalGeometry.Heilbronn.isSpread_swap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.Heilbronn.isSpread_swap
+
+/-- info: 'ComputationalGeometry.orient_plucker' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.orient_plucker
+
+/-- info: 'ComputationalGeometry.orient_four' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.orient_four
+
+/-- info: 'ComputationalGeometry.not_all_same_sign_of_sum_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.not_all_same_sign_of_sum_eq_zero
+
+/-- info: 'ComputationalGeometry.plucker_signs' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.plucker_signs
+
+/-- info: 'ComputationalGeometry.orderType_comp' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.orderType_comp
+
+/-- info: 'ComputationalGeometry.orderType_swap₁₂' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.orderType_swap₁₂
+
+/-- info: 'ComputationalGeometry.orderType_swap₂₃' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.orderType_swap₂₃
+
+/-- info: 'ComputationalGeometry.orient_linear_map' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.orient_linear_map
+
+/-- info: 'ComputationalGeometry.orderType_map_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.orderType_map_pos
+
+/-- info: 'ComputationalGeometry.orderType_map_neg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.orderType_map_neg
+
+/-- info: 'ComputationalGeometry.orderType_translate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.orderType_translate
+
+/-- info: 'ComputationalGeometry.orderType_scale' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.orderType_scale
+
+/-- info: 'ComputationalGeometry.mem_toSet_iff_signs' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.mem_toSet_iff_signs
+
+/-- info: 'ComputationalGeometry.mem_convexHull_iff_signs' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.mem_convexHull_iff_signs
+
+/-- info: 'ComputationalGeometry.intersects_seg_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.intersects_seg_iff
+
+/-- info: 'ComputationalGeometry.four_sign_core' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.four_sign_core
+
+/-- info: 'ComputationalGeometry.convexPosition4_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.convexPosition4_iff
