@@ -24,6 +24,13 @@ edges counted once (`crossingPairs`). This restates Leaps in Bounds'
   (realizability of the 384 admissible assignments) is not needed or claimed.
 - `crossings_ge_one`: `cr̄(K₅) ≥ 1`; `crossings_six_ge_three`: `cr̄(K₆) ≥ 3`,
   by double counting over the six 5-point subconfigurations.
+- `crossings_eq_card_convexQuads`: in general position the crossings are
+  the 4-point subconfigurations in convex position.
+- `sum_crossings_succAbove`: summed over the `n + 1` ways to leave out a
+  point, the subconfigurations' crossings count each crossing `n - 3` times;
+  hence `crossings_lower_succ`, a lower bound for `n + 1` points from one for
+  `n`, and `cr̄(K₇) ≥ 7` (`crossings_seven_ge_seven`; the true value 9 needs
+  more than averaging).
 -/
 
 namespace ComputationalGeometry
@@ -444,5 +451,87 @@ theorem crossings_eq_card_convexQuads {n : ℕ} {x : Fin n → Point2D} (hx : No
     · simp [sortQuad, h2]
     · simp [sortQuad, not_lt.mpr h2.le, h3]
     · simp [sortQuad, not_lt.mpr (h2.trans h3).le, not_lt.mpr h3.le]
+
+/-! ## Double counting over subconfigurations -/
+
+/-- The crossing pairs avoiding the index `v`. -/
+noncomputable def avoiding {n : ℕ} (x : Fin n → Point2D) (v : Fin n) :
+    Finset (Fin n × Fin n × Fin n × Fin n) := by
+  classical
+  exact (crossingPairs x).filter fun q => q.1 ≠ v ∧ q.2.1 ≠ v ∧ q.2.2.1 ≠ v ∧ q.2.2.2 ≠ v
+
+/-- Leaving out `v`, the crossings are the crossing pairs avoiding `v`. -/
+theorem crossings_succAbove {n : ℕ} (x : Fin (n + 1) → Point2D) (v : Fin (n + 1)) :
+    crossings (x ∘ v.succAbove) = (avoiding x v).card := by
+  classical
+  have he : StrictMono v.succAbove := Fin.strictMono_succAbove v
+  unfold crossings
+  refine Finset.card_bij (fun q _ => (v.succAbove q.1, v.succAbove q.2.1, v.succAbove q.2.2.1,
+    v.succAbove q.2.2.2)) ?_ ?_ ?_
+  · rintro ⟨a, b, c, d⟩ hq
+    obtain ⟨h1, h2, h3, h4, h5, hI⟩ := mem_crossingPairs.mp hq
+    simp only [avoiding, Finset.mem_filter, mem_crossingPairs]
+    exact ⟨⟨he h1, he h2, he h3, he.injective.ne h4, he.injective.ne h5, hI⟩,
+      Fin.succAbove_ne v a, Fin.succAbove_ne v b, Fin.succAbove_ne v c, Fin.succAbove_ne v d⟩
+  · rintro ⟨a, b, c, d⟩ - ⟨a', b', c', d'⟩ - h
+    simp only [Prod.mk.injEq] at h
+    simp [he.injective h.1, he.injective h.2.1, he.injective h.2.2.1, he.injective h.2.2.2]
+  · rintro ⟨a, b, c, d⟩ hq
+    simp only [avoiding, Finset.mem_filter, mem_crossingPairs] at hq
+    obtain ⟨⟨h1, h2, h3, h4, h5, hI⟩, ha, hb, hc, hd⟩ := hq
+    obtain ⟨a', rfl⟩ := Fin.exists_succAbove_eq ha
+    obtain ⟨b', rfl⟩ := Fin.exists_succAbove_eq hb
+    obtain ⟨c', rfl⟩ := Fin.exists_succAbove_eq hc
+    obtain ⟨d', rfl⟩ := Fin.exists_succAbove_eq hd
+    exact ⟨(a', b', c', d'), mem_crossingPairs.mpr ⟨he.lt_iff_lt.mp h1, he.lt_iff_lt.mp h2,
+      he.lt_iff_lt.mp h3, fun h => h4 (congrArg _ h), fun h => h5 (congrArg _ h), hI⟩, rfl⟩
+
+/-- Four distinct indices leave `n - 4` others. -/
+theorem card_avoid {n : ℕ} {a b c d : Fin n} (hab : a < b) (hcd : c < d) (hac : a < c)
+    (hbc : b ≠ c) (hbd : b ≠ d) :
+    (Finset.univ.filter fun v : Fin n => a ≠ v ∧ b ≠ v ∧ c ≠ v ∧ d ≠ v).card = n - 4 := by
+  classical
+  have : (Finset.univ.filter fun v : Fin n => a ≠ v ∧ b ≠ v ∧ c ≠ v ∧ d ≠ v) =
+      Finset.univ \ {a, b, c, d} := by
+    ext v; simp [eq_comm, not_or]
+  rw [this, Finset.card_sdiff_of_subset (Finset.subset_univ _), Finset.card_univ, Fintype.card_fin]
+  have had : a ≠ d := (hac.trans hcd).ne
+  rw [Finset.card_insert_of_notMem (by simp [hab.ne, hac.ne, had]),
+    Finset.card_insert_of_notMem (by simp [hbc, hbd]), Finset.card_insert_of_notMem (by simp [hcd.ne]),
+    Finset.card_singleton]
+
+/-- **Double counting.** Summed over the `n + 1` ways to leave out a point, the
+crossings of the subconfigurations count each crossing `n - 3` times. -/
+theorem sum_crossings_succAbove {n : ℕ} (x : Fin (n + 1) → Point2D) :
+    ∑ v : Fin (n + 1), crossings (x ∘ v.succAbove) = (n + 1 - 4) * crossings x := by
+  classical
+  simp_rw [crossings_succAbove, avoiding, Finset.card_filter]
+  rw [Finset.sum_comm]
+  unfold crossings
+  rw [Finset.card_eq_sum_ones, Finset.mul_sum, mul_one]
+  refine Finset.sum_congr rfl fun q hq => ?_
+  obtain ⟨h1, h2, h3, h4, h5, -⟩ := mem_crossingPairs.mp hq
+  rw [← Finset.card_filter]
+  convert card_avoid h1 h2 h3 h4 h5 using 2
+
+/-- **From `n` points to `n + 1`.** If every drawing on `n` points in general
+position has at least `c` crossings, every drawing on `n + 1` points has at
+least `(n + 1) c / (n - 3)`: `(n + 1) c ≤ (n - 3) cr̄`. -/
+theorem crossings_lower_succ {n c : ℕ}
+    (h : ∀ y : Fin n → Point2D, NoThreeCollinear y → c ≤ crossings y)
+    (x : Fin (n + 1) → Point2D) (hx : NoThreeCollinear x) :
+    (n + 1) * c ≤ (n + 1 - 4) * crossings x := by
+  rw [← sum_crossings_succAbove]
+  calc (n + 1) * c = ∑ _v : Fin (n + 1), c := by simp
+    _ ≤ ∑ v : Fin (n + 1), crossings (x ∘ v.succAbove) := Finset.sum_le_sum fun v _ => h _ fun i j k hij hik hjk =>
+        hx _ _ _ ((Fin.succAbove_right_injective).ne hij) ((Fin.succAbove_right_injective).ne hik)
+          ((Fin.succAbove_right_injective).ne hjk)
+
+/-- `cr̄(K₇) ≥ 7`, from `cr̄(K₆) ≥ 3` by double counting. The true value is 9:
+averaging alone does not reach it. -/
+theorem crossings_seven_ge_seven (x : Fin 7 → Point2D) (hx : NoThreeCollinear x) :
+    7 ≤ crossings x := by
+  have := crossings_lower_succ (n := 6) (c := 3) crossings_six_ge_three x hx
+  omega
 
 end ComputationalGeometry

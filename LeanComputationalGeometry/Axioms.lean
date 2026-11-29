@@ -3117,3 +3117,23 @@ builds it.
 /-- info: 'ComputationalGeometry.crossings_eq_card_convexQuads' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.crossings_eq_card_convexQuads
+
+/-- info: 'ComputationalGeometry.crossings_succAbove' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.crossings_succAbove
+
+/-- info: 'ComputationalGeometry.card_avoid' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.card_avoid
+
+/-- info: 'ComputationalGeometry.sum_crossings_succAbove' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.sum_crossings_succAbove
+
+/-- info: 'ComputationalGeometry.crossings_lower_succ' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.crossings_lower_succ
+
+/-- info: 'ComputationalGeometry.crossings_seven_ge_seven' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.crossings_seven_ge_seven
