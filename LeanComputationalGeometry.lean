@@ -69,6 +69,7 @@ import LeanComputationalGeometry.Space3D.TriTri
 import LeanComputationalGeometry.Space3D.Camera
 import LeanComputationalGeometry.Space3D.Mesh
 import LeanComputationalGeometry.Space3D.Volume
+import LeanComputationalGeometry.Space3D.KuhnVolume
 import LeanComputationalGeometry.Space3D.Decomposition
 import LeanComputationalGeometry.SpatialIndex.MortonD
 import LeanComputationalGeometry.SpatialIndex.Orthtree

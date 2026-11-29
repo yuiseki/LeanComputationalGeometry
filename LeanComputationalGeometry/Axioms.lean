@@ -3873,3 +3873,35 @@ builds it.
 /-- info: 'ComputationalGeometry.volume_tetrahedron_signedVolume' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.volume_tetrahedron_signedVolume
+
+/-- info: 'ComputationalGeometry.orientN_ne_zero_iff_affineIndependent' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.orientN_ne_zero_iff_affineIndependent
+
+/-- info: 'ComputationalGeometry.orientN_eq_zero_iff_not_affineIndependent' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.orientN_eq_zero_iff_not_affineIndependent
+
+/-- info: 'ComputationalGeometry.measure_inter_eq_zero_of_sum_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.measure_inter_eq_zero_of_sum_eq
+
+/-- info: 'ComputationalGeometry.ITetra.volume_toSet' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.ITetra.volume_toSet
+
+/-- info: 'ComputationalGeometry.ITetra.measurableSet_toSet' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.ITetra.measurableSet_toSet
+
+/-- info: 'ComputationalGeometry.volume_kuhn' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.volume_kuhn
+
+/-- info: 'ComputationalGeometry.volume_unitCube' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.volume_unitCube
+
+/-- info: 'ComputationalGeometry.kuhn_aedisjoint' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.kuhn_aedisjoint

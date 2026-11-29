@@ -15,7 +15,7 @@ reducible abbreviations, equal by `rfl` to LeanGeodesy's `E2` and `E3` (checked 
 | # | Topic | Status | Main names | Limitations |
 | --- | --- | --- | --- | --- |
 | F1 | Points of ℝⁿ, ℝ², ℝ³ as one type family | Complete | `PointN`, `Point2D`, `Point3D` | |
-| F2 | n-dimensional orientation, 2-D and 3-D as specialisations | Partial | `orientN`, `orient_eq_orientN`, `orient3d_eq_orientN` | `orientN ≠ 0 ↔ AffineIndependent` proved for `n = 2, 3` only (`orient_ne_zero_iff_affineIndependent`, `orient3d_ne_zero_iff_affineIndependent`), not for general `n` |
+| F2 | n-dimensional orientation, 2-D and 3-D as specialisations | Complete | `orientN`, `orient_eq_orientN`, `orient3d_eq_orientN`, `orientN_ne_zero_iff_affineIndependent`, `orientN_eq_zero_iff_not_affineIndependent` | `orientN n p ≠ 0 ↔ AffineIndependent ℝ p` for every `n`; the earlier `n = 2, 3` proofs remain |
 
 ## Three-dimensional geometry
 
@@ -32,7 +32,7 @@ reducible abbreviations, equal by `rfl` to LeanGeodesy's `E2` and `E3` (checked 
 | R9 | Ray–triangle intersection | Partial | `mt_solves`, `mt_unique`, `rayHitsTriangle_iff`, `rayHitsTriangle_iff_rayHitsTriangleQ`, `not_rayHits_of_mtDet_eq_zero` | exact for non-parallel rays and parallel rays off the plane; a ray lying in the triangle's plane is not decided (the executable test answers `false`, counterexample recorded) |
 | R10 | AABB (any dimension) | Complete | `IBox.intersects_iff_overlapTest`, `bbox_least`, `IBox.toSet_inter_nonempty_iff` | |
 | R11 | 3-D convex hull | Not Started | | |
-| R12 | Tetrahedral decomposition | Partial | `kuhn_orient3dI`, `kuhn_sum_orient3dI`, `cube_eq_iUnion_kuhn` | one certificate (Kuhn split of the cube): covering and volume count; disjoint interiors and a general tetrahedralisation checker not formalised |
+| R12 | Tetrahedral decomposition | Partial | `kuhn_orient3dI`, `kuhn_sum_orient3dI`, `cube_eq_iUnion_kuhn`, `volume_kuhn`, `volume_unitCube`, `kuhn_aedisjoint`, `measure_inter_eq_zero_of_sum_eq` (`Space3D/KuhnVolume.lean`) | Kuhn split complete as a decomposition up to null sets (covering + volume sum ⇒ null pairwise intersections, a general certificate principle); a general executable tetrahedralisation checker not formalised |
 
 ## Rigid motions and camera geometry
 

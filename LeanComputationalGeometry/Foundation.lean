@@ -38,4 +38,26 @@ theorem orient3d_eq_orientN (a b c d : Point3D) : orient3d a b c d = orientN 3 !
   simp [Point3D.x, Point3D.y, Point3D.z]
   ring
 
+/-- **In every dimension, `orientN n p ≠ 0` exactly when the `n + 1` points are
+affinely independent.** -/
+theorem orientN_ne_zero_iff_affineIndependent (n : ℕ) (p : Fin (n + 1) → PointN n) :
+    orientN n p ≠ 0 ↔ AffineIndependent ℝ p := by
+  rw [affineIndependent_iff_linearIndependent_vsub ℝ _ (0 : Fin (n + 1)),
+    ← linearIndependent_equiv (finSuccAboveEquiv (0 : Fin (n + 1))),
+    ← LinearMap.linearIndependent_iff (WithLp.linearEquiv 2 ℝ (Fin n → ℝ)).toLinearMap
+      (LinearEquiv.ker _)]
+  have hrow : (⇑(WithLp.linearEquiv 2 ℝ (Fin n → ℝ)).toLinearMap ∘
+      (fun i : {x : Fin (n + 1) // x ≠ 0} => p i -ᵥ p 0) ∘ ⇑(finSuccAboveEquiv (0 : Fin (n + 1)))) =
+      Matrix.row (Matrix.of fun i j : Fin n => (p i.succ - p 0) j) := by
+    funext i j
+    simp [finSuccAboveEquiv]
+  rw [hrow, Matrix.linearIndependent_rows_iff_isUnit, Matrix.isUnit_iff_isUnit_det,
+    isUnit_iff_ne_zero, orientN]
+
+/-- **`orientN n p = 0` exactly when the points lie in a common affine hyperplane**
+(their affine span is not the whole space). -/
+theorem orientN_eq_zero_iff_not_affineIndependent (n : ℕ) (p : Fin (n + 1) → PointN n) :
+    orientN n p = 0 ↔ ¬ AffineIndependent ℝ p := by
+  rw [← orientN_ne_zero_iff_affineIndependent, not_not]
+
 end ComputationalGeometry
