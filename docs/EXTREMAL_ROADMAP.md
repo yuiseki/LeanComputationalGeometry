@@ -231,6 +231,17 @@ Point2D, orient (Orientation.lean), orientI (Exact.lean)
   statement. The general proofs use rotation (allowable sequences); that is
   the next barrier for `cr̄(K₈) = 19`, `cr̄(K₉) = 36`.
 
+- Width (`Extremal/Width.lean`): `supportFn`, `widthFn`; total variation
+  of a linear functional around a convex polygon is twice the width
+  (`sum_abs_lf_eq_two_width`), the circumscribed rectangle in any orientation
+  (`rect_perimeter_eq`), translation, linear-map covariance, rotation and
+  scaling (`widthFn_translate`, `supportFn_matMap`, `widthFn_rotate`,
+  `widthFn_scale`). Not done: Cauchy's perimeter formula, rotating calipers.
+- Larger `n`: `crossings_eight_eq`: `cr = −42 + 9 e₀ + 4 e₁ + e₂` for eight
+  points; `crossings_eight_ge_eighteen` (`cr̄(K₈) ≥ 18`, by averaging from
+  `K₇`). The known value 19 is out of reach of `E_{≤k} ≥ 3 C(k + 2, 2)`
+  alone: in `cr = −42 + 5 E_{≤0} + 3 E_{≤1} + E_{≤2}` it gives 18.
+
 ## 5. Next smallest steps
 
 1. Done (`exists_fan_pocket_or_convex`).

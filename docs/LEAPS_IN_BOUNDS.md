@@ -173,6 +173,7 @@ not done.
 | `heilbronn-triangle-4` | `≥ 1/3`; `≤ 1/3` outside convex position | `= 1/3` | formalization, upper bound partial | `triangle_lowerBound_4`, `triangle_le_of_mem_triangle` | `7f321e1` |
 | `heilbronn-triangle-4` | `= 1/3`; in convex position `≤ 1/4`, attained by a half-size parallelogram | `= 1/3` | formalization of the known value (convex case: Jin's parallelogram argument, with the ear's vertex stated) | `Heilbronn.triangle_eq_4`, `triangle_convex_le`, `triangle_convex_example` | `99b7ed6` |
 | `rectilinear-crossing-7` | `= 9` | `= 9` | formalization of the known value, derived from k-edges (`e₀ = h`, a 1-edge bound, `crossings + Σ k(n−2−k)e_k = 3C(n,4)`) | `rectilinearCrossing_seven` | `21b1cef` |
+| `rectilinear-crossing-8` | `≥ 18`; `cr = −42 + 9e₀ + 4e₁ + e₂` | `= 19` | weaker than known | `crossings_eight_ge_eighteen`, `crossings_eight_eq` | WIDTHK8 |
 | `rectilinear-crossing-{n}` | crossings = convex quadruples; `(n+1) c ≤ (n−3) cr̄` from `c` for `n` | — | general theorems | `crossings_eq_card_convexQuads`, `crossings_lower_succ` | `3812ee3`, `d23f858` |
 | `no-three-in-line-{n}` | `D(n) ≤ 2n`, validity of subsets and symmetric images | `2n` (verified) | formalization of the trivial bound | `NoThreeInLine.card_le` | `47985df` |
 

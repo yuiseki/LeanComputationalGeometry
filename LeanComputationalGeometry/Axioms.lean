@@ -3673,3 +3673,75 @@ builds it.
 /-- info: 'ComputationalGeometry.Heilbronn.triangle_convex_example' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.Heilbronn.triangle_convex_example
+
+/-- info: 'ComputationalGeometry.lf_le_supportFn' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.lf_le_supportFn
+
+/-- info: 'ComputationalGeometry.supportFn_le_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.supportFn_le_iff
+
+/-- info: 'ComputationalGeometry.lf_neg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.lf_neg
+
+/-- info: 'ComputationalGeometry.supportFn_eq_of_max' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.supportFn_eq_of_max
+
+/-- info: 'ComputationalGeometry.widthFn_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.widthFn_eq
+
+/-- info: 'ComputationalGeometry.widthFn_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.widthFn_nonneg
+
+/-- info: 'ComputationalGeometry.sum_abs_lf_eq_two_width' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.sum_abs_lf_eq_two_width
+
+/-- info: 'ComputationalGeometry.rect_perimeter_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.rect_perimeter_eq
+
+/-- info: 'ComputationalGeometry.mem_strip' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.mem_strip
+
+/-- info: 'ComputationalGeometry.lf_add' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.lf_add
+
+/-- info: 'ComputationalGeometry.supportFn_translate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.supportFn_translate
+
+/-- info: 'ComputationalGeometry.widthFn_translate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.widthFn_translate
+
+/-- info: 'ComputationalGeometry.lf_matMap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.lf_matMap
+
+/-- info: 'ComputationalGeometry.supportFn_matMap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.supportFn_matMap
+
+/-- info: 'ComputationalGeometry.widthFn_rotate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.widthFn_rotate
+
+/-- info: 'ComputationalGeometry.widthFn_scale' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.widthFn_scale
+
+/-- info: 'ComputationalGeometry.crossings_eight_ge_eighteen' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.crossings_eight_ge_eighteen
+
+/-- info: 'ComputationalGeometry.crossings_eight_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.crossings_eight_eq

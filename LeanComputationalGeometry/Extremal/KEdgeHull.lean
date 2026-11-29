@@ -526,4 +526,28 @@ theorem rectilinearCrossing_seven :
   obtain ⟨x, hx, h⟩ := exists_seven_le_nine
   exact ⟨x, hx, le_antisymm h (crossings_seven_ge_nine x hx)⟩
 
+/-- `cr̄(K₈) ≥ 18`, from `cr̄(K₇) = 9` by averaging over the eight 7-point
+subsets. The known value is 19; the bound `E_{≤k} ≥ 3 C(k + 2, 2)` in
+`crossings = −42 + 5 E_{≤0} + 3 E_{≤1} + E_{≤2}` (for `n = 8`) also gives
+only 18. -/
+theorem crossings_eight_ge_eighteen (x : Fin 8 → Point2D) (hx : NoThreeCollinear x) :
+    18 ≤ crossings x := by
+  have := crossings_lower_succ (n := 7) (c := 9) crossings_seven_ge_nine x hx
+  omega
+
+/-- **`k`-edges for eight points**: `crossings = −42 + 9 e₀ + 4 e₁ + e₂`. -/
+theorem crossings_eight_eq (x : Fin 8 → Point2D) (hx : NoThreeCollinear x) :
+    crossings x + 42 = 9 * ek x 0 + 4 * ek x 1 + ek x 2 := by
+  have hid := crossings_add_sum_ek hx
+  have hsum := sum_ek hx
+  have e4 := ek_eq_zero_of_lt hx (k := 4) (by norm_num)
+  have e5 := ek_eq_zero_of_lt hx (k := 5) (by norm_num)
+  have e6 := ek_eq_zero_of_lt hx (k := 6) (by norm_num)
+  have e7 := ek_eq_zero_of_lt hx (k := 7) (by norm_num)
+  have c84 : Nat.choose 8 4 = 70 := by decide
+  have c82 : Nat.choose 8 2 = 28 := by decide
+  simp only [sum_range_succ, sum_range_zero] at hid hsum
+  norm_num at hid hsum
+  omega
+
 end ComputationalGeometry
