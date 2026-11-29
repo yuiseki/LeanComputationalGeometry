@@ -79,4 +79,5 @@ import LeanComputationalGeometry.Sphere.Triangle
 import LeanComputationalGeometry.Extremal
 import LeanComputationalGeometry.Extremal.Area
 import LeanComputationalGeometry.Extremal.Fan
+import LeanComputationalGeometry.Extremal.Maximin
 import LeanComputationalGeometry.Extremal.Heilbronn

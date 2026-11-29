@@ -1,5 +1,6 @@
 import LeanComputationalGeometry.Extremal
 import LeanComputationalGeometry.Extremal.Fan
+import LeanComputationalGeometry.Extremal.Maximin
 
 /-!
 # The Heilbronn triangle problem
@@ -19,6 +20,12 @@ From the general theorems:
   (the fan of `Extremal.Fan` and area additivity).
 - `square_upperBound`: `H(n) ≤ 1/(n - 2)`; `triangle_upperBound`:
   `Δ(n) ≤ 1/(n - 2)`, both for every `n ≥ 3`.
+- The problem is the maximin problem of `Extremal.Maximin` with the area as
+  score (`isSpread_iff`), so its general facts apply without new proofs:
+  the optimum is attained (`exists_optimal_square`, `exists_optimal_triangle`),
+  relabelling and the symmetries of the square keep bounds
+  (`isSpread_comp_perm`, `isSpread_reflect`, `isSpread_swap`), and the optimum
+  does not increase with `n` (`LowerBound.of_succ`, `UpperBound.succ`).
 -/
 
 namespace ComputationalGeometry.Heilbronn
@@ -88,5 +95,81 @@ theorem triangle_upperBound {n : ℕ} (hn : 3 ≤ n) :
   convert this using 1
   rw [ENNReal.toReal_div, ENNReal.toReal_one, ENNReal.toReal_ofNat]
   ring
+
+theorem isSpread_iff {n : ℕ} {K : Set Point2D} {a : ℝ} {x : Fin n → Point2D} :
+    IsSpread K a x ↔ IsSpread3 heilbronnArea K a x := Iff.rfl
+
+theorem continuous_heilbronnArea :
+    Continuous fun p : Point2D × Point2D × Point2D => heilbronnArea p.1 p.2.1 p.2.2 := by
+  simp_rw [heilbronnArea_eq_orient]
+  have h : Continuous fun p : Point2D × Point2D × Point2D => orient p.1 p.2.1 p.2.2 := by
+    simp only [orient_def]; fun_prop
+  exact (continuous_abs.comp h).div_const (2 : ℝ)
+
+theorem isCompact_unitTriangle : IsCompact unitTriangle := by
+  rw [unitTriangle_eq]
+  exact (Set.toFinite _).isCompact_convexHull (𝕜 := ℝ)
+
+theorem isCompact_unitSquare : IsCompact unitSquare := by
+  have hb : unitSquare ⊆ Metric.closedBall 0 2 := by
+    intro p ⟨h1, h2, h3, h4⟩
+    rw [Metric.mem_closedBall, dist_zero_right, EuclideanSpace.norm_eq, Fin.sum_univ_two,
+      Real.sqrt_le_left (by norm_num)]
+    simp only [Real.norm_eq_abs, sq_abs]
+    nlinarith
+  have h0 : Continuous fun p : Point2D => p 0 := Point2D.continuous_x
+  have h1 : Continuous fun p : Point2D => p 1 := Point2D.continuous_y
+  have c0 : Continuous fun _ : Point2D => (0 : ℝ) := continuous_const
+  have c1 : Continuous fun _ : Point2D => (1 : ℝ) := continuous_const
+  refine Metric.isCompact_of_isClosed_isBounded ?_ (Metric.isBounded_closedBall.subset hb)
+  convert ((isClosed_le c0 h0).inter (isClosed_le h0 c1)).inter
+    ((isClosed_le c0 h1).inter (isClosed_le h1 c1)) using 1
+  ext; simp [unitSquare, and_assoc]
+
+/-- `H(n)` is attained for `n ≥ 3`. -/
+theorem exists_optimal_square {n : ℕ} (hn : 3 ≤ n) :
+    ∃ a, LowerBound unitSquare n a ∧ UpperBound unitSquare n a := by
+  obtain ⟨a, ⟨x, hx⟩, h⟩ := exists_optimal3 hn continuous_heilbronnArea isCompact_unitSquare
+    ⟨0, by simp [unitSquare]⟩
+  exact ⟨a, ⟨x, hx⟩, fun b y hy => h b y hy⟩
+
+/-- `Δ(n)` is attained for `n ≥ 3`. -/
+theorem exists_optimal_triangle {n : ℕ} (hn : 3 ≤ n) :
+    ∃ a, LowerBound unitTriangle n a ∧ UpperBound unitTriangle n a := by
+  obtain ⟨a, ⟨x, hx⟩, h⟩ := exists_optimal3 hn continuous_heilbronnArea isCompact_unitTriangle
+    ⟨0, by simp [unitTriangle]⟩
+  exact ⟨a, ⟨x, hx⟩, fun b y hy => h b y hy⟩
+
+theorem isSpread_comp_perm {n : ℕ} {K : Set Point2D} {a : ℝ} (x : Fin n → Point2D)
+    (σ : Equiv.Perm (Fin n)) : IsSpread K a (x ∘ σ) ↔ IsSpread K a x :=
+  isSpread3_comp_perm x σ
+
+theorem LowerBound.of_succ {K : Set Point2D} {n : ℕ} {a : ℝ} (h : LowerBound K (n + 1) a) :
+    LowerBound K n a := by
+  obtain ⟨x, hx⟩ := h
+  exact ⟨_, IsSpread3.of_succ hx⟩
+
+theorem UpperBound.succ {K : Set Point2D} {n : ℕ} {a : ℝ} (h : UpperBound K n a) :
+    UpperBound K (n + 1) a := fun b _ hx => h b _ (IsSpread3.of_succ hx)
+
+/-- The reflection `(x, y) ↦ (1 - x, y)` keeps the square and all areas. -/
+theorem isSpread_reflect {n : ℕ} {a : ℝ} {x : Fin n → Point2D} (h : IsSpread unitSquare a x) :
+    IsSpread unitSquare a ((fun p => Point2D.mk (1 - p 0) (p 1)) ∘ x) := by
+  refine IsSpread3.map _ (fun p ⟨h1, h2, h3, h4⟩ => ?_) (fun p q r => ?_) h
+  · simp only [unitSquare, mem_ofPred_eq]
+    simp [Point2D.mk]; refine ⟨by linarith, by linarith, h3, h4⟩
+  · simp only [heilbronnArea]
+    simp [Point2D.mk]
+    rw [← abs_neg]; congr 2; ring
+
+/-- The swap `(x, y) ↦ (y, x)` keeps the square and all areas. -/
+theorem isSpread_swap {n : ℕ} {a : ℝ} {x : Fin n → Point2D} (h : IsSpread unitSquare a x) :
+    IsSpread unitSquare a ((fun p => Point2D.mk (p 1) (p 0)) ∘ x) := by
+  refine IsSpread3.map _ (fun p ⟨h1, h2, h3, h4⟩ => ?_) (fun p q r => ?_) h
+  · simp only [unitSquare, mem_ofPred_eq]
+    simp [Point2D.mk]; exact ⟨h3, h4, h1, h2⟩
+  · simp only [heilbronnArea]
+    simp [Point2D.mk]
+    rw [← abs_neg]; congr 2; ring
 
 end ComputationalGeometry.Heilbronn

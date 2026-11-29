@@ -2909,3 +2909,79 @@ builds it.
 /-- info: 'ComputationalGeometry.Heilbronn.triangle_upperBound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.Heilbronn.triangle_upperBound
+
+/-- info: 'ComputationalGeometry.isSpread3_comp_perm' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.isSpread3_comp_perm
+
+/-- info: 'ComputationalGeometry.IsSpread3.of_succ' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.IsSpread3.of_succ
+
+/-- info: 'ComputationalGeometry.IsSpread3.map' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.IsSpread3.map
+
+/-- info: 'ComputationalGeometry.triples3_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.triples3_nonempty
+
+/-- info: 'ComputationalGeometry.isSpread3_minScore3' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.isSpread3_minScore3
+
+/-- info: 'ComputationalGeometry.le_minScore3' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.le_minScore3
+
+/-- info: 'ComputationalGeometry.continuous_minScore3' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.continuous_minScore3
+
+/-- info: 'ComputationalGeometry.exists_optimal3' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.exists_optimal3
+
+/-- info: 'ComputationalGeometry.Heilbronn.isSpread_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.isSpread_iff
+
+/-- info: 'ComputationalGeometry.Heilbronn.continuous_heilbronnArea' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.continuous_heilbronnArea
+
+/-- info: 'ComputationalGeometry.Heilbronn.isCompact_unitTriangle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.isCompact_unitTriangle
+
+/-- info: 'ComputationalGeometry.Heilbronn.isCompact_unitSquare' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.isCompact_unitSquare
+
+/-- info: 'ComputationalGeometry.Heilbronn.exists_optimal_square' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.exists_optimal_square
+
+/-- info: 'ComputationalGeometry.Heilbronn.exists_optimal_triangle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.exists_optimal_triangle
+
+/-- info: 'ComputationalGeometry.Heilbronn.isSpread_comp_perm' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.isSpread_comp_perm
+
+/-- info: 'ComputationalGeometry.Heilbronn.LowerBound.of_succ' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.LowerBound.of_succ
+
+/-- info: 'ComputationalGeometry.Heilbronn.UpperBound.succ' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.UpperBound.succ
+
+/-- info: 'ComputationalGeometry.Heilbronn.isSpread_reflect' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.isSpread_reflect
+
+/-- info: 'ComputationalGeometry.Heilbronn.isSpread_swap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.isSpread_swap
