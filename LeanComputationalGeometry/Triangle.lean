@@ -152,7 +152,7 @@ theorem mem_toSet_iff_containsTest (h : T.IsCCW) (p : Point2D) :
       (z := ![T.a, T.b, T.c]) ?_ ?_ ?_
     · simpa [Fin.sum_univ_three, add_assoc, toSet] using this
     · intro i _
-      fin_cases i <;> simp <;> positivity
+      fin_cases i <;> simp <;> exact div_nonneg ‹_› hA.le
     · simp only [Fin.sum_univ_three, Matrix.cons_val_zero, Matrix.cons_val_one,
         Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons]
       field_simp

@@ -126,7 +126,7 @@ theorem gnomonicInv_mem (u : Point2D) : gnomonicInv u ∈ upperHemi := by
   refine ⟨?_, ?_⟩
   · rw [mem_sphere_zero_iff_norm, gnomonicInv, norm_smul, norm_inv, norm_norm,
       inv_mul_cancel₀ hn.ne']
-  · simp only [gnomonicInv, z_smul, liftZ1, z_mk, mul_one]; positivity
+  · simp only [gnomonicInv, z_smul, liftZ1, z_mk, mul_one]; exact inv_pos.mpr hn
 
 theorem gnomonic_gnomonicInv (u : Point2D) : gnomonic (gnomonicInv u) = u := by
   have hn : 0 < ‖liftZ1 u‖ := norm_pos_iff.mpr (liftZ1_ne_zero u)

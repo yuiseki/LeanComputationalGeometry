@@ -328,9 +328,9 @@ theorem exists_fan_pocket_or_convex {n : ℕ} (x : Fin n → Point2D) (hn : 3 �
         orient C B p * orient P A C + orient A C p * orient P B C := by
       simp only [orient_def]; ring
     refine ⟨h1, h2, h3, ?_, ?_⟩
-    · have : 0 < orient A C B * orient P A p := by rw [i1]; positivity
+    · have : 0 < orient A C B * orient P A p := by rw [i1]; exact add_pos (mul_pos h1 hPAB) (mul_pos h3 hPAC)
       exact pos_of_mul_pos_right this hD.le
-    · have : 0 < orient A C B * orient P p C := by rw [i2]; positivity
+    · have : 0 < orient A C B * orient P p C := by rw [i2]; exact add_pos (mul_pos h2 hPAC) (mul_pos h1 hPBC)
       exact pos_of_mul_pos_right this hD.le
   -- two fan triangles
   have fanFan : ∀ m m', m < m' → m' + 1 < n - 1 → ∀ p,
