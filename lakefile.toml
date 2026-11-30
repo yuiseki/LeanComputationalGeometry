@@ -1,6 +1,10 @@
 name = "lean-computational-geometry"
 version = "0.1.0"
 defaultTargets = ["LeanComputationalGeometry"]
+# Mathlib is built with the module system; this library is not (yet), so it
+# opts out of Lake's warning about importing module-system code from
+# non-module files.
+allowNonModules = true
 
 [[lean_lib]]
 name = "LeanComputationalGeometry"
