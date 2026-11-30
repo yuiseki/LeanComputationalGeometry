@@ -58,7 +58,7 @@ theorem sideCount_fan (h3 : 3 ≤ P.n) (u v : Fin P.n) :
           if k.val = v.val - 1 then (if 1 ≤ v.val then 1 else 0) else 0 := by
         intro k; split_ifs <;> omega
       rw [Finset.sum_congr rfl fun k _ => this k]
-      split_ifs with h1 h2 <;> first | omega | skip
+      split_ifs with h1 h2 <;> try omega
       · rw [sum_fin_ite_eq, ite_eq_left (by omega)]
       · rw [sum_fin_ite_eq, ite_eq_right (by omega)]
       · simp

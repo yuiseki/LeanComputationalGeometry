@@ -421,7 +421,6 @@ theorem card_sepTuples (x : Fin n → Point2D) :
     · rintro ⟨h1, h2, h3⟩
       exact ⟨(i, j), h1, (k, l), ⟨h2, h3⟩, rfl⟩
     · rintro ⟨e, he, kl, ⟨h2, h3⟩, h⟩
-      try simp only [Prod.mk.injEq] at h
       obtain ⟨rfl, rfl, rfl, rfl⟩ := h
       exact ⟨he, h2, h3⟩
   rw [this, card_biUnion]
@@ -434,7 +433,6 @@ theorem card_sepTuples (x : Fin n → Point2D) :
     simp only [mem_map, emb] at ht ht'
     obtain ⟨_, -, rfl⟩ := ht
     obtain ⟨_, -, h'⟩ := ht'
-    try simp only [Prod.mk.injEq] at h'
     exact hne (Prod.ext (congrArg Prod.fst h').symm (congrArg (fun t => t.2.1) h').symm)
 
 /-- Counting by quadruples: the arrangements of an increasing quadruple. -/

@@ -223,9 +223,7 @@ theorem triangle_upperBound_4 : UpperBound unitTriangle 4 ((1 / 3) / 2) := by
   rcases lt_or_gt_of_ne d1 with k1 | k1 <;> rcases lt_or_gt_of_ne d2 with k2 | k2 <;>
     rcases lt_or_gt_of_ne d3 with k3 | k3 <;> rcases lt_or_gt_of_ne d4 with k4 | k4
   -- the sixteen sign patterns, in order (− first); two are impossible
-  all_goals first
-    | (exfalso; linarith)
-    | skip
+  all_goals try (exfalso; linarith)
   · rcases convex_quad_le (T 0) (T 3) (T 2) (T 1) (by osign) (by osign) (by osign) (by osign)
       with r | r | r | r <;> exact (le_of_spread h (by decide) (by decide) (by decide) r).trans
         (by norm_num)
