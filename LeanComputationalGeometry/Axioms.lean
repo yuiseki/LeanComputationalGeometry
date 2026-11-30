@@ -1560,7 +1560,7 @@ builds it.
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.chainInv_halfChainI
 
-/-- info: 'ComputationalGeometry.msortI_perm' depends on axioms: [propext] -/
+/-- info: 'ComputationalGeometry.msortI_perm' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.msortI_perm
 
@@ -1576,7 +1576,7 @@ builds it.
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.pairwise_ne_dedupAdj
 
-/-- info: 'ComputationalGeometry.mem_sortedPts' depends on axioms: [propext] -/
+/-- info: 'ComputationalGeometry.mem_sortedPts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.mem_sortedPts
 
@@ -1652,7 +1652,7 @@ builds it.
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.monotoneChainI_correct
 
-/-- info: 'ComputationalGeometry.mergeCostF_le' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'ComputationalGeometry.mergeCostF_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.mergeCostF_le
 
@@ -3971,7 +3971,7 @@ builds it.
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.Camera.inFrustum_iff
 
-/-- info: 'ComputationalGeometry.Hull.mem_incTuples' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'ComputationalGeometry.Hull.mem_incTuples' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.Hull.mem_incTuples
 
