@@ -6,7 +6,8 @@ proofs that certify bounds live in the Leaps in Bounds fork
 (`yuiseki/leaps-in-bounds`, `formal/LeapsInBounds/Proofs/`), because a
 certificate must be a theorem of that project, which pins Lean and Mathlib
 v4.35.0 and accepts only Mathlib and its own trusted statements as imports.
-This library (v4.34.0) can't be imported there, so the few formulas needed
+This library can't be imported there (although it now pins the same
+v4.35.0), so the few formulas needed
 (the orientation determinant, the triangle area) are restated there and
 bridged back here in `LeanComputationalGeometry/Extremal.lean`.
 

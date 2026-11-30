@@ -844,7 +844,7 @@ lake exe cache get
 lake build
 ```
 
-Lean `v4.34.0`, Mathlib `v4.34.0`, the same as LeanGeodesy and LeanGeospatial.
+Lean `v4.35.0`, Mathlib `v4.35.0`, the same as LeanGeodesy and LeanGeospatial.
 `lake build` must finish with no errors and no warnings.
 
 `scripts/joint_check.sh` checks that the three libraries import together on

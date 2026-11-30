@@ -40,7 +40,7 @@ Guidance for coding agents (and people) working on LeanComputationalGeometry.
   dependencies, until the API here is stable. LeanGeospatial has its own small
   shoelace; leave it alone for now.
 - Use the same Lean toolchain and Mathlib revision as the siblings (now Lean
-  `v4.34.0`, Mathlib `v4.34.0`), and upgrade all three together. A project
+  `v4.35.0`, Mathlib `v4.35.0`), and upgrade all three together. A project
   that imports them resolves a single Mathlib.
 - Keep theorems and executable algorithms apart. Decisions are propositions
   (`CrossTest`, `IntersectTest`, `Triangle.ContainsTest`) next to the

@@ -97,8 +97,7 @@ proof.
 
 ## Toolchain note
 
-Upstream lean-rs pins Lean `v4.35.0`, while LeanComputationalGeometry,
-LeanGeodesy and LeanGeospatial pin Lean `v4.34.0` and Mathlib `v4.34.0`
-together (see `AGENTS.md`). `lean-rust` builds unchanged under Lean `v4.34.0`
-(`lake +leanprover/lean4:v4.34.0 build lean-rust`) so it reads the `.olean` IR
-produced by this library directly.
+Upstream lean-rs pins Lean `v4.35.0`, the same toolchain that
+LeanComputationalGeometry, LeanGeodesy and LeanGeospatial pin together with
+Mathlib `v4.35.0` (see `AGENTS.md`). `lean-rust` therefore builds under this
+library's toolchain and reads the `.olean` IR it produces directly.
