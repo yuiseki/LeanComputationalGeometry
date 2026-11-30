@@ -205,3 +205,19 @@ research ledger with the constants: [`LEAPS_IN_BOUNDS.md`](LEAPS_IN_BOUNDS.md); 
 Effect on the rows: row 15 (triangulation) gains a measure-theoretic statement for fans (area
 additivity), not a full triangulation of the hull; row 10 (degeneracy) gains order types, which
 the symbolic perturbation does not yet use. Status counts are unchanged.
+
+Later additions, also outside the 52 rows:
+
+- `Extremal/Configuration.lean`: scores of any arity `k` (`IsSpread`), existence of optima,
+  relabelling, restriction, maps; separation in a metric space (`IsSep`): pigeonhole against
+  coverings, the optimum tends to zero in a compact set, maximal packings cover, packing
+  numbers bound covering numbers, isometries and scaling. The triple theory of `Maximin.lean`
+  is the case `k = 3` (`isSpread3_iff`).
+- `Interval/Arith.lean`, `Interval/BranchBound.lean`: exact rational interval arithmetic with
+  enclosure and isotonicity theorems, expressions and their interval evaluation, and a verified
+  branch and bound (`provePos_sound`, `lowerBound_le`, `min_bracket`); completeness is not
+  claimed. Examples in `Examples/Interval.lean`.
+- `VoronoiCover.lean`: exact covering radius of a convex polygon by finitely many sites, with
+  matching upper and lower bounds (`coverRadius_eq`), computed by clipping the polygon with the
+  bisectors (row 21's `clipManyQ`) and taking the farthest generator of each cell piece. This
+  extends row 48 (Voronoi cells) by an application; the row's status is unchanged.
