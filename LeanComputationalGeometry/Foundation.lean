@@ -51,7 +51,7 @@ theorem orientN_ne_zero_iff_affineIndependent (n : ℕ) (p : Fin (n + 1) → Poi
       Matrix.row (Matrix.of fun i j : Fin n => (p i.succ - p 0) j) := by
     funext i j
     simp [finSuccAboveEquiv]
-  rw [hrow, Matrix.linearIndependent_rows_iff_isUnit, Matrix.isUnit_iff_isUnit_det,
+  rw [hrow, Matrix.linearIndependent_row_iff_isUnit, Matrix.isUnit_iff_isUnit_det,
     isUnit_iff_ne_zero, orientN]
 
 /-- **`orientN n p = 0` exactly when the points lie in a common affine hyperplane**

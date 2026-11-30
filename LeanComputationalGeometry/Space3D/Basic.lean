@@ -244,7 +244,7 @@ theorem orient3d_ne_zero_iff_affineIndependent (a b c d : Point3D) :
       Matrix.row (Matrix.of ![(b - a).toVec, (c - a).toVec, (d - a).toVec]) := by
     funext i
     fin_cases i <;> rfl
-  rw [hrow, Matrix.linearIndependent_rows_iff_isUnit, Matrix.isUnit_iff_isUnit_det,
+  rw [hrow, Matrix.linearIndependent_row_iff_isUnit, Matrix.isUnit_iff_isUnit_det,
     isUnit_iff_ne_zero, orient3d_eq_det]
   rfl
 
