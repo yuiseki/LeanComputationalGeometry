@@ -101,3 +101,7 @@ import LeanComputationalGeometry.Extremal.Heilbronn
 import LeanComputationalGeometry.Extremal.HeilbronnFour
 import LeanComputationalGeometry.Extremal.HeilbronnHull
 import LeanComputationalGeometry.Extremal.Width
+import LeanComputationalGeometry.Extremal.Configuration
+import LeanComputationalGeometry.Interval.Arith
+import LeanComputationalGeometry.Interval.BranchBound
+import LeanComputationalGeometry.VoronoiCover

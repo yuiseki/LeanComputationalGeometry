@@ -249,6 +249,55 @@ Cocircular sites are allowed (InCircle `= 0` passes), so a set can have several 
 triangulations (`Examples/Voronoi.lean`: both diagonals of a square pass). The certificate does
 not check that the triangles tile the convex hull.
 
+### Exact covering radii through Voronoi cells
+
+`VoronoiCover.lean`. For a convex polygon `K = conv A` (rational points, any order) and rational
+sites `S`, `coverRadSqQ A S` clips `A` by the bisectors of each site against all sites (exact
+half-plane clipping, `clipManyQ`) and takes the largest squared distance from a generator of a
+cell piece to its site.
+
+| Statement | Hypotheses | Names |
+| --- | --- | --- |
+| The bisector of `s` against `t` is a rational half-plane `0 ≤ orient` | none | `orient_bisectQ`, `mem_halfPlane_bisectQ` |
+| The clipped piece of a site is the polygon cut by its Voronoi cell | none | `convexHull_cellPiece` |
+| Every point of `K` is within `√(coverRadSqQ A S)` of a site | `S ≠ []` | `covers_coverRadSqQ` |
+| Some point of `K` is at least that far from every site, so no smaller radius covers | `A ≠ []`, `S ≠ []` | `exists_far_coverRadSqQ`, `not_covers_of_lt`, `coverRadius_eq` |
+| The general principle: convex pieces with generators within `R` of their sites cover; a generator in its site's cell attaining `R` is exact | none | `covers_of_pieces`, `exact_of_cells`, `not_coversSq_of_far` |
+
+Coincident, boundary and outside sites are allowed. Examples (`Examples/VoronoiCover.lean`): the
+unit square by one, two and four sites (`1/2`, `5/16`, `1/8`), three corner sites (`1`: the
+farthest point is the free corner, not the Voronoi vertex).
+
+### Interval arithmetic and branch and bound
+
+`Interval/Arith.lean`, `Interval/BranchBound.lean`. Intervals have rational end points and every
+operation is exact, so no outward rounding is needed.
+
+| Statement | Hypotheses | Names |
+| --- | --- | --- |
+| Enclosure: `+`, `−`, `×` (four end-point products), tight square, constants | arguments enclosed | `Ival.add_mem`, `Ival.mul_mem`, `Ival.sq_mem` |
+| Isotonicity: smaller arguments give smaller results | nonempty intervals | `Ival.mul_sub'`, `Ival.sq_sub'`, `IExpr.ieval_mono` |
+| Fundamental theorem: the interval value of an expression on a box encloses every real value on it | the box encloses the point | `IExpr.ieval_mem` |
+| The dependency problem: `x − x` on `[0, 1]` gives `[−1, 1]` | none | `IExpr.dependency_example` |
+| `provePos`, `proveNonneg`: bisection up to depth `d`; `true` proves positivity on the box; a point with `e ≤ 0` makes it `false` at every depth | none | `provePos_sound`, `proveNonneg_sound`, `provePos_false_of_point` |
+| Branch-and-bound lower bound and a point upper bound bracket the minimum | rational point in the box | `lowerBound_le`, `exists_le_upperAt`, `min_bracket` |
+
+Completeness is not claimed: an expression touching zero is never proved positive.
+
+### Extremal problems on finite configurations
+
+`Extremal/Configuration.lean`, in any topological or metric space.
+
+| Statement | Hypotheses | Names |
+| --- | --- | --- |
+| Scores of `k` points: relabelling, restriction, maps, larger regions | none | `isSpread_comp_perm`, `IsSpread.comp_embedding`, `IsSpread.of_succ`, `IsSpread.map`, `IsSpread.mono_set` |
+| An optimal configuration exists | `k ≤ n`, compact nonempty region, continuous score | `exists_optimal`, `exists_optimal_sep` |
+| The triple theory of `Maximin.lean` is `k = 3` | none | `isSpread3_iff`, `isSep_iff_isSpread` |
+| Pigeonhole: `m < n` balls of radius `r` covering the region force separation `≤ 2r` | none | `IsSep.le_of_cover` |
+| The optimal separation tends to zero in a compact region | compact | `IsSep.eventually_le` |
+| Maximal packings cover; no `n + 1` points `δ`-separated gives a cover by `≤ n` balls | none | `IsSep.snoc`, `IsSep.cover_of_maximal`, `exists_cover_of_not_isSep` |
+| Isometries keep separation; scaling by `c` scales it by `|c|` | none | `IsSep.isometry`, `IsSep.smul` |
+
 ### One-dimensional searching and cost bounds
 
 The first cost bounds of the library, in an explicit model: a search costs the number of key
@@ -907,6 +956,10 @@ import its examples, and runs the joint check against the sibling libraries.
 | `LeanComputationalGeometry/Voronoi.lean` | Voronoi cells, nearest sites, empty circles, Voronoi–Delaunay duality |
 | `LeanComputationalGeometry/FarthestVoronoi.lean` | farthest-point Voronoi cells, farthest site |
 | `LeanComputationalGeometry/ExactVoronoi.lean` | exact nearest neighbour, closest pair, Delaunay certificate |
+| `LeanComputationalGeometry/VoronoiCover.lean` | exact covering radius of a convex polygon by sites, through clipped Voronoi cells |
+| `LeanComputationalGeometry/Interval/Arith.lean` | exact rational interval arithmetic and interval evaluation of expressions |
+| `LeanComputationalGeometry/Interval/BranchBound.lean` | verified bisection and branch and bound |
+| `LeanComputationalGeometry/Extremal/Configuration.lean` | scores of `k` points, separation, packing against covering |
 | `LeanComputationalGeometry/KdTree.lean` | 2-d trees and orthogonal range reporting |
 | `LeanComputationalGeometry/IntervalTree.lean` | centered interval trees and stabbing queries |
 | `LeanComputationalGeometry/GreedyStab.lean` | greedy interval stabbing, sound and optimal |

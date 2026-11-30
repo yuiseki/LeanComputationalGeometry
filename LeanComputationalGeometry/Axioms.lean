@@ -27,6 +27,8 @@ import LeanComputationalGeometry.Examples.SpatialIndex
 import LeanComputationalGeometry.Examples.Sphere
 import LeanComputationalGeometry.Examples.Extremal
 import LeanComputationalGeometry.Examples.Intersection
+import LeanComputationalGeometry.Examples.Interval
+import LeanComputationalGeometry.Examples.VoronoiCover
 
 /-!
 # Axiom audit
@@ -4198,3 +4200,179 @@ builds it.
 /-- info: 'ComputationalGeometry.Heilbronn.triangle_upper_9' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.Heilbronn.triangle_upper_9
+
+/-- info: 'ComputationalGeometry.IsSpread.mono_set' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.IsSpread.mono_set
+
+/-- info: 'ComputationalGeometry.IsSpread.comp_embedding' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.IsSpread.comp_embedding
+
+/-- info: 'ComputationalGeometry.isSpread_comp_perm' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.isSpread_comp_perm
+
+/-- info: 'ComputationalGeometry.IsSpread.of_succ' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.IsSpread.of_succ
+
+/-- info: 'ComputationalGeometry.IsSpread.map' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.IsSpread.map
+
+/-- info: 'ComputationalGeometry.exists_optimal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.exists_optimal
+
+/-- info: 'ComputationalGeometry.isSpread3_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.isSpread3_iff
+
+/-- info: 'ComputationalGeometry.isSep_iff_isSpread' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.isSep_iff_isSpread
+
+/-- info: 'ComputationalGeometry.IsSep.injective' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.IsSep.injective
+
+/-- info: 'ComputationalGeometry.exists_optimal_sep' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.exists_optimal_sep
+
+/-- info: 'ComputationalGeometry.IsSep.le_of_cover' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.IsSep.le_of_cover
+
+/-- info: 'ComputationalGeometry.IsSep.eventually_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.IsSep.eventually_le
+
+/-- info: 'ComputationalGeometry.IsSep.snoc' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.IsSep.snoc
+
+/-- info: 'ComputationalGeometry.IsSep.cover_of_maximal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.IsSep.cover_of_maximal
+
+/-- info: 'ComputationalGeometry.exists_cover_of_not_isSep' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.exists_cover_of_not_isSep
+
+/-- info: 'ComputationalGeometry.IsSep.isometry' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.IsSep.isometry
+
+/-- info: 'ComputationalGeometry.IsSep.smul' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.IsSep.smul
+
+/-- info: 'ComputationalGeometry.Interval.Ival.add_mem' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Interval.Ival.add_mem
+
+/-- info: 'ComputationalGeometry.Interval.Ival.neg_mem' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Interval.Ival.neg_mem
+
+/-- info: 'ComputationalGeometry.Interval.Ival.sub_mem' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Interval.Ival.sub_mem
+
+/-- info: 'ComputationalGeometry.Interval.Ival.mul_mem' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Interval.Ival.mul_mem
+
+/-- info: 'ComputationalGeometry.Interval.Ival.sq_mem' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Interval.Ival.sq_mem
+
+/-- info: 'ComputationalGeometry.Interval.Ival.mul_sub'' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Interval.Ival.mul_sub'
+
+/-- info: 'ComputationalGeometry.Interval.Ival.sq_sub'' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Interval.Ival.sq_sub'
+
+/-- info: 'ComputationalGeometry.Interval.IExpr.ieval_mem' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Interval.IExpr.ieval_mem
+
+/-- info: 'ComputationalGeometry.Interval.IExpr.ieval_mono' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Interval.IExpr.ieval_mono
+
+/-- info: 'ComputationalGeometry.Interval.IExpr.dependency_example' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Interval.IExpr.dependency_example
+
+/-- info: 'ComputationalGeometry.Interval.inBox_split' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Interval.inBox_split
+
+/-- info: 'ComputationalGeometry.Interval.provePos_sound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Interval.provePos_sound
+
+/-- info: 'ComputationalGeometry.Interval.proveNonneg_sound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Interval.proveNonneg_sound
+
+/-- info: 'ComputationalGeometry.Interval.provePos_false_of_point' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Interval.provePos_false_of_point
+
+/-- info: 'ComputationalGeometry.Interval.lowerBound_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Interval.lowerBound_le
+
+/-- info: 'ComputationalGeometry.Interval.exists_le_upperAt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Interval.exists_le_upperAt
+
+/-- info: 'ComputationalGeometry.Interval.min_bracket' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Interval.min_bracket
+
+/-- info: 'ComputationalGeometry.covers_of_pieces' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.covers_of_pieces
+
+/-- info: 'ComputationalGeometry.exact_of_cells' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.exact_of_cells
+
+/-- info: 'ComputationalGeometry.not_coversSq_of_far' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.not_coversSq_of_far
+
+/-- info: 'ComputationalGeometry.orient_bisectQ' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.orient_bisectQ
+
+/-- info: 'ComputationalGeometry.mem_halfPlane_bisectQ' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.mem_halfPlane_bisectQ
+
+/-- info: 'ComputationalGeometry.convexHull_cellPiece' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.convexHull_cellPiece
+
+/-- info: 'ComputationalGeometry.covers_coverRadSqQ' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.covers_coverRadSqQ
+
+/-- info: 'ComputationalGeometry.exists_far_coverRadSqQ' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.exists_far_coverRadSqQ
+
+/-- info: 'ComputationalGeometry.not_covers_of_lt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.not_covers_of_lt
+
+/-- info: 'ComputationalGeometry.coverRadius_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.coverRadius_eq

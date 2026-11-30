@@ -94,8 +94,11 @@ Point2D, orient (Orientation.lean), orientI (Exact.lean)
   by explicit drawings are in the Leaps fork, not ported.
 - P8 no-three-in-line: validity, subsets, `2n`, symmetry maps. The SAT
   encoding is not formalized.
-- P9 packing and covering: not started (see `LEAPS_IN_BOUNDS.md` for the
-  Voronoi idea for disk covering).
+- P9 packing and covering: the general theory (separation, pigeonhole against
+  coverings, maximal packings cover, packing numbers bound covering numbers)
+  is in `Extremal/Configuration.lean`; exact covering radii of convex polygons
+  by finitely many sites are computed in `VoronoiCover.lean` (see 4f). Disk
+  covering of a square with optimal radii is not attempted.
 
 ## 4. Barriers found
 
@@ -267,6 +270,31 @@ Point2D, orient (Orientation.lean), orientI (Exact.lean)
   for the square, `n = 9..36`; a web search found only asymptotic
   improvements (Roth, Komlós–Pintz–Szemerédi, Cohen–Pohoata–Zakharov 2023).
   The argument is elementary, so prior appearance cannot be excluded.
+
+## 4f. Sixth mission: general theory, intervals, covering
+
+- `Extremal/Configuration.lean`: a score of any arity `k` on embeddings
+  `Fin k ↪ Fin n` (`IsSpread`), so relabelling needs no symmetry of the score;
+  existence of optima on compact regions (`exists_optimal`); the triple theory
+  is `k = 3` (`isSpread3_iff`). Separation in a metric space: pigeonhole against
+  `m < n` balls (`IsSep.le_of_cover`), the optimum tends to zero in a compact
+  set (`IsSep.eventually_le`), a separated configuration that cannot be
+  extended covers (`IsSep.cover_of_maximal`), and if no `n + 1` points are
+  `δ`-separated then at most `n` points cover at radius `δ`
+  (`exists_cover_of_not_isSep`).
+- `Interval/`: exact rational intervals, the fundamental theorem of interval
+  arithmetic (`IExpr.ieval_mem`), isotonicity (`IExpr.ieval_mono`), a verified
+  bisection prover (`provePos_sound`) and branch-and-bound lower bound
+  (`lowerBound_le`). The robust-separation example proves that every point of
+  one box is far from every point of another, which is the form a
+  configuration bound with rational slack takes. Interval proofs of Heilbronn
+  lower bounds over neighbourhoods of a configuration are the intended use; not
+  done yet.
+- `VoronoiCover.lean`: covering radius of a convex polygon by sites, exactly
+  (`coverRadius_eq`), by the farthest generator of each clipped cell. Unlike the
+  spherical covering checker in LeanGeodesy (`CoveringCert.lean`, a box
+  subdivision with slack), this reaches the true value, because the pieces are
+  the cells themselves.
 
 ## 5. Next smallest steps
 
