@@ -1,7 +1,7 @@
 # Submission candidates for Leaps in Bounds
 
 Prepared for review; no pull request has been opened. Everything is on the
-`main` branch of the fork `yuiseki/leaps-in-bounds`, on top of upstream
+`develop` branch of the fork `yuiseki/leaps-in-bounds`, on top of upstream
 `819c422` (2026-11-28). Upstream asks for one topic per pull request, so the
 commits below are grouped into the pull requests they would make; each group
 can be cherry-picked onto upstream `main` on its own (B and D depend on A's
