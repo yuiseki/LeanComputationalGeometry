@@ -19,6 +19,11 @@ example {n : ℕ} {R : ℝ} {x : Fin n → Point2D}
     (4 : ℝ) ≤ R ∧ (25 ≤ n → (5 : ℝ) ≤ R) ∧ (n = 36 → (6 : ℝ) ≤ R) :=
   circleInCircle_lower_bounds_22_to_36 hn22 hn36 h
 
+example {n : ℕ} (hn : 1 ≤ n) {R : ℝ} {x : Fin n → Point2D}
+    (h : IsCircleInCirclePacking R x) :
+    (Nat.sqrt (n * 1000000) : ℝ) / 1000 ≤ R :=
+  circleInCircle_milli_lower_bound hn h
+
 example {n : ℕ} (hn1 : 1 ≤ n) (hn7 : n ≤ 7) (R : ℝ) :
     (∃ x : Fin n → Point2D, IsCircleInCirclePacking R x) ↔
       smallCirclePackingOptimalRadius n ≤ R :=

@@ -343,6 +343,33 @@ theorem circleInCircle_integer_lower_bound_of_sq_le {m n : ℕ} (hn : 1 ≤ n)
   have hroot_real : (m : ℝ) ≤ (Nat.sqrt n : ℝ) := by exact_mod_cast hroot
   exact hroot_real.trans (circleInCircle_natSqrt_lower_bound hn h)
 
+/-- A rational `p/q` is a packing-radius lower bound whenever the exact
+integer inequality `p^2 ≤ n q^2` holds. This avoids floating-point estimates
+when extracting decimal-precision consequences of the area bound.
+-/
+theorem circleInCircle_rational_lower_bound_of_sq_le {p q n : ℕ} (hn : 1 ≤ n)
+    (hq : 0 < q) (hm : p ^ 2 ≤ n * q ^ 2) {R : ℝ} {x : Fin n → Point2D}
+    (h : IsCircleInCirclePacking R x) : (p : ℝ) / q ≤ R := by
+  have hqR : 0 < (q : ℝ) := by exact_mod_cast hq
+  have hpq_nonneg : 0 ≤ (p : ℝ) / q := by positivity
+  have hpq_sq : ((p : ℝ) / q) ^ 2 ≤ (n : ℝ) := by
+    rw [div_pow]
+    apply (div_le_iff₀ (sq_pos_of_pos hqR)).2
+    exact_mod_cast hm
+  have hpq_sqrt : (p : ℝ) / q ≤ Real.sqrt n := Real.le_sqrt_of_sq_le hpq_sq
+  exact hpq_sqrt.trans (sqrt_card_le_of_circleInCirclePacking hn h)
+
+/-- The area theorem yields a rigorously certified lower bound rounded down to
+the nearest thousandth. The numerator is computed by `Nat.sqrt` using integer
+arithmetic only.
+-/
+theorem circleInCircle_milli_lower_bound {n : ℕ} (hn : 1 ≤ n) {R : ℝ}
+    {x : Fin n → Point2D} (h : IsCircleInCirclePacking R x) :
+    (Nat.sqrt (n * 1000000) : ℝ) / 1000 ≤ R := by
+  apply circleInCircle_rational_lower_bound_of_sq_le hn (by norm_num) ?_ h
+  simpa [show (1000 : ℕ) ^ 2 = 1000000 by norm_num] using
+    Nat.sqrt_le' (n * 1000000)
+
 /-- Explicit integer consequences of the area bound throughout `n = 22..36`:
 the radius is at least four, at least five from `n = 25`, and at least six at
 `n = 36`. These are exact rational bounds, not rounded decimal comparisons.

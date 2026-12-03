@@ -192,7 +192,29 @@ construction upper bounds. The integer consequences `R ≥ 4` (`n ≥ 22`), `R �
 `R ≥ 6` (`n = 36`) are proved together by
 `circleInCircle_lower_bounds_22_to_36`, not inferred from rounded numerical comparisons. More
 generally, `circleInCircle_integer_lower_bound_of_sq_le` converts any natural-square witness
-`m^2 ≤ n` into the rational bound `m ≤ R`.
+`m^2 ≤ n` into the rational bound `m ≤ R`, while `circleInCircle_rational_lower_bound_of_sq_le`
+accepts any scaled integer-square witness. `circleInCircle_milli_lower_bound` instantiates this
+with `p = Nat.sqrt (n * 10^6)` and `q = 1000`; it proves the following exact rational consequences
+for the requested range. The entries are fractions, so none relies on decimal floating-point
+rounding.
+
+| n | Certified lower bound for `R` |
+|---:|---:|
+| 22 | 4690/1000 |
+| 23 | 4795/1000 |
+| 24 | 4898/1000 |
+| 25 | 5000/1000 |
+| 26 | 5099/1000 |
+| 27 | 5196/1000 |
+| 28 | 5291/1000 |
+| 29 | 5385/1000 |
+| 30 | 5477/1000 |
+| 31 | 5567/1000 |
+| 32 | 5656/1000 |
+| 33 | 5744/1000 |
+| 34 | 5830/1000 |
+| 35 | 5916/1000 |
+| 36 | 6000/1000 |
 
 ## 2026 computer-assisted results and evidence status
 

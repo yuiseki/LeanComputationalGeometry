@@ -130,6 +130,9 @@ The `N = 1..7` values, classical angular bounds, area bound, and moment bound ar
   The computable corollaries `circleInCircle_integer_lower_bound_of_sq_le` and
   `circleInCircle_lower_bounds_22_to_36` turn natural-square comparisons into exact rational
   bounds, including `R ≥ 4` for `n = 22..36`, `R ≥ 5` for `25..36`, and `R ≥ 6` at `n = 36`.
+  `circleInCircle_rational_lower_bound_of_sq_le` generalizes the conversion to `p/q`, and
+  `circleInCircle_milli_lower_bound` proves a floor-to-thousandth lower bound using only
+  `Nat.sqrt`; the N=22..36 rational values are tabulated in the target ledger.
 - P4.4's ordered-pair identity is proved in any real inner-product space:
   `∑ᵢ∑ⱼ ‖xᵢ-xⱼ‖² = 2 * (n * ∑ᵢ‖xᵢ‖² - ‖∑ᵢxᵢ‖²)`. `sum_unordered_dist_sq` also proves this
   ordered sum is twice the sum over `i < j`, counting each unordered pair once. P4.5's general

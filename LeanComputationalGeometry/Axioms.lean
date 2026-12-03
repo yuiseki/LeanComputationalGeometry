@@ -4846,6 +4846,14 @@ builds it.
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.circleInCircle_integer_lower_bound_of_sq_le
 
+/-- info: 'ComputationalGeometry.circleInCircle_rational_lower_bound_of_sq_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.circleInCircle_rational_lower_bound_of_sq_le
+
+/-- info: 'ComputationalGeometry.circleInCircle_milli_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.circleInCircle_milli_lower_bound
+
 /-- info: 'ComputationalGeometry.circleInCircle_lower_bounds_22_to_36' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.circleInCircle_lower_bounds_22_to_36
