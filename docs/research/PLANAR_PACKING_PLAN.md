@@ -124,15 +124,15 @@ The `N = 1..7` values, classical angular bounds, area bound, and moment bound ar
   points all lie on the radius-`ρ` boundary, whose centroid is zero, and whose pairwise distances
   are all `δ` attains equality. The converse characterization and the planar obstruction for
   four or more equidistant points are still open formalization targets.
-- P7 has begun: `Certificate.lean` represents common-denominator integer coordinates and
+- P7's rational-certificate path is complete: `Certificate.lean` represents common-denominator integer coordinates and
   container radius, checks all containment and separation inequalities with exact integer
   decisions, and proves `checkCirclePacking_sound`. `Examples/Packing.lean` accepts valid and
   touching configurations, and rejects overlap/duplicate centers, wrong declared counts, zero
   denominators, radii below one, and centers outside the container. The standard-library Python
   converter handles rational `points` witnesses; its four unit tests pass. Regression cases
   cover the registered N=1, N=2, and N=4 Leaps witnesses (the irrational N=4 radius is safely
-  raised to `5/2`); the N=1 and N=2 values are also accepted by Lean `decide`. Radical/decimal
-  witness parsing and full P7 completion remain outstanding.
+  raised to `5/2`); the N=1 and N=2 values are also accepted by Lean `decide`. Radical and decimal
+  witness parsing are outside the rational-only converter and checker specified for this priority.
 - P6 is complete for `N = 1..7`. `exists_circleInCirclePacking_one_iff` proves threshold `1`,
   `exists_circleInCirclePacking_two_iff` proves `2`, and
   `exists_circleInCirclePacking_three_iff` proves `1 + 2/√3`. Commit `86e8766` adds
@@ -183,5 +183,6 @@ The `N = 1..7` values, classical angular bounds, area bound, and moment bound ar
   `1 + 2 / max 1 (2 * sin (π/n)) ≤ R` whenever such a packing exists. The special-case
   simplifications were added in commit `d26b6fe`: `circleInCircle_chord_lower_bound` gives
   `1 + 1 / sin (π/n) ≤ R` for `2 ≤ n ≤ 6`, and `circleInCircle_three_lower_bound` gives
-  `3 ≤ R` for `n ≥ 6`. Thus the angular lower-bound chain P5.1–P5.5 is complete; proving upper
-  constructions and global optimality for `n = 4..7` remains part of P6.
+  `3 ≤ R` for `n ≥ 6`. Thus the angular lower-bound chain P5.1–P5.5 is complete. P6's upper
+  constructions and exact global optimality for `n = 1..7` are also now complete as recorded
+  above.
