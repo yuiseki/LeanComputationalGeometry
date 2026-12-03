@@ -114,10 +114,14 @@ The fixed formal snapshot at `a6ae5665c5c18bafae09da57a4693987a29082e7` pins Lea
 The statement modules were built at the pinned external SHA in a temporary v4.36.0 environment.
 `research/LeapsInBoundsCompatCheck.lean` compares the actual imported constants with the local
 mirror; six `rfl` checks for `IsPacking`, both plain bounds, `radical`, and both Radical bounds
-pass. `LeapsInBounds.lean` remains dependency-free in the main project. Two later full-root builds
-were OOM-killed at the systemd scope's 8 GiB memory cap, including one run pinned to a single CPU.
-The actual statement modules and six definitional identity checks pass, but a successful full
-external build is not verified in this environment.
+pass. `LeapsInBounds.lean` remains dependency-free in the main project. Two cold full-root builds
+were OOM-killed at the systemd scope's 8 GiB memory cap, even when CPU affinity was restricted.
+After fetching the pinned Mathlib cache and building each of the 139 external source modules as an
+individual target, the ordinary full `lake build` succeeded on 2026-12-04 at the fixed SHA
+(18,528 jobs, exit code 0). The external build reported existing linter and module-system warnings;
+no external source files were changed. Thus both the statement-level identity check and full project
+build are verified, while the full build required staged cache warming to fit this host's resource
+limit.
 
 ## General formal lower bounds compared with current records
 
