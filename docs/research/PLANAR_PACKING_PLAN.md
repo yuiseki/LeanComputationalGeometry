@@ -168,8 +168,10 @@ The `N = 1..7` values, classical angular bounds, area bound, and moment bound ar
   to `5/2`, while N=1 and N=2 use registered values. These records are converted to Lean checker
   input, then `scripts/check_circle_packing_witness_fixtures.py` runs `lake env lean` on generated
   `by decide` checks for all three, verifying that the actual rational coordinates pass the Lean
-  checker. The generated source is retained under ignored `.lake/`. Radical and decimal witness
-  parsing are outside the rational-only converter and checker specified for this priority.
+  checker. On commit `bd12a4b`, the converter suite was rerun (four tests passed) and the three
+  pinned witness fixtures were accepted again by Lean's checker. The generated source is retained
+  under ignored `.lake/`. Radical and decimal witness parsing are outside the rational-only
+  converter and checker specified for this priority.
 - P6 is complete for `N = 1..7`. `exists_circleInCirclePacking_one_iff` proves threshold `1`,
   `exists_circleInCirclePacking_two_iff` proves `2`, and
   `exists_circleInCirclePacking_three_iff` proves `1 + 2/√3`. Commit `86e8766` adds
