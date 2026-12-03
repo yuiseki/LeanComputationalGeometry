@@ -149,4 +149,7 @@ The `N = 1..7` values, classical angular bounds, area bound, and moment bound ar
   `unitDiskMaxSeparation_le_angularBound` bounds the attained maximin separation and
   `exists_circleInCirclePacking_angular_lower_bound` proves, for every `n ≥ 2`,
   `1 + 2 / max 1 (2 * sin (π/n)) ≤ R` whenever such a packing exists. The special-case
-  simplifications for `n = 2..6` and `n ≥ 6` and the optimality proofs remain to be connected.
+  simplifications were added in commit `d26b6fe`: `circleInCircle_chord_lower_bound` gives
+  `1 + 1 / sin (π/n) ≤ R` for `2 ≤ n ≤ 6`, and `circleInCircle_three_lower_bound` gives
+  `3 ≤ R` for `n ≥ 6`. Thus the angular lower-bound chain P5.1–P5.5 is complete; proving upper
+  constructions and global optimality for `n = 4..7` remains part of P6.
