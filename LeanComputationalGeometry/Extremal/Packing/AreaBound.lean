@@ -1,4 +1,5 @@
 import LeanComputationalGeometry.Point
+import LeanComputationalGeometry.Extremal.Packing.Basic
 import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 
 /-! # Lebesgue area of planar disks -/
@@ -64,5 +65,18 @@ theorem sum_volume_planarBall_le {n : ℕ} {r : ℝ} {x : Fin n → Point2D}
       intro y hy
       rcases Set.mem_iUnion₂.mp hy with ⟨i, hi, hyi⟩
       exact hsub i hyi)
+
+/-- Any finite equal-radius packing in the computational plane obeys the
+area bound for its containing region. The open balls are used for additivity;
+the closed-ball containment in `IsBallPacking` supplies their inclusion. -/
+theorem IsBallPacking.area_bound {n : ℕ} {r : ℝ} {x : Fin n → Point2D}
+    {K : Set Point2D} (h : IsBallPacking K r x) :
+    (Fintype.card (Fin n) : ℝ≥0∞) *
+        (ENNReal.ofReal r ^ 2 * ENNReal.ofReal Real.pi) ≤ volume K := by
+  apply sum_volume_planarBall_le
+  · intro i z hz
+    exact h.2.1 i (Metric.ball_subset_closedBall hz)
+  · intro i _ j _ hij
+    exact h.2.2 i j hij
 
 end ComputationalGeometry

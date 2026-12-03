@@ -128,7 +128,9 @@ The `N = 1..7` values, classical angular bounds, area bound, and moment bound ar
   `Point2D`, proves disk measurability, and derives zero area for every boundary circle.
 - P4.2 has a finite area inequality for pairwise disjoint open disks contained in an arbitrary
   set. It is stated directly in `ℝ≥0∞`, so outer measure monotonicity makes container
-  measurability and finite-measure assumptions unnecessary at this level.
+  measurability and finite-measure assumptions unnecessary at this level. The direct
+  `IsBallPacking.area_bound` bridge now derives it from closed-ball containment plus disjoint
+  open interiors, and the circle-in-circle area theorem reuses this general result.
 - `sum_pairwise_dist_sq_eq_second_moment` now states the second-moment identity directly over
   unordered index pairs `i < j`, reusing `sum_unordered_dist_sq` and the ordered-pair identity.
 - P4.3 applies that theorem to circle-in-circle configurations, proves `n * π ≤ R² * π` in
@@ -365,6 +367,13 @@ including `Axioms.lean` passes all 9,204 jobs. No global Oler bound is claimed.
   `LeanSpatialStatistics`, and this checkout passed all 9,403 jobs, both joint axiom audits, and
   rejected the deliberate false proposition. The generated project is retained under
   `.lake/joint-check-perimeter-counterexample/`.
+- At pre-change HEAD `90082b2`, the direct `IsBallPacking.area_bound` bridge and its use by the
+  circle-in-circle area theorem passed the focused `AreaBound`, `CircleInCircleReduction`, and
+  `Axioms` build (9,204 jobs), followed by the full root build (9,205 jobs). The four-library
+  joint check with `LeanGeodesy.codex`, `LeanGeospatial.codex`, `LeanSpatialStatistics`, and this
+  checkout passed all 9,403 jobs, both joint axiom audits, and rejection of the false proposition.
+  All projects matched Lean `v4.35.0` and Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`;
+  generated files remain under `.lake/joint-check-packing-area-api/`.
 - At `787f7f510052c5e8f2da96bb73af3d85736c4db9`, the full root build passed (9,204 jobs).
   The four-library joint check was rerun with `LeanGeodesy.codex`, `LeanGeospatial.codex`,
   `LeanSpatialStatistics`, and this checkout; all pinned Lean/Mathlib versions matched, the

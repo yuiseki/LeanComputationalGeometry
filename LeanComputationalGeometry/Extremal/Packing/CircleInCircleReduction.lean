@@ -351,18 +351,9 @@ theorem circleInCircle_area_bound {n : ℕ} (hn : 1 ≤ n) {R : ℝ}
     (n : ℝ≥0∞) * ENNReal.ofReal Real.pi ≤
       ENNReal.ofReal R ^ 2 * ENNReal.ofReal Real.pi := by
   have hR : 1 ≤ R := one_le_radius_of_isCircleInCirclePacking hn h
-  have hsub : ∀ i, Metric.ball (x i) 1 ⊆ Metric.closedBall (0 : Point2D) R := by
-    intro i
-    have hclosed :=
-      (closedBall_subset_originClosedBall_iff_of_nontrivial (E := Point2D)
-        (x := x i) (r := 1) (R := R) (by norm_num)).2 (by linarith [h.1 i])
-    exact Metric.ball_subset_closedBall.trans hclosed
-  have hdisj : (Set.univ : Set (Fin n)).PairwiseDisjoint
-      (fun i => Metric.ball (x i) 1) := by
-    intro i _ j _ hij
-    apply (disjoint_ball_ball_iff (by norm_num) (by norm_num)).2
-    linarith [h.2 i j hij]
-  have harea := sum_volume_planarBall_le hsub hdisj
+  have hpacking : IsBallPacking (Metric.closedBall (0 : Point2D) R) 1 x :=
+    (isBallPacking_iff_isCircleInCirclePacking).mpr h
+  have harea := hpacking.area_bound
   simpa [Fintype.card_fin, volume_planarClosedBall] using harea
 
 /-- The classical area lower bound for circle-in-circle packing. -/
