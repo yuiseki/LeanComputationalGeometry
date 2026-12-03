@@ -134,7 +134,11 @@ The `N = 1..7` values, classical angular bounds, area bound, and moment bound ar
   the oriented difference to Mathlib's circle-valued angle. `Point2D.angle_eq_abs_arg_div` proves
   that the usual non-oriented angle is the absolute value of that argument difference, using a
   norm-preserving complex bridge and Mathlib's complex angle theorem. Finite circular ordering
-  and angle bounds remain open.
+  and angle bounds remain open. For P5.2, the ordering must retain indices when arguments repeat;
+  sorting a `Finset` of argument values would collapse points on the same ray. The planned route
+  is to sort `(normalized argument, original index)` entries, prove the telescoping sum for the
+  adjacent real gaps together with the wraparound gap, and then transfer the smallest-gap bound
+  to `InnerProductGeometry.angle` using the existing argument/angle bridge.
 - P5.3 is complete in `RadialDistance.lean`: `norm_sub_le_radial_angle_bound` proves the stated
   unequal-radius maximum estimate in every real inner-product space, including configurations
   with the origin. `dist_eq_two_mul_radius_sin_half_angle` additionally gives equality for
