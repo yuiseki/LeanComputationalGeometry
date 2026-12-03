@@ -177,4 +177,8 @@ example {p q : Point2D} (hp : p ≠ 0) (hq : q ≠ 0) :
     InnerProductGeometry.angle p q = |Complex.arg (p.toComplex / q.toComplex)| :=
   Point2D.angle_eq_abs_arg_div hp hq
 
+example {p q : Point2D} (h : ‖p‖ = ‖q‖) :
+    dist p q = 2 * ‖p‖ * Real.sin (InnerProductGeometry.angle p q / 2) :=
+  dist_eq_two_mul_radius_sin_half_angle p q h
+
 end ComputationalGeometry.Examples.Packing
