@@ -169,7 +169,9 @@ The `N = 1..7` values, classical angular bounds, area bound, and moment bound ar
   exact trigonometric coordinates and the P5.5 lower bound. Commits `3689057` and `1b19bd1` prove
   the regular-hexagon threshold `3` for six disks and the center-plus-hexagon threshold `3` for
   seven. Each equivalence includes both a lower bound for every real `R` and an attaining
-  configuration.
+  configuration. `smallCirclePackingOptimalRadius` packages the seven exact values, and
+  `exists_circleInCirclePacking_iff_smallCirclePackingOptimalRadius` gives one threshold
+  equivalence for all `1 ≤ n ≤ 7` and every real `R`, matching the uniform form requested in P6.4.
 - P6.1's reusable regular-polygon construction is now in `RegularPolygon.lean`: vertices are
   defined by exact trigonometric coordinates, their norms are proved to equal the chosen radius,
   and the minimum pairwise distance is exactly `2ρ sin (π/n)` for every `n ≥ 2`. The lower bound

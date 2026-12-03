@@ -19,6 +19,11 @@ example {n : ℕ} {R : ℝ} {x : Fin n → Point2D}
     (4 : ℝ) ≤ R ∧ (25 ≤ n → (5 : ℝ) ≤ R) ∧ (n = 36 → (6 : ℝ) ≤ R) :=
   circleInCircle_lower_bounds_22_to_36 hn22 hn36 h
 
+example {n : ℕ} (hn1 : 1 ≤ n) (hn7 : n ≤ 7) (R : ℝ) :
+    (∃ x : Fin n → Point2D, IsCircleInCirclePacking R x) ↔
+      smallCirclePackingOptimalRadius n ≤ R :=
+  exists_circleInCirclePacking_iff_smallCirclePackingOptimalRadius hn1 hn7 R
+
 example (x y : Point2D) (s : ℝ) (hs : 0 ≤ s) :
     Disjoint (Metric.ball x 0) (Metric.ball y s) := by
   exact (disjoint_ball_ball_iff_of_nonneg (x := x) (y := y)

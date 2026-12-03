@@ -4550,6 +4550,14 @@ builds it.
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.exists_circleInCirclePacking_seven_iff
 
+/-- info: 'ComputationalGeometry.smallCirclePackingOptimalRadius' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.smallCirclePackingOptimalRadius
+
+/-- info: 'ComputationalGeometry.exists_circleInCirclePacking_iff_smallCirclePackingOptimalRadius' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.exists_circleInCirclePacking_iff_smallCirclePackingOptimalRadius
+
 /-- info: 'ComputationalGeometry.maxPackingRadius' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.maxPackingRadius

@@ -347,4 +347,36 @@ theorem exists_circleInCirclePacking_seven_iff (R : ℝ) :
       apply (sq_le_sq₀ (by norm_num) dist_nonneg).1
       nlinarith [hdist i j hij]
 
+/-- Exact optimal container radii for the first seven cardinalities. The
+default value is only a placeholder outside the theorem's stated range.
+-/
+noncomputable def smallCirclePackingOptimalRadius (n : ℕ) : ℝ :=
+  if n = 1 then 1 else if n = 2 then 2 else if n = 3 then 1 + 2 / Real.sqrt 3
+  else if n = 4 then 1 + Real.sqrt 2 else if n = 5 then 1 + 1 / Real.sin (Real.pi / 5)
+  else if n = 6 then 3 else if n = 7 then 3 else 0
+
+/-- Uniform threshold characterization of circle-in-circle feasibility for
+every `n = 1..7`, assembled from the individual exact optimality theorems.
+-/
+theorem exists_circleInCirclePacking_iff_smallCirclePackingOptimalRadius
+    {n : ℕ} (hn1 : 1 ≤ n) (hn7 : n ≤ 7) (R : ℝ) :
+    (∃ x : Fin n → Point2D, IsCircleInCirclePacking R x) ↔
+      smallCirclePackingOptimalRadius n ≤ R := by
+  have hn_cases : n = 1 ∨ n = 2 ∨ n = 3 ∨ n = 4 ∨ n = 5 ∨ n = 6 ∨ n = 7 := by omega
+  rcases hn_cases with h | h | h | h | h | h | h
+  · subst n
+    simpa [smallCirclePackingOptimalRadius] using exists_circleInCirclePacking_one_iff R
+  · subst n
+    simpa [smallCirclePackingOptimalRadius] using exists_circleInCirclePacking_two_iff R
+  · subst n
+    simpa [smallCirclePackingOptimalRadius] using exists_circleInCirclePacking_three_iff R
+  · subst n
+    simpa [smallCirclePackingOptimalRadius] using exists_circleInCirclePacking_four_iff R
+  · subst n
+    simpa [smallCirclePackingOptimalRadius] using exists_circleInCirclePacking_five_iff R
+  · subst n
+    simpa [smallCirclePackingOptimalRadius] using exists_circleInCirclePacking_six_iff R
+  · subst n
+    simpa [smallCirclePackingOptimalRadius] using exists_circleInCirclePacking_seven_iff R
+
 end ComputationalGeometry
