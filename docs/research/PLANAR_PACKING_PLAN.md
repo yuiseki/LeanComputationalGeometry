@@ -212,16 +212,20 @@ The `N = 1..7` values, classical angular bounds, area bound, and moment bound ar
   strongest formal general lower bound, local Lean status, and a concrete remaining question for
   every N. This is a registry-and-source-metadata audit; the targeted primary-source audit of
   classical proof evidence for N=8..14 and N=19 is now recorded with access and attribution limits.
-  A broader primary-source audit, especially for N=15..18,20..36, remains open and is not
-  represented as complete.
+  The targeted source-origin audit for N=21..36 now checks the cited Reis, Graham et al., and
+  Lubachevsky–Graham material: these are construction/search reports, not circle-container lower
+  proofs. A broader audit of competing literature and the N=15..20 proof materials remains open
+  and is not represented as complete. The audit also caught and excluded square-container
+  optimality results that can be mistaken for circle-container results.
 - The lower-bound comparison for the general formal inequalities is now recorded in
   `CIRCLE_IN_CIRCLE_TARGETS.md`: the strongest is the angular expression through `n = 5`, `3`
   for `n = 6..9`, and `√n` for `n ≥ 10`. The fixed CSV's registered lower rows remain stronger
   for many `n = 8..21`; no lower rows are registered for `n = 22..36`. The same ledger records
   the public 2026 computer-assisted prepublication claims for `n = 15,16,17,18,20` separately
   from peer-reviewed results and from Lean verification. The per-size comparison is complete at
-  the pinned-registry level; the historical primary-source and full P9 methods review remains in
-  progress.
+  the pinned-registry level; targeted source audits for N=8..14,19 and N=21..36 now clarify the
+  available proof and construction evidence. The full P9 methods review and a broader audit of
+  competing literature remain in progress.
 - `CIRCLE_IN_CIRCLE_TARGETS.md` now classifies N=8..36 in ranges: registered classical matching
   bounds at 8..14 and 19; public but not independently peer-review-verified computer-assisted
   claims at 15..18 and 20; a remaining registered lower/upper gap at 21; and upper constructions
