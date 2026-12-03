@@ -165,6 +165,11 @@ The `N = 1..7` values, classical angular bounds, area bound, and moment bound ar
   and both `RadicalBound` definitions all match their mirrors by `rfl`. The external statement
   modules and this identity check build in that environment. The main library remains on
   `v4.35.0` for sibling compatibility and intentionally does not add Leaps as a dependency.
+  Two subsequent full `lake build LeapsInBounds` attempts at the fixed external SHA were
+  terminated by the systemd scope's OOM-kill at the mandated 8 GiB memory cap. Restricting CPU
+  affinity to one core did not avoid it. Therefore the statement-level compatibility result is
+  verified, while a successful full external-library build is not established in this host's
+  resource envelope.
 - P9's exact rational area-bound corollary is `circleInCircle_natSqrt_lower_bound`, which rounds
   `√n` down to `Nat.sqrt n` without trusting floating-point computation. The example layer proves
   uniform consequences `R ≥ 4` for `n ≥ 22`, `R ≥ 5` for `n ≥ 25`, and `R ≥ 6` for `n ≥ 36`.

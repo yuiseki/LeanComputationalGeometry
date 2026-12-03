@@ -114,8 +114,10 @@ The fixed formal snapshot at `a6ae5665c5c18bafae09da57a4693987a29082e7` pins Lea
 The statement modules were built at the pinned external SHA in a temporary v4.36.0 environment.
 `research/LeapsInBoundsCompatCheck.lean` compares the actual imported constants with the local
 mirror; six `rfl` checks for `IsPacking`, both plain bounds, `radical`, and both Radical bounds
-pass. `LeapsInBounds.lean` remains dependency-free in the main project. The full external root
-library was not built as part of this interface check.
+pass. `LeapsInBounds.lean` remains dependency-free in the main project. Two later full-root builds
+were OOM-killed at the systemd scope's 8 GiB memory cap, including one run pinned to a single CPU.
+The actual statement modules and six definitional identity checks pass, but a successful full
+external build is not verified in this environment.
 
 ## General formal lower bounds compared with current records
 
