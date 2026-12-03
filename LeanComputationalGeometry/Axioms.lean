@@ -4502,6 +4502,18 @@ builds it.
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.exists_pair_dist_le_of_ball
 
+/-- info: 'ComputationalGeometry.unitDiskMaxSeparation_le_angularBound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.unitDiskMaxSeparation_le_angularBound
+
+/-- info: 'ComputationalGeometry.angular_lower_bound_of_circleInCirclePacking' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.angular_lower_bound_of_circleInCirclePacking
+
+/-- info: 'ComputationalGeometry.exists_circleInCirclePacking_angular_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.exists_circleInCirclePacking_angular_lower_bound
+
 /-- info: 'ComputationalGeometry.maxPackingRadius' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.maxPackingRadius

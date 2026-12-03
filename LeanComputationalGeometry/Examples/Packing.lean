@@ -346,6 +346,15 @@ example {n : ℕ} (hn : 2 ≤ n) {ρ : ℝ} (hρ : 0 ≤ ρ)
       dist (x i) (x j) ≤ ρ * max 1 (2 * Real.sin (Real.pi / (n : ℝ))) :=
   ComputationalGeometry.exists_pair_dist_le_of_ball hn hρ x hbound
 
+example {n : ℕ} (hn : 2 ≤ n) :
+    unitDiskMaxSeparation n hn ≤ max 1 (2 * Real.sin (Real.pi / (n : ℝ))) :=
+  unitDiskMaxSeparation_le_angularBound hn
+
+example {n : ℕ} (hn : 2 ≤ n) {R : ℝ}
+    (h : ∃ x : Fin n → Point2D, IsCircleInCirclePacking R x) :
+    1 + 2 / max 1 (2 * Real.sin (Real.pi / (n : ℝ))) ≤ R :=
+  exists_circleInCirclePacking_angular_lower_bound hn h
+
 example {p q : Point2D} (h : ‖p‖ = ‖q‖) :
     dist p q = 2 * ‖p‖ * Real.sin (InnerProductGeometry.angle p q / 2) :=
   dist_eq_two_mul_radius_sin_half_angle p q h
