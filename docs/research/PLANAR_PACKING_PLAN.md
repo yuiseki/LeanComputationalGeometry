@@ -332,3 +332,8 @@ The `N = 1..7` values, classical angular bounds, area bound, and moment bound ar
   the script rejected its deliberately false proposition. The bounded run used the prescribed
   8 GiB/no-swap/400% CPU scope and the generated project is under the ignored
   `.lake/joint-check-followup-787f7f5/` directory.
+- At `0cdac1262b0615db980195c421878d1bacf4ab0b`, the full four-library joint check passed again:
+  all pins matched Lean `v4.35.0` and Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`,
+  `Joint`, `Joint.Axioms`, `JointWorld`, and `JointWorld.Axioms` built successfully (9,403 jobs),
+  and the deliberately false proposition was rejected. The run used the required bounded scope and
+  its generated project is under ignored `.lake/joint-check-0cdac12/`.
