@@ -306,8 +306,7 @@ The `N = 1..7` values, classical angular bounds, area bound, and moment bound ar
   longest-diagonal hypothesis in both nondegenerate triangles. These results are imported by the
   packing umbrella and included in `Axioms.lean`. `oler_choose_angle_pair_of_two_triangle_sums`
   records the arithmetic selection: from the two triangle angle sums, one of the two opposite-angle
-  pairs sums to at most `π`. Turning this selection into an actual alternate diagonal split still
-  requires convex-quadrilateral angle decomposition. The signed double-area compatibility of both
+  pairs sums to at most `π`. The signed double-area compatibility of both
   diagonal splits is now proved as `orient_sum_eq_of_quadrilateral_diagonal`; connecting its signs
   to positive sine-area formulas is now proved under nonnegative triangle
   orientations, including the equality of the two diagonal decompositions and
@@ -318,7 +317,9 @@ The `N = 1..7` values, classical angular bounds, area bound, and moment bound ar
   regression example. `quadrilateral_opposite_angle_sum_choice` now turns the
   triangle angle-sum choice into a bound on one of the actual opposite interior-angle
   pairs, using Mathlib's angle triangle inequality for the alternate diagonal.
-  Deriving the longest-diagonal inequalities from the packing configuration remains open. The finite
+  `oler_local_estimate_of_both_diagonals_longest` combines the branches into a local perimeter
+  estimate when both diagonals dominate every side. This strong condition is not established for
+  general packed convex quadrilaterals. The local proof beyond this condition and the finite
   simplicial-complex/Euler count, perimeter interface, and disk specialization remain open. No
   global Oler bound is claimed.
 - At `787f7f510052c5e8f2da96bb73af3d85736c4db9`, the full root build passed (9,204 jobs).

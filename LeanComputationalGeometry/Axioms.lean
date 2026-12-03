@@ -4898,6 +4898,10 @@ builds it.
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.RawPolygon.StrictlyConvex.quadrilateral_opposite_angle_sum_choice
 
+/-- info: 'ComputationalGeometry.RawPolygon.StrictlyConvex.oler_local_estimate_of_both_diagonals_longest' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.RawPolygon.StrictlyConvex.oler_local_estimate_of_both_diagonals_longest
+
 /-- info: 'ComputationalGeometry.pi_div_three_le_angle_of_longest_side' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.pi_div_three_le_angle_of_longest_side
