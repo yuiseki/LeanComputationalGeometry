@@ -376,7 +376,8 @@ exact small-`N` optimality beyond `N = 1,2,3` also remain future work. The theor
 `exists_circleInCirclePacking_one_iff`, `exists_circleInCirclePacking_two_iff`, and
 `exists_circleInCirclePacking_three_iff` prove the exact optima for one, two, and three disks.
 `AngularOrder.lean` now bridges nonzero plane points to a positive-radius polar form through
-Mathlib's complex argument. Circular ordering and general angle-based bounds remain future work.
+Mathlib's complex argument, and identifies a quotient's argument with the oriented angle
+difference. Circular ordering and general angle-based bounds remain future work.
 The implementation reuses `IsSep` rather than
 duplicating it. See the
 [planar packing research plan](docs/research/PLANAR_PACKING_PLAN.md) and the

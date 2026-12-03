@@ -152,4 +152,9 @@ example (p : Point2D) (hp : p ≠ 0) :
       p = ‖p‖ • Point2D.mk (Real.cos θ) (Real.sin θ) :=
   Point2D.exists_polar p hp
 
+example {p q : Point2D} (hp : p ≠ 0) (hq : q ≠ 0) :
+    (Complex.arg (p.toComplex / q.toComplex) : Real.Angle) =
+      Complex.arg p.toComplex - Complex.arg q.toComplex :=
+  Point2D.arg_div_coe_angle hp hq
+
 end ComputationalGeometry.Examples.Packing

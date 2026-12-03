@@ -20,6 +20,22 @@ theorem Point2D.norm_toComplex (p : Point2D) : ‖p.toComplex‖ = ‖p‖ := by
   simp [Point2D.toComplex, Point2D.x, Point2D.y, Complex.normSq]
   ring
 
+theorem Point2D.toComplex_ne_zero {p : Point2D} (hp : p ≠ 0) : p.toComplex ≠ 0 := by
+  intro h
+  apply hp
+  apply Point2D.ext
+  · have := congrArg Complex.re h
+    simpa using this
+  · have := congrArg Complex.im h
+    simpa using this
+
+/-- The oriented angle difference between two nonzero planar points is the
+argument of the quotient of their associated complex numbers. -/
+theorem Point2D.arg_div_coe_angle {p q : Point2D} (hp : p ≠ 0) (hq : q ≠ 0) :
+    (Complex.arg (p.toComplex / q.toComplex) : Real.Angle) =
+      Complex.arg p.toComplex - Complex.arg q.toComplex :=
+  Complex.arg_div_coe_angle (Point2D.toComplex_ne_zero hp) (Point2D.toComplex_ne_zero hq)
+
 /-- Every nonzero planar point is a nonnegative radial multiple of the direction
 given by its complex argument. -/
 theorem Point2D.exists_polar (p : Point2D) (hp : p ≠ 0) :

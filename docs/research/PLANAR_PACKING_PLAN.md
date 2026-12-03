@@ -128,5 +128,6 @@ The `N = 1..7` values, classical angular bounds, area bound, and moment bound ar
   configuration and a lower bound. The cases `N = 4,…,7` remain open.
 - P5.1 has begun in `AngularOrder.lean`: `Point2D.toComplex` bridges coordinates to `ℂ`,
   `Point2D.norm_toComplex` preserves the Euclidean norm, and `Point2D.exists_polar` gives a
-  positive-radius polar representation for nonzero points. Circular ordering and angle bounds
-  remain open.
+  positive-radius polar representation for nonzero points. `Point2D.arg_div_coe_angle` connects
+  the oriented difference to Mathlib's circle-valued angle. The inner-product/cosine bridge,
+  finite circular ordering and angle bounds remain open.
