@@ -48,6 +48,65 @@ theorem sum_ordered_dist_sq {E : Type*} [NormedAddCommGroup E] [InnerProductSpac
   rw [hfirst, hthird, hmiddle]
   ring
 
+/-- The ordered-pair second moment is twice the sum over index pairs `i < j`,
+so each unordered pair contributes exactly once. -/
+theorem sum_unordered_dist_sq {E : Type*} [NormedAddCommGroup E]
+    [InnerProductSpace ℝ E] {n : ℕ} (x : Fin n → E) :
+    (∑ i, ∑ j, ‖x i - x j‖ ^ 2) =
+      2 * (∑ i, ∑ j, if i < j then ‖x i - x j‖ ^ 2 else 0) := by
+  classical
+  have hsplit (i j : Fin n) :
+      ‖x i - x j‖ ^ 2 =
+        (if i < j then ‖x i - x j‖ ^ 2 else 0) +
+          (if j < i then ‖x i - x j‖ ^ 2 else 0) := by
+    by_cases hij : i < j
+    · simp [hij, not_lt.mpr (le_of_lt hij)]
+    · by_cases hji : j < i
+      · simp [hij, hji]
+      · have heq : i = j := le_antisymm (le_of_not_gt hji) (le_of_not_gt hij)
+        subst j
+        simp
+  have hlower :
+      (∑ i : Fin n, ∑ j : Fin n,
+        if j < i then ‖x i - x j‖ ^ 2 else 0) =
+      (∑ i : Fin n, ∑ j : Fin n,
+        if i < j then ‖x i - x j‖ ^ 2 else 0) := by
+    calc
+      _ = ∑ j : Fin n, ∑ i : Fin n,
+          if j < i then ‖x i - x j‖ ^ 2 else 0 := by
+            exact Finset.sum_comm (s := Finset.univ) (t := Finset.univ)
+              (f := fun i j : Fin n => if j < i then ‖x i - x j‖ ^ 2 else 0)
+      _ = ∑ j : Fin n, ∑ i : Fin n,
+          if j < i then ‖x j - x i‖ ^ 2 else 0 := by
+            apply Finset.sum_congr rfl
+            intro j hj
+            apply Finset.sum_congr rfl
+            intro i hi
+            by_cases hji : j < i
+            · simp [hji, norm_sub_rev]
+            · simp [hji]
+      _ = ∑ i : Fin n, ∑ j : Fin n,
+          if i < j then ‖x i - x j‖ ^ 2 else 0 := rfl
+  calc
+    (∑ i : Fin n, ∑ j : Fin n, ‖x i - x j‖ ^ 2) =
+        ∑ i : Fin n, ∑ j : Fin n,
+          ((if i < j then ‖x i - x j‖ ^ 2 else 0) +
+            (if j < i then ‖x i - x j‖ ^ 2 else 0)) := by
+      apply Finset.sum_congr rfl
+      intro i hi
+      apply Finset.sum_congr rfl
+      intro j hj
+      exact hsplit i j
+    _ = (∑ i : Fin n, ∑ j : Fin n,
+          if i < j then ‖x i - x j‖ ^ 2 else 0) +
+        (∑ i : Fin n, ∑ j : Fin n,
+          if j < i then ‖x i - x j‖ ^ 2 else 0) := by
+      simp only [Finset.sum_add_distrib]
+    _ = 2 * (∑ i : Fin n, ∑ j : Fin n,
+          if i < j then ‖x i - x j‖ ^ 2 else 0) := by
+      rw [hlower]
+      ring
+
 /-- A pairwise separation bound gives a lower bound on the ordered-pair
 second-moment sum. -/
 theorem card_mul_card_sub_one_mul_sq_le_sum_ordered_dist_sq

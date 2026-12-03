@@ -209,6 +209,11 @@ example {n : ℕ} {x : Fin n → Point2D} :
       2 * ((n : ℝ) * (∑ i, ‖x i‖ ^ 2) - ‖∑ i, x i‖ ^ 2) :=
   sum_ordered_dist_sq x
 
+example {n : ℕ} (x : Fin n → Point2D) :
+    (∑ i, ∑ j, ‖x i - x j‖ ^ 2) =
+      2 * (∑ i, ∑ j, if i < j then ‖x i - x j‖ ^ 2 else 0) :=
+  sum_unordered_dist_sq x
+
 example {n : ℕ} {x : Fin n → Point2D} {δ ρ : ℝ}
     (hδ : 0 ≤ δ) (hρ : 0 ≤ ρ)
     (hsep : ∀ i j, i ≠ j → δ ≤ ‖x i - x j‖)

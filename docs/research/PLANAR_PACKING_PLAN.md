@@ -115,9 +115,10 @@ The `N = 1..7` values, classical angular bounds, area bound, and moment bound ar
   measurability and finite-measure assumptions unnecessary at this level.
 - P4.3 applies that theorem to circle-in-circle configurations, proves `n * π ≤ R² * π` in
   `ℝ≥0∞`, then cancels the positive factor `π` and obtains the real lower bound `R ≥ √n`.
-- P4.4's ordered-pair intermediate identity is proved in any real inner-product space:
-  `∑ᵢ∑ⱼ ‖xᵢ-xⱼ‖² = 2 * (n * ∑ᵢ‖xᵢ‖² - ‖∑ᵢxᵢ‖²)`. The requested unordered-pair form
-  remains open. P4.5's general separation/moment inequality is proved directly from the ordered
+- P4.4's ordered-pair identity is proved in any real inner-product space:
+  `∑ᵢ∑ⱼ ‖xᵢ-xⱼ‖² = 2 * (n * ∑ᵢ‖xᵢ‖² - ‖∑ᵢxᵢ‖²)`. `sum_unordered_dist_sq` also proves this
+  ordered sum is twice the sum over `i < j`, counting each unordered pair once. P4.5's general
+  separation/moment inequality is proved directly from the ordered
   identity, and circle-in-circle specialization gives `R ≥ 1 + √(2(n - 1)/n)`.
 - P7 has begun: `Certificate.lean` represents common-denominator integer coordinates and
   container radius, checks all containment and separation inequalities with exact integer

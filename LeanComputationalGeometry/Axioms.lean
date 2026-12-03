@@ -4821,3 +4821,7 @@ builds it.
 /-- info: 'LeapsInBoundsCompat.radicalUpperBound_seven' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms LeapsInBoundsCompat.radicalUpperBound_seven
+
+/-- info: 'ComputationalGeometry.sum_unordered_dist_sq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.sum_unordered_dist_sq
