@@ -254,3 +254,11 @@ The `N = 1..7` values, classical angular bounds, area bound, and moment bound ar
   LeanComputationalGeometry.Axioms` both passed (9,202 jobs). The four-library
   `scripts/joint_check.sh` also passed (9,387 jobs). The four libraries still share the same
   `v4.35.0` / Mathlib pin; their common plane, space, sphere, and `JointWorld` checks passed.
+- At commit `9e306dc`, the current four-library joint check was rerun with the configured
+  `LeanSpatialStatistics` path. All pins matched (`leanprover/lean4:v4.35.0` and Mathlib
+  `56a005855ea17e0b0958f73ec801ae140b0a1679`); the complete joint build finished with exit code
+  zero (9,387 jobs), including `Joint.Axioms`, `JointWorld.Axioms`, and the script's deliberately
+  false proposition rejection probe. After adding the explicit duplicate-center negative case,
+  `lake build LeanComputationalGeometry.Examples.Packing LeanComputationalGeometry.Axioms` also
+  passed (9,202 jobs). The pinned Leaps witness converter suite passes four tests, and its three
+  real-witness Lean integration examples are accepted by `decide`.
