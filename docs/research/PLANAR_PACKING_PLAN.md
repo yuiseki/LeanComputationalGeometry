@@ -214,8 +214,10 @@ The `N = 1..7` values, classical angular bounds, area bound, and moment bound ar
   `3 ≤ R` for `n ≥ 6`. Thus the angular lower-bound chain P5.1–P5.5 is complete. P6's upper
   constructions and exact global optimality for `n = 1..7` are also now complete as recorded
   above.
-- After adding `moment_separation_bound_eq_iff_boundary_centroid_of_equidistant`, the standalone
-  `MomentBound.lean` compile passed, `lake build LeanComputationalGeometry.Extremal.Packing.MomentBound
+- After adding `moment_separation_bound_eq_iff_boundary_centroid_of_equidistant`,
+  `no_four_equidistant_points_in_plane`, and `no_large_equidistant_configuration_in_plane`, the
+  standalone `MomentBound.lean` compile passed, as did
+  `lake build LeanComputationalGeometry.Extremal.Packing.MomentBound
   LeanComputationalGeometry.Axioms` completed all 9,202 jobs, and the four-library
   `scripts/joint_check.sh` completed all 9,387 jobs. The four libraries still share the same
   `v4.35.0` / Mathlib pin; their common plane, space, sphere, and `JointWorld` checks passed.
