@@ -401,8 +401,12 @@ selected opposite-angle sum bound from convexity and the diagonal choice. The sc
 lemma `oler_choose_angle_pair_of_two_triangle_sums` proves that one opposite pair has sum at most
 `π` from the two triangle angle-sum identities. The outstanding geometry is to realize the other
 pair as angles in the alternate diagonal split. The signed-area identity
-`orient_sum_eq_of_quadrilateral_diagonal` now proves that both diagonal splits have the same signed
-double area; the remaining bridge is to identify the positive sine-area formulas with those signed
-areas under the relevant orientation hypotheses. The simplicial-complex counting/Euler argument
-and reusable planar perimeter/area API are also missing. Oler therefore remains a research target
+`orient_sum_eq_of_quadrilateral_diagonal` proves that both diagonal splits have the same signed
+double area. Under nonnegative orientation hypotheses,
+`oler_quadrilateral_sine_area_eq_orient_of_ccw` identifies one split's sine-area sum with signed
+double area, `oler_quadrilateral_sine_area_diagonal_eq` proves the two splits have equal sine-area,
+and `oler_quadrilateral_inequality_of_diagonal_data_of_ccw` gives the signed-area local Oler
+estimate. Deriving the needed orientations, angles, and longest-diagonal conditions from
+convex-quadrilateral geometry remains open. The simplicial-complex counting/Euler argument and
+reusable planar perimeter/area API are also missing. Oler therefore remains a research target
 rather than a derived circle-packing bound.

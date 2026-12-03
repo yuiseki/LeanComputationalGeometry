@@ -4862,6 +4862,30 @@ builds it.
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.orient_sum_eq_of_quadrilateral_diagonal
 
+/-- info: 'ComputationalGeometry.abs_cross_eq_sin_angle_mul_norms' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.abs_cross_eq_sin_angle_mul_norms
+
+/-- info: 'ComputationalGeometry.abs_orient_eq_dist_mul_sin_angle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.abs_orient_eq_dist_mul_sin_angle
+
+/-- info: 'ComputationalGeometry.sine_area_eq_orient_of_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.sine_area_eq_orient_of_nonneg
+
+/-- info: 'ComputationalGeometry.oler_quadrilateral_sine_area_eq_orient_of_ccw' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.oler_quadrilateral_sine_area_eq_orient_of_ccw
+
+/-- info: 'ComputationalGeometry.oler_quadrilateral_sine_area_diagonal_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.oler_quadrilateral_sine_area_diagonal_eq
+
+/-- info: 'ComputationalGeometry.oler_quadrilateral_inequality_of_diagonal_data_of_ccw' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.oler_quadrilateral_inequality_of_diagonal_data_of_ccw
+
 /-- info: 'ComputationalGeometry.pi_div_three_le_angle_of_longest_side' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.pi_div_three_le_angle_of_longest_side

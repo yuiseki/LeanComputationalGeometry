@@ -1,6 +1,7 @@
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Geometry.Euclidean.Triangle
+import LeanComputationalGeometry.Distance
 import LeanComputationalGeometry.Orientation
 
 /-! # Local inequality in the elementary proof of Oler's bound
@@ -23,6 +24,77 @@ theorem orient_sum_eq_of_quadrilateral_diagonal {a b c d : Point2D} :
     orient a b c + orient a c d = orient a b d + orient b c d := by
   simp only [orient_def]
   ring
+
+/-- The absolute planar cross product is the sine of the angle times the two
+vector lengths. This identifies the sine-area expression used in the local
+Oler estimates with the absolute oriented double area. -/
+theorem abs_cross_eq_sin_angle_mul_norms (u v : Point2D) :
+    |cross u v| = Real.sin (InnerProductGeometry.angle u v) * (‖u‖ * ‖v‖) := by
+  have hdet : dot u u * dot v v - dot u v * dot u v = cross u v ^ 2 := by
+    simp only [dot, cross, Point2D.x, Point2D.y]
+    ring
+  have hsine := InnerProductGeometry.sin_angle_mul_norm_mul_norm u v
+  rw [inner_eq_dot, inner_eq_dot, inner_eq_dot, hdet, Real.sqrt_sq_eq_abs] at hsine
+  exact hsine.symm
+
+/-- The absolute signed double area of a triangle is the product of its two
+side lengths and the sine of their included angle. -/
+theorem abs_orient_eq_dist_mul_sin_angle (a b c : Point2D) :
+    |orient a b c| =
+      Real.sin (∠ b a c) * (dist a b * dist a c) := by
+  change |cross (b - a) (c - a)| =
+    Real.sin (InnerProductGeometry.angle (b - a) (c - a)) * (dist a b * dist a c)
+  rw [dist_eq_norm_vsub Point2D a b, dist_eq_norm_vsub Point2D a c]
+  simp only [vsub_eq_sub]
+  simpa only [norm_sub_rev] using abs_cross_eq_sin_angle_mul_norms (b - a) (c - a)
+
+/-- For a counterclockwise triangle, the sine-area formula equals its signed
+double area. -/
+theorem sine_area_eq_orient_of_nonneg {a b c : Point2D}
+    (h : 0 ≤ orient a b c) :
+    dist a b * dist b c * Real.sin (∠ a b c) = orient a b c := by
+  have harea := abs_orient_eq_dist_mul_sin_angle b a c
+  rw [orient_swap₁₂, abs_neg, abs_of_nonneg h] at harea
+  simpa [dist_comm, mul_comm, mul_left_comm, mul_assoc] using harea.symm
+
+/-- On a counterclockwise quadrilateral split along `A-C`, the sum of the two
+sine-area expressions is its signed double area. -/
+theorem oler_quadrilateral_sine_area_eq_orient_of_ccw
+    {A B C D : Point2D}
+    (hABC : 0 ≤ orient A B C) (hACD : 0 ≤ orient A C D) :
+    dist A B * dist B C * Real.sin (∠ A B C) +
+        dist A D * dist D C * Real.sin (∠ A D C) =
+      orient A B C + orient A C D := by
+  have h₁ := sine_area_eq_orient_of_nonneg hABC
+  have h₂ := sine_area_eq_orient_of_nonneg (a := C) (b := D) (c := A)
+    (by simpa [orient_rotate] using hACD)
+  have h₂' : dist A D * dist D C * Real.sin (∠ A D C) = orient A C D := by
+    simpa [orient_rotate, EuclideanGeometry.angle_comm, dist_comm,
+      mul_comm, mul_left_comm, mul_assoc] using h₂
+  linarith [h₁, h₂']
+
+/-- The two triangulations of a counterclockwise quadrilateral have equal
+total sine-area, once all four constituent triangle orientations are
+nonnegative. -/
+theorem oler_quadrilateral_sine_area_diagonal_eq
+    {A B C D : Point2D}
+    (hABC : 0 ≤ orient A B C) (hACD : 0 ≤ orient A C D)
+    (hBCD : 0 ≤ orient B C D) (hBDA : 0 ≤ orient B D A) :
+    dist A B * dist B C * Real.sin (∠ A B C) +
+        dist A D * dist D C * Real.sin (∠ A D C) =
+      dist B C * dist C D * Real.sin (∠ B C D) +
+        dist B A * dist A D * Real.sin (∠ B A D) := by
+  have hAC := oler_quadrilateral_sine_area_eq_orient_of_ccw hABC hACD
+  have hBD := oler_quadrilateral_sine_area_eq_orient_of_ccw hBCD hBDA
+    (A := B) (B := C) (C := D) (D := A)
+  have hflip := orient_sum_eq_of_quadrilateral_diagonal (a := A) (b := B) (c := C) (d := D)
+  have horient : orient A B C + orient A C D = orient B C D + orient B D A := by
+    rw [orient_rotate A B D]
+    linarith [hflip]
+  calc
+    _ = orient A B C + orient A C D := hAC
+    _ = orient B C D + orient B D A := horient
+    _ = _ := hBD.symm
 
 /-- In a noncollinear Euclidean triangle, the angle opposite a longest side
 is at least `π/3`. This packages Mathlib's side-angle order and triangle-angle
@@ -210,5 +282,27 @@ theorem oler_quadrilateral_inequality_of_diagonal_data
   have hφ := pi_div_three_le_angle_of_longest_side hADC hAD_AC hCD_AC
   simpa [dist_comm, add_comm, add_left_comm, add_assoc] using
     oler_quadrilateral_inequality_of_angle_data hAB hBC hDA hCD hθ hφ hAngleSum
+
+/-- **Signed-area form of the Oler quadrilateral estimate.** For two
+counterclockwise nondegenerate triangles sharing a longest diagonal, the
+angle-sum condition and unit side separation give the Oler local inequality
+with the quadrilateral's signed area. -/
+theorem oler_quadrilateral_inequality_of_diagonal_data_of_ccw
+    {A B C D : Point2D}
+    (hABCnc : ¬Collinear ℝ ({A, B, C} : Set Point2D))
+    (hADCnc : ¬Collinear ℝ ({A, D, C} : Set Point2D))
+    (hABC : 0 ≤ orient A B C) (hACD : 0 ≤ orient A C D)
+    (hAB : 1 ≤ dist A B) (hBC : 1 ≤ dist B C)
+    (hCD : 1 ≤ dist C D) (hDA : 1 ≤ dist D A)
+    (hAB_AC : dist A B ≤ dist A C) (hBC_AC : dist B C ≤ dist A C)
+    (hAD_AC : dist A D ≤ dist A C) (hDC_AC : dist D C ≤ dist A C)
+    (hAngleSum : ∠ A B C + ∠ A D C ≤ Real.pi) :
+    dist A B + dist B C + dist C D + dist D A ≤
+      4 / Real.sqrt 3 * ((orient A B C + orient A C D) / 2) + 2 := by
+  have harea := oler_quadrilateral_sine_area_eq_orient_of_ccw hABC hACD
+  have hbound := oler_quadrilateral_inequality_of_diagonal_data A B C D
+    hABCnc hADCnc hAB hBC hCD hDA hAB_AC hBC_AC hAD_AC hDC_AC hAngleSum
+  rw [← harea]
+  exact hbound
 
 end ComputationalGeometry

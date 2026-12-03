@@ -309,6 +309,9 @@ The `N = 1..7` values, classical angular bounds, area bound, and moment bound ar
   pairs sums to at most `π`. Turning this selection into an actual alternate diagonal split still
   requires convex-quadrilateral angle decomposition. The signed double-area compatibility of both
   diagonal splits is now proved as `orient_sum_eq_of_quadrilateral_diagonal`; connecting its signs
-  to the positive sine-area formulas under convexity remains open. The finite
+  to positive sine-area formulas is now proved under nonnegative triangle
+  orientations, including the equality of the two diagonal decompositions and
+  the signed-area quadrilateral estimate. Deriving those orientation, angle,
+  and longest-diagonal hypotheses from a convex quadrilateral remains open. The finite
   simplicial-complex/Euler count, perimeter interface, and disk specialization remain open. No
   global Oler bound is claimed.
