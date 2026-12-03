@@ -122,6 +122,7 @@ The `N = 1..7` values, classical angular bounds, area bound, and moment bound ar
   now has a standard-library Python converter for rational `points` data and a rational square
   witness regression that passes the Lean checker. Radical/decimal witness parsing and full P7
   completion remain outstanding.
-- P6 has exact cases `N = 2,3`: `exists_circleInCirclePacking_two_iff` proves the threshold `2`,
-  and `exists_circleInCirclePacking_three_iff` proves `1 + 2/√3`. Both include explicit
-  attaining configurations and use the moment lower bound. The cases `N = 1,4,…,7` remain open.
+- P6 has exact cases `N = 1,2,3`: `exists_circleInCirclePacking_one_iff` proves threshold `1`,
+  `exists_circleInCirclePacking_two_iff` proves `2`, and
+  `exists_circleInCirclePacking_three_iff` proves `1 + 2/√3`. Each includes an attaining
+  configuration and a lower bound. The cases `N = 4,…,7` remain open.

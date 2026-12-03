@@ -4,6 +4,30 @@ import LeanComputationalGeometry.Extremal.Packing.CircleInCircleReduction
 
 namespace ComputationalGeometry
 
+/-- One unit disk fits in a disk of radius `R` exactly when `R ≥ 1`. -/
+theorem exists_circleInCirclePacking_one_iff (R : ℝ) :
+    (∃ x : Fin 1 → Point2D, IsCircleInCirclePacking R x) ↔ 1 ≤ R := by
+  constructor
+  · rintro ⟨x, hx⟩
+    have h0 := hx.1 0
+    have hnorm : 0 ≤ ‖x 0‖ := norm_nonneg _
+    linarith
+  · intro hR
+    refine ⟨![Point2D.mk 0 0], ?_⟩
+    constructor
+    · intro i
+      fin_cases i
+      change ‖Point2D.mk 0 0‖ ≤ R - 1
+      have hnorm : ‖Point2D.mk 0 0‖ = 0 := by
+        rw [norm_eq_zero]
+        simp [Point2D.mk]
+      rw [hnorm]
+      linarith
+    · intro i j hij
+      fin_cases i
+      fin_cases j
+      exact (hij rfl).elim
+
 /-- Two unit disks fit in a disk of radius `R` exactly when `R ≥ 2`. -/
 theorem exists_circleInCirclePacking_two_iff (R : ℝ) :
     (∃ x : Fin 2 → Point2D, IsCircleInCirclePacking R x) ↔ 2 ≤ R := by
