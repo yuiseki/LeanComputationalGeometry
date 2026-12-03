@@ -108,6 +108,16 @@ theorem sum_unordered_dist_sq {E : Type*} [NormedAddCommGroup E]
       rw [hlower]
       ring
 
+/-- The sum of squared distances over unordered pairs is the centered second
+moment identity. -/
+theorem sum_pairwise_dist_sq_eq_second_moment {E : Type*} [NormedAddCommGroup E]
+    [InnerProductSpace ℝ E] {n : ℕ} (x : Fin n → E) :
+    (∑ i, ∑ j, if i < j then ‖x i - x j‖ ^ 2 else 0) =
+      (n : ℝ) * (∑ i, ‖x i‖ ^ 2) - ‖∑ i, x i‖ ^ 2 := by
+  have hordered := sum_ordered_dist_sq x
+  rw [sum_unordered_dist_sq] at hordered
+  linarith
+
 /-- A pairwise separation bound gives a lower bound on the ordered-pair
 second-moment sum. -/
 theorem card_mul_card_sub_one_mul_sq_le_sum_ordered_dist_sq

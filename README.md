@@ -333,8 +333,9 @@ measure; no measurability assumption on the container is needed for this measure
 `circleInCircle_area_bound` specializes it to `n` unit disks in a radius-`R` disk, giving the
 measure inequality `n * π ≤ R² * π` in `ℝ≥0∞`; `sqrt_card_le_of_circleInCirclePacking`
 cancels the positive factor and concludes `√n ≤ R` in the reals.
-`Extremal/Packing/MomentBound.lean` proves the ordered-pair second-moment identity in every real
-inner-product space; the unordered-pair form is in progress.
+`Extremal/Packing/MomentBound.lean` proves both the ordered-pair and unordered-pair
+second-moment identities in every real inner-product space. The unordered form sums each
+`i < j` pair once and equals `n * ∑ ‖xᵢ‖² - ‖∑ xᵢ‖²`.
 The same module proves the general separation/moment inequality
 `n(n - 1)δ² / 2 ≤ n²ρ²`; its circle-in-circle specialization gives
 `R ≥ 1 + √(2(n - 1)/n)` for `n ≥ 2`.

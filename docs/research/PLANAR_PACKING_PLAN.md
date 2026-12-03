@@ -128,6 +128,8 @@ The `N = 1..7` values, classical angular bounds, area bound, and moment bound ar
 - P4.2 has a finite area inequality for pairwise disjoint open disks contained in an arbitrary
   set. It is stated directly in `ℝ≥0∞`, so outer measure monotonicity makes container
   measurability and finite-measure assumptions unnecessary at this level.
+- `sum_pairwise_dist_sq_eq_second_moment` now states the second-moment identity directly over
+  unordered index pairs `i < j`, reusing `sum_unordered_dist_sq` and the ordered-pair identity.
 - P4.3 applies that theorem to circle-in-circle configurations, proves `n * π ≤ R² * π` in
   `ℝ≥0∞`, then cancels the positive factor `π` and obtains the real lower bound `R ≥ √n`.
   The computable corollaries `circleInCircle_integer_lower_bound_of_sq_le` and

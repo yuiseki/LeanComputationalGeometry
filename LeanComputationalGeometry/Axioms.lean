@@ -4422,6 +4422,10 @@ builds it.
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.sum_ordered_dist_sq
 
+/-- info: 'ComputationalGeometry.sum_pairwise_dist_sq_eq_second_moment' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.sum_pairwise_dist_sq_eq_second_moment
+
 /-- info: 'ComputationalGeometry.moment_separation_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.moment_separation_bound
