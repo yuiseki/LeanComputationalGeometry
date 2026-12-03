@@ -117,13 +117,13 @@ The `N = 1..7` values, classical angular bounds, area bound, and moment bound ar
   identity, and circle-in-circle specialization gives `R ≥ 1 + √(2(n - 1)/n)`.
 - P7 has begun: `Certificate.lean` represents common-denominator integer coordinates and
   container radius, checks all containment and separation inequalities with exact integer
-  decisions, and proves `checkCirclePacking_sound`. Positive, overlap-rejection, and declared
-  count mismatch examples are checked in `Examples/Packing.lean`. External witness conversion,
-  now has a standard-library Python converter for rational `points` data and a rational square
-  witness regression that passes the Lean checker. Regression cases cover the registered N=1,
-  N=2, and N=4 Leaps witnesses (the irrational N=4 radius is safely raised to `5/2`); the N=1
-  and N=2 values are also accepted by Lean `decide`. Radical/decimal witness parsing and full P7
-  completion remain outstanding.
+  decisions, and proves `checkCirclePacking_sound`. `Examples/Packing.lean` accepts valid and
+  touching configurations, and rejects overlap/duplicate centers, wrong declared counts, zero
+  denominators, radii below one, and centers outside the container. The standard-library Python
+  converter handles rational `points` witnesses; its four unit tests pass. Regression cases
+  cover the registered N=1, N=2, and N=4 Leaps witnesses (the irrational N=4 radius is safely
+  raised to `5/2`); the N=1 and N=2 values are also accepted by Lean `decide`. Radical/decimal
+  witness parsing and full P7 completion remain outstanding.
 - P6 is complete for `N = 1..7`. `exists_circleInCirclePacking_one_iff` proves threshold `1`,
   `exists_circleInCirclePacking_two_iff` proves `2`, and
   `exists_circleInCirclePacking_three_iff` proves `1 + 2/√3`. Commit `86e8766` adds
