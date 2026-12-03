@@ -393,8 +393,10 @@ geometric step deriving that premise from convexity, diagonals, and angles is no
 The reusable trigonometric component `sin_pi_div_three_le_of_two_angles` derives both sine bounds
 from two lower angle bounds and their sum being at most `π`. The theorem
 `oler_quadrilateral_inequality_of_angle_data` combines these estimates with the two-triangle area
-formula and side-length algebra, with a right-angle example. For an actual convex quadrilateral,
-the remaining local geometry is to derive the angle lower bounds from diagonal comparisons and
-prove the relevant angle-sum constraint. The simplicial-complex counting/Euler argument and
-reusable planar perimeter/area API are also missing. Oler therefore remains a research target
-rather than a derived circle-packing bound.
+formula and side-length algebra, with a right-angle example. Its point-geometry wrapper,
+`oler_quadrilateral_inequality_of_diagonal_data`, derives the two angle lower bounds from a shared
+longest-diagonal hypothesis in both triangles. The remaining local geometry for an actual convex
+quadrilateral is to produce the noncollinear triangles, side and diagonal inequalities, and the
+selected opposite-angle sum bound from convexity and the diagonal choice. The simplicial-complex
+counting/Euler argument and reusable planar perimeter/area API are also missing. Oler therefore
+remains a research target rather than a derived circle-packing bound.

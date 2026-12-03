@@ -162,4 +162,31 @@ theorem oler_quadrilateral_inequality_of_angle_data
           ((s * t * Real.sin θ + u * v * Real.sin φ) / 2) := by ring
   exact oler_quadrilateral_inequality_of_area_lower_bound hs ht hu hv hArea
 
+/-- **Geometric Oler quadrilateral estimate from a longest diagonal.** The
+diagonal `A-C` is assumed longest in each of the two nondegenerate triangles.
+The angle-sum hypothesis selects the opposite pair whose sum is at most `π`;
+the convex-quadrilateral argument that provides this selection is kept
+explicit. -/
+theorem oler_quadrilateral_inequality_of_diagonal_data
+    {V P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+    [MetricSpace P] [NormedAddTorsor V P]
+    (A B C D : P)
+    (hABC : ¬Collinear ℝ ({A, B, C} : Set P))
+    (hADC : ¬Collinear ℝ ({A, D, C} : Set P))
+    (hAB : 1 ≤ dist A B) (hBC : 1 ≤ dist B C)
+    (hCD : 1 ≤ dist C D) (hDA : 1 ≤ dist D A)
+    (hAB_AC : dist A B ≤ dist A C) (hBC_AC : dist B C ≤ dist A C)
+    (hAD_AC : dist A D ≤ dist A C) (hDC_AC : dist D C ≤ dist A C)
+    (hAngleSum : ∠ A B C + ∠ A D C ≤ Real.pi) :
+    dist A B + dist B C + dist C D + dist D A ≤
+      4 / Real.sqrt 3 *
+        ((dist A B * dist B C * Real.sin (∠ A B C) +
+          dist A D * dist D C * Real.sin (∠ A D C)) / 2) + 2 := by
+  have hCB_AC : dist C B ≤ dist A C := by simpa [dist_comm] using hBC_AC
+  have hCD_AC : dist C D ≤ dist A C := by simpa [dist_comm] using hDC_AC
+  have hθ := pi_div_three_le_angle_of_longest_side hABC hAB_AC hCB_AC
+  have hφ := pi_div_three_le_angle_of_longest_side hADC hAD_AC hCD_AC
+  simpa [dist_comm, add_comm, add_left_comm, add_assoc] using
+    oler_quadrilateral_inequality_of_angle_data hAB hBC hDA hCD hθ hφ hAngleSum
+
 end ComputationalGeometry

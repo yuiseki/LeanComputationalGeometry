@@ -301,8 +301,9 @@ The `N = 1..7` values, classical angular bounds, area bound, and moment bound ar
   Heron's identity, and `oler_quadrilateral_inequality_of_area_lower_bound`, the side-length
   algebra in the quadrilateral case. `sin_pi_div_three_le_of_two_angles` derives both sine bounds
   directly from the lower bounds on two angles and their sum; `oler_quadrilateral_inequality_of_angle_data`
-  now combines them with the two-triangle area formula and side-length algebra. These results are
-  imported by the packing umbrella and included in `Axioms.lean`. Deriving the angle lower bounds
-  from diagonal comparisons and proving the angle-sum constraint for an actual convex
+  now combines them with the two-triangle area formula and side-length algebra.
+  `oler_quadrilateral_inequality_of_diagonal_data` also derives its angle lower bounds from a
+  longest-diagonal hypothesis in both nondegenerate triangles. These results are imported by the
+  packing umbrella and included in `Axioms.lean`. The angle-sum constraint for an actual convex
   quadrilateral, the finite simplicial-complex/Euler count, perimeter interface, and disk
   specialization remain open. No global Oler bound is claimed.
