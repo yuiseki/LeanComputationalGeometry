@@ -246,13 +246,22 @@ exact gap when a source proves optimality. For `N = 22..36`, “no registry lowe
 only the pinned CSV, not the whole literature.
 
 Source records used for these classifications include Pirl's [1969 journal paper](https://doi.org/10.1002/mana.19690400110),
-Melissen's [11-circle proof](https://doi.org/10.1007/BF01263647), Fodor's [12-circle paper](https://www.maths.tcd.ie/EMIS/journals/BAG/vol.41/no.2/9.html)
+which later primary literature attributes with proving optimality through `n = 10`; Melissen's [11-circle proof](https://doi.org/10.1007/BF01263647), Fodor's [12-circle paper](https://ftp.gwdg.de/pub/misc/EMIS/journals/BAG/vol.41/no.2/9.html)
 and [13-circle paper](https://www.maths.tcd.ie/EMIS/journals/BAG/vol.44/no.2/b44h2fod.pdf),
 Ekanayake–LaFountain's [independent 14-circle proof](https://ijpam.uniud.it/online_issue/202451/10%20Ekanayake-LaFountain.pdf),
+Goldberg's classical construction table for `n = 14, 16, 17, 20` ([1971 paper](https://doi.org/10.2307/2688222)), Reis's construction results ([1975 paper](https://doi.org/10.1080/0025570X.1975.11976434)), Kravitz's early constructions ([1967 paper](https://doi.org/10.1080/0025570X.1967.11975768)),
+and Graham et al.'s computational construction survey ([1998 paper](https://doi.org/10.1016/S0012-365X(97)00050-2)),
 Michael's [pinned Lean repository](https://github.com/peleg773/circle-packing-lean/tree/d2a2d68281b7b2e1fd4e1258ade2013c1318d139),
 and nor's [paper and verification-material index](https://nor-git.pages.dev/circle-packing/).
 The review labels for the 2026 results follow the fixed Leaps coverage audit, which reports them
 as not peer reviewed at that snapshot.
+
+The Pirl attribution is corroborated by Fodor's 2003 paper and by Graham et al. (1998), which
+explicitly credits Pirl with optimality through ten circles. The `n = 27..36` rows are deliberately
+worded as “not located in the inspected sources”: the pinned registry and the cited construction
+paper do not establish that no sharper result exists. The 2026 `n = 15..20` statuses are likewise
+snapshot-specific; this audit does not infer current peer-review status from the age or public
+availability of a preprint.
 
 | N | Strongest lower evidence in this audit | Registered/construction upper | Proof evidence and review status in this audit | Lean status here | Concrete remaining question |
 |---:|---|---|---|---|---|
