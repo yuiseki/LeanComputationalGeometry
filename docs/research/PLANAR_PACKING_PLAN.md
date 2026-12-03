@@ -149,12 +149,12 @@ The `N = 1..7` values, classical angular bounds, area bound, and moment bound ar
 - P8 has a local fixed-snapshot interface mirror in `LeapsInBounds.lean`. It reproduces the
   `Plane`, `IsPacking`, `LowerBound`, `UpperBound`, and `radical` expressions from Leaps in Bounds
   commit `a6ae5665c5c18bafae09da57a4693987a29082e7`, proves the packing-predicate bridge for
-  nonempty configurations, and supplies lower- and upper-bound drafts for `n = 4,6,7`. Since the
-  external project is intentionally not a Lake dependency here, these are verified against the
-  fixed source text but are not yet a compilation against imported Leaps constants. The pinned
-  Leaps formal project requires Lean/Mathlib `v4.36.0`, while this library remains on `v4.35.0`
-  for sibling compatibility; P8.3's cross-project identity check therefore remains open until
-  a matching-version verification environment is available.
+  nonempty configurations, and supplies lower- and upper-bound drafts for `n = 4,6,7`.
+  `research/LeapsInBoundsCompatCheck.lean` was run against the actual imported Leaps statements at
+  the fixed SHA with Lean/Mathlib `v4.36.0`; `IsPacking`, `LowerBound`, `UpperBound`, `radical`,
+  and both `RadicalBound` definitions all match their mirrors by `rfl`. The external statement
+  modules and this identity check build in that environment. The main library remains on
+  `v4.35.0` for sibling compatibility and intentionally does not add Leaps as a dependency.
 - P9's exact rational area-bound corollary is `circleInCircle_natSqrt_lower_bound`, which rounds
   `√n` down to `Nat.sqrt n` without trusting floating-point computation. The example layer proves
   uniform consequences `R ≥ 4` for `n ≥ 22`, `R ≥ 5` for `n ≥ 25`, and `R ≥ 6` for `n ≥ 36`.

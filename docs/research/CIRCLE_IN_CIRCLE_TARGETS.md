@@ -111,7 +111,8 @@ bound, not claims of new literature results.
 
 The fixed formal snapshot at `a6ae5665c5c18bafae09da57a4693987a29082e7` pins Lean and Mathlib
 `v4.36.0`; this repository pins `v4.35.0` to remain compatible with its sibling libraries.
-`LeapsInBounds.lean` therefore mirrors the statement expressions locally and verifies the
-internal bridges, but it cannot import or kernel-compare constants from that external build in
-the current Lake environment. Treat those results as adapter drafts pending a v4.36.0 side build,
-not as a completed external-project compatibility check.
+The statement modules were built at the pinned external SHA in a temporary v4.36.0 environment.
+`research/LeapsInBoundsCompatCheck.lean` compares the actual imported constants with the local
+mirror; six `rfl` checks for `IsPacking`, both plain bounds, `radical`, and both Radical bounds
+pass. `LeapsInBounds.lean` remains dependency-free in the main project. The full external root
+library was not built as part of this interface check.
