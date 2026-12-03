@@ -147,6 +147,78 @@ theorem card_mul_card_sub_one_mul_sq_le_sum_ordered_dist_sq
     _ ≤ ∑ i : Fin n, ∑ j : Fin n, ‖x i - x j‖ ^ 2 :=
       Finset.sum_le_sum fun i _ => hrow i
 
+/-- If the ordered-pair second moment reaches its separation lower bound, then each
+distinct pair reaches the prescribed distance. This extracts pointwise equality from
+the finite sum of nonnegative squared-distance gaps. -/
+theorem dist_eq_of_sum_ordered_dist_sq_eq_lower_bound
+    {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    {n : ℕ} (x : Fin n → E) {δ : ℝ} (hδ : 0 ≤ δ)
+    (hsep : ∀ i j, i ≠ j → δ ≤ ‖x i - x j‖)
+    (hsum : (∑ i, ∑ j, ‖x i - x j‖ ^ 2) =
+      (n : ℝ) * ((n : ℝ) - 1) * δ ^ 2) :
+    ∀ i j, i ≠ j → dist (x i) (x j) = δ := by
+  classical
+  have hrowCount (i : Fin n) :
+      (∑ j : Fin n, if j = i then (0 : ℝ) else δ ^ 2) =
+        ((n : ℝ) - 1) * δ ^ 2 := by
+    calc
+      (∑ j : Fin n, if j = i then (0 : ℝ) else δ ^ 2) =
+          ∑ j : Fin n, (δ ^ 2 - if j = i then δ ^ 2 else 0) := by
+        apply Finset.sum_congr rfl
+        intro j hj
+        by_cases hji : j = i <;> simp [hji]
+      _ = (∑ j : Fin n, δ ^ 2) - (∑ j : Fin n, if j = i then δ ^ 2 else 0) := by
+        rw [Finset.sum_sub_distrib]
+      _ = ((n : ℝ) - 1) * δ ^ 2 := by
+        simp [Finset.sum_const, nsmul_eq_mul]
+        ring
+  have hlower :
+      (∑ i : Fin n, ∑ j : Fin n, if j = i then (0 : ℝ) else δ ^ 2) =
+        (n : ℝ) * ((n : ℝ) - 1) * δ ^ 2 := by
+    calc
+      _ = ∑ i : Fin n, ((n : ℝ) - 1) * δ ^ 2 := by
+        apply Finset.sum_congr rfl
+        intro i hi
+        exact hrowCount i
+      _ = (n : ℝ) * ((n : ℝ) - 1) * δ ^ 2 := by
+        simp [Finset.sum_const, nsmul_eq_mul]
+        ring
+  have hrowLe (i : Fin n) :
+      (∑ j : Fin n, if j = i then (0 : ℝ) else δ ^ 2) ≤
+        ∑ j : Fin n, ‖x i - x j‖ ^ 2 := by
+    apply Finset.sum_le_sum
+    intro j hj
+    by_cases hji : j = i
+    · simp [hji]
+    · have hij : i ≠ j := fun h => hji h.symm
+      simpa [hji] using (sq_le_sq₀ hδ (norm_nonneg _)).2 (hsep i j hij)
+  have hrows :
+      (∑ i : Fin n, (∑ j : Fin n, if j = i then (0 : ℝ) else δ ^ 2)) =
+        ∑ i : Fin n, ∑ j : Fin n, ‖x i - x j‖ ^ 2 := by
+    rw [hlower]
+    exact hsum.symm
+  have hrowEq (i : Fin n) :
+      (∑ j : Fin n, if j = i then (0 : ℝ) else δ ^ 2) =
+        ∑ j : Fin n, ‖x i - x j‖ ^ 2 := by
+    exact (Finset.sum_eq_sum_iff_of_le (fun i hi => hrowLe i)).mp hrows i
+      (Finset.mem_univ i)
+  intro i j hij
+  have htermLe (k : Fin n) :
+      (if k = i then (0 : ℝ) else δ ^ 2) ≤ ‖x i - x k‖ ^ 2 := by
+    by_cases hki : k = i
+    · simp [hki]
+    · have hik : i ≠ k := fun h => hki h.symm
+      simpa [hki] using (sq_le_sq₀ hδ (norm_nonneg _)).2 (hsep i k hik)
+  have htermEq :=
+    (Finset.sum_eq_sum_iff_of_le (fun k hk => htermLe k)).mp (hrowEq i) j
+      (Finset.mem_univ j)
+  have hji : j ≠ i := fun h => hij h.symm
+  have hsq : ‖x i - x j‖ ^ 2 = δ ^ 2 := by
+    simpa [hji] using htermEq.symm
+  have hnorm : ‖x i - x j‖ = δ :=
+    (sq_eq_sq₀ (norm_nonneg _) hδ).mp hsq
+  simpa [dist_eq_norm] using hnorm
+
 /-- The ordered-pair second moment is bounded above when all points lie in a
 ball centered at the origin. -/
 theorem sum_ordered_dist_sq_le_of_norm_le
@@ -321,6 +393,40 @@ theorem moment_separation_bound_eq_iff_boundary_centroid_of_equidistant
       exact (sq_eq_sq₀ (norm_nonneg _) hρ).mp (hterms i)
     exact ⟨hboundary, hcentroid⟩
   · rintro ⟨hnorm, hcentroid⟩
+    exact moment_separation_bound_eq_of_boundary_centroid_equidistant x hnorm hcentroid
+      hequidistant
+
+/-- Full equality characterization for the second-moment separation bound. Unlike the
+conditional equidistant version, this theorem derives the common pairwise distance from
+equality in the bound, using equality in the finite sum of squared-distance inequalities. -/
+theorem moment_separation_bound_eq_iff_boundary_centroid_equidistant
+    {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    {n : ℕ} (x : Fin n → E) {δ ρ : ℝ}
+    (hn : 2 ≤ n) (hδ : 0 ≤ δ) (hρ : 0 ≤ ρ)
+    (hsep : ∀ i j, i ≠ j → δ ≤ ‖x i - x j‖)
+    (hbound : ∀ i, ‖x i‖ ≤ ρ) :
+    (((n : ℝ) * ((n : ℝ) - 1) / 2) * δ ^ 2 = (n : ℝ) ^ 2 * ρ ^ 2) ↔
+      (∀ i, ‖x i‖ = ρ) ∧ (∑ i, x i = 0) ∧
+        ∀ i j, i ≠ j → dist (x i) (x j) = δ := by
+  constructor
+  · intro heq
+    have hlower :=
+      card_mul_card_sub_one_mul_sq_le_sum_ordered_dist_sq x hδ hsep
+    have hupper := sum_ordered_dist_sq_le_of_norm_le x hρ hbound
+    have hscaled :
+        (n : ℝ) * ((n : ℝ) - 1) * δ ^ 2 = 2 * (n : ℝ) ^ 2 * ρ ^ 2 := by
+      nlinarith [heq]
+    have htotal :
+        (∑ i : Fin n, ∑ j : Fin n, ‖x i - x j‖ ^ 2) =
+          (n : ℝ) * ((n : ℝ) - 1) * δ ^ 2 := by
+      nlinarith [hlower, hupper, hscaled]
+    have hequidistant :=
+      dist_eq_of_sum_ordered_dist_sq_eq_lower_bound x hδ hsep htotal
+    have hbc :=
+      (moment_separation_bound_eq_iff_boundary_centroid_of_equidistant x hn hρ hbound
+        hequidistant).mp heq
+    exact ⟨hbc.1, hbc.2, hequidistant⟩
+  · rintro ⟨hnorm, hcentroid, hequidistant⟩
     exact moment_separation_bound_eq_of_boundary_centroid_equidistant x hnorm hcentroid
       hequidistant
 

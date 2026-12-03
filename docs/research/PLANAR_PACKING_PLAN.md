@@ -122,11 +122,12 @@ The `N = 1..7` values, classical angular bounds, area bound, and moment bound ar
   identity, and circle-in-circle specialization gives `R ≥ 1 + √(2(n - 1)/n)`.
   `moment_separation_bound_eq_of_boundary_centroid_equidistant` proves that a configuration whose
   points all lie on the radius-`ρ` boundary, whose centroid is zero, and whose pairwise distances
-  are all `δ` attains equality. The converse is proved under the explicit common-distance
-  hypothesis by `moment_separation_bound_eq_iff_boundary_centroid_of_equidistant`: for `2 ≤ n`,
-  nonnegative `ρ`, and points bounded by `ρ`, equality in the scalar moment bound is equivalent to
-  boundary norms and zero centroid when every distinct pair is at distance `δ`. This still does
-  not prove that equality itself forces all pairwise distances to be equal.
+  are all `δ` attains equality. `dist_eq_of_sum_ordered_dist_sq_eq_lower_bound` extracts equality
+  for each pair from equality in the finite sum. Consequently,
+  `moment_separation_bound_eq_iff_boundary_centroid_equidistant` gives the full characterization:
+  for `2 ≤ n`, nonnegative `δ, ρ`, pairwise separation at least `δ`, and norms bounded by `ρ`,
+  equality in the scalar moment bound holds exactly when every point is on the boundary, the
+  centroid is zero, and every distinct pair has distance `δ`.
 - `no_four_equidistant_points_in_plane` and its restriction corollary
   `no_large_equidistant_configuration_in_plane` prove that a positive common distance cannot be
   realized by four or more planar points. The proof makes the dimension obstruction explicit via

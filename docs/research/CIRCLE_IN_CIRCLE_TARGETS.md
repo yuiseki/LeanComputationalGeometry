@@ -213,11 +213,11 @@ repository. “Classical matching bounds” records the cited literature attribu
 agreement; a full primary-source audit of every historical proof is still outstanding. Exact
 optimality is formalized in Lean here only for `n = 1..7`.
 
-The moment equality ledger is now sharper than the original sufficient-condition statement:
-`moment_separation_bound_eq_iff_boundary_centroid_of_equidistant` proves the converse for
-configurations already known to be equidistant, while `no_large_equidistant_configuration_in_plane`
-proves that positive equidistance is impossible for `n ≥ 4` in the plane. The remaining gap is to
-derive pairwise equidistance from equality in the general moment inequality itself.
+`moment_separation_bound_eq_iff_boundary_centroid_equidistant` now characterizes equality in the
+general moment inequality: given the stated separation and radius bounds, equality is equivalent
+to all points lying on the boundary, zero centroid, and all distinct pairs having distance `δ`.
+The companion `no_large_equidistant_configuration_in_plane` proves that this common-distance
+condition cannot hold for `n ≥ 4` in the plane when `δ > 0`.
 
 ## Candidate routes to stronger general bounds
 
