@@ -316,7 +316,8 @@ nonnegativity, antitonicity in the number of points, monotonicity under compact 
 invariance under an isometry equivalence, and positivity whenever `K` contains `n` distinct
 points in a `T0` pseudometric space.
 In a real normed space, `maxSeparation_smul` proves that a positive dilation multiplies the
-optimal minimum separation by the same factor.
+optimal minimum separation by the same factor. `exists_isSep_smul_iff` then characterizes
+feasibility at any prescribed separation in a dilated region by comparison with that optimum.
 
 For compact closed regions with nonempty complement in a real normed space, `packingClearance`
 is the minimum of boundary clearance and half the minimum center separation. For `n ≥ 2`,

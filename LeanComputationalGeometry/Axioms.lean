@@ -26,6 +26,7 @@ import LeanComputationalGeometry.Examples.Space3D
 import LeanComputationalGeometry.Examples.SpatialIndex
 import LeanComputationalGeometry.Examples.Sphere
 import LeanComputationalGeometry.Examples.Extremal
+import LeanComputationalGeometry.Examples.Packing
 import LeanComputationalGeometry.Examples.Intersection
 import LeanComputationalGeometry.Examples.Interval
 import LeanComputationalGeometry.Examples.VoronoiCover
@@ -4360,6 +4361,10 @@ builds it.
 /-- info: 'ComputationalGeometry.maxSeparation_smul' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.maxSeparation_smul
+
+/-- info: 'ComputationalGeometry.exists_isSep_smul_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.exists_isSep_smul_iff
 
 /-- info: 'ComputationalGeometry.maxPackingRadius' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in

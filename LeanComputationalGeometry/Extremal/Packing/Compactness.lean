@@ -109,6 +109,26 @@ theorem maxSeparation_smul [NormedAddCommGroup α] [NormedSpace ℝ α]
     exact hmul
   exact le_antisymm hback hforward
 
+/-- A positive dilation of a compact region admits an `n`-point configuration
+with separation at least `δ` exactly when `δ` is at most the dilated optimal
+separation of the original region. This is the general bridge from a
+fixed-region maximin problem to packing at a prescribed scale. -/
+theorem exists_isSep_smul_iff [NormedAddCommGroup α] [NormedSpace ℝ α]
+    {K : Set α} {n : ℕ} (hn : 2 ≤ n) (hK : IsCompact K) (hne : K.Nonempty)
+    {c δ : ℝ} (hc : 0 < c) :
+    (∃ x : Fin n → α, IsSep (c • K) δ x) ↔
+      δ ≤ c * maxSeparation (K := K) (n := n) hn hK hne := by
+  let hK' : IsCompact (c • K) := hK.image (continuous_const_smul c)
+  let hne' : (c • K).Nonempty := hne.image (c • ·)
+  rw [← maxSeparation_smul hn hK hne c hc]
+  constructor
+  · rintro ⟨x, hx⟩
+    obtain ⟨_, _, hmax⟩ := maxSeparation_spec hn hK' hne'
+    exact hmax δ x hx
+  · intro hδ
+    obtain ⟨x, hx, _⟩ := maxSeparation_spec hn hK' hne'
+    exact ⟨x, hx.1, fun i j hij => hδ.trans (hx.2 i j hij)⟩
+
 end ComputationalGeometry
 
 namespace ComputationalGeometry

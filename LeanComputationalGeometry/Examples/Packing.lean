@@ -1,0 +1,21 @@
+import LeanComputationalGeometry.Extremal.Packing
+import Mathlib.Algebra.Group.Pointwise.Set.Scalar
+
+/-! # Examples for finite ball packing -/
+
+namespace ComputationalGeometry.Examples.Packing
+
+open ComputationalGeometry
+open Pointwise
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+
+/-- Feasibility at a prescribed separation in a dilated compact region is
+equivalent to comparing with its attained maximin separation. -/
+example {K : Set E} {n : ℕ} (hn : 2 ≤ n) (hK : IsCompact K) (hne : K.Nonempty)
+    {c δ : ℝ} (hc : 0 < c) :
+    (∃ x : Fin n → E, IsSep (c • K) δ x) ↔
+      δ ≤ c * maxSeparation (K := K) (n := n) hn hK hne :=
+  exists_isSep_smul_iff hn hK hne hc
+
+end ComputationalGeometry.Examples.Packing
