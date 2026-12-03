@@ -20,6 +20,13 @@ example {n : ℕ} {x : Fin n → Point2D} (K : PlanarSimplicialComplex x)
     e ∈ K.edges :=
   K.edge_face_of_triangle ht he he2
 
+/-- Pairwise opposite-side signs allow at most two incident triangles. -/
+example {α : Type*} [DecidableEq α] (s : Finset α) (side : α → ℝ)
+    (hnz : ∀ a ∈ s, side a ≠ 0)
+    (hopp : ∀ a ∈ s, ∀ b ∈ s, a ≠ b → side a * side b < 0) :
+    s.card ≤ 2 :=
+  card_le_two_of_pairwise_negative_products s side hnz hopp
+
 /-- Heron's identity and the geometric triangle form of Oler's local bound
 apply to a rationally scaled `3-4-5` triangle. -/
 example :

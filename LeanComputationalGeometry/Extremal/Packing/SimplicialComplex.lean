@@ -47,6 +47,10 @@ def edges : Finset (Finset (Fin n)) := K.faces.filter fun s => s.card = 2
 /-- The two-dimensional faces. -/
 def triangles : Finset (Finset (Fin n)) := K.faces.filter fun s => s.card = 3
 
+/-- The triangular faces incident to a given edge vertex set. -/
+def incidentTriangles (e : Finset (Fin n)) : Finset (Finset (Fin n)) :=
+  K.triangles.filter fun t => e ⊆ t
+
 /-- The union of the vertex indices appearing in the complex. -/
 def vertexIndices : Finset (Fin n) := K.faces.biUnion id
 
@@ -90,6 +94,10 @@ theorem card_eq_two_of_mem_edges {e : Finset (Fin n)} (he : e ∈ K.edges) :
 theorem card_eq_three_of_mem_triangles {t : Finset (Fin n)} (ht : t ∈ K.triangles) :
     t.card = 3 := (Finset.mem_filter.mp ht).2
 
+theorem mem_incidentTriangles_iff {e t : Finset (Fin n)} :
+    t ∈ K.incidentTriangles e ↔ t ∈ K.triangles ∧ e ⊆ t := by
+  simp [incidentTriangles]
+
 /-- Every two-element subset of a triangle is an edge of the complex. -/
 theorem edge_face_of_triangle {t e : Finset (Fin n)} (ht : t ∈ K.triangles)
     (he : e ⊆ t) (he2 : e.card = 2) : e ∈ K.edges := by
@@ -105,5 +113,32 @@ theorem vertex_face_of_triangle {t v : Finset (Fin n)} (ht : t ∈ K.triangles)
   exact Finset.mem_filter.mpr ⟨hv_faces, hv1⟩
 
 end PlanarSimplicialComplex
+
+/-- A finite set of nonzero real side labels with pairwise negative products
+has at most two elements. This is the combinatorial step used for planar edge
+incidence once opposite-side geometry has been established. -/
+theorem card_le_two_of_pairwise_negative_products
+    {α : Type*} [DecidableEq α] (s : Finset α) (side : α → ℝ)
+    (hnz : ∀ a ∈ s, side a ≠ 0)
+    (hopp : ∀ a ∈ s, ∀ b ∈ s, a ≠ b → side a * side b < 0) :
+    s.card ≤ 2 := by
+  by_contra hcard
+  have hthree : 2 < s.card := by omega
+  obtain ⟨a, ha, b, hb, c, hc, hab, hac, hbc⟩ :=
+    (Finset.two_lt_card (s := s)).mp hthree
+  rcases lt_trichotomy 0 (side a) with hapos | hzero | haneg
+  · have hba := hopp a ha b hb hab
+    have hca := hopp a ha c hc hac
+    have hbneg : side b < 0 := by nlinarith [hnz b hb]
+    have hcneg : side c < 0 := by nlinarith [hnz c hc]
+    have hbc' := hopp b hb c hc hbc
+    nlinarith
+  · exact (hnz a ha) hzero.symm
+  · have hba := hopp a ha b hb hab
+    have hca := hopp a ha c hc hac
+    have hbpos : 0 < side b := by nlinarith [hnz b hb]
+    have hcpos : 0 < side c := by nlinarith [hnz c hc]
+    have hbc' := hopp b hb c hc hbc
+    nlinarith
 
 end ComputationalGeometry

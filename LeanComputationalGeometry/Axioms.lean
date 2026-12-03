@@ -4950,6 +4950,10 @@ builds it.
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.PlanarSimplicialComplex.edge_face_of_triangle
 
+/-- info: 'ComputationalGeometry.card_le_two_of_pairwise_negative_products' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.card_le_two_of_pairwise_negative_products
+
 /-- info: 'ComputationalGeometry.circleInCircle_natSqrt_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.circleInCircle_natSqrt_lower_bound
