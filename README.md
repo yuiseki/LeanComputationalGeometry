@@ -330,6 +330,8 @@ arbitrarily many distinct points in the disk.
 open and closed disks and proves that a boundary circle has area zero. Its finite additivity bound
 shows that disjoint open disks contained in any set have total ENNReal area at most that set's
 measure; no measurability assumption on the container is needed for this measure inequality.
+`circleInCircle_area_bound` specializes it to `n` unit disks in a radius-`R` disk, giving the
+measure inequality `n * π ≤ R² * π` in `ℝ≥0∞`.
 
 For compact closed regions with nonempty complement in a real normed space, `packingClearance`
 is the minimum of boundary clearance and half the minimum center separation. For `n ≥ 2`,

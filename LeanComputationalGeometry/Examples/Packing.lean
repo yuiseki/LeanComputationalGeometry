@@ -42,4 +42,10 @@ example {n : ℕ} {r : ℝ} {x : Fin n → Point2D} {K : Set Point2D}
         (ENNReal.ofReal r ^ 2 * ENNReal.ofReal Real.pi) ≤ volume K :=
   sum_volume_planarBall_le hsub hdisj
 
+example {n : ℕ} (hn : 1 ≤ n) {R : ℝ} {x : Fin n → Point2D}
+    (h : IsCircleInCirclePacking R x) :
+    (n : ENNReal) * ENNReal.ofReal Real.pi ≤
+      ENNReal.ofReal R ^ 2 * ENNReal.ofReal Real.pi :=
+  circleInCircle_area_bound hn h
+
 end ComputationalGeometry.Examples.Packing
