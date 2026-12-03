@@ -371,22 +371,20 @@ moment identity and the general separation bound `R ≥ 1 + √(2(n - 1)/n)`.
 `checkCirclePacking_sound`; positive, overlapping, and wrong-count examples are in
 `Examples/Packing.lean`. The standard-library script
 `scripts/convert_circle_packing_witness.py` converts rational point-list data into Lean input;
-its square-witness regression is accepted by the Lean checker. Angular estimates and
-exact small-`N` optimality beyond `N = 1,2,3` also remain future work. The theorems
-`exists_circleInCirclePacking_one_iff`, `exists_circleInCirclePacking_two_iff`, and
-`exists_circleInCirclePacking_three_iff` prove the exact optima for one, two, and three disks.
+its registered-witness regressions are accepted by the Lean checker. Theorems
+`exists_circleInCirclePacking_one_iff` through `exists_circleInCirclePacking_seven_iff` prove
+the exact optima for one through seven disks, including attaining configurations.
 `AngularOrder.lean` now bridges nonzero plane points to a positive-radius polar form through
 Mathlib's complex argument, and identifies a quotient's argument with the oriented angle
 difference. It also proves that the unoriented inner-product angle is the absolute value of that
 argument difference. `RadialDistance.lean` proves both the unequal-radius maximum estimate and
-the equal-radius chord formula in any real inner-product space. Finite circular ordering and
-the resulting all-`N` packing bounds remain future work.
-The implementation reuses `IsSep` rather than
-duplicating it. See the
+the equal-radius chord formula in any real inner-product space. `AngularOrder.lean` gives a
+cyclic ordering of finite directions and the resulting all-`N` packing bound. The implementation
+reuses `IsSep` rather than duplicating it. See the
 [planar packing research plan](docs/research/PLANAR_PACKING_PLAN.md) and the
-[fixed circle-in-circle target ledger](docs/research/CIRCLE_IN_CIRCLE_TARGETS.md)
-for the audited foundations, external specification snapshot, and staged proof
-targets.
+[fixed circle-in-circle target ledger](docs/research/CIRCLE_IN_CIRCLE_TARGETS.md), plus the
+[external certificate drafts](docs/research/CIRCLE_IN_CIRCLE_CERTIFICATE_DRAFTS.md), for the
+audited foundations, external specification snapshot, and staged proof targets.
 
 ### One-dimensional searching and cost bounds
 
@@ -1060,6 +1058,7 @@ import its examples, and runs the joint check against the sibling libraries.
 | `scripts/convert_circle_packing_witness.py` | rational external point-list to Lean certificate conversion |
 | `docs/research/PLANAR_PACKING_PLAN.md` | audit and dependency-ordered plan for general planar packing foundations |
 | `docs/research/CIRCLE_IN_CIRCLE_TARGETS.md` | fixed Leaps in Bounds specification and circle-in-circle literature ledger |
+| `docs/research/CIRCLE_IN_CIRCLE_CERTIFICATE_DRAFTS.md` | candidate N=4,6,7 lower-bound certificate records and external proof-port requirements |
 | `LeanComputationalGeometry/KdTree.lean` | 2-d trees and orthogonal range reporting |
 | `LeanComputationalGeometry/IntervalTree.lean` | centered interval trees and stabbing queries |
 | `LeanComputationalGeometry/GreedyStab.lean` | greedy interval stabbing, sound and optimal |

@@ -93,6 +93,10 @@ The fixed-snapshot plain `LowerBound` and `UpperBound` adapters are now present 
 `n = 1..7`. For `n = 4,6,7`, the radical-form statements are also proved. The `n = 5`
 optimal value remains exact internally and in the plain external statements; no unsupported
 claim is made that its trigonometric expression has the fixed radical syntax.
+Candidate N=4,6,7 lower-certificate records and the required external proof-port boundary are
+documented in [CIRCLE_IN_CIRCLE_CERTIFICATE_DRAFTS.md](CIRCLE_IN_CIRCLE_CERTIFICATE_DRAFTS.md).
+They are explicitly non-submittable until the proof declarations are ported into the fixed Leaps
+project and pass its independent certificate checker.
 
 ### Formalization status update (2026-12-03)
 
