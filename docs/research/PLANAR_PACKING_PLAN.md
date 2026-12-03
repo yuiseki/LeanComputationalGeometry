@@ -81,8 +81,8 @@ The `N = 1..7` values, classical angular bounds, area bound, and moment bound ar
 - P2.1 now packages the existing compact maximin theorem as `maxSeparation` and proves attainment,
   nonnegativity, cardinality antitonicity, compact-region monotonicity, and isometry-equivalence
   invariance. `maxSeparation_pos_of_exists_injective` additionally proves strict positivity if
-  the region contains `n` distinct points in a T0 pseudometric space. Similarity scaling remains
-  open.
+  the region contains `n` distinct points in a T0 pseudometric space. `maxSeparation_smul` proves
+  positive dilation covariance in real normed spaces.
 - P2.2 is implemented for `n ≥ 2` in real normed spaces, for compact nonempty closed `K` with
   nonempty complement. `packingClearance` is the minimum over center-to-complement inf-distance
   and half the minimum pair distance. Mathlib's `closedBall_infDist_compl_subset_closure` connects

@@ -2,6 +2,7 @@ import LeanComputationalGeometry.Extremal.Packing.Basic
 import Mathlib.Data.Finset.Lattice.Fold
 import Mathlib.Analysis.Normed.Module.RieszLemma
 import Mathlib.Topology.MetricSpace.HausdorffDistance
+import Mathlib.Algebra.Group.Pointwise.Set.Scalar
 
 /-! # Compact extremal separation
 
@@ -58,6 +59,55 @@ theorem maxSeparation_pos_of_exists_injective [T0Space α] {K : Set α} {n : ℕ
     exact isSpread_minScore hn hxK
   obtain ⟨y, hy, hmax⟩ := maxSeparation_spec hn hK hne
   exact lt_of_lt_of_le hd (hmax d x hsep)
+
+end ComputationalGeometry
+
+namespace ComputationalGeometry
+
+variable {α : Type*}
+
+open Pointwise
+
+/-- Positive dilations scale the optimal minimum separation by the same factor. -/
+theorem maxSeparation_smul [NormedAddCommGroup α] [NormedSpace ℝ α]
+    {K : Set α} {n : ℕ} (hn : 2 ≤ n) (hK : IsCompact K) (hne : K.Nonempty)
+    (c : ℝ) (hc : 0 < c) :
+    maxSeparation (K := c • K) (n := n) hn (hK.image (continuous_const_smul c))
+      (hne.image (c • ·)) = c * maxSeparation (K := K) (n := n) hn hK hne := by
+  let hK' : IsCompact (c • K) := hK.image (continuous_const_smul c)
+  let hne' : (c • K).Nonempty := hne.image (c • ·)
+  have hforward : c * maxSeparation (K := K) (n := n) hn hK hne ≤
+      maxSeparation (K := c • K) (n := n) hn hK' hne' := by
+    obtain ⟨x, hx, hmax⟩ := maxSeparation_spec hn hK hne
+    have hs := hx.smul c
+    obtain ⟨_, _, hmax'⟩ := maxSeparation_spec hn hK' hne'
+    have hs' : IsSep (c • K) (c * maxSeparation (K := K) (n := n) hn hK hne) (c • x) := by
+      simpa [abs_of_pos hc] using hs
+    exact hmax' _ _ hs'
+  have hback : maxSeparation (K := c • K) (n := n) hn hK' hne' ≤
+      c * maxSeparation (K := K) (n := n) hn hK hne := by
+    obtain ⟨x, hx, hmax⟩ := maxSeparation_spec hn hK' hne'
+    have hs := hx.smul c⁻¹
+    have hscaledSet : c⁻¹ • (c • K) = K := by
+      ext z
+      simp only [Set.mem_smul_set]
+      constructor
+      · rintro ⟨y, ⟨w, hw, rfl⟩, rfl⟩
+        simpa [smul_smul, hc.ne'] using hw
+      · intro hz
+        exact ⟨c • z, ⟨z, hz, rfl⟩, by simp [smul_smul, hc.ne']⟩
+    rw [hscaledSet] at hs
+    obtain ⟨_, _, hmax'⟩ := maxSeparation_spec hn hK hne
+    have hle := hmax' (|c⁻¹| * maxSeparation (K := c • K) (n := n) hn hK' hne')
+      (c⁻¹ • x) hs
+    rw [abs_of_pos (inv_pos.mpr hc)] at hle
+    have hmul := mul_le_mul_of_nonneg_left hle hc.le
+    have hcancel : c * (c⁻¹ * maxSeparation (K := c • K) (n := n) hn hK' hne') =
+        maxSeparation (K := c • K) (n := n) hn hK' hne' := by
+      field_simp [hc.ne']
+    rw [hcancel] at hmul
+    exact hmul
+  exact le_antisymm hback hforward
 
 end ComputationalGeometry
 

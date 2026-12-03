@@ -4357,6 +4357,10 @@ builds it.
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.maxSeparation_pos_of_exists_injective
 
+/-- info: 'ComputationalGeometry.maxSeparation_smul' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.maxSeparation_smul
+
 /-- info: 'ComputationalGeometry.packingClearance' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.packingClearance
