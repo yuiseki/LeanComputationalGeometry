@@ -326,6 +326,9 @@ The theorem `exists_circleInCirclePacking_iff_unitDiskOptimalRadius` proves the 
 `R(N) = 1 + 2 / Dₙ` for every `n ≥ 2`; positivity of `Dₙ` follows from an explicit family of
 arbitrarily many distinct points in the disk.
 
+`Extremal/Packing/AreaBound.lean` reuses Mathlib's two-dimensional Lebesgue volume formulas for
+open and closed disks and proves that a boundary circle has area zero.
+
 For compact closed regions with nonempty complement in a real normed space, `packingClearance`
 is the minimum of boundary clearance and half the minimum center separation. For `n ≥ 2`,
 `exists_optimal_ballPacking` proves that the largest feasible equal-ball radius is attained.

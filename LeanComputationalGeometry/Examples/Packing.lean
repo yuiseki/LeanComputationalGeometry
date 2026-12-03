@@ -1,12 +1,13 @@
 import LeanComputationalGeometry.Extremal.Packing
 import LeanComputationalGeometry.Extremal.Packing.CircleInCircleReduction
+import LeanComputationalGeometry.Extremal.Packing.AreaBound
 import Mathlib.Algebra.Group.Pointwise.Set.Scalar
 
 /-! # Examples for finite ball packing -/
 
 namespace ComputationalGeometry.Examples.Packing
 
-open ComputationalGeometry
+open ComputationalGeometry MeasureTheory
 open Pointwise
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -28,5 +29,9 @@ example {n : ℕ} (hn : 2 ≤ n) :
     (∃ x : Fin n → Point2D, IsCircleInCirclePacking 3 x) ↔
       1 + 2 / unitDiskMaxSeparation n hn ≤ 3 :=
   exists_circleInCirclePacking_iff_unitDiskOptimalRadius hn
+
+example (x : Point2D) (r : ℝ) :
+    volume (Metric.ball x r) = ENNReal.ofReal r ^ 2 * ENNReal.ofReal Real.pi :=
+  volume_planarBall x r
 
 end ComputationalGeometry.Examples.Packing
