@@ -312,12 +312,14 @@ and `r ≥ 0`.
 `Extremal/Packing/Compactness.lean` packages the existing `exists_optimal_sep` theorem as
 `maxSeparation K n ...` for compact nonempty regions and `n ≥ 2`. It proves attainment,
 nonnegativity, antitonicity in the number of points, monotonicity under compact region inclusion,
-and invariance under an isometry equivalence.
+invariance under an isometry equivalence, and positivity whenever `K` contains `n` distinct
+points in a `T0` pseudometric space.
 
 The reusable separation and compact-maximin results are the starting point for
-circle packing. A disk-packing predicate, erosion theory, and circle-in-circle
-optimality theorems are not yet part of the API; the implementation is being
-developed against the existing `IsSep` rather than duplicating it. See the
+circle packing. General erosion and equal-radius packing foundations are now in the API; fixed-radius
+extremal packing, disk geometry, area and moment bounds, angular estimates, exact small-`N`
+optimality, and certificate checking remain future work. The implementation reuses `IsSep`
+rather than duplicating it. See the
 [planar packing research plan](docs/research/PLANAR_PACKING_PLAN.md) and the
 [fixed circle-in-circle target ledger](docs/research/CIRCLE_IN_CIRCLE_TARGETS.md)
 for the audited foundations, external specification snapshot, and staged proof
@@ -986,6 +988,7 @@ import its examples, and runs the joint check against the sibling libraries.
 | `LeanComputationalGeometry/Interval/BranchBound.lean` | verified bisection and branch and bound |
 | `LeanComputationalGeometry/Extremal/Configuration.lean` | scores of `k` points, separation, packing against covering |
 | `LeanComputationalGeometry/Extremal/Packing/Basic.lean` | equal-radius ball packing and erosion definitions |
+| `LeanComputationalGeometry/Extremal/Packing/Compactness.lean` | maximum separation for compact regions |
 | `docs/research/PLANAR_PACKING_PLAN.md` | audit and dependency-ordered plan for general planar packing foundations |
 | `docs/research/CIRCLE_IN_CIRCLE_TARGETS.md` | fixed Leaps in Bounds specification and circle-in-circle literature ledger |
 | `LeanComputationalGeometry/KdTree.lean` | 2-d trees and orthogonal range reporting |

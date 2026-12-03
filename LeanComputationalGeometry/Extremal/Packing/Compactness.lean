@@ -1,4 +1,5 @@
 import LeanComputationalGeometry.Extremal.Packing.Basic
+import Mathlib.Data.Finset.Lattice.Fold
 
 /-! # Compact extremal separation
 
@@ -34,6 +35,27 @@ theorem maxSeparation_nonneg {K : Set α} {n : ℕ} (hn : 2 ≤ n)
   have hzero : IsSep K 0 (fun _ : Fin n => p) :=
     ⟨fun _ => hp, fun _ _ _ => dist_nonneg⟩
   exact hmax 0 _ hzero
+
+/-- If the region contains `n` distinct points, their optimal minimum
+separation is positive. This uses the finite minimum already defined by the
+general configuration theory. -/
+theorem maxSeparation_pos_of_exists_injective [T0Space α] {K : Set α} {n : ℕ}
+    (hn : 2 ≤ n) (hK : IsCompact K) (hne : K.Nonempty)
+    (hex : ∃ x : Fin n → α, Function.Injective x ∧ ∀ i, x i ∈ K) :
+    0 < maxSeparation (K := K) (n := n) hn hK hne := by
+  obtain ⟨x, hinj, hxK⟩ := hex
+  let d := minScore hn (fun y : Fin 2 → α => dist (y 0) (y 1)) x
+  have hd : 0 < d := by
+    dsimp [d, minScore]
+    apply (Finset.lt_inf'_iff (embeddings_nonempty hn)).mpr
+    intro σ hσ
+    apply (@dist_pos α (MetricSpace.ofT0PseudoMetricSpace α)).mpr
+    exact fun heq => (by decide : (0 : Fin 2) ≠ 1) (σ.injective (hinj heq))
+  have hsep : IsSep K d x := by
+    apply (isSep_iff_isSpread x).2
+    exact isSpread_minScore hn hxK
+  obtain ⟨y, hy, hmax⟩ := maxSeparation_spec hn hK hne
+  exact lt_of_lt_of_le hd (hmax d x hsep)
 
 theorem maxSeparation_antitone {K : Set α} {n m : ℕ} (hn : 2 ≤ n) (hm : 2 ≤ m)
     (hnm : n ≤ m) (hK : IsCompact K) (hne : K.Nonempty) :

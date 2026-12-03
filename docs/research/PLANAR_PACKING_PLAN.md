@@ -64,17 +64,18 @@ The `N = 1..7` values, classical angular bounds, area bound, and moment bound ar
 - `eb2711a` completes the initial foundation audit, fixed external specification snapshot, and target ledger (P0).
 - `3d4f297` starts P1 with `IsBallPacking`, `erodedRegion`, erosion monotonicity, and
   `isBallPacking_of_isSep` for arbitrary pseudometric spaces.
-- The uncommitted P1 continuation adds `isBallPacking_iff_isSep` in real normed additive groups,
+- P1 adds `isBallPacking_iff_isSep` in real normed additive groups,
   handling radius zero separately with Mathlib's positive-radius ball-disjointness theorem.
   Erosion monotonicity, nonnegative-radius inclusion, packing restriction/relabeling/region/radius
   monotonicity, positive-radius injectivity, and isometry equivariance are also proved.
   Erosion closedness/compactness are proved for real normed additive groups by expressing erosion
   as the intersection of translates of `K`. Packing similarities remain open work.
-- The packing module target builds under Mathlib v4.35.0. A full root build was started to
-  populate this worktree's initially absent build artifacts; it was interrupted after several
-  thousand dependency modules to prioritize the staged module build. The full build and audits
-  remain required final checks.
+- The P1 module target and the full `LeanComputationalGeometry` root build pass under Mathlib
+  v4.35.0. The full build used Mathlib's standard `lake exe cache get` artifacts and was run
+  with an 8 GiB memory cap, no swap, and bounded CPU. The Axioms target also passes with the
+  current public theorem audit.
 - P2.1 now packages the existing compact maximin theorem as `maxSeparation` and proves attainment,
   nonnegativity, cardinality antitonicity, compact-region monotonicity, and isometry-equivalence
-  invariance. Positivity under an explicit `n`-point distinctness hypothesis and similarity scaling
-  remain to be added.
+  invariance. `maxSeparation_pos_of_exists_injective` additionally proves strict positivity if
+  the region contains `n` distinct points in a T0 pseudometric space. Similarity scaling remains
+  open; P2.2 and P2.3 are not implemented yet.
