@@ -323,10 +323,12 @@ The `N = 1..7` values, classical angular bounds, area bound, and moment bound ar
   triangle angle-sum choice into a bound on one of the actual opposite interior-angle
   pairs, using Mathlib's angle triangle inequality for the alternate diagonal.
   `oler_local_estimate_of_both_diagonals_longest` combines the branches into a local perimeter
-  estimate when both diagonals dominate every side. This strong condition is not established for
-  general packed convex quadrilaterals. The local proof beyond this condition and the finite
-  simplicial-complex/Euler count, perimeter interface, and disk specialization remain open. No
-  global Oler bound is claimed.
+  estimate when both diagonals dominate every side. The new
+  `oler_local_estimate_of_selected_diagonal` weakens this to one selected diagonal dominating
+  every side, together with the matching opposite-angle sum bound. This condition is still not
+  established for general packed convex quadrilaterals. The local proof beyond this condition and
+  the finite simplicial-complex/Euler count, perimeter interface, and disk specialization remain
+  open. No global Oler bound is claimed.
 - The integrated Oler estimate now has a concrete unit-square application in `Examples/Packing.lean`.
   The four converter unit tests pass, and `scripts/check_circle_packing_witness_fixtures.py`
   again accepted the pinned N=1, N=2, and rationally raised N=4 witnesses through Lean's checker.

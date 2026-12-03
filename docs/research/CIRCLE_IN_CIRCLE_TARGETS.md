@@ -408,8 +408,10 @@ and `oler_quadrilateral_inequality_of_diagonal_data_of_ccw` gives the signed-are
 estimate. `OlerPolygon.lean` derives all four positive orientations and the opposite-angle
 selection from the existing `RawPolygon.StrictlyConvex` predicate for a four-vertex ring.
 `oler_local_estimate_of_both_diagonals_longest` combines both angle branches and area identities
-when both diagonals dominate every side. This sufficient condition is restrictive and has not been
-derived for general packing cells. The remaining local proof must handle cells without that
-condition and derive all needed side constraints from separation. The simplicial-complex counting/Euler argument and
-reusable planar perimeter/area API are also missing. Oler therefore remains a research target
-rather than a derived circle-packing bound.
+when both diagonals dominate every side. `oler_local_estimate_of_selected_diagonal` now handles
+either single diagonal when it dominates every side and the matching opposite-angle sum is at most
+`π`; it does not require the other diagonal to be long. This condition is still restrictive and
+has not been derived for general packing cells. The remaining local proof must handle cells
+without that condition and derive all needed side constraints from separation. The
+simplicial-complex counting/Euler argument and reusable planar perimeter/area API are also
+missing. Oler therefore remains a research target rather than a derived circle-packing bound.
