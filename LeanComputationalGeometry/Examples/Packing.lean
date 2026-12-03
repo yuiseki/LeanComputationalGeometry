@@ -10,6 +10,8 @@ import Mathlib.Algebra.Group.Pointwise.Set.Scalar
 
 namespace ComputationalGeometry.Examples.Packing
 
+open EuclideanGeometry
+
 /-- The Oler angle estimate includes the endpoint at sixty degrees. -/
 example : Real.sqrt 3 / 2 ≤ Real.sin (2 * Real.pi / 3) := by
   exact sin_pi_div_three_le_of_mem_middle_third
@@ -37,6 +39,20 @@ example :
     orient (Point2D.mk 0 0) (Point2D.mk 1 0) (Point2D.mk 0 1) +
       orient (Point2D.mk 1 0) (Point2D.mk 1 1) (Point2D.mk 0 1) := by
   exact orient_sum_eq_of_quadrilateral_diagonal
+
+/-- Both diagonal triangulations of the unit square have the same total
+sine-area, via the signed-area bridge for counterclockwise triangles. -/
+example :
+    let A : Point2D := Point2D.mk 0 0
+    let B : Point2D := Point2D.mk 1 0
+    let C : Point2D := Point2D.mk 1 1
+    let D : Point2D := Point2D.mk 0 1
+    dist A B * dist B C * Real.sin (∠ A B C) +
+      dist A D * dist D C * Real.sin (∠ A D C) =
+    dist B C * dist C D * Real.sin (∠ B C D) +
+      dist B A * dist A D * Real.sin (∠ B A D) := by
+  apply oler_quadrilateral_sine_area_diagonal_eq <;>
+    norm_num [orient, cross]
 
 /-- The angle-data theorem gives the quadrilateral estimate for a right-angle
 split with unit side lengths. -/
