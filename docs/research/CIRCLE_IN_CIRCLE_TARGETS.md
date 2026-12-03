@@ -104,6 +104,11 @@ bounds, not new packing records.
 
 The all-`n` tasks formalize known bounds. They do not claim a new numerical record. In particular, `n = 15` has a nested-radical expression not directly represented by the external `radical` syntax (a sum of rational multiples of square roots); `n = 5`'s trigonometric expression also needs a proved algebraic conversion or a conservative rational bound before it can be emitted through that interface.
 
+Although the registered CSV has no lower-bound row for `n = 22..36` at the fixed SHA, the
+formal area theorem yields rational corollaries from `Nat.sqrt n`: `R ≥ 4` for `n ≥ 22`, `R ≥ 5`
+for `n ≥ 25`, and `R ≥ 6` for `n ≥ 36`. These are certified consequences of the general area
+bound, not claims of new literature results.
+
 The fixed formal snapshot at `a6ae5665c5c18bafae09da57a4693987a29082e7` pins Lean and Mathlib
 `v4.36.0`; this repository pins `v4.35.0` to remain compatible with its sibling libraries.
 `LeapsInBounds.lean` therefore mirrors the statement expressions locally and verifies the

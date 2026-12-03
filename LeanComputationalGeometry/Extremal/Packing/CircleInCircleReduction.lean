@@ -323,6 +323,15 @@ theorem sqrt_card_le_of_circleInCirclePacking {n : ℕ} (hn : 1 ≤ n) {R : ℝ}
   have hsq : (n : ℝ) ≤ R ^ 2 := (mul_le_mul_iff_right₀ Real.pi_pos).mp hreal
   exact Real.sqrt_le_iff.mpr ⟨hR, hsq⟩
 
+/-- The area lower bound immediately yields a rational integer lower bound by
+rounding `sqrt n` down to `Nat.sqrt n`. -/
+theorem circleInCircle_natSqrt_lower_bound {n : ℕ} (hn : 1 ≤ n) {R : ℝ}
+    {x : Fin n → Point2D} (h : IsCircleInCirclePacking R x) :
+    (Nat.sqrt n : ℝ) ≤ R := by
+  have hnat : (Nat.sqrt n : ℝ) ≤ Real.sqrt n :=
+    Real.le_sqrt_of_sq_le (by exact_mod_cast Nat.sqrt_le' n)
+  exact hnat.trans (sqrt_card_le_of_circleInCirclePacking hn h)
+
 /-- Second-moment lower bound for packing `n` unit circles in a disk. -/
 theorem moment_lower_bound_of_circleInCirclePacking {n : ℕ} (hn : 2 ≤ n) {R : ℝ}
     {x : Fin n → Point2D} (h : IsCircleInCirclePacking R x) :

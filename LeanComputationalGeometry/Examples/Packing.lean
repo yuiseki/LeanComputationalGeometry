@@ -204,6 +204,27 @@ example {n : ℕ} (hn : 1 ≤ n) {R : ℝ} {x : Fin n → Point2D}
     (h : IsCircleInCirclePacking R x) : Real.sqrt n ≤ R :=
   sqrt_card_le_of_circleInCirclePacking hn h
 
+example {n : ℕ} (hn : 22 ≤ n) {R : ℝ} {x : Fin n → Point2D}
+    (h : IsCircleInCirclePacking R x) : 4 ≤ R := by
+  have harea := circleInCircle_natSqrt_lower_bound (by omega : 1 ≤ n) h
+  have hfloor : (4 : ℝ) ≤ (Nat.sqrt n : ℝ) := by
+    exact_mod_cast (Nat.le_sqrt.mpr (by omega : 4 * 4 ≤ n))
+  exact hfloor.trans harea
+
+example {n : ℕ} (hn : 25 ≤ n) {R : ℝ} {x : Fin n → Point2D}
+    (h : IsCircleInCirclePacking R x) : 5 ≤ R := by
+  have harea := circleInCircle_natSqrt_lower_bound (by omega : 1 ≤ n) h
+  have hfloor : (5 : ℝ) ≤ (Nat.sqrt n : ℝ) := by
+    exact_mod_cast (Nat.le_sqrt.mpr (by omega : 5 * 5 ≤ n))
+  exact hfloor.trans harea
+
+example {n : ℕ} (hn : 36 ≤ n) {R : ℝ} {x : Fin n → Point2D}
+    (h : IsCircleInCirclePacking R x) : 6 ≤ R := by
+  have harea := circleInCircle_natSqrt_lower_bound (by omega : 1 ≤ n) h
+  have hfloor : (6 : ℝ) ≤ (Nat.sqrt n : ℝ) := by
+    exact_mod_cast (Nat.le_sqrt.mpr (by omega : 6 * 6 ≤ n))
+  exact hfloor.trans harea
+
 example {n : ℕ} {x : Fin n → Point2D} :
     (∑ i, ∑ j, ‖x i - x j‖ ^ 2) =
       2 * ((n : ℝ) * (∑ i, ‖x i‖ ^ 2) - ‖∑ i, x i‖ ^ 2) :=

@@ -151,6 +151,11 @@ The `N = 1..7` values, classical angular bounds, area bound, and moment bound ar
   Leaps formal project requires Lean/Mathlib `v4.36.0`, while this library remains on `v4.35.0`
   for sibling compatibility; P8.3's cross-project identity check therefore remains open until
   a matching-version verification environment is available.
+- P9's exact rational area-bound corollary is `circleInCircle_natSqrt_lower_bound`, which rounds
+  `√n` down to `Nat.sqrt n` without trusting floating-point computation. The example layer proves
+  uniform consequences `R ≥ 4` for `n ≥ 22`, `R ≥ 5` for `n ≥ 25`, and `R ≥ 6` for `n ≥ 36`.
+  These cover the requested `n = 22..36` rational lower-bound range, but do not replace the
+  complete literature comparison and methods ledger planned for P9.
 - P5.1 is implemented in `AngularOrder.lean`: `Point2D.toComplex` bridges coordinates to `ℂ`,
   `Point2D.norm_toComplex` preserves the Euclidean norm, and `Point2D.exists_polar` gives a
   positive-radius polar representation for nonzero points. `Point2D.arg_div_coe_angle` connects

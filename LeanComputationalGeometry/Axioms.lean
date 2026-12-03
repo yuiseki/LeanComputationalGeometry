@@ -4825,3 +4825,7 @@ builds it.
 /-- info: 'ComputationalGeometry.sum_unordered_dist_sq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.sum_unordered_dist_sq
+
+/-- info: 'ComputationalGeometry.circleInCircle_natSqrt_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.circleInCircle_natSqrt_lower_bound
