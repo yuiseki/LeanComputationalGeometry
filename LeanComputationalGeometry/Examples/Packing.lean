@@ -29,6 +29,22 @@ example {n : ℕ} (x : Fin n → Point2D) :
     List.Nodup (ComputationalGeometry.angularOrder x) :=
   ComputationalGeometry.angularOrder_nodup x
 
+example {n : ℕ} (hn : 2 ≤ n) (x : Fin n → Point2D) :
+    ∃ eFirst eLast, (ComputationalGeometry.angularOrder x).head? = some eFirst ∧
+      eLast = (ComputationalGeometry.angularOrder x).getLast
+        (List.ne_nil_of_length_pos (by
+          have hlen := ComputationalGeometry.angularOrder_length x
+          omega)) ∧
+      (ofLex eFirst).2 ≠ (ofLex eLast).2 :=
+  ComputationalGeometry.angularArguments_endpoint_indices_ne hn x
+
+example {n : ℕ} (hn : 2 ≤ n) (x : Fin n → Point2D) :
+    ∃ i j, i ≠ j ∧
+      2 * Real.pi + ComputationalGeometry.normalizedArgument (x j).toComplex -
+        ComputationalGeometry.normalizedArgument (x i).toComplex ∈
+          ComputationalGeometry.angularGaps x :=
+  ComputationalGeometry.exists_distinctIndices_of_wraparoundAngularGap hn x
+
 example {n : ℕ} (x : Fin n → Point2D) {e₁ e₂ : ℝ ×ₗ Fin n}
     (h : (e₁, e₂) ∈ ComputationalGeometry.linearGapPairs
       (ComputationalGeometry.angularOrder x)) :
@@ -75,6 +91,11 @@ example {l : List ℝ} (hne : l ≠ []) :
 example {l : List ℝ} (hne : l ≠ []) :
     (ComputationalGeometry.cyclicGaps l).sum = 2 * Real.pi :=
   ComputationalGeometry.cyclicGaps_sum hne
+
+example {l : List ℝ} (hne : l ≠ []) :
+    2 * Real.pi + l.head! - ComputationalGeometry.lastValue l ∈
+      ComputationalGeometry.cyclicGaps l :=
+  ComputationalGeometry.cyclicGaps_wrap_mem hne
 
 example {l : List ℝ} (hne : l ≠ []) :
     ∃ a ∈ l, a ≤ l.sum / (l.length : ℝ) :=

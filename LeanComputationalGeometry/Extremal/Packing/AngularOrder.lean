@@ -69,6 +69,23 @@ theorem angularOrder_entry_exists_index {n : ℕ} (x : Fin n → Point2D)
   rcases List.mem_ofFn.mp hsource with ⟨i, hi⟩
   exact ⟨i, hi.symm⟩
 
+/-- The head and last entries of a nodup list of length at least two differ. -/
+theorem head_ne_getLast_of_nodup {α : Type*} {l : List α} (hnodup : l.Nodup)
+    (hlen : 2 ≤ l.length) :
+    l.head? ≠ some (l.getLast (List.ne_nil_of_length_pos (by omega))) := by
+  cases l with
+  | nil => simp at hlen
+  | cons a rest =>
+    cases rest with
+    | nil => simp at hlen
+    | cons b tail =>
+      intro heq
+      have hnot : a ∉ b :: tail := (List.nodup_cons.mp hnodup).1
+      have hmem : (b :: tail).getLast (by simp) ∈ b :: tail :=
+        List.getLast_mem (by simp)
+      have heq' : a = (b :: tail).getLast (by simp) := by simpa using heq
+      exact hnot (heq' ▸ hmem)
+
 /-- The angular entries are in nondecreasing lexicographic order. -/
 theorem angularOrder_pairwise {n : ℕ} (x : Fin n → Point2D) :
     List.Pairwise (· ≤ ·) (angularOrder x) := by
@@ -113,6 +130,19 @@ def lastValue : List ℝ → ℝ
   | [a] => a
   | _ :: b :: rest => lastValue (b :: rest)
 
+/-- The last value after mapping a nonempty list is the mapped last entry. -/
+theorem lastValue_map_eq_getLast {α : Type*} (f : α → ℝ) : ∀ {l : List α}
+    (hne : l ≠ []), lastValue (l.map f) = f (l.getLast hne) := by
+  intro l hne
+  induction l with
+  | nil => contradiction
+  | cons a rest ih =>
+    cases rest with
+    | nil => simp [lastValue]
+    | cons b tail =>
+      have ht : b :: tail ≠ [] := by simp
+      simpa [lastValue] using ih ht
+
 /-- The last value of a nonempty list is one of its entries. -/
 theorem lastValue_mem : ∀ {l : List ℝ}, l ≠ [] → lastValue l ∈ l := by
   intro l
@@ -146,6 +176,69 @@ theorem angularArguments_endpoints_mem {n : ℕ} (hn : 0 < n)
   have hhead := angularArguments_mem x (head_mem_of_ne_nil hne)
   have hlast := angularArguments_mem x (lastValue_mem hne)
   exact ⟨hhead.1, hlast.2⟩
+
+/-- The first and last sorted arguments retain their corresponding indexed
+angular entries. -/
+theorem angularArguments_endpoint_entries {n : ℕ} (hn : 0 < n)
+    (x : Fin n → Point2D) :
+    ∃ eFirst eLast, (angularOrder x).head? = some eFirst ∧
+      eLast = (angularOrder x).getLast
+        (List.ne_nil_of_length_pos (by have := angularOrder_length x; omega)) ∧
+      (angularArguments x).head! = (ofLex eFirst).1 ∧
+      lastValue (angularArguments x) = (ofLex eLast).1 := by
+  have horder : angularOrder x ≠ [] := by
+    intro h
+    have hlen := angularOrder_length x
+    simp [h] at hlen
+    omega
+  obtain ⟨eFirst, rest, hdecomp⟩ := List.exists_cons_of_ne_nil horder
+  refine ⟨eFirst, (angularOrder x).getLast horder, ?_, ?_, ?_, ?_⟩
+  · simp [hdecomp]
+  · rfl
+  · change ((angularOrder x).map (fun e => (ofLex e).1)).head! = _
+    rw [hdecomp]
+    simp
+  · simpa [angularArguments] using
+      lastValue_map_eq_getLast (fun a : ℝ ×ₗ Fin n => (ofLex a).1) horder
+
+/-- For at least two points, the first and last entries of the angular order
+have distinct original indices. -/
+theorem angularArguments_endpoint_indices_ne {n : ℕ} (hn : 2 ≤ n)
+    (x : Fin n → Point2D) :
+    ∃ eFirst eLast, (angularOrder x).head? = some eFirst ∧
+      eLast = (angularOrder x).getLast
+        (List.ne_nil_of_length_pos (by have := angularOrder_length x; omega)) ∧
+      (ofLex eFirst).2 ≠ (ofLex eLast).2 := by
+  obtain ⟨eFirst, eLast, hhead, hlast, _, _⟩ :=
+    angularArguments_endpoint_entries (by omega) x
+  have horder : angularOrder x ≠ [] := by
+    intro h
+    have hlen := angularOrder_length x
+    simp [h] at hlen
+    omega
+  have hlen : 2 ≤ (angularOrder x).length := by
+    rw [angularOrder_length]
+    exact hn
+  have hendpoints_ne : eFirst ≠ eLast := by
+    intro heq
+    have hsame : (angularOrder x).head? =
+        some ((angularOrder x).getLast horder) := by
+      rw [hhead, heq, hlast]
+    exact head_ne_getLast_of_nodup (angularOrder_nodup x) hlen hsame
+  have hmemFirst : eFirst ∈ angularOrder x := by
+    obtain ⟨rest, hdecomp⟩ := List.head?_eq_some_iff.mp hhead
+    rw [hdecomp]
+    simp
+  have hmemLast : eLast ∈ angularOrder x := by
+    rw [hlast]
+    exact List.getLast_mem horder
+  obtain ⟨i, hi⟩ := angularOrder_entry_exists_index x hmemFirst
+  obtain ⟨j, hj⟩ := angularOrder_entry_exists_index x hmemLast
+  refine ⟨eFirst, eLast, hhead, hlast, ?_⟩
+  intro hidx
+  have hij : i = j := by simpa [hi, hj] using hidx
+  apply hendpoints_ne
+  rw [hi, hj, hij]
 
 /-- A positive-size configuration has at least one sorted argument. -/
 theorem angularArguments_ne_nil {n : ℕ} (hn : 0 < n)
@@ -381,9 +474,69 @@ noncomputable def cyclicGaps : List ℝ → List ℝ
   | [] => []
   | a :: rest => linearGaps (a :: rest) ++ [2 * Real.pi + a - lastValue (a :: rest)]
 
+/-- The wraparound gap is included among the cyclic gaps of any nonempty list. -/
+theorem cyclicGaps_wrap_mem {l : List ℝ} (hne : l ≠ []) :
+    2 * Real.pi + l.head! - lastValue l ∈ cyclicGaps l := by
+  cases l with
+  | nil => contradiction
+  | cons a rest =>
+    simp [cyclicGaps, List.head!_cons]
+
 /-- Cyclic gaps determined by the sorted arguments of a finite configuration. -/
 noncomputable def angularGaps {n : ℕ} (x : Fin n → Point2D) : List ℝ :=
   cyclicGaps (angularArguments x)
+
+/-- The wraparound gap is realized by the distinct original indices at the
+last and first positions of the angular order. -/
+theorem exists_distinctIndices_of_wraparoundAngularGap {n : ℕ}
+    (hn : 2 ≤ n) (x : Fin n → Point2D) :
+    ∃ i j, i ≠ j ∧
+      2 * Real.pi + normalizedArgument (x j).toComplex -
+        normalizedArgument (x i).toComplex ∈ angularGaps x := by
+  obtain ⟨eFirst, eLast, hhead, hlast, hfirstArg0, hlastArg0⟩ :=
+    angularArguments_endpoint_entries (by omega) x
+  have horder : angularOrder x ≠ [] := by
+    intro h
+    have hlen := angularOrder_length x
+    simp [h] at hlen
+    omega
+  have hmemFirst : eFirst ∈ angularOrder x := by
+    obtain ⟨rest, hdecomp⟩ := List.head?_eq_some_iff.mp hhead
+    rw [hdecomp]
+    simp
+  have hmemLast : eLast ∈ angularOrder x := by
+    rw [hlast]
+    exact List.getLast_mem horder
+  obtain ⟨i, hi⟩ := angularOrder_entry_exists_index x hmemLast
+  obtain ⟨j, hj⟩ := angularOrder_entry_exists_index x hmemFirst
+  have hlen : 2 ≤ (angularOrder x).length := by
+    rw [angularOrder_length]
+    exact hn
+  have hendpoints_ne : eFirst ≠ eLast := by
+    intro heq
+    have hsame : (angularOrder x).head? =
+        some ((angularOrder x).getLast horder) := by
+      rw [hhead, heq, hlast]
+    exact head_ne_getLast_of_nodup (angularOrder_nodup x) hlen hsame
+  have hne' : i ≠ j := by
+    intro hij
+    apply hendpoints_ne
+    rw [hi, hj, hij]
+  have hfirstArg : (angularArguments x).head! =
+      normalizedArgument (x j).toComplex := by
+    rw [hfirstArg0]
+    have h := congrArg (fun e : ℝ ×ₗ Fin n => (ofLex e).1) hj
+    simpa using h
+  have hlastArg : lastValue (angularArguments x) =
+      normalizedArgument (x i).toComplex := by
+    rw [hlastArg0]
+    have h := congrArg (fun e : ℝ ×ₗ Fin n => (ofLex e).1) hi
+    simpa using h
+  refine ⟨i, j, hne', ?_⟩
+  change 2 * Real.pi + normalizedArgument (x j).toComplex -
+    normalizedArgument (x i).toComplex ∈ cyclicGaps (angularArguments x)
+  rw [← hfirstArg, ← hlastArg]
+  exact cyclicGaps_wrap_mem (angularArguments_ne_nil (by omega) x)
 
 /-- A nonempty list and its cyclic gaps have the same length. -/
 theorem cyclicGaps_length : ∀ {l : List ℝ}, l ≠ [] →
