@@ -83,11 +83,16 @@ The CSV may contain multiple historical rows of different strength; the table pr
 | `n = 2` | `R(2) = 2` | Exact two-center construction and lower bound | General optimality theorem and checked configuration |
 | `n = 3` | `R(3) = 1 + 2√3/3` | Equilateral centers and lower bound | Both feasibility and universal lower bound |
 | `n = 4` | `R(4) = 1 + √2` | Square centers; general angular lower-bound framework | Exact radical adapter and upper witness |
-| `n = 5` | `R(5) = 1 + 1/sin(π/5)` | Regular pentagon and matching lower bound | Exact internal trigonometric theorem; determine whether external radical syntax can express it |
+| `n = 5` | `R(5) = 1 + 1/sin(π/5)` | Regular pentagon and matching lower bound | Exact plain `LowerBound` / `UpperBound` adapters; the trigonometric value is kept outside the external radical syntax |
 | `n = 6` | `R(6) = 3` | Regular hexagon and matching lower bound | Exact radical adapter and upper witness |
 | `n = 7` | `R(7) = 3` | Center plus a radius-2 regular hexagon; monotonic lower bound from six | Exact radical adapter and upper witness |
 | all `n ≥ 2` | angular registered bounds | Unit-disk maximin reduction and angular-distance estimate | General theorem; state `sin`/angle hypotheses explicitly |
 | all `n ≥ 1` | area and moment registered bounds | Arbitrary-domain area bound and inner-product moment identity | Measurability/finite-volume hypotheses and separate equality cases |
+
+The fixed-snapshot plain `LowerBound` and `UpperBound` adapters are now present for every
+`n = 1..7`. For `n = 4,6,7`, the radical-form statements are also proved. The `n = 5`
+optimal value remains exact internally and in the plain external statements; no unsupported
+claim is made that its trigonometric expression has the fixed radical syntax.
 
 ### Formalization status update (2026-12-03)
 

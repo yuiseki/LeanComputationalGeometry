@@ -444,6 +444,48 @@ example : LeapsInBoundsCompat.RadicalLowerBound 7 [(3, 1)] 1 :=
 example : LeapsInBoundsCompat.RadicalUpperBound 7 [(3, 1)] 1 :=
   LeapsInBoundsCompat.radicalUpperBound_seven
 
+example : LeapsInBoundsCompat.LowerBound 1 1 :=
+  LeapsInBoundsCompat.lowerBound_one
+
+example : LeapsInBoundsCompat.UpperBound 1 1 :=
+  LeapsInBoundsCompat.upperBound_one
+
+example : LeapsInBoundsCompat.LowerBound 2 2 :=
+  LeapsInBoundsCompat.lowerBound_two
+
+example : LeapsInBoundsCompat.UpperBound 2 2 :=
+  LeapsInBoundsCompat.upperBound_two
+
+example : LeapsInBoundsCompat.LowerBound 3 (1 + 2 / Real.sqrt 3) :=
+  LeapsInBoundsCompat.lowerBound_three
+
+example : LeapsInBoundsCompat.UpperBound 3 (1 + 2 / Real.sqrt 3) :=
+  LeapsInBoundsCompat.upperBound_three
+
+example : LeapsInBoundsCompat.LowerBound 4 (1 + Real.sqrt 2) :=
+  LeapsInBoundsCompat.lowerBound_four
+
+example : LeapsInBoundsCompat.UpperBound 4 (1 + Real.sqrt 2) :=
+  LeapsInBoundsCompat.upperBound_four
+
+example : LeapsInBoundsCompat.LowerBound 5 (1 + 1 / Real.sin (Real.pi / 5)) :=
+  LeapsInBoundsCompat.lowerBound_five
+
+example : LeapsInBoundsCompat.UpperBound 5 (1 + 1 / Real.sin (Real.pi / 5)) :=
+  LeapsInBoundsCompat.upperBound_five
+
+example : LeapsInBoundsCompat.LowerBound 6 3 :=
+  LeapsInBoundsCompat.lowerBound_six
+
+example : LeapsInBoundsCompat.UpperBound 6 3 :=
+  LeapsInBoundsCompat.upperBound_six
+
+example : LeapsInBoundsCompat.LowerBound 7 3 :=
+  LeapsInBoundsCompat.lowerBound_seven
+
+example : LeapsInBoundsCompat.UpperBound 7 3 :=
+  LeapsInBoundsCompat.upperBound_seven
+
 example {n : ℕ} (hn : 2 ≤ n) {R : ℝ}
     (h : ∃ x : Fin n → Point2D, IsCircleInCirclePacking R x) :
     1 + 2 / max 1 (2 * Real.sin (Real.pi / (n : ℝ))) ≤ R :=

@@ -58,6 +58,55 @@ theorem isPacking_iff_internal {n : ℕ} (hn : 1 ≤ n) {R : ℝ}
       (ComputationalGeometry.isBallPacking_iff_isCircleInCirclePacking).mpr h
     exact ⟨by linarith, hball.2.1, hball.2.2⟩
 
+/-! The following adapters expose both sides of each exact small-`n` result in
+the plain public `LowerBound` and `UpperBound` forms. -/
+
+theorem lowerBound_one : LowerBound 1 1 := by
+  intro R c hc
+  have hinternal := (isPacking_iff_internal (n := 1) (by omega)).mp hc
+  exact (ComputationalGeometry.exists_circleInCirclePacking_one_iff R).mp
+    ⟨c, hinternal⟩
+
+theorem upperBound_one : UpperBound 1 1 := by
+  obtain ⟨c, hc⟩ :=
+    (ComputationalGeometry.exists_circleInCirclePacking_one_iff 1).mpr le_rfl
+  exact ⟨c, (isPacking_iff_internal (n := 1) (by omega)).mpr hc⟩
+
+theorem lowerBound_two : LowerBound 2 2 := by
+  intro R c hc
+  have hinternal := (isPacking_iff_internal (n := 2) (by omega)).mp hc
+  exact (ComputationalGeometry.exists_circleInCirclePacking_two_iff R).mp
+    ⟨c, hinternal⟩
+
+theorem upperBound_two : UpperBound 2 2 := by
+  obtain ⟨c, hc⟩ :=
+    (ComputationalGeometry.exists_circleInCirclePacking_two_iff 2).mpr le_rfl
+  exact ⟨c, (isPacking_iff_internal (n := 2) (by omega)).mpr hc⟩
+
+theorem lowerBound_three : LowerBound 3 (1 + 2 / Real.sqrt 3) := by
+  intro R c hc
+  have hinternal := (isPacking_iff_internal (n := 3) (by omega)).mp hc
+  exact (ComputationalGeometry.exists_circleInCirclePacking_three_iff R).mp
+    ⟨c, hinternal⟩
+
+theorem upperBound_three : UpperBound 3 (1 + 2 / Real.sqrt 3) := by
+  obtain ⟨c, hc⟩ :=
+    (ComputationalGeometry.exists_circleInCirclePacking_three_iff
+      (1 + 2 / Real.sqrt 3)).mpr le_rfl
+  exact ⟨c, (isPacking_iff_internal (n := 3) (by omega)).mpr hc⟩
+
+theorem lowerBound_five : LowerBound 5 (1 + 1 / Real.sin (Real.pi / 5)) := by
+  intro R c hc
+  have hinternal := (isPacking_iff_internal (n := 5) (by omega)).mp hc
+  exact (ComputationalGeometry.exists_circleInCirclePacking_five_iff R).mp
+    ⟨c, hinternal⟩
+
+theorem upperBound_five : UpperBound 5 (1 + 1 / Real.sin (Real.pi / 5)) := by
+  obtain ⟨c, hc⟩ :=
+    (ComputationalGeometry.exists_circleInCirclePacking_five_iff
+      (1 + 1 / Real.sin (Real.pi / 5))).mpr le_rfl
+  exact ⟨c, (isPacking_iff_internal (n := 5) (by omega)).mpr hc⟩
+
 /-- `n = 4` lower-bound certificate in the fixed Radical syntax. -/
 theorem radicalLowerBound_four : RadicalLowerBound 4 [(1, 1), (1, 2)] 1 := by
   intro R c hc
@@ -109,5 +158,23 @@ theorem radicalUpperBound_seven : RadicalUpperBound 7 [(3, 1)] 1 := by
     refine ⟨c, ?_⟩
     exact (isPacking_iff_internal (n := 7) (by omega)).mpr hc
   simpa [RadicalUpperBound, UpperBound, radical] using hcompat
+
+theorem lowerBound_four : LowerBound 4 (1 + Real.sqrt 2) := by
+  simpa [RadicalLowerBound, LowerBound, radical] using radicalLowerBound_four
+
+theorem upperBound_four : UpperBound 4 (1 + Real.sqrt 2) := by
+  simpa [RadicalUpperBound, UpperBound, radical] using radicalUpperBound_four
+
+theorem lowerBound_six : LowerBound 6 3 := by
+  simpa [RadicalLowerBound, LowerBound, radical] using radicalLowerBound_six
+
+theorem upperBound_six : UpperBound 6 3 := by
+  simpa [RadicalUpperBound, UpperBound, radical] using radicalUpperBound_six
+
+theorem lowerBound_seven : LowerBound 7 3 := by
+  simpa [RadicalLowerBound, LowerBound, radical] using radicalLowerBound_seven
+
+theorem upperBound_seven : UpperBound 7 3 := by
+  simpa [RadicalUpperBound, UpperBound, radical] using radicalUpperBound_seven
 
 end LeapsInBoundsCompat

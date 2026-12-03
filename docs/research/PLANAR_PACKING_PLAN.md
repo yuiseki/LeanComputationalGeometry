@@ -50,7 +50,7 @@ The external trusted statement defines `Plane := EuclideanSpace ℝ (Fin 2)`. `I
 | P5 | Circular order of directions and radial distance inequalities | `Real.Angle`/`Complex.arg` or Mathlib angle APIs | Cyclic-gap theorem, unequal-radius distance bound, and resulting all-`N` circle bound |
 | P6 | Construct regular polygons and prove exact global optimality for `N = 1..7` | P2–P5 | Feasibility and lower bound are both proved for every real container radius |
 | P7 | Rational-coordinate checker, soundness, negative cases, and external witness conversion | Exact rational/integer geometry; P1 and P3 | Soundness theorem, acceptance/rejection examples, and no float-based proof assumptions |
-| P8 | External RadicalBound adapter and certificate drafts for `N = 4,6,7` | Exact internal theorems; fixed external definitions | Definitional/equivalence checks against the fixed SHA; drafts do not change trusted statements |
+| P8 | Plain external lower/upper adapters for `N = 1..7`, RadicalBound adapters and certificate drafts for `N = 4,6,7` | Exact internal theorems; fixed external definitions | Fixed-SHA compatibility checks; drafts do not change trusted statements |
 | Final | Update README and research ledgers; run module builds, full build, axiom audit, negative/positive checks, and four-library joint check | All milestones; unchanged sibling APIs | All required checks pass; report exact SHA, assumptions, theorem types, and remaining blockers |
 
 P9 (a literature and methods ledger for `N = 8..36`, plus comparison of general bounds and future proof methods) begins only after P0–P8. Large numerical searches are explicitly out of scope for this mission.
@@ -159,7 +159,10 @@ The `N = 1..7` values, classical angular bounds, area bound, and moment bound ar
 - P8 has a local fixed-snapshot interface mirror in `LeapsInBounds.lean`. It reproduces the
   `Plane`, `IsPacking`, `LowerBound`, `UpperBound`, and `radical` expressions from Leaps in Bounds
   commit `a6ae5665c5c18bafae09da57a4693987a29082e7`, proves the packing-predicate bridge for
-  nonempty configurations, and supplies lower- and upper-bound drafts for `n = 4,6,7`.
+  nonempty configurations, and supplies plain lower- and upper-bound theorems for every
+  `n = 1..7`. The `n = 4,6,7` theorems also have the requested Radical forms. For `n = 5`,
+  the exact trigonometric threshold is exposed through plain bounds because the fixed radical
+  syntax is a sum of rational multiples of square roots and no conversion was established.
   `research/LeapsInBoundsCompatCheck.lean` was run against the actual imported Leaps statements at
   the fixed SHA with Lean/Mathlib `v4.36.0`; `IsPacking`, `LowerBound`, `UpperBound`, `radical`,
   and both `RadicalBound` definitions all match their mirrors by `rfl`. The external statement
