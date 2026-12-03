@@ -4854,6 +4854,10 @@ builds it.
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.sin_pi_div_three_le_of_two_angles
 
+/-- info: 'ComputationalGeometry.oler_choose_angle_pair_of_two_triangle_sums' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.oler_choose_angle_pair_of_two_triangle_sums
+
 /-- info: 'ComputationalGeometry.pi_div_three_le_angle_of_longest_side' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.pi_div_three_le_angle_of_longest_side

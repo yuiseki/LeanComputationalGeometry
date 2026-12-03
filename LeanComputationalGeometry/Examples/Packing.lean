@@ -23,6 +23,13 @@ example :
     (by linarith [Real.pi_pos]) (by linarith [Real.pi_pos])
     (by rw [show Real.pi / 3 + 2 * Real.pi / 3 = Real.pi by ring])
 
+/-- The angle-pair selector applies to two equilateral triangles. -/
+example :
+    Real.pi / 3 + Real.pi / 3 ≤ Real.pi ∨
+      (Real.pi / 3 + Real.pi / 3) + (Real.pi / 3 + Real.pi / 3) ≤ Real.pi := by
+  exact oler_choose_angle_pair_of_two_triangle_sums
+    (by ring_nf) (by ring_nf)
+
 /-- The angle-data theorem gives the quadrilateral estimate for a right-angle
 split with unit side lengths. -/
 example :

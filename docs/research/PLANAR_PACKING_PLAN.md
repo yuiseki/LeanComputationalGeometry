@@ -304,6 +304,9 @@ The `N = 1..7` values, classical angular bounds, area bound, and moment bound ar
   now combines them with the two-triangle area formula and side-length algebra.
   `oler_quadrilateral_inequality_of_diagonal_data` also derives its angle lower bounds from a
   longest-diagonal hypothesis in both nondegenerate triangles. These results are imported by the
-  packing umbrella and included in `Axioms.lean`. The angle-sum constraint for an actual convex
-  quadrilateral, the finite simplicial-complex/Euler count, perimeter interface, and disk
-  specialization remain open. No global Oler bound is claimed.
+  packing umbrella and included in `Axioms.lean`. `oler_choose_angle_pair_of_two_triangle_sums`
+  records the arithmetic selection: from the two triangle angle sums, one of the two opposite-angle
+  pairs sums to at most `π`. Turning this selection into an actual alternate diagonal split still
+  requires convex-quadrilateral angle decomposition and area compatibility. The finite
+  simplicial-complex/Euler count, perimeter interface, and disk specialization remain open. No
+  global Oler bound is claimed.

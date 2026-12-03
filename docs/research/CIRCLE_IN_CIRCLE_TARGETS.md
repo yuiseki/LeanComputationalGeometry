@@ -397,6 +397,9 @@ formula and side-length algebra, with a right-angle example. Its point-geometry 
 `oler_quadrilateral_inequality_of_diagonal_data`, derives the two angle lower bounds from a shared
 longest-diagonal hypothesis in both triangles. The remaining local geometry for an actual convex
 quadrilateral is to produce the noncollinear triangles, side and diagonal inequalities, and the
-selected opposite-angle sum bound from convexity and the diagonal choice. The simplicial-complex
-counting/Euler argument and reusable planar perimeter/area API are also missing. Oler therefore
-remains a research target rather than a derived circle-packing bound.
+selected opposite-angle sum bound from convexity and the diagonal choice. The scalar selection
+lemma `oler_choose_angle_pair_of_two_triangle_sums` proves that one opposite pair has sum at most
+`π` from the two triangle angle-sum identities. The outstanding geometry is to realize the other
+pair as angles in the alternate diagonal split and identify the two area formulas. The
+simplicial-complex counting/Euler argument and reusable planar perimeter/area API are also missing.
+Oler therefore remains a research target rather than a derived circle-packing bound.

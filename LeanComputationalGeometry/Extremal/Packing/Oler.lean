@@ -65,6 +65,19 @@ theorem sin_pi_div_three_le_of_two_angles {θ φ : ℝ}
   exact ⟨sin_pi_div_three_le_of_mem_middle_third hθ hθupper,
     sin_pi_div_three_le_of_mem_middle_third hφ hφupper⟩
 
+/-- **Select an opposite angle pair for a quadrilateral split into two
+triangles.** If the two triangle angle sums are `π`, then either the angles at
+the two vertices opposite the shared diagonal sum to at most `π`, or the sums
+of the two split angles at each diagonal endpoint do. -/
+theorem oler_choose_angle_pair_of_two_triangle_sums
+    {a b c d e f : ℝ}
+    (h₁ : a + b + c = Real.pi) (h₂ : d + e + f = Real.pi) :
+    b + e ≤ Real.pi ∨ (a + d) + (c + f) ≤ Real.pi := by
+  by_cases h : b + e ≤ Real.pi
+  · exact Or.inl h
+  · right
+    linarith
+
 /-- **Triangle estimate from Heron's identity.** If `a ≥ b ≥ c ≥ 1` are the
 side lengths of a triangle of area `A`, then
 `4 A / √3 + a ≥ b + c`. The hypothesis `hHeron` makes the side-length/area
