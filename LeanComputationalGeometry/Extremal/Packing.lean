@@ -10,6 +10,7 @@ import LeanComputationalGeometry.Extremal.Packing.CircleInCircleOptimal
 import LeanComputationalGeometry.Extremal.Packing.AngularOrder
 import LeanComputationalGeometry.Extremal.Packing.RadialDistance
 import LeanComputationalGeometry.Extremal.Packing.CircleInCircleAngularBound
+import LeanComputationalGeometry.Extremal.Packing.RegularPolygon
 import LeanComputationalGeometry.Extremal.Packing.ContainerScale
 
 /-! # Packing foundations

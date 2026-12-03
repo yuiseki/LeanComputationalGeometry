@@ -133,6 +133,10 @@ The `N = 1..7` values, classical angular bounds, area bound, and moment bound ar
   the regular-hexagon threshold `3` for six disks and the center-plus-hexagon threshold `3` for
   seven. Each equivalence includes both a lower bound for every real `R` and an attaining
   configuration.
+- P6.1's reusable regular-polygon construction is now in `RegularPolygon.lean`: vertices are
+  defined by exact trigonometric coordinates, their norms are proved to equal the chosen radius,
+  and the minimum pairwise distance is exactly `2ρ sin (π/n)` for every `n ≥ 2`. The lower bound
+  applies to all distinct vertices, and equality is witnessed by adjacent vertices.
 - P5.1 is implemented in `AngularOrder.lean`: `Point2D.toComplex` bridges coordinates to `ℂ`,
   `Point2D.norm_toComplex` preserves the Euclidean norm, and `Point2D.exists_polar` gives a
   positive-radius polar representation for nonzero points. `Point2D.arg_div_coe_angle` connects

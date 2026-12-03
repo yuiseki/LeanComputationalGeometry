@@ -4757,3 +4757,15 @@ builds it.
 /-- info: 'ComputationalGeometry.coverRadius_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.coverRadius_eq
+
+/-- info: 'ComputationalGeometry.norm_regularPolygonPoint' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.norm_regularPolygonPoint
+
+/-- info: 'ComputationalGeometry.dist_regularPolygonPoint_lower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.dist_regularPolygonPoint_lower
+
+/-- info: 'ComputationalGeometry.regularPolygon_minimum_distance' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.regularPolygon_minimum_distance

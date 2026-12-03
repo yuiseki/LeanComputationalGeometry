@@ -400,4 +400,13 @@ example {p q : Point2D} {ρ : ℝ} (hρ : 0 ≤ ρ)
     dist p q ≤ ρ * max 1 (2 * Real.sin (InnerProductGeometry.angle p q / 2)) :=
   norm_sub_le_radial_angle_bound p q hρ hp hq
 
+example {n : ℕ} (hn : 2 ≤ n) {ρ : ℝ} (hρ : 0 ≤ ρ) :
+    (∀ i j : Fin n, i ≠ j →
+      2 * ρ * Real.sin (Real.pi / (n : ℝ)) ≤
+        dist (regularPolygonPoint ρ i) (regularPolygonPoint ρ j)) ∧
+    ∃ i j : Fin n, i ≠ j ∧
+      dist (regularPolygonPoint ρ i) (regularPolygonPoint ρ j) =
+        2 * ρ * Real.sin (Real.pi / (n : ℝ)) :=
+  regularPolygon_minimum_distance hn hρ
+
 end ComputationalGeometry.Examples.Packing
