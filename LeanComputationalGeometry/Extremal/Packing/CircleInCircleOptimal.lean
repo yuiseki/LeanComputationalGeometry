@@ -1,4 +1,5 @@
 import LeanComputationalGeometry.Extremal.Packing.CircleInCircleReduction
+import LeanComputationalGeometry.Extremal.Packing.CircleInCircleAngularBound
 
 /-! # Exact small circle-in-circle optima -/
 
@@ -133,5 +134,44 @@ theorem exists_circleInCirclePacking_three_iff (R : ℝ) :
       apply (sq_le_sq₀ (by norm_num) dist_nonneg).1
       rw [hdist']
       norm_num
+
+/-- The four vertices of a square give the exact four-disk threshold. -/
+theorem exists_circleInCirclePacking_four_iff (R : ℝ) :
+    (∃ x : Fin 4 → Point2D, IsCircleInCirclePacking R x) ↔
+      1 + Real.sqrt 2 ≤ R := by
+  constructor
+  · rintro ⟨x, hx⟩
+    have h := circleInCircle_chord_lower_bound (by norm_num) (by norm_num) hx
+    have h' : 1 + 1 / Real.sin (Real.pi / 4) ≤ R := by simpa using h
+    have hsin : Real.sin (Real.pi / 4) = Real.sqrt 2 / 2 := Real.sin_pi_div_four
+    rw [hsin] at h'
+    have hrecip : 1 / (Real.sqrt 2 / 2) = Real.sqrt 2 := by
+      have hsqrt : Real.sqrt 2 ≠ 0 := ne_of_gt (Real.sqrt_pos.2 (by norm_num))
+      field_simp
+      rw [Real.sq_sqrt (by norm_num : 0 ≤ (2 : ℝ))]
+    simpa [hrecip] using h'
+  · intro hR
+    let x : Fin 4 → Point2D :=
+      ![Point2D.mk 1 1, Point2D.mk 1 (-1),
+        Point2D.mk (-1) 1, Point2D.mk (-1) (-1)]
+    have hsqrt : (Real.sqrt 2) ^ 2 = 2 := Real.sq_sqrt (by norm_num)
+    have hrad (i : Fin 4) : ‖x i‖ ^ 2 = 2 := by
+      fin_cases i <;> norm_num [x, Point2D.mk, EuclideanSpace.real_norm_sq_eq]
+    have hdist (i j : Fin 4) (hij : i ≠ j) :
+        dist (x i) (x j) ^ 2 ≥ 4 := by
+      fin_cases i <;> fin_cases j <;>
+        norm_num [x, Point2D.mk, dist_eq_norm, EuclideanSpace.real_norm_sq_eq] at *
+    refine ⟨x, ?_⟩
+    constructor
+    · intro i
+      have hR' : 0 ≤ R - 1 := by nlinarith [hR, Real.sqrt_nonneg 2]
+      have hrad' : ‖x i‖ ≤ R - 1 := by
+        apply (sq_le_sq₀ (norm_nonneg _) hR').1
+        rw [hrad]
+        nlinarith [hR, Real.sqrt_nonneg 2, hsqrt]
+      exact hrad'
+    · intro i j hij
+      apply (sq_le_sq₀ (by norm_num) dist_nonneg).1
+      nlinarith [hdist i j hij]
 
 end ComputationalGeometry
