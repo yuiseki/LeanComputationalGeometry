@@ -4534,6 +4534,10 @@ builds it.
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.exists_circleInCirclePacking_four_iff
 
+/-- info: 'ComputationalGeometry.exists_circleInCirclePacking_five_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.exists_circleInCirclePacking_five_iff
+
 /-- info: 'ComputationalGeometry.exists_circleInCirclePacking_six_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.exists_circleInCirclePacking_six_iff

@@ -322,6 +322,11 @@ example (R : ℝ) :
   exists_circleInCirclePacking_seven_iff R
 
 example (R : ℝ) :
+    (∃ x : Fin 5 → Point2D, IsCircleInCirclePacking R x) ↔
+      1 + 1 / Real.sin (Real.pi / 5) ≤ R :=
+  exists_circleInCirclePacking_five_iff R
+
+example (R : ℝ) :
     (∃ x : Fin 1 → Point2D, IsCircleInCirclePacking R x) ↔ 1 ≤ R :=
   exists_circleInCirclePacking_one_iff R
 

@@ -5,6 +5,49 @@ import LeanComputationalGeometry.Extremal.Packing.CircleInCircleAngularBound
 
 namespace ComputationalGeometry
 
+private theorem dist_sq_circle_points (r θ φ : ℝ) :
+    dist (Point2D.mk (r * Real.cos θ) (r * Real.sin θ))
+      (Point2D.mk (r * Real.cos φ) (r * Real.sin φ)) ^ 2 =
+      2 * r ^ 2 * (1 - Real.cos (θ - φ)) := by
+  rw [dist_eq_norm, EuclideanSpace.real_norm_sq_eq]
+  simp [Point2D.mk]
+  rw [Real.cos_sub]
+  nlinarith [Real.sin_sq_add_cos_sq θ, Real.sin_sq_add_cos_sq φ]
+
+private noncomputable def pentagonAngle (i : Fin 5) : ℝ :=
+  2 * Real.pi * (i.val : ℝ) / 5
+
+private theorem pentagon_cos_le {i j : Fin 5} (hij : i ≠ j) :
+    Real.cos (pentagonAngle i - pentagonAngle j) ≤ Real.cos (2 * Real.pi / 5) := by
+  have hsqrt : (Real.sqrt 5) ^ 2 = 5 := Real.sq_sqrt (by norm_num)
+  have hcos1 : Real.cos (Real.pi / 5) = (1 + Real.sqrt 5) / 4 := by
+    rw [Real.cos_pi_div_five]
+  have hcos2 : Real.cos (2 * Real.pi / 5) = (Real.sqrt 5 - 1) / 4 := by
+    rw [show 2 * Real.pi / 5 = 2 * (Real.pi / 5) by ring, Real.cos_two_mul, hcos1]
+    nlinarith [hsqrt]
+  have hcos4 : Real.cos (4 * Real.pi / 5) = -(1 + Real.sqrt 5) / 4 := by
+    rw [show 4 * Real.pi / 5 = Real.pi - Real.pi / 5 by ring, Real.cos_pi_sub, hcos1]
+    ring
+  have hcos6 : Real.cos (6 * Real.pi / 5) = -(1 + Real.sqrt 5) / 4 := by
+    rw [show 6 * Real.pi / 5 = Real.pi / 5 + Real.pi by ring, Real.cos_add_pi, hcos1]
+    ring
+  have hcos8 : Real.cos (8 * Real.pi / 5) = Real.cos (2 * Real.pi / 5) := by
+    rw [show 8 * Real.pi / 5 = 2 * Real.pi - 2 * Real.pi / 5 by ring,
+      Real.cos_two_pi_sub]
+  have hcos2neg : Real.cos (-(2 * Real.pi / 5)) = Real.cos (2 * Real.pi / 5) := by
+    rw [Real.cos_neg]
+  have hcos4neg : Real.cos (-(4 * Real.pi / 5)) = Real.cos (4 * Real.pi / 5) := by
+    rw [Real.cos_neg]
+  have hcos6neg : Real.cos (-(6 * Real.pi / 5)) = Real.cos (6 * Real.pi / 5) := by
+    rw [Real.cos_neg]
+  have hcos8neg : Real.cos (-(8 * Real.pi / 5)) = Real.cos (8 * Real.pi / 5) := by
+    rw [Real.cos_neg]
+  fin_cases i <;> fin_cases j <;>
+    simp only [pentagonAngle] at * <;>
+    ring_nf at * <;>
+    simp_all <;>
+    nlinarith [Real.sqrt_nonneg (5 : ℝ)]
+
 /-- One unit disk fits in a disk of radius `R` exactly when `R ≥ 1`. -/
 theorem exists_circleInCirclePacking_one_iff (R : ℝ) :
     (∃ x : Fin 1 → Point2D, IsCircleInCirclePacking R x) ↔ 1 ≤ R := by
@@ -170,6 +213,55 @@ theorem exists_circleInCirclePacking_four_iff (R : ℝ) :
         rw [hrad]
         nlinarith [hR, Real.sqrt_nonneg 2, hsqrt]
       exact hrad'
+    · intro i j hij
+      apply (sq_le_sq₀ (by norm_num) dist_nonneg).1
+      nlinarith [hdist i j hij]
+
+/-- The regular pentagon gives the exact five-disk threshold. -/
+theorem exists_circleInCirclePacking_five_iff (R : ℝ) :
+    (∃ x : Fin 5 → Point2D, IsCircleInCirclePacking R x) ↔
+      1 + 1 / Real.sin (Real.pi / 5) ≤ R := by
+  constructor
+  · rintro ⟨x, hx⟩
+    exact circleInCircle_chord_lower_bound (by norm_num) (by norm_num) hx
+  · intro hR
+    let r : ℝ := 1 / Real.sin (Real.pi / 5)
+    let x : Fin 5 → Point2D := fun i =>
+      Point2D.mk (r * Real.cos (pentagonAngle i)) (r * Real.sin (pentagonAngle i))
+    have hsinpos : 0 < Real.sin (Real.pi / 5) :=
+      Real.sin_pos_of_pos_of_lt_pi (by positivity) (by nlinarith [Real.pi_pos])
+    have hrpos : 0 < r := by dsimp [r]; positivity
+    have hside : 2 * r ^ 2 * (1 - Real.cos (2 * Real.pi / 5)) = 4 := by
+      have hcos2 := Real.cos_two_mul (Real.pi / 5)
+      have hsin2 := Real.sin_sq_add_cos_sq (Real.pi / 5)
+      have hangle : 2 * Real.pi / 5 = 2 * (Real.pi / 5) := by ring
+      rw [hangle, hcos2]
+      dsimp [r]
+      field_simp
+      nlinarith [hsin2]
+    have hrad (i : Fin 5) : ‖x i‖ ^ 2 = r ^ 2 := by
+      rw [EuclideanSpace.real_norm_sq_eq]
+      simp [x, Point2D.mk]
+      nlinarith [Real.sin_sq_add_cos_sq (pentagonAngle i)]
+    have hdist (i j : Fin 5) (hij : i ≠ j) : dist (x i) (x j) ^ 2 ≥ 4 := by
+      have heq : dist (x i) (x j) ^ 2 =
+          2 * r ^ 2 * (1 - Real.cos (pentagonAngle i - pentagonAngle j)) := by
+        simpa [x] using dist_sq_circle_points r (pentagonAngle i) (pentagonAngle j)
+      have hcos := pentagon_cos_le hij
+      have hfactor : 2 * r ^ 2 * (1 - Real.cos (2 * Real.pi / 5)) ≤
+          2 * r ^ 2 * (1 - Real.cos (pentagonAngle i - pentagonAngle j)) := by
+        apply mul_le_mul_of_nonneg_left
+        · linarith
+        · positivity
+      rw [hside] at hfactor
+      linarith [heq]
+    refine ⟨x, ?_⟩
+    constructor
+    · intro i
+      have hR' : 0 ≤ R - 1 := by linarith
+      apply (sq_le_sq₀ (norm_nonneg _) hR').1
+      rw [hrad]
+      nlinarith [hR]
     · intro i j hij
       apply (sq_le_sq₀ (by norm_num) dist_nonneg).1
       nlinarith [hdist i j hij]
