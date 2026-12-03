@@ -298,6 +298,13 @@ Completeness is not claimed: an expression touching zero is never proved positiv
 | Maximal packings cover; no `n + 1` points `δ`-separated gives a cover by `≤ n` balls | none | `IsSep.snoc`, `IsSep.cover_of_maximal`, `exists_cover_of_not_isSep` |
 | Isometries keep separation; scaling by `c` scales it by `|c|` | none | `IsSep.isometry`, `IsSep.smul` |
 
+`Extremal/Packing.lean` begins the equal-radius ball-packing layer. `IsBallPacking K r x`
+requires nonnegative `r`, closed-ball containment, and disjoint open interiors; hence tangent
+balls are allowed. `erodedRegion K r` is the set of centers whose closed `r`-ball is in `K`.
+Its region monotonicity, radius antitonicity, and inclusion in `K` for `r ≥ 0` are proved.
+In any pseudometric space, separation by `2r` implies disjoint open interiors; the converse
+requires additional midpoint structure and is not asserted here.
+
 The reusable separation and compact-maximin results are the starting point for
 circle packing. A disk-packing predicate, erosion theory, and circle-in-circle
 optimality theorems are not yet part of the API; the implementation is being
@@ -969,6 +976,7 @@ import its examples, and runs the joint check against the sibling libraries.
 | `LeanComputationalGeometry/Interval/Arith.lean` | exact rational interval arithmetic and interval evaluation of expressions |
 | `LeanComputationalGeometry/Interval/BranchBound.lean` | verified bisection and branch and bound |
 | `LeanComputationalGeometry/Extremal/Configuration.lean` | scores of `k` points, separation, packing against covering |
+| `LeanComputationalGeometry/Extremal/Packing/Basic.lean` | equal-radius ball packing and erosion definitions |
 | `docs/research/PLANAR_PACKING_PLAN.md` | audit and dependency-ordered plan for general planar packing foundations |
 | `docs/research/CIRCLE_IN_CIRCLE_TARGETS.md` | fixed Leaps in Bounds specification and circle-in-circle literature ledger |
 | `LeanComputationalGeometry/KdTree.lean` | 2-d trees and orthogonal range reporting |

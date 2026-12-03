@@ -4233,6 +4233,10 @@ builds it.
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.isSep_iff_isSpread
 
+/-- info: 'ComputationalGeometry.isBallPacking_of_isSep' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.isBallPacking_of_isSep
+
 /-- info: 'ComputationalGeometry.IsSep.injective' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.IsSep.injective
