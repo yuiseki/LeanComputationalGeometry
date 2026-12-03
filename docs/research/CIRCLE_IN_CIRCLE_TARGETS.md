@@ -228,6 +228,46 @@ repository. “Classical matching bounds” records the cited literature attribu
 agreement; a full primary-source audit of every historical proof is still outstanding. Exact
 optimality is formalized in Lean here only for `n = 1..7`.
 
+The following per-size ledger makes the requested N=8..36 status explicit. `CSV` refers to the
+fixed external snapshot above; Packomania upper values are the best-known construction radii
+recorded in the preceding comparison table. The “review evidence” column distinguishes published
+classical results from public 2026 computer-assisted claims; it does not imply that every historic
+proof has been rechecked line by line in this audit.
+
+### Per-size ledger update (2026-12-04)
+
+| N | Best lower evidence / CSV | Best upper construction / CSV | Review evidence | Strongest general Lean lower bound here | Lean status and concrete gap |
+|---:|---|---|---|---|---|
+| 8 | `1 + 1/sin(π/7)` / registered | 3.3047648710 / registered | Pirl 1969, published | 3 | Only generic bound formalized; port matching lower/upper proof |
+| 9 | `1 + 1/sin(π/8)` / registered | 3.6131259298 / registered | Pirl 1969, published | 3 | Only generic bound formalized; port matching proof |
+| 10 | ≈3.813025631 / registered | 3.813025632 / registered | Pirl 1969, published | `√10` | Only generic bound formalized; formalize exact optimum |
+| 11 | `1 + 1/sin(π/9)` / registered | 3.9238044002 / registered | Melissen 1994b / Kravitz construction, published | `√11` | Only generic bound formalized; formalize matching proof |
+| 12 | ≈4.029601930 / registered | 4.029601931 / registered | Fodor 2000 / Kravitz construction, published | `√12` | Only generic bound formalized; formalize matching proof |
+| 13 | `2 + √5` / registered | 4.2360679775 / registered | Fodor 2003 / Kravitz construction, published | `√13` | Only generic bound formalized; formalize matching proof |
+| 14 | ≈4.328428554 / registered | 4.3284285549 / registered | Fodor 2003 / Goldberg construction, published | `√14` | Only generic bound formalized; formalize matching proof |
+| 15 | ≈4.521356964 / registered | 4.5213569647 / registered | Public 2026 computer-assisted claim; peer review not established in inspected material | `√15` | No case-specific formal proof; independently replay/port exact certificate |
+| 16 | ≈4.615425594873 / registered | 4.615425595 / registered | Public 2026 computer-assisted claim; peer review not established in inspected material | 4 | No case-specific formal proof; independently replay/port exact certificate |
+| 17 | ≈4.792033748 / registered | 4.792033749 / registered | Public 2026 computer-assisted claim; peer review not established in inspected material | `√17` | No case-specific formal proof; independently replay/port exact certificate |
+| 18 | `1 + √2 + √6` / registered | same / registered | Public 2026 computer-assisted claim; peer review not established in inspected material | `√18` | No case-specific formal proof; independently replay/port exact certificate |
+| 19 | `1 + √2 + √6` / registered | same / registered | Fodor 1999 / Bateman–Erdős 1951, published | `√19` | Only generic bound formalized; formalize matching proof |
+| 20 | ≈5.122320736 / registered | 5.1223207370 / registered | Public 2026 computer-assisted claim; peer review not established in inspected material | `√20` | No case-specific formal proof; independently replay/port exact certificate |
+| 21 | ≈5.122320736 inherited from N=20's public 2026 claim (CSV's own row: ≈4.8535) | 5.2523174750 / registered | Pirl 1969 lower and Reis 1975 construction are published; stronger inherited value depends on the unreviewed 2026 claim | `√21` | Gap is at most ≈5.1223–5.2523 if the N=20 certificate replays; replay it and improve the lower bound |
+| 22 | ≈5.122320736 inherited by monotonicity from N=20's public 2026 claim; no CSV lower row | 5.4397189591 / registered | Reis 1975 construction; inherited lower is public computer-assisted evidence, not peer-reviewed in inspected sources | `√22` | Recheck inherited claim; absence of registry row is not a literature nonexistence claim |
+| 23 | ≈5.122320736 inherited by monotonicity from N=20's public 2026 claim; no CSV lower row | 5.5452042226 / registered | Reis 1975 construction; inherited lower is public computer-assisted evidence, not peer-reviewed in inspected sources | `√23` | Same evidence gap; recheck inherited claim and audit sources |
+| 24 | ≈5.122320736 inherited by monotonicity from N=20's public 2026 claim; no CSV lower row | 5.6516610918 / registered | Reis 1975 construction; inherited lower is public computer-assisted evidence, not peer-reviewed in inspected sources | `√24` | Same evidence gap; recheck inherited claim and audit sources |
+| 25 | ≈5.122320736 inherited by monotonicity from N=20's public 2026 claim; no CSV lower row | 5.7528243309 / registered (stronger row than 5.76084478) | Graham et al. 1998 construction; inherited lower remains a public computer-assisted claim | 5 | Same evidence gap; recheck inherited claim and audit sources |
+| 26 | ≈5.122320736 inherited by monotonicity from N=20's public 2026 claim; no CSV lower row | 5.8281765369 / registered | Graham et al. 1998 construction; inherited lower remains a public computer-assisted claim | `√26` | Same evidence gap; recheck inherited claim and audit sources |
+| 27 | `√27` from the formal area theorem; no CSV lower row | 5.9063978474 / registered | Graham et al. 1998 construction; formal area result is the strongest lower bound recorded here | `√27` | No case-specific optimum proof; improve the general bound or establish optimality |
+| 28 | `√28` from the formal area theorem; no CSV lower row | 6.0149380974 / registered | Graham et al. 1998 construction; formal area result is the strongest lower bound recorded here | `√28` | No case-specific optimum proof; improve the general bound or establish optimality |
+| 29 | `√29` from the formal area theorem; no CSV lower row | 6.1385979040 / registered | Graham et al. 1998 construction; formal area result is the strongest lower bound recorded here | `√29` | No case-specific optimum proof; improve the general bound or establish optimality |
+| 30 | `√30` from the formal area theorem; no CSV lower row | 6.1977410709 / registered | Graham et al. 1998 construction; formal area result is the strongest lower bound recorded here | `√30` | No case-specific optimum proof; improve the general bound or establish optimality |
+| 31 | `√31` from the formal area theorem; no CSV lower row | `1 + 2√7` / registered | Graham et al. 1998 construction; formal area result is the strongest lower bound recorded here | `√31` | No case-specific optimum proof; improve the general bound or establish optimality |
+| 32 | `√32` from the formal area theorem; no CSV lower row | 6.4294629709 / registered | Graham et al. 1998 construction; formal area result is the strongest lower bound recorded here | `√32` | No case-specific optimum proof; improve the general bound or establish optimality |
+| 33 | `√33` from the formal area theorem; no CSV lower row | 6.4867031236 / registered | Graham et al. 1998 construction; formal area result is the strongest lower bound recorded here | `√33` | No case-specific optimum proof; improve the general bound or establish optimality |
+| 34 | `√34` from the formal area theorem; no CSV lower row | 6.6109570900 / registered | Graham et al. 1998 construction; formal area result is the strongest lower bound recorded here | `√34` | No case-specific optimum proof; improve the general bound or establish optimality |
+| 35 | `√35` from the formal area theorem; no CSV lower row | 6.6971710918 / registered | Graham et al. 1998 construction; formal area result is the strongest lower bound recorded here | `√35` | No case-specific optimum proof; improve the general bound or establish optimality |
+| 36 | 6 from the formal area theorem; no CSV lower row | 6.7467537934 / registered | Lubachevsky–Graham 1997 construction; formal area result is the strongest lower bound recorded here | 6 | No case-specific optimum proof; improve the general bound or establish optimality |
+
 `moment_separation_bound_eq_iff_boundary_centroid_equidistant` now characterizes equality in the
 general moment inequality: given the stated separation and radius bounds, equality is equivalent
 to all points lying on the boundary, zero centroid, and all distinct pairs having distance `δ`.

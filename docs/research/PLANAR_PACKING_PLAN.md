@@ -179,15 +179,22 @@ The `N = 1..7` values, classical angular bounds, area bound, and moment bound ar
 - P9's exact rational area-bound corollary is `circleInCircle_natSqrt_lower_bound`, which rounds
   `√n` down to `Nat.sqrt n` without trusting floating-point computation. The example layer proves
   uniform consequences `R ≥ 4` for `n ≥ 22`, `R ≥ 5` for `n ≥ 25`, and `R ≥ 6` for `n ≥ 36`.
-  These cover the requested `n = 22..36` rational lower-bound range, but do not replace the
-  complete literature comparison and methods ledger planned for P9.
+  These give a uniform rational lower bound for every `n = 22..36`; the per-size ledger below
+  compares them with the registered upper constructions and records that no lower row is present
+  in the pinned registry.
+- P9.1 now has a per-size N=8..36 ledger in `CIRCLE_IN_CIRCLE_TARGETS.md`, with the pinned
+  registered lower/upper entries, best-known construction values, review-evidence category,
+  strongest formal general lower bound, local Lean status, and a concrete remaining question for
+  every N. This is a registry-and-source-metadata audit; primary-source re-reading of all
+  historical papers remains open and is not represented as complete.
 - The lower-bound comparison for the general formal inequalities is now recorded in
   `CIRCLE_IN_CIRCLE_TARGETS.md`: the strongest is the angular expression through `n = 5`, `3`
   for `n = 6..9`, and `√n` for `n ≥ 10`. The fixed CSV's registered lower rows remain stronger
   for many `n = 8..21`; no lower rows are registered for `n = 22..36`. The same ledger records
   the public 2026 computer-assisted prepublication claims for `n = 15,16,17,18,20` separately
-  from peer-reviewed results and from Lean verification. The complete P9 literature and methods
-  review is still in progress.
+  from peer-reviewed results and from Lean verification. The per-size comparison is complete at
+  the pinned-registry level; the historical primary-source and full P9 methods review remains in
+  progress.
 - `CIRCLE_IN_CIRCLE_TARGETS.md` now classifies N=8..36 in ranges: registered classical matching
   bounds at 8..14 and 19; public but not independently peer-review-verified computer-assisted
   claims at 15..18 and 20; a remaining registered lower/upper gap at 21; and upper constructions
