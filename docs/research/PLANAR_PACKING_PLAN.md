@@ -307,6 +307,8 @@ The `N = 1..7` values, classical angular bounds, area bound, and moment bound ar
   packing umbrella and included in `Axioms.lean`. `oler_choose_angle_pair_of_two_triangle_sums`
   records the arithmetic selection: from the two triangle angle sums, one of the two opposite-angle
   pairs sums to at most `π`. Turning this selection into an actual alternate diagonal split still
-  requires convex-quadrilateral angle decomposition and area compatibility. The finite
+  requires convex-quadrilateral angle decomposition. The signed double-area compatibility of both
+  diagonal splits is now proved as `orient_sum_eq_of_quadrilateral_diagonal`; connecting its signs
+  to the positive sine-area formulas under convexity remains open. The finite
   simplicial-complex/Euler count, perimeter interface, and disk specialization remain open. No
   global Oler bound is claimed.

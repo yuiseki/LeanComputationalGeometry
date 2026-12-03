@@ -30,6 +30,14 @@ example :
   exact oler_choose_angle_pair_of_two_triangle_sums
     (by ring_nf) (by ring_nf)
 
+/-- The square's signed double area is independent of its diagonal split. -/
+example :
+    orient (Point2D.mk 0 0) (Point2D.mk 1 0) (Point2D.mk 1 1) +
+      orient (Point2D.mk 0 0) (Point2D.mk 1 1) (Point2D.mk 0 1) =
+    orient (Point2D.mk 0 0) (Point2D.mk 1 0) (Point2D.mk 0 1) +
+      orient (Point2D.mk 1 0) (Point2D.mk 1 1) (Point2D.mk 0 1) := by
+  exact orient_sum_eq_of_quadrilateral_diagonal
+
 /-- The angle-data theorem gives the quadrilateral estimate for a right-angle
 split with unit side lengths. -/
 example :

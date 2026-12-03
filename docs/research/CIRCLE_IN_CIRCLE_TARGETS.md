@@ -400,6 +400,9 @@ quadrilateral is to produce the noncollinear triangles, side and diagonal inequa
 selected opposite-angle sum bound from convexity and the diagonal choice. The scalar selection
 lemma `oler_choose_angle_pair_of_two_triangle_sums` proves that one opposite pair has sum at most
 `π` from the two triangle angle-sum identities. The outstanding geometry is to realize the other
-pair as angles in the alternate diagonal split and identify the two area formulas. The
-simplicial-complex counting/Euler argument and reusable planar perimeter/area API are also missing.
-Oler therefore remains a research target rather than a derived circle-packing bound.
+pair as angles in the alternate diagonal split. The signed-area identity
+`orient_sum_eq_of_quadrilateral_diagonal` now proves that both diagonal splits have the same signed
+double area; the remaining bridge is to identify the positive sine-area formulas with those signed
+areas under the relevant orientation hypotheses. The simplicial-complex counting/Euler argument
+and reusable planar perimeter/area API are also missing. Oler therefore remains a research target
+rather than a derived circle-packing bound.

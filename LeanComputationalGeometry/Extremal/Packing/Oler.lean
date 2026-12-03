@@ -1,6 +1,7 @@
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Geometry.Euclidean.Triangle
+import LeanComputationalGeometry.Orientation
 
 /-! # Local inequality in the elementary proof of Oler's bound
 
@@ -14,6 +15,14 @@ namespace ComputationalGeometry
 
 open scoped Real
 open EuclideanGeometry
+
+/-- **Signed-area compatibility of the two diagonal splits of a quadrilateral.**
+The sum of the two oriented triangle double areas does not depend on which
+diagonal is used. -/
+theorem orient_sum_eq_of_quadrilateral_diagonal {a b c d : Point2D} :
+    orient a b c + orient a c d = orient a b d + orient b c d := by
+  simp only [orient_def]
+  ring
 
 /-- In a noncollinear Euclidean triangle, the angle opposite a longest side
 is at least `π/3`. This packages Mathlib's side-angle order and triangle-angle
