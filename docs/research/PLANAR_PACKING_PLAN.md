@@ -352,11 +352,19 @@ The `N = 1..7` values, classical angular bounds, area bound, and moment bound ar
   the finite simplicial-complex/Euler count, perimeter interface, and disk specialization remain
   open. `Examples/Packing.lean` applies the new geometric triangle theorem to a rational 3-4-5
   triangle. It also exhibits a strictly convex rational trapezoid whose diagonals are both shorter
-  than its longest side, ruling out an unsupported generic longest-diagonal shortcut. The target
-  build including `Axioms.lean` passes all 9,204 jobs. No global Oler bound is claimed.
+than its longest side, ruling out an unsupported generic longest-diagonal shortcut. A further
+exact example proves every side is at least `1` while the perimeter exceeds `4 A / √3 + 2`; the
+quadrilateral perimeter estimate therefore requires its local hypotheses. The target build
+including `Axioms.lean` passes all 9,204 jobs. No global Oler bound is claimed.
 - The integrated Oler estimate now has a concrete unit-square application in `Examples/Packing.lean`.
   The four converter unit tests pass, and `scripts/check_circle_packing_witness_fixtures.py`
   again accepted the pinned N=1, N=2, and rationally raised N=4 witnesses through Lean's checker.
+- At pre-change HEAD `3cc1de7`, the thin-trapezoid counterexample to the unrestricted quadrilateral
+  perimeter estimate passed the target example check and `lake build LeanComputationalGeometry.Axioms`
+  (9,204 jobs). The four-library check with `LeanGeodesy.codex`, `LeanGeospatial.codex`,
+  `LeanSpatialStatistics`, and this checkout passed all 9,403 jobs, both joint axiom audits, and
+  rejected the deliberate false proposition. The generated project is retained under
+  `.lake/joint-check-perimeter-counterexample/`.
 - At `787f7f510052c5e8f2da96bb73af3d85736c4db9`, the full root build passed (9,204 jobs).
   The four-library joint check was rerun with `LeanGeodesy.codex`, `LeanGeospatial.codex`,
   `LeanSpatialStatistics`, and this checkout; all pinned Lean/Mathlib versions matched, the

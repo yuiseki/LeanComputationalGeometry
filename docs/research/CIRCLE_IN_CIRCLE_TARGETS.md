@@ -418,5 +418,9 @@ unit-square example validates the sufficient condition, while
 `Examples.Packing.thinOlerRing_strictlyConvex` gives a strictly convex rational trapezoid whose
 two diagonals are both shorter than its long side. Thus no theorem asserting that an arbitrary
 convex quadrilateral has a longest diagonal can discharge this hypothesis. The
+same trapezoid also has every side at least `1`, while its perimeter exceeds
+`4 A / √3 + 2` (where `A` is its area). This formally refutes that perimeter estimate
+for arbitrary convex quadrilaterals, even with unit minimum side length; its geometric
+hypotheses cannot be dropped. The
 simplicial-complex counting/Euler argument and reusable planar perimeter/area API are also
 missing. Oler therefore remains a research target rather than a derived circle-packing bound.

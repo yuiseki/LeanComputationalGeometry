@@ -82,6 +82,56 @@ example :
   · rw [dist_lt_dist_iff_sqDist]
     norm_num [sqDist, Point2D.mk, Point2D.x, Point2D.y]
 
+/-- The same thin trapezoid has every side at least one but violates the
+perimeter estimate `P ≤ 4 A / √3 + 2`; that estimate needs its stated local
+geometric hypotheses and is not a theorem for arbitrary convex quadrilaterals. -/
+example :
+    dist (Point2D.mk 0 0) (Point2D.mk 10 0) +
+        dist (Point2D.mk 10 0) (Point2D.mk 9 (1 / 10)) +
+        dist (Point2D.mk 9 (1 / 10)) (Point2D.mk 1 (1 / 10)) +
+        dist (Point2D.mk 1 (1 / 10)) (Point2D.mk 0 0) >
+      4 / Real.sqrt 3 *
+        ((orient (Point2D.mk 0 0) (Point2D.mk 10 0) (Point2D.mk 9 (1 / 10)) +
+          orient (Point2D.mk 0 0) (Point2D.mk 9 (1 / 10)) (Point2D.mk 1 (1 / 10))) / 2) + 2 := by
+  have hAB : dist (Point2D.mk 0 0) (Point2D.mk 10 0) = 10 := by
+    rw [dist_eq_sqrt_sqDist]
+    norm_num [sqDist, Point2D.mk, Point2D.x, Point2D.y]
+    exact (Real.sqrt_eq_iff_eq_sq (by norm_num) (by norm_num)).2 (by norm_num)
+  have hCD : dist (Point2D.mk 9 (1 / 10)) (Point2D.mk 1 (1 / 10)) = 8 := by
+    rw [dist_eq_sqrt_sqDist]
+    norm_num [sqDist, Point2D.mk, Point2D.x, Point2D.y]
+    exact (Real.sqrt_eq_iff_eq_sq (by norm_num) (by norm_num)).2 (by norm_num)
+  have hBC : 1 ≤ dist (Point2D.mk 10 0) (Point2D.mk 9 (1 / 10)) := by
+    by_contra h
+    have hlt : dist (Point2D.mk 10 0) (Point2D.mk 9 (1 / 10)) < 1 := lt_of_not_ge h
+    have hsquare := (dist_lt_iff_sqDist (by norm_num : (0 : ℝ) ≤ 1)).mp hlt
+    norm_num [sqDist, Point2D.mk, Point2D.x, Point2D.y] at hsquare
+  have hDA : 1 ≤ dist (Point2D.mk 1 (1 / 10)) (Point2D.mk 0 0) := by
+    by_contra h
+    have hlt : dist (Point2D.mk 1 (1 / 10)) (Point2D.mk 0 0) < 1 := lt_of_not_ge h
+    have hsquare := (dist_lt_iff_sqDist (by norm_num : (0 : ℝ) ≤ 1)).mp hlt
+    norm_num [sqDist, Point2D.mk, Point2D.x, Point2D.y] at hsquare
+  have harea :
+      (orient (Point2D.mk 0 0) (Point2D.mk 10 0) (Point2D.mk 9 (1 / 10)) +
+        orient (Point2D.mk 0 0) (Point2D.mk 9 (1 / 10)) (Point2D.mk 1 (1 / 10))) / 2 =
+        (9 / 10 : ℝ) := by
+    norm_num [orient_def, cross, Point2D.mk, Point2D.x, Point2D.y]
+  have hsqrt : 1 < Real.sqrt 3 := by
+    nlinarith [Real.sq_sqrt (show (0 : ℝ) ≤ 3 by norm_num), Real.sqrt_nonneg 3]
+  have hcoef : 4 / Real.sqrt 3 < 4 := by
+    apply (div_lt_iff₀ (Real.sqrt_pos.2 (by norm_num))).2
+    nlinarith
+  have hbound :
+      4 / Real.sqrt 3 * ((orient (Point2D.mk 0 0) (Point2D.mk 10 0) (Point2D.mk 9 (1 / 10)) +
+        orient (Point2D.mk 0 0) (Point2D.mk 9 (1 / 10)) (Point2D.mk 1 (1 / 10))) / 2) + 2 < 6 := by
+    rw [harea]
+    calc
+      _ < 4 * (9 / 10 : ℝ) + 2 := by
+        gcongr
+      _ < 6 := by norm_num
+  rw [hAB, hCD]
+  linarith
+
 /-- The Oler angle estimate includes the endpoint at sixty degrees. -/
 example : Real.sqrt 3 / 2 ≤ Real.sin (2 * Real.pi / 3) := by
   exact sin_pi_div_three_le_of_mem_middle_third
