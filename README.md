@@ -307,7 +307,8 @@ additive groups, the converse also holds (including the degenerate radius-zero c
 is equivalent to `IsSep (erodedRegion K r) (2 * r) x`. Restriction, relabeling, enlargement of
 the region, radius reduction, positive-radius injectivity, and isometry equivariance are included.
 For normed additive groups, erosion is closed when `K` is closed and compact when `K` is compact
-and `r ≥ 0`.
+and `r ≥ 0`; positive scalar dilation preserves a packing, scales its radius, and commutes with
+erosion. Isometry equivalences transport both packings and erosions to image regions.
 
 `Extremal/Packing/Compactness.lean` packages the existing `exists_optimal_sep` theorem as
 `maxSeparation K n ...` for compact nonempty regions and `n ≥ 2`. It proves attainment,

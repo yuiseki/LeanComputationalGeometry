@@ -4321,6 +4321,18 @@ builds it.
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.erodedRegion_isometryEquiv
 
+/-- info: 'ComputationalGeometry.erodedRegion_smul' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.erodedRegion_smul
+
+/-- info: 'ComputationalGeometry.IsBallPacking.smul' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.IsBallPacking.smul
+
+/-- info: 'ComputationalGeometry.IsBallPacking.isometryEquiv' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.IsBallPacking.isometryEquiv
+
 /-- info: 'ComputationalGeometry.erodedRegion_eq_iInter_add' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.erodedRegion_eq_iInter_add

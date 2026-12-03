@@ -1,5 +1,6 @@
 import LeanComputationalGeometry.Extremal.Configuration
 import Mathlib.Analysis.Normed.Module.Ball.Pointwise
+import Mathlib.Analysis.Normed.MulAction
 
 /-! # Finite equal-radius ball packings
 
@@ -10,6 +11,7 @@ their open interiors. This lets tangent balls count as a packing.
 namespace ComputationalGeometry
 
 open Set Metric
+open scoped Pointwise
 
 variable {α : Type*}
 
@@ -103,6 +105,73 @@ theorem IsBallPacking.mono_radius [PseudoMetricSpace α] {n : ℕ} {K : Set α}
   intro i j hij
   exact (h.2.2 i j hij).mono (ball_subset_ball hsr) (ball_subset_ball hsr)
 
+/-- Positive scalar dilation preserves a packing and scales its radius. -/
+theorem IsBallPacking.smul [NormedAddCommGroup α] [NormedSpace ℝ α] {n : ℕ}
+    {K : Set α} {r : ℝ} {x : Fin n → α} (h : IsBallPacking K r x)
+    {c : ℝ} (hc : 0 < c) : IsBallPacking (c • K) (c * r) (c • x) := by
+  refine ⟨mul_nonneg hc.le h.1, ?_, ?_⟩
+  · intro i z hz
+    have hz' : z ∈ (c • ·) '' closedBall (x i) r := by
+      rw [Metric.smul_image_closedBall hc.ne' (x i) r]
+      simpa [Real.norm_eq_abs, abs_of_pos hc] using hz
+    rcases (Set.mem_image (c • ·) (closedBall (x i) r) z).mp hz' with ⟨w, hw, rfl⟩
+    exact smul_mem_smul_set (h.2.1 i hw)
+  · intro i j hij
+    have hdisj := h.2.2 i j hij
+    rw [Set.disjoint_left] at hdisj ⊢
+    intro z hzi hzj
+    have hi : c⁻¹ • z ∈ ball (x i) r := by
+      have himg : z ∈ (c • ·) '' ball (x i) r := by
+        rw [Metric.smul_image_ball hc.ne' (x i) r]
+        simpa [Real.norm_eq_abs, abs_of_pos hc] using hzi
+      rcases (Set.mem_image (c • ·) (ball (x i) r) z).mp himg with ⟨w, hw, hzw⟩
+      have hwz : c⁻¹ • z = w := by
+        rw [← hzw, smul_smul, inv_mul_cancel₀ hc.ne', one_smul]
+      simpa [hwz] using hw
+    have hj : c⁻¹ • z ∈ ball (x j) r := by
+      have himg : z ∈ (c • ·) '' ball (x j) r := by
+        rw [Metric.smul_image_ball hc.ne' (x j) r]
+        simpa [Real.norm_eq_abs, abs_of_pos hc] using hzj
+      rcases (Set.mem_image (c • ·) (ball (x j) r) z).mp himg with ⟨w, hw, hzw⟩
+      have hwz : c⁻¹ • z = w := by
+        rw [← hzw, smul_smul, inv_mul_cancel₀ hc.ne', one_smul]
+      simpa [hwz] using hw
+    exact hdisj hi hj
+
+/-- An isometry equivalence transports a packing to the image region. -/
+theorem IsBallPacking.isometryEquiv {β : Type*} [PseudoMetricSpace α] [PseudoMetricSpace β]
+    {n : ℕ} {K : Set α} {r : ℝ} {x : Fin n → α} (h : IsBallPacking K r x)
+    (e : α ≃ᵢ β) : IsBallPacking (e '' K) r (e ∘ x) := by
+  refine ⟨h.1, ?_, ?_⟩
+  · intro i z hz
+    have hdist : dist (e.symm z) (x i) = dist z (e (x i)) := by
+      calc
+        dist (e.symm z) (x i) = dist (e (e.symm z)) (e (x i)) := (e.dist_eq _ _).symm
+        _ = dist z (e (x i)) := by rw [e.apply_symm_apply]
+    refine ⟨e.symm z, h.2.1 i (by simpa [Metric.mem_closedBall, hdist] using hz), ?_⟩
+    exact e.apply_symm_apply z
+  · intro i j hij
+    have hdisj := h.2.2 i j hij
+    rw [Set.disjoint_left] at hdisj ⊢
+    intro z hzi hzj
+    have hdistI : dist (e.symm z) (x i) = dist z (e (x i)) := by
+      calc
+        dist (e.symm z) (x i) = dist (e (e.symm z)) (e (x i)) := (e.dist_eq _ _).symm
+        _ = dist z (e (x i)) := by rw [e.apply_symm_apply]
+    have hdistJ : dist (e.symm z) (x j) = dist z (e (x j)) := by
+      calc
+        dist (e.symm z) (x j) = dist (e (e.symm z)) (e (x j)) := (e.dist_eq _ _).symm
+        _ = dist z (e (x j)) := by rw [e.apply_symm_apply]
+    have hi : e.symm z ∈ ball (x i) r := by
+      change dist (e.symm z) (x i) < r
+      rw [hdistI]
+      exact hzi
+    have hj : e.symm z ∈ ball (x j) r := by
+      change dist (e.symm z) (x j) < r
+      rw [hdistJ]
+      exact hzj
+    exact hdisj hi hj
+
 theorem IsBallPacking.injective [NormedAddCommGroup α] [NormedSpace ℝ α]
     {n : ℕ} {K : Set α} {r : ℝ} {x : Fin n → α}
     (h : IsBallPacking K r x) (hr : 0 < r) : Function.Injective x := by
@@ -135,6 +204,30 @@ theorem erodedRegion_isometryEquiv [PseudoMetricSpace α] [PseudoMetricSpace β]
     obtain ⟨w, hw, hwy⟩ := hy hz'
     have hwz : w = z := e.injective hwy
     simpa [hwz] using hw
+
+/-- Erosion commutes with positive scalar dilation in a real normed space. -/
+theorem erodedRegion_smul [NormedAddCommGroup α] [NormedSpace ℝ α]
+    (K : Set α) (r c : ℝ) (hc : 0 < c) :
+    (c • ·) '' erodedRegion K r = erodedRegion (c • K) (c * r) := by
+  ext y
+  constructor
+  · rintro ⟨x, hx, rfl⟩ z hz
+    have hz' : z ∈ (c • ·) '' closedBall x r := by
+      rw [Metric.smul_image_closedBall hc.ne' x r]
+      simpa [Real.norm_eq_abs, abs_of_pos hc] using hz
+    rcases (Set.mem_image (c • ·) (closedBall x r) z).mp hz' with ⟨w, hw, rfl⟩
+    exact smul_mem_smul_set (hx hw)
+  · intro hy
+    refine ⟨c⁻¹ • y, ?_, ?_⟩
+    · intro z hz
+      have hscaled : c • z ∈ closedBall y (c * r) := by
+        have hz' : c • z ∈ (c • ·) '' closedBall (c⁻¹ • y) r := ⟨z, hz, rfl⟩
+        rw [Metric.smul_image_closedBall hc.ne' (c⁻¹ • y) r] at hz'
+        simpa [smul_smul, hc.ne', Real.norm_eq_abs, abs_of_pos hc] using hz'
+      have hzK : c • z ∈ c • K := hy hscaled
+      rw [mem_smul_set_iff_inv_smul_mem₀ hc.ne'] at hzK
+      simpa [smul_smul, hc.ne'] using hzK
+    · simp [smul_smul, hc.ne']
 
 theorem erodedRegion_eq_iInter_add [NormedAddCommGroup α] [NormedSpace ℝ α]
     (K : Set α) (r : ℝ) :

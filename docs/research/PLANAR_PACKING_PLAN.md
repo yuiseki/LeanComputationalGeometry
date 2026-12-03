@@ -69,7 +69,11 @@ The `N = 1..7` values, classical angular bounds, area bound, and moment bound ar
   Erosion monotonicity, nonnegative-radius inclusion, packing restriction/relabeling/region/radius
   monotonicity, positive-radius injectivity, and isometry equivariance are also proved.
   Erosion closedness/compactness are proved for real normed additive groups by expressing erosion
-  as the intersection of translates of `K`. Packing similarities remain open work.
+  as the intersection of translates of `K`; positive scalar dilation commutes with erosion and
+  scales the radius. `IsBallPacking.smul` proves the corresponding packing transport and radius
+  scaling for positive dilations, and `IsBallPacking.isometryEquiv` transports packings under
+  rigid isometries. P1.3 reuses Mathlib's `disjoint_ball_ball_iff` for unequal positive radii;
+  the equal-radius equivalence also handles radius zero separately.
 - The P1 module target and the full `LeanComputationalGeometry` root build pass under Mathlib
   v4.35.0. The full build used Mathlib's standard `lake exe cache get` artifacts and was run
   with an 8 GiB memory cap, no swap, and bounded CPU. The Axioms target also passes with the
