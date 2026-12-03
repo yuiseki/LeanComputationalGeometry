@@ -1,5 +1,6 @@
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import Mathlib.Geometry.Euclidean.Triangle
 
 /-! # Local inequality in the elementary proof of Oler's bound
 
@@ -10,6 +11,32 @@ hypothesis so the geometric bridge can be added separately.
 -/
 
 namespace ComputationalGeometry
+
+open scoped Real
+open EuclideanGeometry
+
+/-- In a noncollinear Euclidean triangle, the angle opposite a longest side
+is at least `π/3`. This packages Mathlib's side-angle order and triangle-angle
+sum results for the Oler local estimates. -/
+theorem pi_div_three_le_angle_of_longest_side
+    {V P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+    [MetricSpace P] [NormedAddTorsor V P]
+    {a b c : P} (hnc : ¬Collinear ℝ ({a, b, c} : Set P))
+    (hab : dist a b ≤ dist a c) (hcb : dist c b ≤ dist a c) :
+    Real.pi / 3 ≤ ∠ a b c := by
+  apply EuclideanGeometry.pi_div_three_le_angle_of_le_of_le
+  · simpa [EuclideanGeometry.angle_comm] using
+      (EuclideanGeometry.angle_le_iff_dist_le hnc).2 hab
+  · have hnc' : ¬Collinear ℝ ({c, b, a} : Set P) := by
+      have hs : ({c, b, a} : Set P) = ({a, b, c} : Set P) := by
+        ext x
+        simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
+        tauto
+      rw [hs]
+      exact hnc
+    have hside : dist c b ≤ dist c a := by simpa [dist_comm] using hcb
+    simpa [EuclideanGeometry.angle_comm] using
+      (EuclideanGeometry.angle_le_iff_dist_le hnc').2 hside
 
 /-- The sine on the middle third of a half-turn is bounded below by the
 equilateral-triangle value. This is the trigonometric ingredient in the

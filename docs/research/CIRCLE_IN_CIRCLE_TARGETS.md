@@ -379,6 +379,11 @@ than something implied by the current area bound.
 
 ### Oler formalization progress
 
+The triangle-angle bridge now includes `pi_div_three_le_angle_of_longest_side`: given a
+noncollinear Euclidean triangle and a side at least as long as the other two, its opposite angle is
+at least `π/3`. The proof reuses Mathlib's `angle_le_iff_dist_le` and
+`pi_div_three_le_angle_of_le_of_le` rather than duplicating the triangle-angle theory.
+
 `LeanComputationalGeometry/Extremal/Packing/Oler.lean` proves the local triangle estimate
 `4 A / √3 + a ≥ b + c` from `a ≥ b ≥ c ≥ 1`, `a ≤ b + c`, `A ≥ 0`, and Heron's identity.
 The geometric connection is explicit as a hypothesis, so future work must prove Heron's identity

@@ -296,7 +296,8 @@ The `N = 1..7` values, classical angular bounds, area bound, and moment bound ar
   was rejected. The run used the required 8 GiB memory, no-swap, 400% CPU scope and retained its
   generated project under the ignored `.lake/joint-check-post-milli-20261204/` path.
 - Oler proof progress: `Extremal/Packing/Oler.lean` now contains
-  `oler_triangle_inequality_of_heron`, the ordered-side local triangle estimate derived from
+  `pi_div_three_le_angle_of_longest_side`, reusing Mathlib's triangle side-angle order and angle
+  sum, `oler_triangle_inequality_of_heron`, the ordered-side local triangle estimate derived from
   Heron's identity, and `oler_quadrilateral_inequality_of_area_lower_bound`, the side-length
   algebra in the quadrilateral case. `sin_pi_div_three_le_of_two_angles` derives both sine bounds
   directly from the lower bounds on two angles and their sum; its middle-third helper is also
