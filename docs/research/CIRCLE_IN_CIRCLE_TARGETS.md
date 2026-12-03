@@ -385,5 +385,9 @@ The geometric connection is explicit as a hypothesis, so future work must prove 
 for Euclidean triangles and treat degenerate simplices separately. It also proves the quadrilateral
 side-length algebra from the area premise `s*t + u*v ≤ 4 A / √3` and sides at least one. The
 geometric step deriving that premise from convexity, diagonals, and angles is not yet formalized.
-The simplicial-complex counting/Euler argument and reusable planar perimeter/area API are also
-missing. Oler therefore remains a research target rather than a derived circle-packing bound.
+The reusable trigonometric component `sin_pi_div_three_le_of_mem_middle_third` is now proved and
+tested at the endpoint. It gives the required sine lower bound once the geometric angle interval
+is known. Deriving that interval and summing the two triangle areas for an actual convex
+quadrilateral are still missing, as are the simplicial-complex counting/Euler argument and reusable
+planar perimeter/area API. Oler therefore remains a research target rather than a derived
+circle-packing bound.

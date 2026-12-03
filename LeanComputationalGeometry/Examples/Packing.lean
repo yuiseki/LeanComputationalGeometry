@@ -10,6 +10,11 @@ import Mathlib.Algebra.Group.Pointwise.Set.Scalar
 
 namespace ComputationalGeometry.Examples.Packing
 
+/-- The Oler angle estimate includes the endpoint at sixty degrees. -/
+example : Real.sqrt 3 / 2 ≤ Real.sin (2 * Real.pi / 3) := by
+  exact sin_pi_div_three_le_of_mem_middle_third
+    (by linarith [Real.pi_pos]) (by ring_nf; linarith [Real.pi_pos])
+
 /-- The Oler triangle estimate applies to a concrete nondegenerate 3-4-5 triangle. -/
 example : 4 / Real.sqrt 3 * 6 + 5 ≥ 4 + 3 := by
   exact oler_triangle_inequality_of_heron

@@ -1,4 +1,5 @@
 import Mathlib.Analysis.SpecialFunctions.Sqrt
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 
 /-! # Local inequality in the elementary proof of Oler's bound
 
@@ -9,6 +10,21 @@ hypothesis so the geometric bridge can be added separately.
 -/
 
 namespace ComputationalGeometry
+
+/-- The sine on the middle third of a half-turn is bounded below by the
+equilateral-triangle value. This is the trigonometric ingredient in the
+quadrilateral area estimate. -/
+theorem sin_pi_div_three_le_of_mem_middle_third {θ : ℝ}
+    (h₁ : Real.pi / 3 ≤ θ) (h₂ : θ ≤ 2 * Real.pi / 3) :
+    Real.sqrt 3 / 2 ≤ Real.sin θ := by
+  rw [← Real.sin_pi_div_three]
+  by_cases hmid : θ ≤ Real.pi / 2
+  · exact Real.sin_le_sin_of_le_of_le_pi_div_two (by linarith [Real.pi_pos])
+      hmid h₁
+  · rw [← Real.sin_pi_sub θ]
+    apply Real.sin_le_sin_of_le_of_le_pi_div_two (by linarith [Real.pi_pos])
+      (by linarith [Real.pi_pos])
+    linarith [Real.pi_pos, h₂]
 
 /-- **Triangle estimate from Heron's identity.** If `a ≥ b ≥ c ≥ 1` are the
 side lengths of a triangle of area `A`, then

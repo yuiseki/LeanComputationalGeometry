@@ -4846,6 +4846,10 @@ builds it.
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.oler_quadrilateral_inequality_of_area_lower_bound
 
+/-- info: 'ComputationalGeometry.sin_pi_div_three_le_of_mem_middle_third' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.sin_pi_div_three_le_of_mem_middle_third
+
 /-- info: 'ComputationalGeometry.circleInCircle_natSqrt_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.circleInCircle_natSqrt_lower_bound

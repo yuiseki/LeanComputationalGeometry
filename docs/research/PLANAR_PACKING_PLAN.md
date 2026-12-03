@@ -298,6 +298,8 @@ The `N = 1..7` values, classical angular bounds, area bound, and moment bound ar
 - Oler proof progress: `Extremal/Packing/Oler.lean` now contains
   `oler_triangle_inequality_of_heron`, the ordered-side local triangle estimate derived from
   Heron's identity, and `oler_quadrilateral_inequality_of_area_lower_bound`, the side-length
-  algebra in the quadrilateral case. Both are imported by the packing umbrella and included in
-  `Axioms.lean`. The geometric quadrilateral area bound, finite simplicial-complex/Euler count,
-  perimeter interface, and disk specialization remain open. No global Oler bound is claimed.
+  algebra in the quadrilateral case. `sin_pi_div_three_le_of_mem_middle_third` now supplies the
+  trigonometric sine bound used in that area estimate. These results are imported by the packing
+  umbrella and included in `Axioms.lean`. Deriving the angle interval and summing triangle areas
+  for an actual convex quadrilateral, the finite simplicial-complex/Euler count, perimeter
+  interface, and disk specialization remain open. No global Oler bound is claimed.
