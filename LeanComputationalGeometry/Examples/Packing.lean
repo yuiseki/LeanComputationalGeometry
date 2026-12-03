@@ -314,6 +314,10 @@ example (R : ℝ) :
   exists_circleInCirclePacking_four_iff R
 
 example (R : ℝ) :
+    (∃ x : Fin 6 → Point2D, IsCircleInCirclePacking R x) ↔ 3 ≤ R :=
+  exists_circleInCirclePacking_six_iff R
+
+example (R : ℝ) :
     (∃ x : Fin 1 → Point2D, IsCircleInCirclePacking R x) ↔ 1 ≤ R :=
   exists_circleInCirclePacking_one_iff R
 

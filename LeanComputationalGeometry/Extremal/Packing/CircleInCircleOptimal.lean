@@ -174,4 +174,35 @@ theorem exists_circleInCirclePacking_four_iff (R : ℝ) :
       apply (sq_le_sq₀ (by norm_num) dist_nonneg).1
       nlinarith [hdist i j hij]
 
+/-- A centered regular hexagon gives the exact six-disk threshold. -/
+theorem exists_circleInCirclePacking_six_iff (R : ℝ) :
+    (∃ x : Fin 6 → Point2D, IsCircleInCirclePacking R x) ↔ 3 ≤ R := by
+  constructor
+  · rintro ⟨x, hx⟩
+    exact circleInCircle_three_lower_bound (by norm_num) hx
+  · intro hR
+    let s : ℝ := Real.sqrt 3
+    let x : Fin 6 → Point2D :=
+      ![Point2D.mk 2 0, Point2D.mk 1 s, Point2D.mk (-1) s,
+        Point2D.mk (-2) 0, Point2D.mk (-1) (-s), Point2D.mk 1 (-s)]
+    have hs : s ^ 2 = 3 := by
+      dsimp [s]
+      exact Real.sq_sqrt (by norm_num)
+    have hrad (i : Fin 6) : ‖x i‖ ^ 2 = 4 := by
+      fin_cases i <;> norm_num [x, s, Point2D.mk, EuclideanSpace.real_norm_sq_eq, hs]
+    have hdist (i j : Fin 6) (hij : i ≠ j) : dist (x i) (x j) ^ 2 ≥ 4 := by
+      fin_cases i <;> fin_cases j <;>
+        simp_all [x, s, Point2D.mk, dist_eq_norm, EuclideanSpace.real_norm_sq_eq] <;>
+        norm_num <;> nlinarith [Real.sq_sqrt (by norm_num : 0 ≤ (3 : ℝ))]
+    refine ⟨x, ?_⟩
+    constructor
+    · intro i
+      have hR' : 0 ≤ R - 1 := by linarith
+      apply (sq_le_sq₀ (norm_nonneg _) hR').1
+      rw [hrad]
+      nlinarith [hR]
+    · intro i j hij
+      apply (sq_le_sq₀ (by norm_num) dist_nonneg).1
+      nlinarith [hdist i j hij]
+
 end ComputationalGeometry
