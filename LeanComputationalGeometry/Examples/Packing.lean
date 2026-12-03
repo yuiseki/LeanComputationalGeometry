@@ -25,6 +25,10 @@ example {n : ℕ} (x : Fin n → Point2D) :
     List.Pairwise (· ≤ ·) (ComputationalGeometry.angularOrder x) :=
   ComputationalGeometry.angularOrder_pairwise x
 
+example (a b c : ℝ) :
+    ComputationalGeometry.cyclicGapSum [a, b, c] = 2 * Real.pi :=
+  ComputationalGeometry.cyclicGapSum_eq_two_pi (l := [a, b, c]) (by simp)
+
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 /-- Feasibility at a prescribed separation in a dilated compact region is

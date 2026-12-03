@@ -53,6 +53,43 @@ theorem angularOrder_pairwise {n : ℕ} (x : Fin n → Point2D) :
       (List.ofFn fun i : Fin n =>
         toLex (normalizedArgument (x i).toComplex, i)))
 
+/-- Sum the forward differences between successive entries of a real list. -/
+def linearGapSum : List ℝ → ℝ
+  | [] => 0
+  | [_] => 0
+  | a :: b :: rest => (b - a) + linearGapSum (b :: rest)
+
+/-- Last entry with a harmless default on the empty list. -/
+private def lastValue : List ℝ → ℝ
+  | [] => 0
+  | [a] => a
+  | _ :: b :: rest => lastValue (b :: rest)
+
+/-- The adjacent differences telescope from the first value to the last. -/
+theorem linearGapSum_eq_last_sub_head : ∀ {l : List ℝ}, l ≠ [] →
+    linearGapSum l = lastValue l - l.head! := by
+  intro l
+  induction l with
+  | nil => simp
+  | cons a rest ih =>
+    cases rest with
+    | nil => simp [linearGapSum, lastValue]
+    | cons b tail =>
+      intro _
+      have ht : b :: tail ≠ [] := by simp
+      simp [linearGapSum, lastValue, ih ht]
+
+/-- Add the wraparound gap from the last entry to the first on a circle of
+circumference `2π`. -/
+noncomputable def cyclicGapSum (l : List ℝ) : ℝ :=
+  linearGapSum l + (2 * Real.pi + l.head! - lastValue l)
+
+/-- The forward adjacent gaps and the wraparound gap sum to one full turn. -/
+theorem cyclicGapSum_eq_two_pi {l : List ℝ} (hne : l ≠ []) :
+    cyclicGapSum l = 2 * Real.pi := by
+  rw [cyclicGapSum, linearGapSum_eq_last_sub_head hne]
+  ring
+
 @[simp] theorem Point2D.re_toComplex (p : Point2D) : p.toComplex.re = p.x := by
   simp [Point2D.toComplex]
 

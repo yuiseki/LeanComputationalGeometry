@@ -141,7 +141,9 @@ The `N = 1..7` values, classical angular bounds, area bound, and moment bound ar
   to `InnerProductGeometry.angle` using the existing argument/angle bridge. `normalizedArgument_mem`
   moves each complex argument into `[0, 2π]`; `angularOrder` now sorts all `Fin n` entries by
   normalized argument and original index, with proved length preservation and pairwise ordering.
-  The cyclic-gap sum and the resulting angle bound are still outstanding.
+  `linearGapSum_eq_last_sub_head` and `cyclicGapSum_eq_two_pi` now prove the telescoping identity
+  for an arbitrary nonempty real list. Applying the identity to `angularOrder`, proving all gaps
+  nonnegative, and deriving the resulting angle bound are still outstanding.
 - P5.3 is complete in `RadialDistance.lean`: `norm_sub_le_radial_angle_bound` proves the stated
   unequal-radius maximum estimate in every real inner-product space, including configurations
   with the origin. `dist_eq_two_mul_radius_sin_half_angle` additionally gives equality for
