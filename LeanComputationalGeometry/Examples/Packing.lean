@@ -3,6 +3,7 @@ import LeanComputationalGeometry.Extremal.Packing.CircleInCircleReduction
 import LeanComputationalGeometry.Extremal.Packing.AreaBound
 import LeanComputationalGeometry.Extremal.Packing.MomentBound
 import LeanComputationalGeometry.Extremal.Packing.Certificate
+import LeanComputationalGeometry.Extremal.Packing.CircleInCircleOptimal
 import Mathlib.Algebra.Group.Pointwise.Set.Scalar
 
 /-! # Examples for finite ball packing -/
@@ -132,5 +133,9 @@ example (c : CirclePackingCertificate) (h : checkCirclePacking c = true) :
     ∃ x : Fin c.n → Point2D,
       IsCircleInCirclePacking ((c.radiusNumerator : ℝ) / c.denominator) x :=
   checkCirclePacking_sound c h
+
+example (R : ℝ) :
+    (∃ x : Fin 2 → Point2D, IsCircleInCirclePacking R x) ↔ 2 ≤ R :=
+  exists_circleInCirclePacking_two_iff R
 
 end ComputationalGeometry.Examples.Packing
