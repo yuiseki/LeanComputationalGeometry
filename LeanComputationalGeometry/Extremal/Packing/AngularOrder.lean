@@ -1,4 +1,5 @@
 import LeanComputationalGeometry.Point
+import LeanComputationalGeometry.Extremal.Packing.RadialDistance
 import Mathlib.Analysis.SpecialFunctions.Complex.Arg
 import Mathlib.Analysis.Complex.Angle
 import Mathlib.Data.List.Sort
@@ -27,6 +28,16 @@ theorem normalizedArgument_mem (z : ℂ) :
     constructor
     · exact le_of_lt (lt_of_not_ge h)
     · nlinarith [hz.2, Real.pi_pos]
+
+/-- Normalization changes the real representative but preserves its circular
+angle. -/
+theorem normalizedArgument_coe_angle (z : ℂ) :
+    (normalizedArgument z : Real.Angle) = z.arg := by
+  unfold normalizedArgument
+  split
+  · rw [Real.Angle.coe_add, Real.Angle.coe_two_pi]
+    simp
+  · rfl
 
 /-- Identify a planar point with the complex number having the same coordinates. -/
 noncomputable def Point2D.toComplex (p : Point2D) : ℂ := p.x + p.y * Complex.I
@@ -538,6 +549,75 @@ theorem exists_distinctIndices_of_wraparoundAngularGap {n : ℕ}
   rw [← hfirstArg, ← hlastArg]
   exact cyclicGaps_wrap_mem (angularArguments_ne_nil (by omega) x)
 
+/-- Any selected cyclic angular gap comes from two distinct original indices,
+including when that gap crosses the zero-angle cut. -/
+theorem exists_distinctIndices_of_angularGap_mem {n : ℕ} (hn : 2 ≤ n)
+    (x : Fin n → Point2D) {gap : ℝ} (hgap : gap ∈ angularGaps x) :
+    ∃ i j, i ≠ j ∧
+      (gap = normalizedArgument (x j).toComplex -
+          normalizedArgument (x i).toComplex ∨
+        gap = 2 * Real.pi + normalizedArgument (x j).toComplex -
+          normalizedArgument (x i).toComplex) := by
+  have hargs : angularArguments x ≠ [] := angularArguments_ne_nil (by omega) x
+  cases hlist : angularArguments x with
+  | nil => simp [hlist] at hargs
+  | cons first rest =>
+    have hgap' : gap ∈ cyclicGaps (angularArguments x) := by
+      simpa [angularGaps] using hgap
+    rw [hlist, cyclicGaps] at hgap'
+    rcases List.mem_append.mp hgap' with hlinear | hwrap
+    · obtain ⟨i, j, hne, heq⟩ :=
+        exists_distinctIndices_of_linearAngularGap x (by simpa [hlist] using hlinear)
+      exact ⟨i, j, hne, Or.inl heq⟩
+    · have hvalue : gap = 2 * Real.pi + first - lastValue (first :: rest) := by
+        simpa using hwrap
+      obtain ⟨eFirst, eLast, hhead, hlastEntry, hfirstArg, hlastArg⟩ :=
+        angularArguments_endpoint_entries (by omega) x
+      have horder : angularOrder x ≠ [] := by
+        intro h
+        have hlen := angularOrder_length x
+        simp [h] at hlen
+        omega
+      have hmFirst : eFirst ∈ angularOrder x := by
+        obtain ⟨tail, hdecomp⟩ := List.head?_eq_some_iff.mp hhead
+        rw [hdecomp]
+        simp
+      have hmLast : eLast ∈ angularOrder x := by
+        rw [hlastEntry]
+        exact List.getLast_mem horder
+      obtain ⟨j, hj⟩ := angularOrder_entry_exists_index x hmFirst
+      obtain ⟨i, hi⟩ := angularOrder_entry_exists_index x hmLast
+      have hlen : 2 ≤ (angularOrder x).length := by
+        rw [angularOrder_length]
+        exact hn
+      have hendpoints_ne : eFirst ≠ eLast := by
+        intro heq
+        have hsame : (angularOrder x).head? =
+            some ((angularOrder x).getLast horder) := by
+          rw [hhead, heq, hlastEntry]
+        exact head_ne_getLast_of_nodup (angularOrder_nodup x) hlen hsame
+      have hne : i ≠ j := by
+        intro hij
+        apply hendpoints_ne
+        rw [hi, hj, hij]
+      have hfirst : first = normalizedArgument (x j).toComplex := by
+        have h := congrArg List.head! hlist
+        have h' : first = (angularArguments x).head! := by simpa using h.symm
+        have hj' : (ofLex eFirst).1 = normalizedArgument (x j).toComplex := by
+          simpa using congrArg (fun e : ℝ ×ₗ Fin n => (ofLex e).1) hj
+        rw [h']
+        exact hfirstArg.trans hj'
+      have hlast : lastValue (first :: rest) = normalizedArgument (x i).toComplex := by
+        have h' : lastValue (first :: rest) = lastValue (angularArguments x) := by
+          rw [← hlist]
+        have hi' : (ofLex eLast).1 = normalizedArgument (x i).toComplex := by
+          simpa using congrArg (fun e : ℝ ×ₗ Fin n => (ofLex e).1) hi
+        rw [← h'] at hlastArg
+        exact hlastArg.trans hi'
+      rw [hlast] at hvalue
+      rw [hfirst] at hvalue
+      exact ⟨i, j, hne, Or.inr hvalue⟩
+
 /-- A nonempty list and its cyclic gaps have the same length. -/
 theorem cyclicGaps_length : ∀ {l : List ℝ}, l ≠ [] →
     (cyclicGaps l).length = l.length := by
@@ -653,6 +733,26 @@ theorem exists_angularGap_le_average {n : ℕ} (hn : 0 < n)
   rw [angularGaps_sum hn x, angularGaps_length hn x] at hmean
   exact ⟨gap, hgap, hmean⟩
 
+/-- Among at least two indexed directions, some two distinct indices realize
+a forward cyclic angular gap no larger than the mean gap. -/
+theorem exists_distinctIndices_angularGap_le_average {n : ℕ} (hn : 2 ≤ n)
+    (x : Fin n → Point2D) :
+    ∃ i j, i ≠ j ∧
+      (0 ≤ normalizedArgument (x j).toComplex - normalizedArgument (x i).toComplex ∧
+          normalizedArgument (x j).toComplex - normalizedArgument (x i).toComplex ≤
+            2 * Real.pi / (n : ℝ) ∨
+        0 ≤ 2 * Real.pi + normalizedArgument (x j).toComplex -
+            normalizedArgument (x i).toComplex ∧
+          2 * Real.pi + normalizedArgument (x j).toComplex -
+            normalizedArgument (x i).toComplex ≤ 2 * Real.pi / (n : ℝ)) := by
+  obtain ⟨gap, hgap, hmean⟩ := exists_angularGap_le_average (by omega) x
+  have hnonneg : 0 ≤ gap :=
+    (List.forall_iff_forall_mem.mp (angularGaps_nonneg (by omega) x)) gap hgap
+  obtain ⟨i, j, hne, hvalue⟩ := exists_distinctIndices_of_angularGap_mem hn x hgap
+  rcases hvalue with hlinear | hwrap
+  · exact ⟨i, j, hne, Or.inl ⟨hlinear ▸ hnonneg, hlinear ▸ hmean⟩⟩
+  · exact ⟨i, j, hne, Or.inr ⟨hwrap ▸ hnonneg, hwrap ▸ hmean⟩⟩
+
 @[simp] theorem Point2D.re_toComplex (p : Point2D) : p.toComplex.re = p.x := by
   simp [Point2D.toComplex]
 
@@ -707,6 +807,100 @@ theorem Point2D.arg_div_coe_angle {p q : Point2D} (hp : p ≠ 0) (hq : q ≠ 0) 
     (Complex.arg (p.toComplex / q.toComplex) : Real.Angle) =
       Complex.arg p.toComplex - Complex.arg q.toComplex :=
   Complex.arg_div_coe_angle (Point2D.toComplex_ne_zero hp) (Point2D.toComplex_ne_zero hq)
+
+/-- A forward normalized argument difference in `[0, π]` bounds the usual
+unoriented angle between the corresponding nonzero planar points. -/
+theorem Point2D.angle_le_of_normalizedArgument_gap {p q : Point2D}
+    (hp : p ≠ 0) (hq : q ≠ 0) {δ : ℝ} (hδ0 : 0 ≤ δ) (hδπ : δ ≤ Real.pi)
+    (hgap : δ = normalizedArgument q.toComplex - normalizedArgument p.toComplex ∨
+      δ = 2 * Real.pi + normalizedArgument q.toComplex -
+        normalizedArgument p.toComplex) :
+    InnerProductGeometry.angle p q ≤ δ := by
+  have hclass : (Complex.arg (q.toComplex / p.toComplex) : Real.Angle) =
+      (δ : Real.Angle) := by
+    rw [Point2D.arg_div_coe_angle hq hp]
+    rw [← normalizedArgument_coe_angle q.toComplex,
+      ← normalizedArgument_coe_angle p.toComplex]
+    rcases hgap with hgap | hgap
+    · rw [hgap, Real.Angle.coe_sub]
+    · rw [hgap, Real.Angle.coe_sub, Real.Angle.coe_add,
+        Real.Angle.coe_two_pi]
+      simp
+  have harg := (Complex.arg_coe_angle_eq_iff_eq_toReal).mp hclass
+  calc
+    InnerProductGeometry.angle p q = InnerProductGeometry.angle q p :=
+      InnerProductGeometry.angle_comm p q
+    _ = |Complex.arg (q.toComplex / p.toComplex)| :=
+      Point2D.angle_eq_abs_arg_div hq hp
+    _ = |(δ : Real.Angle).toReal| := by rw [harg]
+    _ = δ := Real.Angle.abs_toReal_coe_eq_self_iff.mpr ⟨hδ0, hδπ⟩
+    _ ≤ δ := le_rfl
+
+/-- A finite family of nonzero planar vectors contains two distinct indices
+whose unoriented angle is at most the mean cyclic gap. -/
+theorem exists_distinctIndices_angle_le_average {n : ℕ} (hn : 2 ≤ n)
+    (x : Fin n → Point2D) (hnz : ∀ i, x i ≠ 0) :
+    ∃ i j, i ≠ j ∧
+      InnerProductGeometry.angle (x i) (x j) ≤ 2 * Real.pi / (n : ℝ) := by
+  obtain ⟨i, j, hne, hgap⟩ := exists_distinctIndices_angularGap_le_average hn x
+  have hnR : 2 ≤ (n : ℝ) := by exact_mod_cast hn
+  have hmeanPi : 2 * Real.pi / (n : ℝ) ≤ Real.pi := by
+    apply (div_le_iff₀ (by positivity : 0 < (n : ℝ))).2
+    nlinarith [Real.pi_pos]
+  refine ⟨i, j, hne, ?_⟩
+  rcases hgap with ⟨hδ0, hδle⟩ | ⟨hδ0, hδle⟩
+  · exact le_trans
+      (Point2D.angle_le_of_normalizedArgument_gap (hnz i) (hnz j)
+        (δ := normalizedArgument (x j).toComplex - normalizedArgument (x i).toComplex)
+        hδ0 (le_trans hδle hmeanPi) (Or.inl rfl)) hδle
+  · exact le_trans
+      (Point2D.angle_le_of_normalizedArgument_gap (hnz i) (hnz j)
+        (δ := 2 * Real.pi + normalizedArgument (x j).toComplex -
+          normalizedArgument (x i).toComplex)
+        hδ0 (le_trans hδle hmeanPi) (Or.inr rfl)) hδle
+
+/-- Any `n ≥ 2` points in a radius-`ρ` disk contain a pair whose distance is
+at most the angular bound. If the origin occurs, use it directly; otherwise
+combine the cyclic angle theorem with the radial distance estimate. -/
+theorem exists_pair_dist_le_of_ball {n : ℕ} (hn : 2 ≤ n) {ρ : ℝ}
+    (hρ : 0 ≤ ρ) (x : Fin n → Point2D) (hbound : ∀ i, ‖x i‖ ≤ ρ) :
+    ∃ i j, i ≠ j ∧
+      dist (x i) (x j) ≤ ρ * max 1 (2 * Real.sin (Real.pi / (n : ℝ))) := by
+  by_cases hzero : ∃ i, x i = 0
+  · obtain ⟨i, hi⟩ := hzero
+    have : Nontrivial (Fin n) := Fin.nontrivial_iff_two_le.mpr hn
+    obtain ⟨j, hji⟩ := exists_ne i
+    refine ⟨i, j, hji.symm, ?_⟩
+    rw [hi, dist_zero_left]
+    calc
+      ‖x j‖ ≤ ρ := hbound j
+      _ = ρ * 1 := by ring
+      _ ≤ ρ * max 1 (2 * Real.sin (Real.pi / (n : ℝ))) :=
+        mul_le_mul_of_nonneg_left (le_max_left _ _) hρ
+  · have hnz : ∀ i, x i ≠ 0 := by
+      intro i hi
+      exact hzero ⟨i, hi⟩
+    obtain ⟨i, j, hij, hangle⟩ := exists_distinctIndices_angle_le_average hn x hnz
+    refine ⟨i, j, hij, ?_⟩
+    have hnR : 2 ≤ (n : ℝ) := by exact_mod_cast hn
+    have hpiDiv : Real.pi / (n : ℝ) ≤ Real.pi / 2 := by
+      apply (div_le_iff₀ (by positivity : 0 < (n : ℝ))).2
+      nlinarith [Real.pi_pos]
+    have hsin : Real.sin (InnerProductGeometry.angle (x i) (x j) / 2) ≤
+        Real.sin (Real.pi / (n : ℝ)) := by
+      apply Real.sin_le_sin_of_le_of_le_pi_div_two
+      · have hangle0 := InnerProductGeometry.angle_nonneg (x i) (x j)
+        nlinarith [Real.pi_pos]
+      · exact hpiDiv
+      · apply (div_le_iff₀ (by norm_num : (0 : ℝ) < 2)).2
+        have hscale : 2 * Real.pi / (n : ℝ) = (Real.pi / (n : ℝ)) * 2 := by ring
+        rw [← hscale]
+        exact hangle
+    have hmax : max 1 (2 * Real.sin (InnerProductGeometry.angle (x i) (x j) / 2)) ≤
+        max 1 (2 * Real.sin (Real.pi / (n : ℝ))) :=
+      max_le_max (le_rfl) (mul_le_mul_of_nonneg_left hsin (by norm_num))
+    have hradial := norm_sub_le_radial_angle_bound (x i) (x j) hρ (hbound i) (hbound j)
+    exact hradial.trans (mul_le_mul_of_nonneg_left hmax hρ)
 
 /-- Every nonzero planar point is a nonnegative radial multiple of the direction
 given by its complex argument. -/

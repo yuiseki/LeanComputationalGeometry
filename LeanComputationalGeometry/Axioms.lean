@@ -4470,6 +4470,38 @@ builds it.
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.norm_sub_le_radial_angle_bound
 
+/-- info: 'ComputationalGeometry.normalizedArgument_coe_angle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.normalizedArgument_coe_angle
+
+/-- info: 'ComputationalGeometry.angularArguments_endpoint_indices_ne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.angularArguments_endpoint_indices_ne
+
+/-- info: 'ComputationalGeometry.exists_distinctIndices_of_wraparoundAngularGap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.exists_distinctIndices_of_wraparoundAngularGap
+
+/-- info: 'ComputationalGeometry.exists_distinctIndices_of_angularGap_mem' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.exists_distinctIndices_of_angularGap_mem
+
+/-- info: 'ComputationalGeometry.exists_distinctIndices_angularGap_le_average' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.exists_distinctIndices_angularGap_le_average
+
+/-- info: 'ComputationalGeometry.exists_distinctIndices_angle_le_average' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.exists_distinctIndices_angle_le_average
+
+/-- info: 'ComputationalGeometry.Point2D.angle_le_of_normalizedArgument_gap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Point2D.angle_le_of_normalizedArgument_gap
+
+/-- info: 'ComputationalGeometry.exists_pair_dist_le_of_ball' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.exists_pair_dist_le_of_ball
+
 /-- info: 'ComputationalGeometry.maxPackingRadius' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.maxPackingRadius

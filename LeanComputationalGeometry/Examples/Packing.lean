@@ -17,6 +17,10 @@ example (z : ℂ) : 0 ≤ ComputationalGeometry.normalizedArgument z ∧
     ComputationalGeometry.normalizedArgument z ≤ 2 * Real.pi :=
   ComputationalGeometry.normalizedArgument_mem z
 
+example (z : ℂ) :
+    (ComputationalGeometry.normalizedArgument z : Real.Angle) = z.arg :=
+  ComputationalGeometry.normalizedArgument_coe_angle z
+
 example {n : ℕ} (x : Fin n → Point2D) :
     (ComputationalGeometry.angularOrder x).length = n :=
   ComputationalGeometry.angularOrder_length x
@@ -44,6 +48,29 @@ example {n : ℕ} (hn : 2 ≤ n) (x : Fin n → Point2D) :
         ComputationalGeometry.normalizedArgument (x i).toComplex ∈
           ComputationalGeometry.angularGaps x :=
   ComputationalGeometry.exists_distinctIndices_of_wraparoundAngularGap hn x
+
+example {n : ℕ} (hn : 2 ≤ n) (x : Fin n → Point2D) {gap : ℝ}
+    (hgap : gap ∈ ComputationalGeometry.angularGaps x) :
+    ∃ i j, i ≠ j ∧
+      (gap = ComputationalGeometry.normalizedArgument (x j).toComplex -
+          ComputationalGeometry.normalizedArgument (x i).toComplex ∨
+        gap = 2 * Real.pi + ComputationalGeometry.normalizedArgument (x j).toComplex -
+          ComputationalGeometry.normalizedArgument (x i).toComplex) :=
+  ComputationalGeometry.exists_distinctIndices_of_angularGap_mem hn x hgap
+
+example {n : ℕ} (hn : 2 ≤ n) (x : Fin n → Point2D) :
+    ∃ i j, i ≠ j ∧
+      (0 ≤ ComputationalGeometry.normalizedArgument (x j).toComplex -
+          ComputationalGeometry.normalizedArgument (x i).toComplex ∧
+        ComputationalGeometry.normalizedArgument (x j).toComplex -
+          ComputationalGeometry.normalizedArgument (x i).toComplex ≤
+          2 * Real.pi / (n : ℝ) ∨
+        0 ≤ 2 * Real.pi + ComputationalGeometry.normalizedArgument (x j).toComplex -
+          ComputationalGeometry.normalizedArgument (x i).toComplex ∧
+        2 * Real.pi + ComputationalGeometry.normalizedArgument (x j).toComplex -
+          ComputationalGeometry.normalizedArgument (x i).toComplex ≤
+          2 * Real.pi / (n : ℝ)) :=
+  ComputationalGeometry.exists_distinctIndices_angularGap_le_average hn x
 
 example {n : ℕ} (x : Fin n → Point2D) {e₁ e₂ : ℝ ×ₗ Fin n}
     (h : (e₁, e₂) ∈ ComputationalGeometry.linearGapPairs
@@ -298,6 +325,26 @@ example {p q : Point2D} (hp : p ≠ 0) (hq : q ≠ 0) :
 example {p q : Point2D} (hp : p ≠ 0) (hq : q ≠ 0) :
     InnerProductGeometry.angle p q = |Complex.arg (p.toComplex / q.toComplex)| :=
   Point2D.angle_eq_abs_arg_div hp hq
+
+example {p q : Point2D} (hp : p ≠ 0) (hq : q ≠ 0) {δ : ℝ}
+    (hδ0 : 0 ≤ δ) (hδπ : δ ≤ Real.pi)
+    (hgap : δ = normalizedArgument q.toComplex - normalizedArgument p.toComplex ∨
+      δ = 2 * Real.pi + normalizedArgument q.toComplex -
+        normalizedArgument p.toComplex) :
+    InnerProductGeometry.angle p q ≤ δ :=
+  Point2D.angle_le_of_normalizedArgument_gap hp hq hδ0 hδπ hgap
+
+example {n : ℕ} (hn : 2 ≤ n) (x : Fin n → Point2D)
+    (hnz : ∀ i, x i ≠ 0) :
+    ∃ i j, i ≠ j ∧
+      InnerProductGeometry.angle (x i) (x j) ≤ 2 * Real.pi / (n : ℝ) :=
+  ComputationalGeometry.exists_distinctIndices_angle_le_average hn x hnz
+
+example {n : ℕ} (hn : 2 ≤ n) {ρ : ℝ} (hρ : 0 ≤ ρ)
+    (x : Fin n → Point2D) (hbound : ∀ i, ‖x i‖ ≤ ρ) :
+    ∃ i j, i ≠ j ∧
+      dist (x i) (x j) ≤ ρ * max 1 (2 * Real.sin (Real.pi / (n : ℝ))) :=
+  ComputationalGeometry.exists_pair_dist_le_of_ball hn hρ x hbound
 
 example {p q : Point2D} (h : ‖p‖ = ‖q‖) :
     dist p q = 2 * ‖p‖ * Real.sin (InnerProductGeometry.angle p q / 2) :=
