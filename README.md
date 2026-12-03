@@ -316,11 +316,20 @@ nonnegativity, antitonicity in the number of points, monotonicity under compact 
 invariance under an isometry equivalence, and positivity whenever `K` contains `n` distinct
 points in a `T0` pseudometric space.
 
+For compact closed regions with nonempty complement in a real normed space, `packingClearance`
+is the minimum of boundary clearance and half the minimum center separation. For `n ≥ 2`,
+`exists_optimal_ballPacking` proves that the largest feasible equal-ball radius is attained.
+`feasiblePackingData` has a closed, compact set of radius-center pairs; compactness uses the
+attained radius bound together with compactness of `K^n`. The `n = 0` case is feasible at every
+nonnegative radius and has no finite maximum, while the `n = 1` case attains the maximum boundary
+clearance. These statements require a closed region and nonempty complement; the positive-cardinality
+maximum theorem also requires compactness and nonemptiness of the region.
+
 The reusable separation and compact-maximin results are the starting point for
-circle packing. General erosion and equal-radius packing foundations are now in the API; fixed-radius
-extremal packing, disk geometry, area and moment bounds, angular estimates, exact small-`N`
-optimality, and certificate checking remain future work. The implementation reuses `IsSep`
-rather than duplicating it. See the
+circle packing. General erosion, equal-radius packing, and compact maximum-radius existence for
+`n ≥ 1` are now in the API; disk geometry, area and moment bounds, angular estimates, exact
+small-`N` optimality, and certificate checking remain future work. The implementation reuses
+`IsSep` rather than duplicating it. See the
 [planar packing research plan](docs/research/PLANAR_PACKING_PLAN.md) and the
 [fixed circle-in-circle target ledger](docs/research/CIRCLE_IN_CIRCLE_TARGETS.md)
 for the audited foundations, external specification snapshot, and staged proof

@@ -4357,6 +4357,58 @@ builds it.
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.maxSeparation_pos_of_exists_injective
 
+/-- info: 'ComputationalGeometry.packingClearance' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.packingClearance
+
+/-- info: 'ComputationalGeometry.continuous_packingClearance' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.continuous_packingClearance
+
+/-- info: 'ComputationalGeometry.isBallPacking_iff_le_packingClearance' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.isBallPacking_iff_le_packingClearance
+
+/-- info: 'ComputationalGeometry.exists_optimal_ballPacking' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.exists_optimal_ballPacking
+
+/-- info: 'ComputationalGeometry.feasiblePackingData' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.feasiblePackingData
+
+/-- info: 'ComputationalGeometry.isClosed_feasiblePackingData' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.isClosed_feasiblePackingData
+
+/-- info: 'ComputationalGeometry.isCompact_feasiblePackingData' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.isCompact_feasiblePackingData
+
+/-- info: 'ComputationalGeometry.exists_ballPacking_fin_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.exists_ballPacking_fin_zero
+
+/-- info: 'ComputationalGeometry.no_optimal_ballPacking_fin_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.no_optimal_ballPacking_fin_zero
+
+/-- info: 'ComputationalGeometry.oneBallClearance' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.oneBallClearance
+
+/-- info: 'ComputationalGeometry.continuous_oneBallClearance' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.continuous_oneBallClearance
+
+/-- info: 'ComputationalGeometry.isBallPacking_fin_one_iff_le_clearance' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.isBallPacking_fin_one_iff_le_clearance
+
+/-- info: 'ComputationalGeometry.exists_optimal_ballPacking_fin_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.exists_optimal_ballPacking_fin_one
+
 /-- info: 'ComputationalGeometry.maxSeparation_antitone' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.maxSeparation_antitone

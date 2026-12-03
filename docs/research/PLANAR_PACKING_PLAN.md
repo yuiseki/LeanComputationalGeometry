@@ -82,4 +82,12 @@ The `N = 1..7` values, classical angular bounds, area bound, and moment bound ar
   nonnegativity, cardinality antitonicity, compact-region monotonicity, and isometry-equivalence
   invariance. `maxSeparation_pos_of_exists_injective` additionally proves strict positivity if
   the region contains `n` distinct points in a T0 pseudometric space. Similarity scaling remains
-  open; P2.2 and P2.3 are not implemented yet.
+  open.
+- P2.2 is implemented for `n ≥ 2` in real normed spaces, for compact nonempty closed `K` with
+  nonempty complement. `packingClearance` is the minimum over center-to-complement inf-distance
+  and half the minimum pair distance. Mathlib's `closedBall_infDist_compl_subset_closure` connects
+  this score to closed-ball containment. `exists_optimal_ballPacking` attains the maximum over
+  compact `K^n`; the radius-center feasible set is proved closed and compact using the resulting
+  finite upper bound. For `n = 0`, every nonnegative radius is feasible and no finite maximum
+  exists. For `n = 1`, the maximum boundary clearance is attained on compact nonempty `K`.
+- P2.3, the minimum scaled container size for `N` unit balls, is not implemented yet.
