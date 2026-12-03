@@ -48,4 +48,8 @@ example {n : ℕ} (hn : 1 ≤ n) {R : ℝ} {x : Fin n → Point2D}
       ENNReal.ofReal R ^ 2 * ENNReal.ofReal Real.pi :=
   circleInCircle_area_bound hn h
 
+example {n : ℕ} (hn : 1 ≤ n) {R : ℝ} {x : Fin n → Point2D}
+    (h : IsCircleInCirclePacking R x) : Real.sqrt n ≤ R :=
+  sqrt_card_le_of_circleInCirclePacking hn h
+
 end ComputationalGeometry.Examples.Packing

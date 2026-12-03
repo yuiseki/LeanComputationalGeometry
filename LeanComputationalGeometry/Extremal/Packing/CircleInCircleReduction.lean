@@ -160,4 +160,18 @@ theorem circleInCircle_area_bound {n : ℕ} (hn : 1 ≤ n) {R : ℝ}
   have harea := sum_volume_planarBall_le hsub hdisj
   simpa [Fintype.card_fin, volume_planarClosedBall] using harea
 
+/-- The classical area lower bound for circle-in-circle packing. -/
+theorem sqrt_card_le_of_circleInCirclePacking {n : ℕ} (hn : 1 ≤ n) {R : ℝ}
+    {x : Fin n → Point2D} (h : IsCircleInCirclePacking R x) :
+    Real.sqrt n ≤ R := by
+  have hR : 0 ≤ R := le_trans (by norm_num) (one_le_radius_of_isCircleInCirclePacking hn h)
+  have harea := circleInCircle_area_bound hn h
+  have hreal : (n : ℝ) * Real.pi ≤ R ^ 2 * Real.pi := by
+    have hlt := (ENNReal.toReal_le_toReal (by finiteness) (by finiteness)).mpr harea
+    simpa [ENNReal.toReal_mul, ENNReal.toReal_pow, ENNReal.toReal_ofReal, hR,
+      Real.pi_nonneg] using hlt
+  rw [mul_comm (n : ℝ) Real.pi, mul_comm (R ^ 2) Real.pi] at hreal
+  have hsq : (n : ℝ) ≤ R ^ 2 := (mul_le_mul_iff_right₀ Real.pi_pos).mp hreal
+  exact Real.sqrt_le_iff.mpr ⟨hR, hsq⟩
+
 end ComputationalGeometry

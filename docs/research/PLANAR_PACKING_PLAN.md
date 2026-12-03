@@ -109,5 +109,5 @@ The `N = 1..7` values, classical angular bounds, area bound, and moment bound ar
 - P4.2 has a finite area inequality for pairwise disjoint open disks contained in an arbitrary
   set. It is stated directly in `ℝ≥0∞`, so outer measure monotonicity makes container
   measurability and finite-measure assumptions unnecessary at this level.
-- P4.3 applies that theorem to circle-in-circle configurations and proves the exact area-measure
-  inequality `n * π ≤ R² * π` in `ℝ≥0∞`. Conversion to the real lower bound `R ≥ √n` remains.
+- P4.3 applies that theorem to circle-in-circle configurations, proves `n * π ≤ R² * π` in
+  `ℝ≥0∞`, then cancels the positive factor `π` and obtains the real lower bound `R ≥ √n`.
