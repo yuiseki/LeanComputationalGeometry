@@ -376,3 +376,13 @@ proof is Folkman and Graham, “A Packing Inequality for Compact Convex Subsets 
 [Canadian Mathematical Bulletin 12 (1969)](https://doi.org/10.4153/CMB-1969-096-7). This makes Oler
 the clearest next P9 target, while its perimeter theorem remains a genuine prerequisite rather
 than something implied by the current area bound.
+
+### Oler formalization progress
+
+`LeanComputationalGeometry/Extremal/Packing/Oler.lean` proves the local triangle estimate
+`4 A / √3 + a ≥ b + c` from `a ≥ b ≥ c ≥ 1`, `a ≤ b + c`, `A ≥ 0`, and Heron's identity.
+The geometric connection is explicit as a hypothesis, so future work must prove Heron's identity
+for Euclidean triangles and treat degenerate simplices separately. This lemma alone does not prove
+Oler's packing inequality. The quadrilateral estimate, simplicial-complex counting/Euler argument,
+and a reusable planar perimeter/area API are still missing. Oler therefore remains a research
+target rather than a derived circle-packing bound.

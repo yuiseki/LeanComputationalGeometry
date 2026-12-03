@@ -295,3 +295,9 @@ The `N = 1..7` values, classical angular bounds, area bound, and moment bound ar
   `JointWorld.Axioms` built successfully (9,401 jobs), and the deliberately false proposition
   was rejected. The run used the required 8 GiB memory, no-swap, 400% CPU scope and retained its
   generated project under the ignored `.lake/joint-check-post-milli-20261204/` path.
+- Oler proof progress: `Extremal/Packing/Oler.lean` now contains
+  `oler_triangle_inequality_of_heron`, the ordered-side local triangle estimate derived from
+  Heron's identity. It is imported by the packing umbrella and is included in `Axioms.lean`.
+  This is one local estimate only; the quadrilateral estimate, finite simplicial-complex/Euler
+  count, perimeter interface, and disk specialization remain open. No global Oler bound is
+  claimed.

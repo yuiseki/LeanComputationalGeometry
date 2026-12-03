@@ -10,6 +10,13 @@ import Mathlib.Algebra.Group.Pointwise.Set.Scalar
 
 namespace ComputationalGeometry.Examples.Packing
 
+/-- The Oler triangle estimate applies to a concrete nondegenerate 3-4-5 triangle. -/
+example : 4 / Real.sqrt 3 * 6 + 5 ≥ 4 + 3 := by
+  exact oler_triangle_inequality_of_heron
+    (a := 5) (b := 4) (c := 3) (A := 6)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num)
+
 open ComputationalGeometry MeasureTheory
 open Pointwise
 

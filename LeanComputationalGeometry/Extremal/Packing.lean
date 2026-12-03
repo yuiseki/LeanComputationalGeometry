@@ -11,6 +11,7 @@ import LeanComputationalGeometry.Extremal.Packing.AngularOrder
 import LeanComputationalGeometry.Extremal.Packing.RadialDistance
 import LeanComputationalGeometry.Extremal.Packing.CircleInCircleAngularBound
 import LeanComputationalGeometry.Extremal.Packing.RegularPolygon
+import LeanComputationalGeometry.Extremal.Packing.Oler
 import LeanComputationalGeometry.Extremal.Packing.LeapsInBounds
 import LeanComputationalGeometry.Extremal.Packing.ContainerScale
 
