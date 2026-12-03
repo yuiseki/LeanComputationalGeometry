@@ -449,8 +449,11 @@ the sum of triangle areas, and `V - E + F`; face closure proves that triangle ed
 are present. `existsUnique_thirdVertex` extracts the unique vertex outside an edge contained in a
 triangle. The combinatorial lemma `card_le_two_of_pairwise_negative_products` also proves that
 at most two nonzero side labels can be pairwise opposite; this isolates the final counting step
-once the geometric sign reversal for incident triangles is established. The module, example, and
-public-theorem axiom audit build successfully (9,205 jobs). The geometric edge-incidence bound,
+once the geometric sign reversal for incident triangles is established.
+`disjoint_triangle_interiors_of_inter_eq_edge` now proves that triangles whose intersection is
+exactly a shared side have disjoint interiors, using the strict orientation characterization of
+triangle interiors. The module and public-theorem axiom audit build successfully. The geometric
+edge-incidence bound,
 area/perimeter change formulas, finite minimum-complex construction, edge flip, induction, and
 convex-hull specialization remain unproved. In particular, the area sum is not yet proved equal
 to the measure of the realization.

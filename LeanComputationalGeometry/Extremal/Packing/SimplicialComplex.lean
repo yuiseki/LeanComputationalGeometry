@@ -33,6 +33,33 @@ structure PlanarSimplicialComplex {n : ℕ} (x : Fin n → Point2D) where
   geometric_intersection : ∀ ⦃s t⦄, s ∈ faces → t ∈ faces →
     simplexHull x s ∩ simplexHull x t = simplexHull x (s ∩ t)
 
+/-- If two closed triangles meet only along the side `a-b`, then their
+interiors are disjoint. The proof uses the strict orientation test for the
+interior of the first triangle and the fact that every point of the shared
+segment has zero orientation against that side. -/
+theorem disjoint_triangle_interiors_of_inter_eq_edge
+    {a b c d : Point2D} (habc : 0 < orient a b c)
+    (hinter : convexHull ℝ ({a, b, c} : Set Point2D) ∩
+      convexHull ℝ ({a, b, d} : Set Point2D) = convexHull ℝ {a, b}) :
+    Disjoint (interior (convexHull ℝ ({a, b, c} : Set Point2D)))
+      (interior (convexHull ℝ ({a, b, d} : Set Point2D))) := by
+  rw [Set.disjoint_left]
+  intro p hp₁ hp₂
+  have hp₁' : p ∈ convexHull ℝ ({a, b, c} : Set Point2D) := interior_subset hp₁
+  have hp₂' : p ∈ convexHull ℝ ({a, b, d} : Set Point2D) := interior_subset hp₂
+  have hshared : p ∈ convexHull ℝ ({a, b} : Set Point2D) := by
+    rw [← hinter]
+    exact ⟨hp₁', hp₂'⟩
+  have hzero : orient a b p = 0 := by
+    apply Segment.orient_eq_zero_of_mem (s := ⟨a, b⟩)
+    simpa [Segment.toSet, convexHull_pair] using hshared
+  have hstrict : 0 < orient a b p := by
+    have hi : p ∈ interior (Triangle.toSet ⟨a, b, c⟩) := by
+      simpa [Triangle.toSet] using hp₁
+    exact ((Triangle.mem_interior_toSet_iff
+      (T := ⟨a, b, c⟩) (by simpa [Triangle.IsCCW, Triangle.signedArea2] using habc) p).mp hi).1
+  linarith
+
 namespace PlanarSimplicialComplex
 
 variable {n : ℕ} {x : Fin n → Point2D} (K : PlanarSimplicialComplex x)
