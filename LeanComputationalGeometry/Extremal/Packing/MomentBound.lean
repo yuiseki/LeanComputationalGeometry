@@ -1,5 +1,6 @@
 import LeanComputationalGeometry.Point
 import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.LinearAlgebra.Dimension.Finite
 
 /-! # Second moments of finite point configurations -/
 
@@ -322,5 +323,70 @@ theorem moment_separation_bound_eq_iff_boundary_centroid_of_equidistant
   · rintro ⟨hnorm, hcentroid⟩
     exact moment_separation_bound_eq_of_boundary_centroid_equidistant x hnorm hcentroid
       hequidistant
+
+/-- Four distinct points in the Euclidean plane cannot all have the same positive
+pairwise distance. The proof translates one point to the origin; the three remaining
+vectors would be linearly independent, contradicting the plane's dimension. -/
+theorem no_four_equidistant_points_in_plane {δ : ℝ} (hδ : 0 < δ)
+    (x : Fin 4 → Point2D)
+    (hequidistant : ∀ i j, i ≠ j → dist (x i) (x j) = δ) : False := by
+  classical
+  let v : Fin 3 → Point2D := fun i => x i.succ - x 0
+  have hnorm (i : Fin 3) : ‖v i‖ = δ := by
+    have h := hequidistant i.succ 0 (Fin.succ_ne_zero _)
+    simpa [v, dist_eq_norm] using h
+  have hdist (i j : Fin 3) (hij : i ≠ j) : ‖v i - v j‖ = δ := by
+    have h := hequidistant i.succ j.succ (by intro h; exact hij (Fin.succ_inj.mp h))
+    simpa [v, dist_eq_norm, sub_sub_sub_cancel_right] using h
+  have hinner (i j : Fin 3) (hij : i ≠ j) : inner ℝ (v i) (v j) = δ ^ 2 / 2 := by
+    have hs := norm_sub_sq_real (v i) (v j)
+    rw [hdist i j hij, hnorm i, hnorm j] at hs
+    nlinarith [hs]
+  have hdiag (i : Fin 3) : inner ℝ (v i) (v i) = δ ^ 2 := by
+    rw [real_inner_self_eq_norm_sq, hnorm]
+  have hli : LinearIndependent ℝ v := by
+    rw [Fintype.linearIndependent_iff]
+    intro c hc
+    have hcoeff (k : Fin 3) :
+        (∑ j : Fin 3, c j * inner ℝ (v j) (v k)) = 0 := by
+      have hi := congrArg (fun z : Point2D => inner ℝ z (v k)) hc
+      simpa [sum_inner, inner_smul_left, smul_eq_mul] using hi
+    have h0 : c 0 * δ ^ 2 + c 1 * (δ ^ 2 / 2) + c 2 * (δ ^ 2 / 2) = 0 := by
+      simpa only [Fin.sum_univ_three, hdiag 0, hinner 1 0 (by decide),
+        hinner 2 0 (by decide)] using hcoeff 0
+    have h1 : c 0 * (δ ^ 2 / 2) + c 1 * δ ^ 2 + c 2 * (δ ^ 2 / 2) = 0 := by
+      simpa only [Fin.sum_univ_three, hdiag 1, hinner 0 1 (by decide),
+        hinner 2 1 (by decide)] using hcoeff 1
+    have h2 : c 0 * (δ ^ 2 / 2) + c 1 * (δ ^ 2 / 2) + c 2 * δ ^ 2 = 0 := by
+      simpa only [Fin.sum_univ_three, hdiag 2, hinner 0 2 (by decide),
+        hinner 1 2 (by decide)] using hcoeff 2
+    have hd : δ ^ 2 / 2 ≠ 0 := by positivity
+    have he0 : 2 * c 0 + c 1 + c 2 = 0 := by
+      apply (mul_eq_zero.mp ?_).resolve_left hd
+      nlinarith [h0]
+    have he1 : c 0 + 2 * c 1 + c 2 = 0 := by
+      apply (mul_eq_zero.mp ?_).resolve_left hd
+      nlinarith [h1]
+    have he2 : c 0 + c 1 + 2 * c 2 = 0 := by
+      apply (mul_eq_zero.mp ?_).resolve_left hd
+      nlinarith [h2]
+    have hc0 : c 0 = 0 := by nlinarith [he0, he1, he2]
+    have hc1 : c 1 = 0 := by nlinarith [he0, he1, he2]
+    have hc2 : c 2 = 0 := by nlinarith [he0, he1, he2]
+    intro i
+    fin_cases i <;> assumption
+  have hcard := hli.fintype_card_le_finrank
+  have hdim : Module.finrank ℝ Point2D = 2 := by simp [Point2D]
+  have hcard' : 3 ≤ Module.finrank ℝ Point2D := hcard
+  have : 3 ≤ 2 := by omega
+  omega
+
+/-- A planar configuration with one common positive distance has at most three points. -/
+theorem no_large_equidistant_configuration_in_plane {n : ℕ} (hn : 4 ≤ n)
+    {δ : ℝ} (hδ : 0 < δ) (x : Fin n → Point2D)
+    (hequidistant : ∀ i j, i ≠ j → dist (x i) (x j) = δ) : False := by
+  exact no_four_equidistant_points_in_plane hδ
+    (fun i => x (Fin.castLEEmb hn i))
+    (fun i j hij => hequidistant _ _ (fun h => hij ((Fin.castLEEmb hn).injective h)))
 
 end ComputationalGeometry

@@ -213,6 +213,12 @@ repository. “Classical matching bounds” records the cited literature attribu
 agreement; a full primary-source audit of every historical proof is still outstanding. Exact
 optimality is formalized in Lean here only for `n = 1..7`.
 
+The moment equality ledger is now sharper than the original sufficient-condition statement:
+`moment_separation_bound_eq_iff_boundary_centroid_of_equidistant` proves the converse for
+configurations already known to be equidistant, while `no_large_equidistant_configuration_in_plane`
+proves that positive equidistance is impossible for `n ≥ 4` in the plane. The remaining gap is to
+derive pairwise equidistance from equality in the general moment inequality itself.
+
 ## Candidate routes to stronger general bounds
 
 This is a formalization-priority assessment, not a claim that any route below has already been
