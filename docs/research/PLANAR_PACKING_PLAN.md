@@ -124,12 +124,15 @@ The `N = 1..7` values, classical angular bounds, area bound, and moment bound ar
   N=2, and N=4 Leaps witnesses (the irrational N=4 radius is safely raised to `5/2`); the N=1
   and N=2 values are also accepted by Lean `decide`. Radical/decimal witness parsing and full P7
   completion remain outstanding.
-- P6 has exact cases `N = 1,2,3,4`: `exists_circleInCirclePacking_one_iff` proves threshold `1`,
+- P6 is complete for `N = 1..7`. `exists_circleInCirclePacking_one_iff` proves threshold `1`,
   `exists_circleInCirclePacking_two_iff` proves `2`, and
   `exists_circleInCirclePacking_three_iff` proves `1 + 2/√3`. Commit `86e8766` adds
   `exists_circleInCirclePacking_four_iff`, proving threshold `1 + √2` with the square vertex
-  construction and the P5.5 lower bound. Each case includes an attaining configuration and a lower
-  bound. The cases `N = 5,6,7` remain open.
+  construction and the P5.5 lower bound. Commit `7c3f981` adds the regular pentagon theorem with
+  exact trigonometric coordinates and the P5.5 lower bound. Commits `3689057` and `1b19bd1` prove
+  the regular-hexagon threshold `3` for six disks and the center-plus-hexagon threshold `3` for
+  seven. Each equivalence includes both a lower bound for every real `R` and an attaining
+  configuration.
 - P5.1 is implemented in `AngularOrder.lean`: `Point2D.toComplex` bridges coordinates to `ℂ`,
   `Point2D.norm_toComplex` preserves the Euclidean norm, and `Point2D.exists_polar` gives a
   positive-radius polar representation for nonzero points. `Point2D.arg_div_coe_angle` connects

@@ -97,7 +97,9 @@ attained `unitDiskMaxSeparation`, proving the general feasibility lower bound
 configurations containing the origin separately. Commit `d26b6fe` also proves the classical
 specializations `1 + 1/sin(π/n) ≤ R` for `2 ≤ n ≤ 6` and `3 ≤ R` for `n ≥ 6`. Commit `86e8766`
 proves the exact global optimum for `n = 4`, including the square construction. Exact optima for
-`n = 5..7` remain open. These are formalization milestones for classical bounds, not new packing
-records.
+`n = 1..7` are now all formalized: `n = 5` uses a regular pentagon (commit `7c3f981`), and
+`n = 6,7` use a regular hexagon and a central disk plus that hexagon (commits `3689057`, `1b19bd1`).
+The `n = 1..3` exact theorems predate this update. These are formalization milestones for classical
+bounds, not new packing records.
 
 The all-`n` tasks formalize known bounds. They do not claim a new numerical record. In particular, `n = 15` has a nested-radical expression not directly represented by the external `radical` syntax (a sum of rational multiples of square roots); `n = 5`'s trigonometric expression also needs a proved algebraic conversion or a conservative rational bound before it can be emitted through that interface.
