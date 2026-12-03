@@ -369,7 +369,9 @@ using outer measure, and derives `R ≥ √n`. `MomentBound.lean` proves the ord
 moment identity and the general separation bound `R ≥ 1 + √(2(n - 1)/n)`.
 `Certificate.lean` checks common-denominator integer witnesses without floating point and proves
 `checkCirclePacking_sound`; positive, overlapping, and wrong-count examples are in
-`Examples/Packing.lean`. External witness conversion remains future work. Angular estimates and
+`Examples/Packing.lean`. The standard-library script
+`scripts/convert_circle_packing_witness.py` converts rational point-list data into Lean input;
+its square-witness regression is accepted by the Lean checker. Angular estimates and
 exact small-`N` optimality also remain future work. The implementation reuses `IsSep` rather than
 duplicating it. See the
 [planar packing research plan](docs/research/PLANAR_PACKING_PLAN.md) and the
@@ -1041,6 +1043,8 @@ import its examples, and runs the joint check against the sibling libraries.
 | `LeanComputationalGeometry/Extremal/Configuration.lean` | scores of `k` points, separation, packing against covering |
 | `LeanComputationalGeometry/Extremal/Packing/Basic.lean` | equal-radius ball packing and erosion definitions |
 | `LeanComputationalGeometry/Extremal/Packing/Compactness.lean` | maximum separation for compact regions |
+| `LeanComputationalGeometry/Extremal/Packing/Certificate.lean` | exact rational circle-packing checker and soundness |
+| `scripts/convert_circle_packing_witness.py` | rational external point-list to Lean certificate conversion |
 | `docs/research/PLANAR_PACKING_PLAN.md` | audit and dependency-ordered plan for general planar packing foundations |
 | `docs/research/CIRCLE_IN_CIRCLE_TARGETS.md` | fixed Leaps in Bounds specification and circle-in-circle literature ledger |
 | `LeanComputationalGeometry/KdTree.lean` | 2-d trees and orthogonal range reporting |

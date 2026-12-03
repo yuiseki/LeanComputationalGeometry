@@ -1,0 +1,26 @@
+"""Small regression checks for rational witness conversion."""
+
+import unittest
+from fractions import Fraction
+
+from convert_circle_packing_witness import parse_points, to_lean
+
+
+class ConverterTests(unittest.TestCase):
+    def test_leaps_rational_square_witness(self):
+        points = parse_points("-1, -1\n1, -1\n-1, 1\n1, 1\n")
+        output = to_lean(points, Fraction(5, 2))
+        self.assertIn("denominator := 2", output)
+        self.assertIn("radiusNumerator := 5", output)
+        self.assertIn("centers := ![(-2, -2), (2, -2), (-2, 2), (2, 2)]", output)
+        self.assertIn("checkCirclePacking importedCirclePackingCertificate = true", output)
+
+    def test_rejects_radical_coordinate_and_bad_radius(self):
+        with self.assertRaises(ValueError):
+            parse_points("sqrt(2), 0\n")
+        with self.assertRaises(ValueError):
+            to_lean([(Fraction(0), Fraction(0))], Fraction(1, 2))
+
+
+if __name__ == "__main__":
+    unittest.main()

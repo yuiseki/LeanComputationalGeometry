@@ -119,4 +119,6 @@ The `N = 1..7` values, classical angular bounds, area bound, and moment bound ar
   container radius, checks all containment and separation inequalities with exact integer
   decisions, and proves `checkCirclePacking_sound`. Positive, overlap-rejection, and declared
   count mismatch examples are checked in `Examples/Packing.lean`. External witness conversion,
-  additional invalid-certificate cases, and full P7 completion remain outstanding.
+  now has a standard-library Python converter for rational `points` data and a rational square
+  witness regression that passes the Lean checker. Radical/decimal witness parsing and full P7
+  completion remain outstanding.
