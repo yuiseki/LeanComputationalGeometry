@@ -362,11 +362,16 @@ The same module connects unit-ball packing in an origin-centered disk to the cen
 `‖xᵢ‖ ≤ R - 1` and pairwise distance `≥ 2`; the empty configuration stays vacuous, while any
 nonempty configuration forces `R ≥ 1`.
 
-The reusable separation and compact-maximin results are the starting point for
-circle packing. General erosion, equal-radius packing, and compact maximum-radius existence for
-`n ≥ 1` are now in the API; disk geometry, area and moment bounds, angular estimates, exact
-small-`N` optimality, and certificate checking remain future work. The implementation reuses
-`IsSep` rather than duplicating it. See the
+`CircleInCircleReduction.lean` characterizes feasibility through the attained maximum
+separation of the unit disk and proves that this maximum is positive for `n ≥ 2`.
+`AreaBound.lean` gives a finite area bound for arbitrary measurable or nonmeasurable containers
+using outer measure, and derives `R ≥ √n`. `MomentBound.lean` proves the ordered-pair second
+moment identity and the general separation bound `R ≥ 1 + √(2(n - 1)/n)`.
+`Certificate.lean` checks common-denominator integer witnesses without floating point and proves
+`checkCirclePacking_sound`; positive, overlapping, and wrong-count examples are in
+`Examples/Packing.lean`. External witness conversion remains future work. Angular estimates and
+exact small-`N` optimality also remain future work. The implementation reuses `IsSep` rather than
+duplicating it. See the
 [planar packing research plan](docs/research/PLANAR_PACKING_PLAN.md) and the
 [fixed circle-in-circle target ledger](docs/research/CIRCLE_IN_CIRCLE_TARGETS.md)
 for the audited foundations, external specification snapshot, and staged proof

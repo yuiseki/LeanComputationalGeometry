@@ -2,6 +2,7 @@ import LeanComputationalGeometry.Extremal.Packing
 import LeanComputationalGeometry.Extremal.Packing.CircleInCircleReduction
 import LeanComputationalGeometry.Extremal.Packing.AreaBound
 import LeanComputationalGeometry.Extremal.Packing.MomentBound
+import LeanComputationalGeometry.Extremal.Packing.Certificate
 import Mathlib.Algebra.Group.Pointwise.Set.Scalar
 
 /-! # Examples for finite ball packing -/
@@ -69,5 +70,35 @@ example {n : ℕ} (hn : 2 ≤ n) {R : ℝ} {x : Fin n → Point2D}
     (h : IsCircleInCirclePacking R x) :
     1 + Real.sqrt (2 * ((n : ℝ) - 1) / n) ≤ R :=
   moment_lower_bound_of_circleInCirclePacking hn h
+
+private def validCertificate : CirclePackingCertificate where
+  n := 2
+  declaredN := 2
+  denominator := 1
+  radiusNumerator := 3
+  centers := ![(-1, 0), (1, 0)]
+
+private def overlappingCertificate : CirclePackingCertificate where
+  n := 2
+  declaredN := 2
+  denominator := 1
+  radiusNumerator := 3
+  centers := ![(0, 0), (0, 0)]
+
+private def wrongCountCertificate : CirclePackingCertificate where
+  n := 2
+  declaredN := 3
+  denominator := 1
+  radiusNumerator := 3
+  centers := ![(-1, 0), (1, 0)]
+
+example : checkCirclePacking validCertificate = true := by decide
+example : checkCirclePacking overlappingCertificate = false := by decide
+example : checkCirclePacking wrongCountCertificate = false := by decide
+
+example (c : CirclePackingCertificate) (h : checkCirclePacking c = true) :
+    ∃ x : Fin c.n → Point2D,
+      IsCircleInCirclePacking ((c.radiusNumerator : ℝ) / c.denominator) x :=
+  checkCirclePacking_sound c h
 
 end ComputationalGeometry.Examples.Packing

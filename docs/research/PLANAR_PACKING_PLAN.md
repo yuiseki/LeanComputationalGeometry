@@ -115,3 +115,8 @@ The `N = 1..7` values, classical angular bounds, area bound, and moment bound ar
   `∑ᵢ∑ⱼ ‖xᵢ-xⱼ‖² = 2 * (n * ∑ᵢ‖xᵢ‖² - ‖∑ᵢxᵢ‖²)`. The requested unordered-pair form
   remains open. P4.5's general separation/moment inequality is proved directly from the ordered
   identity, and circle-in-circle specialization gives `R ≥ 1 + √(2(n - 1)/n)`.
+- P7 has begun: `Certificate.lean` represents common-denominator integer coordinates and
+  container radius, checks all containment and separation inequalities with exact integer
+  decisions, and proves `checkCirclePacking_sound`. Positive, overlap-rejection, and declared
+  count mismatch examples are checked in `Examples/Packing.lean`. External witness conversion,
+  additional invalid-certificate cases, and full P7 completion remain outstanding.
