@@ -301,6 +301,12 @@ The `N = 1..7` values, classical angular bounds, area bound, and moment bound ar
   `JointWorld.Axioms` built successfully (9,401 jobs), and the deliberately false proposition
   was rejected. The run used the required 8 GiB memory, no-swap, 400% CPU scope and retained its
   generated project under the ignored `.lake/joint-check-post-milli-20261204/` path.
+- At commit `d8c9055302ebccb008fcaa477c0369d584996c0d`, the four-library joint check was rerun
+  after the direct formula for `unitDiskMaxPackingRadius`. All libraries again matched Lean
+  `v4.35.0` and Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`. `Joint`, `Joint.Axioms`,
+  `JointWorld`, and `JointWorld.Axioms` built successfully (9,403 jobs), and the deliberately
+  false proposition was rejected. The bounded run retained its generated project under the
+  ignored `.lake/joint-check-d8c9055/` path.
 - Oler proof progress: `Extremal/Packing/Oler.lean` now contains
   `pi_div_three_le_angle_of_longest_side`, reusing Mathlib's triangle side-angle order and angle
   sum, `oler_triangle_inequality_of_heron`, the ordered-side local triangle estimate derived from
