@@ -1,5 +1,6 @@
 import LeanComputationalGeometry.Point
 import Mathlib.Analysis.SpecialFunctions.Complex.Arg
+import Mathlib.Analysis.Complex.Angle
 
 /-! # Polar coordinates for planar configurations -/
 
@@ -28,6 +29,33 @@ theorem Point2D.toComplex_ne_zero {p : Point2D} (hp : p ≠ 0) : p.toComplex ≠
     simpa using this
   · have := congrArg Complex.im h
     simpa using this
+
+theorem Point2D.inner_toComplex (p q : Point2D) :
+    inner ℝ p q = inner ℝ p.toComplex q.toComplex := by
+  have hsub : (p - q).toComplex = p.toComplex - q.toComplex := by
+    apply Complex.ext
+    · simp [Point2D.toComplex, Point2D.x_sub]
+    · simp [Point2D.toComplex, Point2D.y_sub]
+  have hnormSub : ‖p.toComplex - q.toComplex‖ = ‖p - q‖ := by
+    rw [← hsub, Point2D.norm_toComplex]
+  have hpq := norm_sub_sq_real p q
+  have hzw := norm_sub_sq_real p.toComplex q.toComplex
+  rw [hnormSub, Point2D.norm_toComplex p, Point2D.norm_toComplex q] at hzw
+  nlinarith [hpq, hzw]
+
+/-- The normed-space angle equals the magnitude of the complex argument
+difference. The nonzero hypotheses exclude the origin, where this identity
+does not hold for Mathlib's convention that the angle to zero is `π/2`. -/
+theorem Point2D.angle_eq_abs_arg_div {p q : Point2D} (hp : p ≠ 0) (hq : q ≠ 0) :
+    InnerProductGeometry.angle p q = |Complex.arg (p.toComplex / q.toComplex)| := by
+  have hpz := Point2D.toComplex_ne_zero hp
+  have hqz := Point2D.toComplex_ne_zero hq
+  calc
+    InnerProductGeometry.angle p q = InnerProductGeometry.angle p.toComplex q.toComplex := by
+      unfold InnerProductGeometry.angle
+      rw [Point2D.inner_toComplex, Point2D.norm_toComplex p, Point2D.norm_toComplex q]
+    _ = |Complex.arg (p.toComplex / q.toComplex)| :=
+      Complex.angle_eq_abs_arg hpz hqz
 
 /-- The oriented angle difference between two nonzero planar points is the
 argument of the quotient of their associated complex numbers. -/

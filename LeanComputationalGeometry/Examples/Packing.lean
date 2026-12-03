@@ -157,4 +157,8 @@ example {p q : Point2D} (hp : p ≠ 0) (hq : q ≠ 0) :
       Complex.arg p.toComplex - Complex.arg q.toComplex :=
   Point2D.arg_div_coe_angle hp hq
 
+example {p q : Point2D} (hp : p ≠ 0) (hq : q ≠ 0) :
+    InnerProductGeometry.angle p q = |Complex.arg (p.toComplex / q.toComplex)| :=
+  Point2D.angle_eq_abs_arg_div hp hq
+
 end ComputationalGeometry.Examples.Packing

@@ -4454,6 +4454,14 @@ builds it.
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.Point2D.arg_div_coe_angle
 
+/-- info: 'ComputationalGeometry.Point2D.inner_toComplex' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Point2D.inner_toComplex
+
+/-- info: 'ComputationalGeometry.Point2D.angle_eq_abs_arg_div' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Point2D.angle_eq_abs_arg_div
+
 /-- info: 'ComputationalGeometry.maxPackingRadius' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.maxPackingRadius
