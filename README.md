@@ -372,8 +372,9 @@ moment identity and the general separation bound `R ≥ 1 + √(2(n - 1)/n)`.
 `Examples/Packing.lean`. The standard-library script
 `scripts/convert_circle_packing_witness.py` converts rational point-list data into Lean input;
 its square-witness regression is accepted by the Lean checker. Angular estimates and
-exact small-`N` optimality beyond `N = 2` also remain future work. The theorem
-`exists_circleInCirclePacking_two_iff` proves the exact two-disk optimum. The implementation reuses `IsSep` rather than
+exact small-`N` optimality beyond `N = 2,3` also remain future work. The theorems
+`exists_circleInCirclePacking_two_iff` and `exists_circleInCirclePacking_three_iff` prove the
+exact two- and three-disk optima. The implementation reuses `IsSep` rather than
 duplicating it. See the
 [planar packing research plan](docs/research/PLANAR_PACKING_PLAN.md) and the
 [fixed circle-in-circle target ledger](docs/research/CIRCLE_IN_CIRCLE_TARGETS.md)

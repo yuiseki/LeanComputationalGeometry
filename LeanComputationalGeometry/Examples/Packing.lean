@@ -138,4 +138,9 @@ example (R : ℝ) :
     (∃ x : Fin 2 → Point2D, IsCircleInCirclePacking R x) ↔ 2 ≤ R :=
   exists_circleInCirclePacking_two_iff R
 
+example (R : ℝ) :
+    (∃ x : Fin 3 → Point2D, IsCircleInCirclePacking R x) ↔
+      1 + 2 / Real.sqrt 3 ≤ R :=
+  exists_circleInCirclePacking_three_iff R
+
 end ComputationalGeometry.Examples.Packing
