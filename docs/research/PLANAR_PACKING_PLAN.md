@@ -61,6 +61,14 @@ The `N = 1..7` values, classical angular bounds, area bound, and moment bound ar
 
 ## Implementation log
 
+- A portable external proof draft now lives in `research/LeapsCircleInCircleAngularDraft.lean`.
+  It reuses the fixed Leaps snapshot's `CircleInCircleBasic` containment and disjointness lemmas,
+  ports the finite angular-order and unequal-radius distance arguments without importing this
+  library, and proves the actual external `RadicalLowerBound` types for N=4,6,7. The complete
+  file compiles with `lake env lean` in the fixed external project after building
+  `LeapsInBounds.Proofs.CircleInCircleBasic`; the file also requests a kernel axiom report for
+  each certificate theorem. It has not yet been installed into that project's source tree or
+  run through its certificate ingestion workflow.
 - `eb2711a` completes the initial foundation audit, fixed external specification snapshot, and target ledger (P0).
 - `3d4f297` starts P1 with `IsBallPacking`, `erodedRegion`, erosion monotonicity, and
   `isBallPacking_of_isSep` for arbitrary pseudometric spaces.

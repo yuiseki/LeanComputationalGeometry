@@ -1,10 +1,13 @@
-import LeapsInBounds.Statements.CircleInCircle
-import Mathlib.Analysis.SpecialFunctions.Complex.Arg
-import Mathlib.Analysis.Complex.Angle
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Data.List.Sort
-import Mathlib.Geometry.Euclidean.Triangle
-import Mathlib.Order.Prod.Lex.Basic
+module
+
+public import LeapsInBounds.Statements.CircleInCircle
+public import LeapsInBounds.Proofs.CircleInCircleBasic
+public import Mathlib.Analysis.SpecialFunctions.Complex.Arg
+public import Mathlib.Analysis.Complex.Angle
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Data.List.Sort
+public import Mathlib.Geometry.Euclidean.Triangle
+public import Mathlib.Order.Prod.Lex.Basic
 
 /-! Portable angular lower-bound proof draft for the fixed Leaps snapshot.
 It depends only on the external statement and Mathlib. -/
@@ -978,5 +981,155 @@ theorem dist_eq_two_mul_radius_sin_half_angle
   apply (sq_eq_sq₀ (dist_nonneg) (mul_nonneg (mul_nonneg (by norm_num) (norm_nonneg _)) hsin)).1
   simpa [θ] using hsq'
 
+/-- Any `n ≥ 2` points in a radius-`ρ` disk contain a pair whose distance is
+at most the angular bound. The origin case is treated directly. -/
+theorem exists_pair_dist_le_of_ball {n : ℕ} (hn : 2 ≤ n) {ρ : ℝ}
+    (hρ : 0 ≤ ρ) (x : Fin n → Plane) (hbound : ∀ i, ‖x i‖ ≤ ρ) :
+    ∃ i j, i ≠ j ∧
+      dist (x i) (x j) ≤ ρ * max 1 (2 * Real.sin (Real.pi / (n : ℝ))) := by
+  by_cases hzero : ∃ i, x i = 0
+  · obtain ⟨i, hi⟩ := hzero
+    have : Nontrivial (Fin n) := Fin.nontrivial_iff_two_le.mpr hn
+    obtain ⟨j, hji⟩ := exists_ne i
+    refine ⟨i, j, hji.symm, ?_⟩
+    rw [hi, dist_zero_left]
+    calc
+      ‖x j‖ ≤ ρ := hbound j
+      _ = ρ * 1 := by ring
+      _ ≤ ρ * max 1 (2 * Real.sin (Real.pi / (n : ℝ))) :=
+        mul_le_mul_of_nonneg_left (le_max_left _ _) hρ
+  · have hnz : ∀ i, x i ≠ 0 := by
+      intro i hi
+      exact hzero ⟨i, hi⟩
+    obtain ⟨i, j, hij, hangle⟩ := exists_distinctIndices_angle_le_average hn x hnz
+    refine ⟨i, j, hij, ?_⟩
+    have hnR : 2 ≤ (n : ℝ) := by exact_mod_cast hn
+    have hpiDiv : Real.pi / (n : ℝ) ≤ Real.pi / 2 := by
+      apply (div_le_iff₀ (by positivity : 0 < (n : ℝ))).2
+      nlinarith [Real.pi_pos]
+    have hsin : Real.sin (InnerProductGeometry.angle (x i) (x j) / 2) ≤
+        Real.sin (Real.pi / (n : ℝ)) := by
+      apply Real.sin_le_sin_of_le_of_le_pi_div_two
+      · have hangle0 := InnerProductGeometry.angle_nonneg (x i) (x j)
+        nlinarith [Real.pi_pos]
+      · exact hpiDiv
+      · apply (div_le_iff₀ (by norm_num : (0 : ℝ) < 2)).2
+        have hscale : 2 * Real.pi / (n : ℝ) = (Real.pi / (n : ℝ)) * 2 := by ring
+        rw [← hscale]
+        exact hangle
+    have hmax : max 1 (2 * Real.sin (InnerProductGeometry.angle (x i) (x j) / 2)) ≤
+        max 1 (2 * Real.sin (Real.pi / (n : ℝ))) :=
+      max_le_max (le_rfl) (mul_le_mul_of_nonneg_left hsin (by norm_num))
+    have hradial := norm_sub_le_radial_angle_bound (x i) (x j) hρ (hbound i) (hbound j)
+    exact hradial.trans (mul_le_mul_of_nonneg_left hmax hρ)
+
+/-- A packing in a disk of radius `R` gives centers in the radius `R - 1`
+disk, with pairwise separation at least two. -/
+theorem packing_centers_bounds {n : ℕ} (hn : 1 ≤ n) {R : ℝ} {c : Fin n → Plane}
+    (hc : IsPacking R c) :
+    1 ≤ R ∧ (∀ i, ‖c i‖ ≤ R - 1) ∧
+      ∀ i j, i ≠ j → 2 ≤ dist (c i) (c j) := by
+  have hR1 :=
+    (LeapsInBounds.Proofs.CircleInCircleBasic.center_norm_sq
+      (hc.2.1 ⟨0, hn⟩)).1
+  refine ⟨hR1, ?_, ?_⟩
+  · intro i
+    obtain ⟨-, hi⟩ :=
+      LeapsInBounds.Proofs.CircleInCircleBasic.center_norm_sq (hc.2.1 i)
+    have hnorm : ‖c i‖ ^ 2 = (c i 0) ^ 2 + (c i 1) ^ 2 := by
+      rw [EuclideanSpace.real_norm_sq_eq, Fin.sum_univ_two]
+    have hclear : 0 ≤ R - 1 := by linarith
+    apply (sq_le_sq₀ (norm_nonneg _) hclear).1
+    rw [hnorm]
+    exact hi
+  · intro i j hij
+    have hsq := LeapsInBounds.Proofs.CircleInCircleBasic.four_le_dist_sq hc hij
+    have hnorm : dist (c i) (c j) ^ 2 =
+        (c i 0 - c j 0) ^ 2 + (c i 1 - c j 1) ^ 2 := by
+      rw [dist_eq_norm, EuclideanSpace.real_norm_sq_eq, Fin.sum_univ_two]
+      simp only [PiLp.sub_apply]
+    apply (sq_le_sq₀ (by norm_num) dist_nonneg).1
+    rw [hnorm]
+    nlinarith
+
+/-- External circle-in-circle lower bound from the finite angular theorem. -/
+theorem angular_lower_bound {n : ℕ} (hn : 2 ≤ n) {R : ℝ}
+    {c : Fin n → Plane} (hc : IsPacking R c) :
+    1 + 2 / max 1 (2 * Real.sin (Real.pi / (n : ℝ))) ≤ R := by
+  obtain ⟨hR1, hcenters, hseparated⟩ := packing_centers_bounds (by omega) hc
+  let ρ := R - 1
+  let M := max 1 (2 * Real.sin (Real.pi / (n : ℝ)))
+  have hρ : 0 ≤ ρ := by dsimp [ρ]; linarith
+  obtain ⟨i, j, hij, hnear⟩ :=
+    exists_pair_dist_le_of_ball hn hρ c (by simpa [ρ] using hcenters)
+  have hM : 0 < M := lt_of_lt_of_le (by norm_num) (le_max_left _ _)
+  have hdist := hseparated i j hij
+  have hratio : 2 / M ≤ ρ := by
+    apply (div_le_iff₀ hM).2
+    nlinarith [hnear]
+  linarith
+
+/-- For all `n ≥ 6`, the angular factor is at most one. -/
+theorem two_sin_pi_div_n_le_one {n : ℕ} (hn : 6 ≤ n) :
+    2 * Real.sin (Real.pi / (n : ℝ)) ≤ 1 := by
+  have hnR : 6 ≤ (n : ℝ) := by exact_mod_cast hn
+  have hlow : 0 ≤ Real.pi / (n : ℝ) := by positivity
+  have hupp : Real.pi / (n : ℝ) ≤ Real.pi / 6 := by
+    apply (div_le_div_iff₀ (by positivity : 0 < (n : ℝ)) (by norm_num)).2
+    nlinarith [Real.pi_pos]
+  have hpi6 : Real.pi / 6 ≤ Real.pi / 2 := by nlinarith [Real.pi_pos]
+  have hlow' : -(Real.pi / 2) ≤ Real.pi / (n : ℝ) := by
+    linarith [hlow, Real.pi_pos]
+  have hsin := Real.sin_le_sin_of_le_of_le_pi_div_two hlow' hpi6 hupp
+  rw [Real.sin_pi_div_six] at hsin
+  nlinarith
+
+/-- The four-disk lower bound in the external statement's plain form. -/
+theorem lower_four : LowerBound 4 (1 + Real.sqrt 2) := by
+  intro R c hc
+  have h := angular_lower_bound (n := 4) (by norm_num) hc
+  norm_num1 at h
+  rw [Real.sin_pi_div_four] at h
+  have hsqrt : 1 ≤ Real.sqrt 2 := by
+    nlinarith [Real.sqrt_nonneg 2, Real.sq_sqrt (by norm_num : 0 ≤ (2 : ℝ))]
+  have hmax : max 1 (2 * (Real.sqrt 2 / 2)) = Real.sqrt 2 := by
+    have hmul : 2 * (Real.sqrt 2 / 2) = Real.sqrt 2 := by ring
+    rw [hmul, max_eq_right hsqrt]
+  simpa [hmax] using h
+
+/-- The six-disk lower bound in the external statement's plain form. -/
+theorem lower_six : LowerBound 6 3 := by
+  intro R c hc
+  have h := angular_lower_bound (n := 6) (by norm_num) hc
+  norm_num1 at h
+  rw [Real.sin_pi_div_six] at h
+  norm_num at h ⊢
+  exact h
+
+/-- The seven-disk lower bound follows from the all-`n` angular inequality. -/
+theorem lower_seven : LowerBound 7 3 := by
+  intro R c hc
+  have h := angular_lower_bound (n := 7) (by norm_num) hc
+  have hsin := two_sin_pi_div_n_le_one (n := 7) (by norm_num)
+  rw [max_eq_left hsin] at h
+  norm_num at h ⊢
+  exact h
+
+/-- The `n = 4` bound has the exact public Radical syntax. -/
+theorem radicalLowerBound_four : RadicalLowerBound 4 [(1, 1), (1, 2)] 1 := by
+  simpa [RadicalLowerBound, LowerBound, radical] using lower_four
+
+/-- The `n = 6` bound has the exact public Radical syntax. -/
+theorem radicalLowerBound_six : RadicalLowerBound 6 [(3, 1)] 1 := by
+  simpa [RadicalLowerBound, LowerBound, radical] using lower_six
+
+/-- The `n = 7` bound has the exact public Radical syntax. -/
+theorem radicalLowerBound_seven : RadicalLowerBound 7 [(3, 1)] 1 := by
+  simpa [RadicalLowerBound, LowerBound, radical] using lower_seven
+
 
 end LeapsInBounds.Proofs.CircleInCircleAngularDraft
+
+#print axioms LeapsInBounds.Proofs.CircleInCircleAngularDraft.radicalLowerBound_four
+#print axioms LeapsInBounds.Proofs.CircleInCircleAngularDraft.radicalLowerBound_six
+#print axioms LeapsInBounds.Proofs.CircleInCircleAngularDraft.radicalLowerBound_seven
