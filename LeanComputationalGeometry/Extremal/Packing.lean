@@ -4,6 +4,7 @@ import LeanComputationalGeometry.Extremal.Packing.ContainerScale
 import LeanComputationalGeometry.Extremal.Packing.DiskGeometry
 import LeanComputationalGeometry.Extremal.Packing.CircleInCircleReduction
 import LeanComputationalGeometry.Extremal.Packing.AreaBound
+import LeanComputationalGeometry.Extremal.Packing.MomentBound
 import LeanComputationalGeometry.Extremal.Packing.ContainerScale
 
 /-! # Packing foundations

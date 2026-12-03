@@ -1,6 +1,7 @@
 import LeanComputationalGeometry.Extremal.Packing
 import LeanComputationalGeometry.Extremal.Packing.CircleInCircleReduction
 import LeanComputationalGeometry.Extremal.Packing.AreaBound
+import LeanComputationalGeometry.Extremal.Packing.MomentBound
 import Mathlib.Algebra.Group.Pointwise.Set.Scalar
 
 /-! # Examples for finite ball packing -/
@@ -51,5 +52,10 @@ example {n : ℕ} (hn : 1 ≤ n) {R : ℝ} {x : Fin n → Point2D}
 example {n : ℕ} (hn : 1 ≤ n) {R : ℝ} {x : Fin n → Point2D}
     (h : IsCircleInCirclePacking R x) : Real.sqrt n ≤ R :=
   sqrt_card_le_of_circleInCirclePacking hn h
+
+example {n : ℕ} {x : Fin n → Point2D} :
+    (∑ i, ∑ j, ‖x i - x j‖ ^ 2) =
+      2 * ((n : ℝ) * (∑ i, ‖x i‖ ^ 2) - ‖∑ i, x i‖ ^ 2) :=
+  sum_ordered_dist_sq x
 
 end ComputationalGeometry.Examples.Packing

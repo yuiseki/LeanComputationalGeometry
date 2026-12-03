@@ -333,6 +333,8 @@ measure; no measurability assumption on the container is needed for this measure
 `circleInCircle_area_bound` specializes it to `n` unit disks in a radius-`R` disk, giving the
 measure inequality `n * π ≤ R² * π` in `ℝ≥0∞`; `sqrt_card_le_of_circleInCirclePacking`
 cancels the positive factor and concludes `√n ≤ R` in the reals.
+`Extremal/Packing/MomentBound.lean` proves the ordered-pair second-moment identity in every real
+inner-product space; the unordered-pair form and its packing lower bound are in progress.
 
 For compact closed regions with nonempty complement in a real normed space, `packingClearance`
 is the minimum of boundary clearance and half the minimum center separation. For `n ≥ 2`,
