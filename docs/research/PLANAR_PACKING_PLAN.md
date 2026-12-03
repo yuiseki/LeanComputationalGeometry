@@ -122,8 +122,12 @@ The `N = 1..7` values, classical angular bounds, area bound, and moment bound ar
   identity, and circle-in-circle specialization gives `R ≥ 1 + √(2(n - 1)/n)`.
   `moment_separation_bound_eq_of_boundary_centroid_equidistant` proves that a configuration whose
   points all lie on the radius-`ρ` boundary, whose centroid is zero, and whose pairwise distances
-  are all `δ` attains equality. The converse characterization and the planar obstruction for
-  four or more equidistant points are still open formalization targets.
+  are all `δ` attains equality. The converse is now proved under the explicit common-distance
+  hypothesis by `moment_separation_bound_eq_iff_boundary_centroid_of_equidistant`: for `2 ≤ n`,
+  nonnegative `ρ`, and points bounded by `ρ`, equality in the scalar moment bound is equivalent to
+  boundary norms and zero centroid when every distinct pair is at distance `δ`. This does not prove
+  that equality itself forces all pairwise distances to be equal; that unrestricted converse and
+  the planar obstruction for four or more equidistant points remain open.
 - P7's rational-certificate path is complete: `Certificate.lean` represents common-denominator integer coordinates and
   container radius, checks all containment and separation inequalities with exact integer
   decisions, and proves `checkCirclePacking_sound`. `Examples/Packing.lean` accepts valid and

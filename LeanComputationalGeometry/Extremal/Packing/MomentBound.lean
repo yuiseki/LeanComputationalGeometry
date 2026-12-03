@@ -235,4 +235,92 @@ theorem moment_separation_bound_eq_of_boundary_centroid_equidistant
   rw [hpair] at htotal
   nlinarith [htotal]
 
+/-- Under a common pairwise-distance hypothesis, equality in the moment bound is equivalent
+to every point lying on the bounding sphere and the centroid being zero. The equidistance
+hypothesis is kept explicit: this characterizes the remaining equality conditions without
+assuming that a general equality case is automatically equidistant. -/
+theorem moment_separation_bound_eq_iff_boundary_centroid_of_equidistant
+    {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    {n : ℕ} (x : Fin n → E) {δ ρ : ℝ}
+    (hn : 2 ≤ n) (hρ : 0 ≤ ρ)
+    (hbound : ∀ i, ‖x i‖ ≤ ρ)
+    (hequidistant : ∀ i j, i ≠ j → dist (x i) (x j) = δ) :
+    (((n : ℝ) * ((n : ℝ) - 1) / 2) * δ ^ 2 = (n : ℝ) ^ 2 * ρ ^ 2) ↔
+      (∀ i, ‖x i‖ = ρ) ∧ ∑ i, x i = 0 := by
+  constructor
+  · intro heq
+    classical
+    have hpair : (∑ i : Fin n, ∑ j : Fin n, ‖x i - x j‖ ^ 2) =
+        (n : ℝ) * ((n : ℝ) - 1) * δ ^ 2 := by
+      have hrow (i : Fin n) :
+          (∑ j : Fin n, if j = i then (0 : ℝ) else δ ^ 2) =
+            ((n : ℝ) - 1) * δ ^ 2 := by
+        calc
+          (∑ j : Fin n, if j = i then (0 : ℝ) else δ ^ 2) =
+              ∑ j : Fin n, (δ ^ 2 - if j = i then δ ^ 2 else 0) := by
+            apply Finset.sum_congr rfl
+            intro j hj
+            by_cases hji : j = i <;> simp [hji]
+          _ = (∑ j : Fin n, δ ^ 2) - (∑ j : Fin n, if j = i then δ ^ 2 else 0) := by
+            rw [Finset.sum_sub_distrib]
+          _ = ((n : ℝ) - 1) * δ ^ 2 := by
+            simp [Finset.sum_const, nsmul_eq_mul]
+            ring
+      calc
+        (∑ i : Fin n, ∑ j : Fin n, ‖x i - x j‖ ^ 2) =
+            ∑ i : Fin n, ∑ j : Fin n, if j = i then (0 : ℝ) else δ ^ 2 := by
+          apply Finset.sum_congr rfl
+          intro i hi
+          apply Finset.sum_congr rfl
+          intro j hj
+          by_cases hji : j = i
+          · simp [hji]
+          · have hd := hequidistant i j (fun h => hji h.symm)
+            have hnormdist : ‖x i - x j‖ = δ := by
+              simpa [dist_eq_norm] using hd
+            simp [hji, hnormdist]
+        _ = ∑ i : Fin n, ((n : ℝ) - 1) * δ ^ 2 := by
+          apply Finset.sum_congr rfl
+          intro i hi
+          exact hrow i
+        _ = (n : ℝ) * ((n : ℝ) - 1) * δ ^ 2 := by
+          simp [Finset.sum_const, nsmul_eq_mul]
+          ring
+    have hsumNormBound : (∑ i : Fin n, ‖x i‖ ^ 2) ≤ (n : ℝ) * ρ ^ 2 := by
+      calc
+        (∑ i : Fin n, ‖x i‖ ^ 2) ≤ ∑ i : Fin n, ρ ^ 2 :=
+          Finset.sum_le_sum fun i _ => (sq_le_sq₀ (norm_nonneg _) hρ).2 (hbound i)
+        _ = (n : ℝ) * ρ ^ 2 := by simp [Finset.sum_const, nsmul_eq_mul]
+    have htotal := sum_ordered_dist_sq x
+    rw [hpair] at htotal
+    have hcentroid_nonneg : 0 ≤ ‖∑ i : Fin n, x i‖ ^ 2 := sq_nonneg _
+    have hnpos : 0 < (n : ℝ) := by exact_mod_cast (show 0 < n by omega)
+    have hscaled :
+        (n : ℝ) * ((n : ℝ) - 1) * δ ^ 2 = 2 * (n : ℝ) ^ 2 * ρ ^ 2 := by
+      nlinarith [heq]
+    have hnormsum : (∑ i : Fin n, ‖x i‖ ^ 2) = (n : ℝ) * ρ ^ 2 := by
+      nlinarith [htotal, hsumNormBound, hcentroid_nonneg, hscaled]
+    have hcentroid_sq : ‖∑ i : Fin n, x i‖ ^ 2 = 0 := by
+      nlinarith [htotal, hsumNormBound, hcentroid_nonneg, hscaled]
+    have hcentroid_norm : ‖∑ i : Fin n, x i‖ = 0 := by nlinarith [hcentroid_sq]
+    have hcentroid : ∑ i : Fin n, x i = 0 := norm_eq_zero.mp hcentroid_norm
+    have hterm_le (i : Fin n) : ‖x i‖ ^ 2 ≤ ρ ^ 2 :=
+      (sq_le_sq₀ (norm_nonneg _) hρ).2 (hbound i)
+    have hconst : (∑ i : Fin n, ρ ^ 2) = (n : ℝ) * ρ ^ 2 := by
+      simp [Finset.sum_const, nsmul_eq_mul]
+    have hterms : ∀ i : Fin n, ‖x i‖ ^ 2 = ρ ^ 2 := by
+      have hsums : (∑ i : Fin n, ‖x i‖ ^ 2) = ∑ i : Fin n, ρ ^ 2 :=
+        hnormsum.trans hconst.symm
+      have heqTerms :=
+        (Finset.sum_eq_sum_iff_of_le fun i hi => hterm_le i).mp hsums
+      intro i
+      exact heqTerms i (Finset.mem_univ i)
+    have hboundary : ∀ i : Fin n, ‖x i‖ = ρ := by
+      intro i
+      exact (sq_eq_sq₀ (norm_nonneg _) hρ).mp (hterms i)
+    exact ⟨hboundary, hcentroid⟩
+  · rintro ⟨hnorm, hcentroid⟩
+    exact moment_separation_bound_eq_of_boundary_centroid_equidistant x hnorm hcentroid
+      hequidistant
+
 end ComputationalGeometry
