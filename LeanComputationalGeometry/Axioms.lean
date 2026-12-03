@@ -4793,3 +4793,31 @@ builds it.
 /-- info: 'ComputationalGeometry.exists_unitDiskPacking_one_iff_scale' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.exists_unitDiskPacking_one_iff_scale
+
+/-- info: 'LeapsInBoundsCompat.isPacking_iff_internal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms LeapsInBoundsCompat.isPacking_iff_internal
+
+/-- info: 'LeapsInBoundsCompat.radicalLowerBound_four' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms LeapsInBoundsCompat.radicalLowerBound_four
+
+/-- info: 'LeapsInBoundsCompat.radicalLowerBound_six' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms LeapsInBoundsCompat.radicalLowerBound_six
+
+/-- info: 'LeapsInBoundsCompat.radicalLowerBound_seven' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms LeapsInBoundsCompat.radicalLowerBound_seven
+
+/-- info: 'LeapsInBoundsCompat.radicalUpperBound_four' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms LeapsInBoundsCompat.radicalUpperBound_four
+
+/-- info: 'LeapsInBoundsCompat.radicalUpperBound_six' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms LeapsInBoundsCompat.radicalUpperBound_six
+
+/-- info: 'LeapsInBoundsCompat.radicalUpperBound_seven' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms LeapsInBoundsCompat.radicalUpperBound_seven

@@ -141,6 +141,13 @@ The `N = 1..7` values, classical angular bounds, area bound, and moment bound ar
   defined by exact trigonometric coordinates, their norms are proved to equal the chosen radius,
   and the minimum pairwise distance is exactly `2ρ sin (π/n)` for every `n ≥ 2`. The lower bound
   applies to all distinct vertices, and equality is witnessed by adjacent vertices.
+- P8 has a local fixed-snapshot interface mirror in `LeapsInBounds.lean`. It reproduces the
+  `Plane`, `IsPacking`, `LowerBound`, `UpperBound`, and `radical` expressions from Leaps in Bounds
+  commit `a6ae5665c5c18bafae09da57a4693987a29082e7`, proves the packing-predicate bridge for
+  nonempty configurations, and supplies lower- and upper-bound drafts for `n = 4,6,7`. Since the
+  external project is intentionally not a Lake dependency here, these are verified against the
+  fixed source text but are not yet a compilation against imported Leaps constants; P8.3's
+  cross-project identity check remains open.
 - P5.1 is implemented in `AngularOrder.lean`: `Point2D.toComplex` bridges coordinates to `ℂ`,
   `Point2D.norm_toComplex` preserves the Euclidean norm, and `Point2D.exists_polar` gives a
   positive-radius polar representation for nonzero points. `Point2D.arg_div_coe_angle` connects

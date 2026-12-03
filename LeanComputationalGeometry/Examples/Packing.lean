@@ -392,6 +392,24 @@ example {c : ℝ} (hc : 0 < c) :
       1 ≤ c :=
   exists_unitDiskPacking_one_iff_scale hc
 
+example : LeapsInBoundsCompat.RadicalLowerBound 4 [(1, 1), (1, 2)] 1 :=
+  LeapsInBoundsCompat.radicalLowerBound_four
+
+example : LeapsInBoundsCompat.RadicalUpperBound 4 [(1, 1), (1, 2)] 1 :=
+  LeapsInBoundsCompat.radicalUpperBound_four
+
+example : LeapsInBoundsCompat.RadicalLowerBound 6 [(3, 1)] 1 :=
+  LeapsInBoundsCompat.radicalLowerBound_six
+
+example : LeapsInBoundsCompat.RadicalUpperBound 6 [(3, 1)] 1 :=
+  LeapsInBoundsCompat.radicalUpperBound_six
+
+example : LeapsInBoundsCompat.RadicalLowerBound 7 [(3, 1)] 1 :=
+  LeapsInBoundsCompat.radicalLowerBound_seven
+
+example : LeapsInBoundsCompat.RadicalUpperBound 7 [(3, 1)] 1 :=
+  LeapsInBoundsCompat.radicalUpperBound_seven
+
 example {n : ℕ} (hn : 2 ≤ n) {R : ℝ}
     (h : ∃ x : Fin n → Point2D, IsCircleInCirclePacking R x) :
     1 + 2 / max 1 (2 * Real.sin (Real.pi / (n : ℝ))) ≤ R :=

@@ -1055,6 +1055,7 @@ import its examples, and runs the joint check against the sibling libraries.
 | `LeanComputationalGeometry/Extremal/Packing/Certificate.lean` | exact rational circle-packing checker and soundness |
 | `LeanComputationalGeometry/Extremal/Packing/AngularOrder.lean` | norm-preserving complex bridge and nonzero polar form |
 | `LeanComputationalGeometry/Extremal/Packing/RegularPolygon.lean` | regular polygon vertices, norm, and exact minimum pairwise distance |
+| `LeanComputationalGeometry/Extremal/Packing/LeapsInBounds.lean` | fixed-snapshot Leaps statement mirror and small-`n` Radical bound drafts |
 | `scripts/convert_circle_packing_witness.py` | rational external point-list to Lean certificate conversion |
 | `docs/research/PLANAR_PACKING_PLAN.md` | audit and dependency-ordered plan for general planar packing foundations |
 | `docs/research/CIRCLE_IN_CIRCLE_TARGETS.md` | fixed Leaps in Bounds specification and circle-in-circle literature ledger |
