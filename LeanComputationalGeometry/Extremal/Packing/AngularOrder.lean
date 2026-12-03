@@ -90,11 +90,106 @@ theorem angularArguments_mem {n : ℕ} (x : Fin n → Point2D) {θ : ℝ}
   rw [harg]
   exact normalizedArgument_mem _
 
+/-- Last entry with a harmless default on the empty list. -/
+def lastValue : List ℝ → ℝ
+  | [] => 0
+  | [a] => a
+  | _ :: b :: rest => lastValue (b :: rest)
+
+/-- The last value of a nonempty list is one of its entries. -/
+theorem lastValue_mem : ∀ {l : List ℝ}, l ≠ [] → lastValue l ∈ l := by
+  intro l
+  induction l with
+  | nil => simp
+  | cons a rest ih =>
+    cases rest with
+    | nil => simp [lastValue]
+    | cons b tail =>
+      intro _
+      simp only [lastValue]
+      exact List.mem_cons_of_mem a (ih (by simp))
+
+/-- The head entry of a nonempty list belongs to the list. -/
+theorem head_mem_of_ne_nil {l : List ℝ} (hne : l ≠ []) : l.head! ∈ l := by
+  cases l with
+  | nil => contradiction
+  | cons a rest => simp
+
+/-- The first and last arguments of a nonempty sorted configuration still lie
+in `[0, 2π]`. -/
+theorem angularArguments_endpoints_mem {n : ℕ} (hn : 0 < n)
+    (x : Fin n → Point2D) :
+    0 ≤ (angularArguments x).head! ∧
+      lastValue (angularArguments x) ≤ 2 * Real.pi := by
+  have hne : angularArguments x ≠ [] := by
+    intro h
+    have hlen := angularArguments_length x
+    simp [h] at hlen
+    omega
+  have hhead := angularArguments_mem x (head_mem_of_ne_nil hne)
+  have hlast := angularArguments_mem x (lastValue_mem hne)
+  exact ⟨hhead.1, hlast.2⟩
+
+/-- A positive-size configuration has at least one sorted argument. -/
+theorem angularArguments_ne_nil {n : ℕ} (hn : 0 < n)
+    (x : Fin n → Point2D) : angularArguments x ≠ [] := by
+  intro h
+  have hlen := angularArguments_length x
+  simp [h] at hlen
+  omega
+
 /-- Sum the forward differences between successive entries of a real list. -/
 def linearGapSum : List ℝ → ℝ
   | [] => 0
   | [_] => 0
   | a :: b :: rest => (b - a) + linearGapSum (b :: rest)
+
+/-- The list of forward differences between adjacent entries. -/
+def linearGaps : List ℝ → List ℝ
+  | [] => []
+  | [_] => []
+  | a :: b :: rest => (b - a) :: linearGaps (b :: rest)
+
+/-- A nonempty list of `n` values has `n - 1` linear gaps. -/
+theorem linearGaps_length : ∀ {l : List ℝ}, l ≠ [] →
+    (linearGaps l).length + 1 = l.length := by
+  intro l
+  induction l with
+  | nil => simp
+  | cons a rest ih =>
+    cases rest with
+    | nil => simp [linearGaps]
+    | cons b tail =>
+      intro _
+      have ht : b :: tail ≠ [] := by simp
+      simpa [linearGaps] using congrArg Nat.succ (ih ht)
+
+/-- The sum of `linearGaps` is the recursive sum of adjacent differences. -/
+theorem linearGaps_sum : ∀ l : List ℝ, (linearGaps l).sum = linearGapSum l := by
+  intro l
+  induction l with
+  | nil => simp [linearGaps, linearGapSum]
+  | cons a rest ih =>
+    cases rest with
+    | nil => simp [linearGaps, linearGapSum]
+    | cons b tail =>
+      simp [linearGaps, linearGapSum, ih]
+
+/-- A sorted list has only nonnegative forward gaps. -/
+theorem linearGaps_nonneg : ∀ {l : List ℝ}, List.Pairwise (· ≤ ·) l →
+    List.Forall (fun gap => 0 ≤ gap) (linearGaps l) := by
+  intro l
+  induction l with
+  | nil => intro; simp [linearGaps]
+  | cons a rest ih =>
+    cases rest with
+    | nil => intro; simp [linearGaps]
+    | cons b tail =>
+      intro h
+      simp only [List.pairwise_cons_cons_iff_of_trans] at h
+      simp only [linearGaps]
+      simp only [List.forall_cons]
+      exact ⟨sub_nonneg.mpr h.1, ih h.2⟩
 
 /-- A nondecreasing real list has nonnegative total forward gap. -/
 theorem linearGapSum_nonneg : ∀ {l : List ℝ}, List.Pairwise (· ≤ ·) l →
@@ -110,12 +205,6 @@ theorem linearGapSum_nonneg : ∀ {l : List ℝ}, List.Pairwise (· ≤ ·) l �
       simp only [List.pairwise_cons_cons_iff_of_trans] at h
       change 0 ≤ (b - a) + linearGapSum (b :: tail)
       exact add_nonneg (sub_nonneg.mpr h.1) (ih h.2)
-
-/-- Last entry with a harmless default on the empty list. -/
-def lastValue : List ℝ → ℝ
-  | [] => 0
-  | [a] => a
-  | _ :: b :: rest => lastValue (b :: rest)
 
 /-- The adjacent differences telescope from the first value to the last. -/
 theorem linearGapSum_eq_last_sub_head : ∀ {l : List ℝ}, l ≠ [] →
@@ -152,6 +241,130 @@ theorem cyclicGapSum_nonneg {l : List ℝ}
   unfold cyclicGapSum
   apply add_nonneg hlinear
   linarith
+
+/-- The cyclic gaps between successive entries, including the wraparound gap. -/
+noncomputable def cyclicGaps : List ℝ → List ℝ
+  | [] => []
+  | a :: rest => linearGaps (a :: rest) ++ [2 * Real.pi + a - lastValue (a :: rest)]
+
+/-- Cyclic gaps determined by the sorted arguments of a finite configuration. -/
+noncomputable def angularGaps {n : ℕ} (x : Fin n → Point2D) : List ℝ :=
+  cyclicGaps (angularArguments x)
+
+/-- A nonempty list and its cyclic gaps have the same length. -/
+theorem cyclicGaps_length : ∀ {l : List ℝ}, l ≠ [] →
+    (cyclicGaps l).length = l.length := by
+  intro l
+  cases l with
+  | nil => simp
+  | cons a rest =>
+    have hlen := linearGaps_length (by simp : a :: rest ≠ [])
+    simpa [cyclicGaps] using hlen
+
+/-- The listed cyclic gaps sum to the abstract telescoping expression. -/
+theorem cyclicGaps_sum_eq_cyclicGapSum : ∀ {l : List ℝ}, l ≠ [] →
+    (cyclicGaps l).sum = cyclicGapSum l := by
+  intro l hne
+  cases l with
+  | nil => contradiction
+  | cons a rest =>
+    simp [cyclicGaps, linearGaps_sum, cyclicGapSum, List.head!_cons]
+
+/-- The gaps listed by `cyclicGaps` sum to one full turn. -/
+theorem cyclicGaps_sum {l : List ℝ} (hne : l ≠ []) :
+    (cyclicGaps l).sum = 2 * Real.pi := by
+  rw [cyclicGaps_sum_eq_cyclicGapSum hne]
+  exact cyclicGapSum_eq_two_pi hne
+
+/-- Sorted angles in `[0, 2π]` produce nonnegative cyclic gaps. -/
+theorem cyclicGaps_nonneg {l : List ℝ}
+    (hsort : List.Pairwise (· ≤ ·) l) (hhead : 0 ≤ l.head!)
+    (hlast : lastValue l ≤ 2 * Real.pi) :
+    List.Forall (fun gap => 0 ≤ gap) (cyclicGaps l) := by
+  cases l with
+  | nil => simp [cyclicGaps]
+  | cons a rest =>
+    have hfirst : 0 ≤ a := by simpa using hhead
+    have hwrap : 0 ≤ 2 * Real.pi + a - lastValue (a :: rest) := by linarith
+    rw [cyclicGaps]
+    apply (List.forall_append).2
+    constructor
+    · exact linearGaps_nonneg hsort
+    · simp [hwrap]
+
+/-- There is one cyclic angular gap per point when the configuration is nonempty. -/
+theorem angularGaps_length {n : ℕ} (hn : 0 < n) (x : Fin n → Point2D) :
+    (angularGaps x).length = n := by
+  rw [angularGaps, cyclicGaps_length (angularArguments_ne_nil hn x)]
+  exact angularArguments_length x
+
+/-- The cyclic angular gaps of a nonempty finite configuration sum to `2π`. -/
+theorem angularGaps_sum {n : ℕ} (hn : 0 < n) (x : Fin n → Point2D) :
+    (angularGaps x).sum = 2 * Real.pi := by
+  exact cyclicGaps_sum (angularArguments_ne_nil hn x)
+
+/-- Every cyclic angular gap of a nonempty finite configuration is nonnegative. -/
+theorem angularGaps_nonneg {n : ℕ} (hn : 0 < n) (x : Fin n → Point2D) :
+    List.Forall (fun gap => 0 ≤ gap) (angularGaps x) := by
+  unfold angularGaps
+  exact cyclicGaps_nonneg (angularArguments_pairwise x)
+    (angularArguments_endpoints_mem hn x).1
+    (angularArguments_endpoints_mem hn x).2
+
+private theorem sum_gt_length_mul_of_forall_gt :
+    ∀ (l : List ℝ) (c : ℝ), l ≠ [] → (∀ a ∈ l, c < a) →
+      c * (l.length : ℝ) < l.sum := by
+  intro l
+  induction l with
+  | nil => intro _ hne; contradiction
+  | cons a rest ih =>
+    intro c _ hall
+    have ha : c < a := hall a (by simp)
+    cases rest with
+    | nil => simpa using ha
+    | cons b tail =>
+      have htail : b :: tail ≠ [] := by simp
+      have hallTail : ∀ z ∈ b :: tail, c < z := by
+        intro z hz
+        exact hall z (List.mem_cons_of_mem a hz)
+      have ht := ih c htail hallTail
+      have ht' : c * (↑tail.length + 1) < b + tail.sum := by simpa using ht
+      have hmul : c * (↑tail.length + 1 + 1) =
+          c * (↑tail.length + 1) + c := by ring
+      simp only [List.sum_cons, List.length_cons]
+      push_cast
+      nlinarith [hmul, ht']
+
+/-- Every nonempty finite real list contains an entry no larger than its mean. -/
+theorem exists_mem_le_average {l : List ℝ} (hne : l ≠ []) :
+    ∃ a ∈ l, a ≤ l.sum / (l.length : ℝ) := by
+  by_contra h
+  have hall : ∀ a ∈ l, l.sum / (l.length : ℝ) < a := by
+    intro a ha
+    exact lt_of_not_ge (fun hle => h ⟨a, ha, hle⟩)
+  have hgt := sum_gt_length_mul_of_forall_gt l (l.sum / (l.length : ℝ)) hne hall
+  have hlenNat : 0 < l.length := by
+    cases l with
+    | nil => contradiction
+    | cons a rest => simp
+  have hlen : 0 < (l.length : ℝ) := Nat.cast_pos.mpr hlenNat
+  have hcancel : l.sum / (l.length : ℝ) * (l.length : ℝ) = l.sum :=
+    div_mul_cancel₀ _ (ne_of_gt hlen)
+  linarith
+
+/-- Among the cyclic gaps of `n` directions there is one no larger than the
+mean gap `2π/n`. -/
+theorem exists_angularGap_le_average {n : ℕ} (hn : 0 < n)
+    (x : Fin n → Point2D) :
+    ∃ gap ∈ angularGaps x, gap ≤ 2 * Real.pi / (n : ℝ) := by
+  have hne : angularGaps x ≠ [] := by
+    intro h
+    have hlen := angularGaps_length hn x
+    simp [h] at hlen
+    omega
+  obtain ⟨gap, hgap, hmean⟩ := exists_mem_le_average hne
+  rw [angularGaps_sum hn x, angularGaps_length hn x] at hmean
+  exact ⟨gap, hgap, hmean⟩
 
 @[simp] theorem Point2D.re_toComplex (p : Point2D) : p.toComplex.re = p.x := by
   simp [Point2D.toComplex]

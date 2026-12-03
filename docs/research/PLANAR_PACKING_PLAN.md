@@ -142,7 +142,10 @@ The `N = 1..7` values, classical angular bounds, area bound, and moment bound ar
   moves each complex argument into `[0, 2π]`; `angularOrder` now sorts all `Fin n` entries by
   normalized argument and original index, with proved permutation, length preservation, and
   pairwise ordering. Its `angularArguments` projection preserves length and sortedness, and each
-  projected value remains in `[0, 2π]`.
+  projected value remains in `[0, 2π]`. For each nonempty configuration, `angularGaps` gives one
+  nonnegative gap per point and sums to `2π`; `exists_mem_le_average` then yields a cyclic gap at
+  most `2π/n`. Extracting the endpoints of that gap and transferring it to the usual angle between
+  two distinct points remain outstanding.
   `linearGapSum_eq_last_sub_head` and `cyclicGapSum_eq_two_pi` now prove the telescoping identity
   for an arbitrary nonempty real list. `linearGapSum_nonneg` and `cyclicGapSum_nonneg` establish
   nonnegativity from sortedness and endpoint bounds. Applying these results to `angularOrder` and

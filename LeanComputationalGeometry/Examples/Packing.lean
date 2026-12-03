@@ -38,6 +38,12 @@ example {n : ℕ} (x : Fin n → Point2D) {θ : ℝ}
     0 ≤ θ ∧ θ ≤ 2 * Real.pi :=
   ComputationalGeometry.angularArguments_mem x hθ
 
+example {n : ℕ} (hn : 0 < n) (x : Fin n → Point2D) :
+    0 ≤ (ComputationalGeometry.angularArguments x).head! ∧
+      ComputationalGeometry.lastValue (ComputationalGeometry.angularArguments x) ≤
+        2 * Real.pi :=
+  ComputationalGeometry.angularArguments_endpoints_mem hn x
+
 example (a b c : ℝ) :
     ComputationalGeometry.cyclicGapSum [a, b, c] = 2 * Real.pi :=
   ComputationalGeometry.cyclicGapSum_eq_two_pi (l := [a, b, c]) (by simp)
@@ -51,6 +57,29 @@ example {l : List ℝ} (hsort : List.Pairwise (· ≤ ·) l)
     (hlast : ComputationalGeometry.lastValue l ≤ 2 * Real.pi) :
     0 ≤ ComputationalGeometry.cyclicGapSum l :=
   ComputationalGeometry.cyclicGapSum_nonneg hsort hhead hlast
+
+example {l : List ℝ} (hne : l ≠ []) :
+    (ComputationalGeometry.cyclicGaps l).length = l.length :=
+  ComputationalGeometry.cyclicGaps_length hne
+
+example {l : List ℝ} (hne : l ≠ []) :
+    (ComputationalGeometry.cyclicGaps l).sum = 2 * Real.pi :=
+  ComputationalGeometry.cyclicGaps_sum hne
+
+example {l : List ℝ} (hne : l ≠ []) :
+    ∃ a ∈ l, a ≤ l.sum / (l.length : ℝ) :=
+  ComputationalGeometry.exists_mem_le_average hne
+
+example {n : ℕ} (hn : 0 < n) (x : Fin n → Point2D) :
+    ∃ gap ∈ ComputationalGeometry.angularGaps x,
+      gap ≤ 2 * Real.pi / (n : ℝ) :=
+  ComputationalGeometry.exists_angularGap_le_average hn x
+
+example {l : List ℝ} (hsort : List.Pairwise (· ≤ ·) l)
+    (hhead : 0 ≤ l.head!)
+    (hlast : ComputationalGeometry.lastValue l ≤ 2 * Real.pi) :
+    List.Forall (fun gap => 0 ≤ gap) (ComputationalGeometry.cyclicGaps l) :=
+  ComputationalGeometry.cyclicGaps_nonneg hsort hhead hlast
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
