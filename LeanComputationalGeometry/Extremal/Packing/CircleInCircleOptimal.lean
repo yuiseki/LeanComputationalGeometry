@@ -205,4 +205,54 @@ theorem exists_circleInCirclePacking_six_iff (R : ℝ) :
       apply (sq_le_sq₀ (by norm_num) dist_nonneg).1
       nlinarith [hdist i j hij]
 
+/-- A central disk and a centered regular hexagon give the exact seven-disk
+threshold. -/
+theorem exists_circleInCirclePacking_seven_iff (R : ℝ) :
+    (∃ x : Fin 7 → Point2D, IsCircleInCirclePacking R x) ↔ 3 ≤ R := by
+  constructor
+  · rintro ⟨x, hx⟩
+    let y : Fin 6 → Point2D := fun i => x ⟨i.val, by omega⟩
+    have hy : IsCircleInCirclePacking R y := by
+      constructor
+      · intro i
+        exact hx.1 ⟨i.val, by omega⟩
+      · intro i j hij
+        exact hx.2 ⟨i.val, by omega⟩ ⟨j.val, by omega⟩ (by
+          intro heq
+          apply hij
+          apply Fin.ext
+          exact congrArg (fun k : Fin 7 => k.val) heq)
+    exact circleInCircle_three_lower_bound (by norm_num) hy
+  · intro hR
+    let s : ℝ := Real.sqrt 3
+    let x : Fin 7 → Point2D :=
+      ![Point2D.mk 0 0, Point2D.mk 2 0, Point2D.mk 1 s,
+        Point2D.mk (-1) s, Point2D.mk (-2) 0,
+        Point2D.mk (-1) (-s), Point2D.mk 1 (-s)]
+    have hs : s ^ 2 = 3 := by
+      dsimp [s]
+      exact Real.sq_sqrt (by norm_num)
+    have hrad (i : Fin 7) : ‖x i‖ ^ 2 = if i = 0 then 0 else 4 := by
+      fin_cases i <;> norm_num [x, s, Point2D.mk, EuclideanSpace.real_norm_sq_eq, hs]
+    have hdist (i j : Fin 7) (hij : i ≠ j) : dist (x i) (x j) ^ 2 ≥ 4 := by
+      fin_cases i <;> fin_cases j <;>
+        simp_all [x, s, Point2D.mk, dist_eq_norm, EuclideanSpace.real_norm_sq_eq] <;>
+        norm_num <;> nlinarith [Real.sq_sqrt (by norm_num : 0 ≤ (3 : ℝ))]
+    refine ⟨x, ?_⟩
+    constructor
+    · intro i
+      fin_cases i
+      · change ‖Point2D.mk 0 0‖ ≤ R - 1
+        simp only [norm_eq_zero.mpr (by ext <;> norm_num : Point2D.mk 0 0 = 0)]
+        linarith
+      all_goals
+        have hR' : 0 ≤ R - 1 := by linarith
+        apply (sq_le_sq₀ (norm_nonneg _) hR').1
+        rw [hrad]
+        norm_num
+        nlinarith [hR]
+    · intro i j hij
+      apply (sq_le_sq₀ (by norm_num) dist_nonneg).1
+      nlinarith [hdist i j hij]
+
 end ComputationalGeometry
