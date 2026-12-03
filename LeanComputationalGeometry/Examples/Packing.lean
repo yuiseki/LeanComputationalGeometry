@@ -25,6 +25,19 @@ example {n : ℕ} (x : Fin n → Point2D) :
     List.Pairwise (· ≤ ·) (ComputationalGeometry.angularOrder x) :=
   ComputationalGeometry.angularOrder_pairwise x
 
+example {n : ℕ} (x : Fin n → Point2D) :
+    (ComputationalGeometry.angularArguments x).length = n :=
+  ComputationalGeometry.angularArguments_length x
+
+example {n : ℕ} (x : Fin n → Point2D) :
+    List.Pairwise (· ≤ ·) (ComputationalGeometry.angularArguments x) :=
+  ComputationalGeometry.angularArguments_pairwise x
+
+example {n : ℕ} (x : Fin n → Point2D) {θ : ℝ}
+    (hθ : θ ∈ ComputationalGeometry.angularArguments x) :
+    0 ≤ θ ∧ θ ≤ 2 * Real.pi :=
+  ComputationalGeometry.angularArguments_mem x hθ
+
 example (a b c : ℝ) :
     ComputationalGeometry.cyclicGapSum [a, b, c] = 2 * Real.pi :=
   ComputationalGeometry.cyclicGapSum_eq_two_pi (l := [a, b, c]) (by simp)

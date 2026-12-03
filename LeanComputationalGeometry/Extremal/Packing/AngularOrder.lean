@@ -45,6 +45,13 @@ theorem angularOrder_length {n : ℕ} (x : Fin n → Point2D) :
     (angularOrder x).length = n := by
   simp [angularOrder]
 
+/-- The angular order is a permutation of all original indexed entries. -/
+theorem angularOrder_perm {n : ℕ} (x : Fin n → Point2D) :
+    List.Perm (angularOrder x) (List.ofFn (fun i : Fin n =>
+      toLex (normalizedArgument (x i).toComplex, i))) := by
+  unfold angularOrder
+  exact List.mergeSort_perm _ _
+
 /-- The angular entries are in nondecreasing lexicographic order. -/
 theorem angularOrder_pairwise {n : ℕ} (x : Fin n → Point2D) :
     List.Pairwise (· ≤ ·) (angularOrder x) := by
@@ -52,6 +59,36 @@ theorem angularOrder_pairwise {n : ℕ} (x : Fin n → Point2D) :
     (List.pairwise_mergeSort' (r := (· ≤ ·))
       (List.ofFn fun i : Fin n =>
         toLex (normalizedArgument (x i).toComplex, i)))
+
+/-- The normalized arguments in the sorted finite configuration. -/
+noncomputable def angularArguments {n : ℕ} (x : Fin n → Point2D) : List ℝ :=
+  (angularOrder x).map fun e => (ofLex e).1
+
+/-- Projecting to arguments retains every entry in the angular order. -/
+theorem angularArguments_length {n : ℕ} (x : Fin n → Point2D) :
+    (angularArguments x).length = n := by
+  simp [angularArguments, angularOrder_length]
+
+/-- The real arguments extracted from `angularOrder` are nondecreasing. -/
+theorem angularArguments_pairwise {n : ℕ} (x : Fin n → Point2D) :
+    List.Pairwise (· ≤ ·) (angularArguments x) := by
+  exact List.Pairwise.map (fun e => (ofLex e).1)
+    (fun a b hab => (Prod.Lex.le_iff' (α := ℝ) (β := Fin n)).mp hab |>.1)
+    (angularOrder_pairwise x)
+
+/-- Every argument in the sorted configuration remains in `[0, 2π]`. -/
+theorem angularArguments_mem {n : ℕ} (x : Fin n → Point2D) {θ : ℝ}
+    (hθ : θ ∈ angularArguments x) : 0 ≤ θ ∧ θ ≤ 2 * Real.pi := by
+  change θ ∈ (angularOrder x).map (fun e => (ofLex e).1) at hθ
+  rcases List.mem_map.mp hθ with ⟨e, he, rfl⟩
+  have hsrc : e ∈ List.ofFn (fun i : Fin n =>
+      toLex (normalizedArgument (x i).toComplex, i)) :=
+    (angularOrder_perm x).mem_iff.mp he
+  rcases List.mem_ofFn.mp hsrc with ⟨i, hi⟩
+  have harg : (ofLex e).1 = normalizedArgument (x i).toComplex := by
+    simpa using congrArg (fun a : ℝ ×ₗ Fin n => (ofLex a).1) hi.symm
+  rw [harg]
+  exact normalizedArgument_mem _
 
 /-- Sum the forward differences between successive entries of a real list. -/
 def linearGapSum : List ℝ → ℝ

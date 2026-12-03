@@ -140,7 +140,9 @@ The `N = 1..7` values, classical angular bounds, area bound, and moment bound ar
   adjacent real gaps together with the wraparound gap, and then transfer the smallest-gap bound
   to `InnerProductGeometry.angle` using the existing argument/angle bridge. `normalizedArgument_mem`
   moves each complex argument into `[0, 2π]`; `angularOrder` now sorts all `Fin n` entries by
-  normalized argument and original index, with proved length preservation and pairwise ordering.
+  normalized argument and original index, with proved permutation, length preservation, and
+  pairwise ordering. Its `angularArguments` projection preserves length and sortedness, and each
+  projected value remains in `[0, 2π]`.
   `linearGapSum_eq_last_sub_head` and `cyclicGapSum_eq_two_pi` now prove the telescoping identity
   for an arbitrary nonempty real list. `linearGapSum_nonneg` and `cyclicGapSum_nonneg` establish
   nonnegativity from sortedness and endpoint bounds. Applying these results to `angularOrder` and
