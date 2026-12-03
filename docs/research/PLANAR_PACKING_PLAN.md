@@ -307,6 +307,11 @@ The `N = 1..7` values, classical angular bounds, area bound, and moment bound ar
   `JointWorld`, and `JointWorld.Axioms` built successfully (9,403 jobs), and the deliberately
   false proposition was rejected. The bounded run retained its generated project under the
   ignored `.lake/joint-check-d8c9055/` path.
+- At commit `06e3e24`, after adding geometric Heron and triangle-local Oler results, the four-
+  library check again matched Lean `v4.35.0` and Mathlib
+  `56a005855ea17e0b0958f73ec801ae140b0a1679`. The build passed all 9,403 jobs, including both
+  joint axiom audits, and the false proposition was rejected. The generated project is retained
+  under `.lake/joint-check-06e3e24/`.
 - Oler proof progress: `Extremal/Packing/Oler.lean` now contains
   `pi_div_three_le_angle_of_longest_side`, reusing Mathlib's triangle side-angle order and angle
   sum, `heron_identity_of_orient`, which proves Heron's formula from Euclidean distance and the
