@@ -59,8 +59,23 @@ def linearGapSum : List ℝ → ℝ
   | [_] => 0
   | a :: b :: rest => (b - a) + linearGapSum (b :: rest)
 
+/-- A nondecreasing real list has nonnegative total forward gap. -/
+theorem linearGapSum_nonneg : ∀ {l : List ℝ}, List.Pairwise (· ≤ ·) l →
+    0 ≤ linearGapSum l := by
+  intro l
+  induction l with
+  | nil => intro; simp [linearGapSum]
+  | cons a rest ih =>
+    cases rest with
+    | nil => intro; simp [linearGapSum]
+    | cons b tail =>
+      intro h
+      simp only [List.pairwise_cons_cons_iff_of_trans] at h
+      change 0 ≤ (b - a) + linearGapSum (b :: tail)
+      exact add_nonneg (sub_nonneg.mpr h.1) (ih h.2)
+
 /-- Last entry with a harmless default on the empty list. -/
-private def lastValue : List ℝ → ℝ
+def lastValue : List ℝ → ℝ
   | [] => 0
   | [a] => a
   | _ :: b :: rest => lastValue (b :: rest)
@@ -89,6 +104,17 @@ theorem cyclicGapSum_eq_two_pi {l : List ℝ} (hne : l ≠ []) :
     cyclicGapSum l = 2 * Real.pi := by
   rw [cyclicGapSum, linearGapSum_eq_last_sub_head hne]
   ring
+
+/-- A sorted list with its endpoints in one full-turn interval has nonnegative
+adjacent and wraparound gaps. -/
+theorem cyclicGapSum_nonneg {l : List ℝ}
+    (hsort : List.Pairwise (· ≤ ·) l) (hhead : 0 ≤ l.head!)
+    (hlast : lastValue l ≤ 2 * Real.pi) :
+    0 ≤ cyclicGapSum l := by
+  have hlinear := linearGapSum_nonneg hsort
+  unfold cyclicGapSum
+  apply add_nonneg hlinear
+  linarith
 
 @[simp] theorem Point2D.re_toComplex (p : Point2D) : p.toComplex.re = p.x := by
   simp [Point2D.toComplex]

@@ -29,6 +29,16 @@ example (a b c : ℝ) :
     ComputationalGeometry.cyclicGapSum [a, b, c] = 2 * Real.pi :=
   ComputationalGeometry.cyclicGapSum_eq_two_pi (l := [a, b, c]) (by simp)
 
+example {l : List ℝ} (h : List.Pairwise (· ≤ ·) l) :
+    0 ≤ ComputationalGeometry.linearGapSum l :=
+  ComputationalGeometry.linearGapSum_nonneg h
+
+example {l : List ℝ} (hsort : List.Pairwise (· ≤ ·) l)
+    (hhead : 0 ≤ l.head!)
+    (hlast : ComputationalGeometry.lastValue l ≤ 2 * Real.pi) :
+    0 ≤ ComputationalGeometry.cyclicGapSum l :=
+  ComputationalGeometry.cyclicGapSum_nonneg hsort hhead hlast
+
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 /-- Feasibility at a prescribed separation in a dilated compact region is
