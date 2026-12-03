@@ -1,0 +1,11 @@
+constant: circle-in-circle-1
+bound: upper
+value: '1'
+kind: witness
+witness:
+  format: points
+  data: |
+    0, 0
+submitted_by: daniel-munro
+date: 2026-12-03
+notes: The best known packing, from Packomania (retrieved 2026-12-03), with its centers written exactly. Converted to a certificate by Claude Opus 5.5 (an AI agent).

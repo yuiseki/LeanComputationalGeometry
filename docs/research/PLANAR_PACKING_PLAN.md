@@ -146,9 +146,14 @@ The `N = 1..7` values, classical angular bounds, area bound, and moment bound ar
   touching configurations, and rejects overlap/duplicate centers, wrong declared counts, zero
   denominators, radii below one, and centers outside the container. The standard-library Python
   converter handles rational `points` witnesses; its four unit tests pass. Regression cases
-  cover the registered N=1, N=2, and N=4 Leaps witnesses (the irrational N=4 radius is safely
-  raised to `5/2`); the N=1 and N=2 values are also accepted by Lean `decide`. Radical and decimal
-  witness parsing are outside the rational-only converter and checker specified for this priority.
+  read the actual N=1, N=2, and N=4 Leaps witness files copied from commit
+  `a6ae5665c5c18bafae09da57a4693987a29082e7` into `tests/fixtures/`; SHA-256 comparison against
+  the fixed checkout confirms byte-for-byte identity. The irrational N=4 radius is safely raised
+  to `5/2`, while N=1 and N=2 use registered values. These records are converted to Lean checker
+  input, then `scripts/check_circle_packing_witness_fixtures.py` runs `lake env lean` on generated
+  `by decide` checks for all three, verifying that the actual rational coordinates pass the Lean
+  checker. The generated source is retained under ignored `.lake/`. Radical and decimal witness
+  parsing are outside the rational-only converter and checker specified for this priority.
 - P6 is complete for `N = 1..7`. `exists_circleInCirclePacking_one_iff` proves threshold `1`,
   `exists_circleInCirclePacking_two_iff` proves `2`, and
   `exists_circleInCirclePacking_three_iff` proves `1 + 2/√3`. Commit `86e8766` adds

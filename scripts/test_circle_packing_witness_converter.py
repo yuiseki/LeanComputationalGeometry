@@ -2,6 +2,7 @@
 
 import unittest
 from fractions import Fraction
+from pathlib import Path
 
 from convert_circle_packing_witness import extract_points_data, parse_points, to_lean
 
@@ -34,18 +35,20 @@ submitted_by: test
 
     def test_registered_rational_upper_witnesses(self):
         cases = [
-            ("circle-in-circle-1-upper-1", "0, 0", Fraction(1), "centers := ![(0, 0)]"),
-            ("circle-in-circle-2-upper-2", "-1, 0\n1, 0", Fraction(2),
-             "centers := ![(-1, 0), (1, 0)]"),
-            ("circle-in-circle-4-upper-1-sqrt2", "-1, -1\n1, -1\n-1, 1\n1, 1",
-             Fraction(5, 2), "centers := ![(-2, -2), (2, -2), (-2, 2), (2, 2)]"),
+            ("circle-in-circle-1-upper-1.yml", Fraction(1),
+             "circleInCircle1Upper", "centers := ![(0, 0)]"),
+            ("circle-in-circle-2-upper-2.yml", Fraction(2),
+             "circleInCircle2Upper", "centers := ![(-1, 0), (1, 0)]"),
+            ("circle-in-circle-4-upper-1-sqrt2.yml", Fraction(5, 2),
+             "circleInCircle4Upper", "centers := ![(-2, -2), (2, -2), (-2, 2), (2, 2)]"),
         ]
-        for name, points, radius, expected in cases:
+        fixture_dir = (Path(__file__).resolve().parents[1] / "tests" / "fixtures" /
+                       "leaps-in-bounds-a6ae5665" / "circle-in-circle")
+        for filename, radius, name, expected in cases:
             with self.subTest(name=name):
-                yaml = f"witness:\n  format: points\n  data: |\n" + "".join(
-                    f"    {line}\n" for line in points.splitlines()
-                )
-                output = to_lean(parse_points(extract_points_data(yaml)), radius, name)
+                yaml = (fixture_dir / filename).read_text()
+                points = parse_points(extract_points_data(yaml))
+                output = to_lean(points, radius, name)
                 self.assertIn(expected, output)
                 self.assertIn(f"checkCirclePacking {name} = true", output)
 
