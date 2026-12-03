@@ -368,6 +368,24 @@ example {n : ℕ} (hn : 2 ≤ n) :
     unitDiskMaxSeparation n hn ≤ max 1 (2 * Real.sin (Real.pi / (n : ℝ))) :=
   unitDiskMaxSeparation_le_angularBound hn
 
+example {n : ℕ} (hn : 2 ≤ n) :
+    0 < unitDiskMaxPackingRadius n hn :=
+  unitDiskMaxPackingRadius_pos hn
+
+example {n : ℕ} (hn : 2 ≤ n) : 0 < unitDiskContainerScale n hn := by
+  dsimp [unitDiskContainerScale]
+  exact inv_pos.mpr (unitDiskMaxPackingRadius_pos hn)
+
+example {n : ℕ} (hn : 2 ≤ n) (hm : 2 ≤ n) :
+    unitDiskContainerScale n hn ≤ unitDiskContainerScale n hm := by
+  exact unitDiskContainerScale_mono hn hm le_rfl
+
+example {n : ℕ} (hn : 2 ≤ n) {c : ℝ} (hc : 0 < c) :
+    (∃ x : Fin n → Point2D,
+      IsBallPacking (c • Metric.closedBall (0 : Point2D) 1) 1 x) ↔
+      unitDiskContainerScale n hn ≤ c :=
+  exists_unitDiskPacking_iff_scale hn hc
+
 example {n : ℕ} (hn : 2 ≤ n) {R : ℝ}
     (h : ∃ x : Fin n → Point2D, IsCircleInCirclePacking R x) :
     1 + 2 / max 1 (2 * Real.sin (Real.pi / (n : ℝ))) ≤ R :=

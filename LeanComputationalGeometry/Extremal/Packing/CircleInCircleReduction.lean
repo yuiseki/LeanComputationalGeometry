@@ -1,4 +1,6 @@
 import LeanComputationalGeometry.Extremal.Packing.Compactness
+import LeanComputationalGeometry.Extremal.Packing.ContainerScale
+import LeanComputationalGeometry.Extremal.Packing.RegularPolygon
 import LeanComputationalGeometry.Extremal.Packing.DiskGeometry
 import LeanComputationalGeometry.Extremal.Packing.AreaBound
 import LeanComputationalGeometry.Extremal.Packing.MomentBound
@@ -18,6 +20,127 @@ noncomputable def unitDiskMaxSeparation (n : ℕ) (hn : 2 ≤ n) : ℝ :=
   maxSeparation (K := Metric.closedBall (0 : Point2D) 1) (n := n) hn
     (isCompact_closedBall (0 : Point2D) 1)
     (by exact ⟨0, by simp [Metric.mem_closedBall]⟩)
+
+/-- The maximum equal-ball radius in the closed unit disk of the computational
+plane. -/
+private theorem unitDisk_compl_nonempty :
+    (Metric.closedBall (0 : Point2D) 1)ᶜ.Nonempty := by
+  let p : Point2D := Point2D.mk 2 0
+  have hp : ‖p‖ = 2 := by
+    have hsq : (2 : ℝ) ^ 2 = ‖p‖ ^ 2 := by
+      rw [EuclideanSpace.real_norm_sq_eq]
+      norm_num [p, Point2D.mk]
+    exact ((sq_eq_sq₀ (by norm_num) (norm_nonneg _)).1 hsq).symm
+  refine ⟨p, ?_⟩
+  simp only [Set.mem_compl_iff, Metric.mem_closedBall, dist_zero_right]
+  rw [hp]
+  norm_num
+
+noncomputable def unitDiskMaxPackingRadius (n : ℕ) (hn : 2 ≤ n) : ℝ :=
+  maxPackingRadius (Metric.closedBall (0 : Point2D) 1) hn
+    (isCompact_closedBall (0 : Point2D) 1)
+    (by exact ⟨0, by simp [Metric.mem_closedBall]⟩)
+    unitDisk_compl_nonempty
+
+/-- The unit disk admits a positive-radius packing for every finite
+`n ≥ 2`, witnessed by a regular polygon on the circle of radius `1/2`. -/
+theorem unitDiskMaxPackingRadius_pos {n : ℕ} (hn : 2 ≤ n) :
+    0 < unitDiskMaxPackingRadius n hn := by
+  let r := Real.sin (Real.pi / (n : ℝ)) / 2
+  let x : Fin n → Point2D := fun i => regularPolygonPoint (1 / 2) i
+  have hsin : 0 < Real.sin (Real.pi / (n : ℝ)) := by
+    have hnR : 0 < (n : ℝ) := by positivity
+    have hpi : 0 < Real.pi / (n : ℝ) := div_pos Real.pi_pos hnR
+    have hpi_lt : Real.pi / (n : ℝ) < Real.pi := by
+      apply (div_lt_iff₀ hnR).2
+      have hnR2 : 2 ≤ (n : ℝ) := by exact_mod_cast hn
+      nlinarith [Real.pi_pos]
+    exact Real.sin_pos_of_pos_of_lt_pi hpi hpi_lt
+  have hr : 0 < r := by dsimp [r]; positivity
+  have hrle : r ≤ 1 / 2 := by
+    dsimp [r]
+    have := Real.sin_le_one (Real.pi / (n : ℝ))
+    linarith
+  have hnorm (i : Fin n) : ‖x i‖ = (1 / 2 : ℝ) := by
+    have hsq := norm_regularPolygonPoint (1 / 2) i
+    have hnorm' := ((sq_eq_sq₀ (by norm_num) (norm_nonneg _)).1 hsq.symm).symm
+    simpa [x] using hnorm'
+  have hsep (i j : Fin n) (hij : i ≠ j) : 2 * r ≤ dist (x i) (x j) := by
+    have h := dist_regularPolygonPoint_lower hn (by norm_num : 0 ≤ (1 / 2 : ℝ)) i j hij
+    dsimp [x, r]
+    nlinarith [h]
+  have hpack : IsBallPacking (Metric.closedBall (0 : Point2D) 1) r x := by
+    refine ⟨le_of_lt hr, ?_, ?_⟩
+    · intro i z hz
+      have hzi : dist z (x i) ≤ r := Metric.mem_closedBall.mp hz
+      have hnormz : ‖z‖ ≤ 1 := by
+        have hzdecomp : z = (z - x i) + x i := by abel
+        rw [hzdecomp]
+        calc
+          ‖(z - x i) + x i‖ ≤ ‖z - x i‖ + ‖x i‖ := norm_add_le _ _
+          _ = dist z (x i) + ‖x i‖ := by rw [dist_eq_norm]
+          _ ≤ r + 1 / 2 := add_le_add hzi (le_of_eq (hnorm i))
+          _ ≤ 1 := by linarith
+      simpa [Metric.mem_closedBall, dist_zero_right] using hnormz
+    · intro i j hij
+      exact (disjoint_ball_ball_iff hr hr).2 (by simpa [two_mul] using hsep i j hij)
+  obtain ⟨y, hy, hmax⟩ := maxPackingRadius_spec
+    (Metric.closedBall (0 : Point2D) 1) hn
+    (isCompact_closedBall (0 : Point2D) 1)
+    (by exact ⟨0, by simp [Metric.mem_closedBall]⟩)
+    unitDisk_compl_nonempty
+  have hrlemax : r ≤ unitDiskMaxPackingRadius n hn := by
+    exact hmax r x hpack
+  dsimp [unitDiskMaxPackingRadius]
+  exact lt_of_lt_of_le hr hrlemax
+
+/-- The least dilation of the unit disk that contains `n` unit balls, for
+`n ≥ 2`. -/
+noncomputable def unitDiskContainerScale (n : ℕ) (hn : 2 ≤ n) : ℝ :=
+  (unitDiskMaxPackingRadius n hn)⁻¹
+
+/-- A positive dilation of the unit disk contains `n` unit balls exactly when
+its scale reaches the attained minimum. -/
+theorem exists_unitDiskPacking_iff_scale {n : ℕ} (hn : 2 ≤ n) {c : ℝ}
+    (hc : 0 < c) :
+    (∃ x : Fin n → Point2D,
+      IsBallPacking (c • Metric.closedBall (0 : Point2D) 1) 1 x) ↔
+      unitDiskContainerScale n hn ≤ c := by
+  let hK : IsCompact (Metric.closedBall (0 : Point2D) 1) :=
+    isCompact_closedBall (0 : Point2D) 1
+  let hne : (Metric.closedBall (0 : Point2D) 1).Nonempty :=
+    ⟨0, by simp [Metric.mem_closedBall]⟩
+  rw [exists_unitPacking_smul_iff hn hK hne unitDisk_compl_nonempty hc]
+  have hM : 0 < unitDiskMaxPackingRadius n hn := unitDiskMaxPackingRadius_pos hn
+  dsimp [unitDiskContainerScale]
+  constructor
+  · intro h
+    change 1 ≤ c * unitDiskMaxPackingRadius n hn at h
+    have hmul := mul_le_mul_of_nonneg_right h (inv_nonneg.mpr hM.le)
+    have hcancel : c * unitDiskMaxPackingRadius n hn *
+        (unitDiskMaxPackingRadius n hn)⁻¹ = c := by
+      field_simp [hM.ne']
+    simpa [hcancel] using hmul
+  · intro h
+    change 1 ≤ c * unitDiskMaxPackingRadius n hn
+    have hmul := mul_le_mul_of_nonneg_right h hM.le
+    have hcancel : (unitDiskMaxPackingRadius n hn)⁻¹ *
+        unitDiskMaxPackingRadius n hn = 1 := inv_mul_cancel₀ hM.ne'
+    simpa [hcancel] using hmul
+
+/-- The minimum unit-disk container scale is monotone in the number of balls. -/
+theorem unitDiskContainerScale_mono {n m : ℕ} (hn : 2 ≤ n) (hm : 2 ≤ m)
+    (hnm : n ≤ m) :
+    unitDiskContainerScale n hn ≤ unitDiskContainerScale m hm := by
+  have hMmono := maxPackingRadius_antitone
+    (K := Metric.closedBall (0 : Point2D) 1) hn hm hnm
+    (isCompact_closedBall (0 : Point2D) 1)
+    (by exact ⟨0, by simp [Metric.mem_closedBall]⟩)
+    unitDisk_compl_nonempty
+  change unitDiskMaxPackingRadius m hm ≤ unitDiskMaxPackingRadius n hn at hMmono
+  have hMpos : 0 < unitDiskMaxPackingRadius m hm := unitDiskMaxPackingRadius_pos hm
+  simpa [unitDiskContainerScale, one_div] using
+    (one_div_le_one_div_of_le hMpos hMmono)
 
 /-- The unit disk contains any finite number of distinct points. -/
 theorem exists_injective_points_unitDisk {n : ℕ} (hn : 1 ≤ n) :

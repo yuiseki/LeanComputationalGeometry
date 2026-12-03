@@ -93,7 +93,10 @@ The `N = 1..7` values, classical angular bounds, area bound, and moment bound ar
 - P2.3 has a general homothety theorem for `n ≥ 2`: when a compact closed region has a positive
   attained maximum packing radius, the least positive scale whose dilation contains unit balls is
   the reciprocal of that radius. `maxPackingRadius_antitone` proves cardinality monotonicity.
-  The origin-centered disk specialization and the `n = 1` case remain open.
+  The origin-centered unit disk specialization is now explicit for `n ≥ 2`: a regular polygon of
+  circumradius `1/2` proves the maximum equal-ball radius is positive;
+  `unitDiskContainerScale` is its reciprocal, the feasibility iff theorem proves attainment, and
+  the scale is monotone in `n`. The separate `n = 1` scale statement remains to be added.
 - P3.1's closed-ball containment criterion is proved for `r ≥ 0` in every nontrivial real normed
   space by constructing a radial unit direction.
 - P3.2's unit-circle-in-circle condition is equivalent to `IsBallPacking` on an origin-centered

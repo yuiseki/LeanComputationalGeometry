@@ -4769,3 +4769,23 @@ builds it.
 /-- info: 'ComputationalGeometry.regularPolygon_minimum_distance' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.regularPolygon_minimum_distance
+
+/-- info: 'ComputationalGeometry.unitDiskMaxPackingRadius' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.unitDiskMaxPackingRadius
+
+/-- info: 'ComputationalGeometry.unitDiskMaxPackingRadius_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.unitDiskMaxPackingRadius_pos
+
+/-- info: 'ComputationalGeometry.unitDiskContainerScale' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.unitDiskContainerScale
+
+/-- info: 'ComputationalGeometry.exists_unitDiskPacking_iff_scale' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.exists_unitDiskPacking_iff_scale
+
+/-- info: 'ComputationalGeometry.unitDiskContainerScale_mono' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.unitDiskContainerScale_mono
