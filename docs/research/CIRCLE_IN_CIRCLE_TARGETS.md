@@ -226,46 +226,58 @@ condition cannot hold for `n ≥ 4` in the plane when `δ > 0`.
 This table expands the grouped status above so each requested cardinality has an explicit
 research state. Registered lower values and provenance are in the fixed-CSV table; Packomania
 construction radii and the strongest formal general lower bounds are in the comparison table.
-“Review status not audited” means this work has not verified the cited primary paper's
-publication or proof status; it is not a claim that the result is unreviewed. For `N = 22..36`,
-“no registry lower row” describes only the pinned CSV, not the whole literature.
+The fixed Leaps `coverage.yml` and source records distinguish cited published proofs from
+computer-assisted claims. Decimal bounds are rounded source values and should not be read as an
+exact gap when a source proves optimality. For `N = 22..36`, “no registry lower row” describes
+only the pinned CSV, not the whole literature.
 
-| N | Strongest registered lower evidence | Registered/construction upper | Proof evidence and review status in this audit | Lean status here | Concrete remaining question |
+Source records used for these classifications include Pirl's [1969 journal paper](https://doi.org/10.1002/mana.19690400110),
+Melissen's [11-circle proof](https://doi.org/10.1007/BF01263647), Fodor's [12-circle paper](https://www.maths.tcd.ie/EMIS/journals/BAG/vol.41/no.2/9.html)
+and [13-circle paper](https://www.maths.tcd.ie/EMIS/journals/BAG/vol.44/no.2/b44h2fod.pdf),
+Ekanayake–LaFountain's [independent 14-circle proof](https://ijpam.uniud.it/online_issue/202451/10%20Ekanayake-LaFountain.pdf),
+Michael's [pinned Lean repository](https://github.com/peleg773/circle-packing-lean/tree/d2a2d68281b7b2e1fd4e1258ade2013c1318d139),
+and nor's [paper and verification-material index](https://nor-git.pages.dev/circle-packing/).
+The review labels for the 2026 results follow the fixed Leaps coverage audit, which reports them
+as not peer reviewed at that snapshot.
+
+| N | Strongest lower evidence in this audit | Registered/construction upper | Proof evidence and review status in this audit | Lean status here | Concrete remaining question |
 |---:|---|---|---|---|---|
-| 8 | Pirl 1969, `1 + 1/sin(π/7)` | Kravitz 1967, same expression | Classical attribution; primary proof/review status not audited | General bounds only | Recheck primary lower-bound source and formalize the case if needed |
-| 9 | Pirl 1969, `1 + 1/sin(π/8)` | Kravitz 1967, same expression | Classical attribution; primary proof/review status not audited | General bounds only | Recheck primary source and exact case proof |
-| 10 | Pirl 1969, approximately `3.813025631` | Pirl 1969, approximately `3.813025632`; Kravitz construction also listed | Close registry decimals do not establish exact equality; primary proof/review status not audited | General bounds only | Establish the exact relation between the cited lower and upper certificates |
-| 11 | Melissen 1994b, `1 + 1/sin(π/9)`; Pirl 1969 also listed | Kravitz 1967, same expression | Classical attribution; primary proof/review status not audited | General bounds only | Recheck sources and formalize the exact case if needed |
-| 12 | Fodor 2000, approximately `4.029601930`; Pirl 1969 also listed | Kravitz 1967, approximately `4.029601931` | Decimal entries are not machine-checked equality; primary proof/review status not audited | General bounds only | Verify exact source statements and a certified lower proof |
-| 13 | Fodor 2003, `2 + √5`; Pirl 1969 also listed | Kravitz 1967, `2 + √5` | Matching exact expressions registered; source access/proof audit incomplete | General bounds only | Inspect primary lower-bound proof and formalize it |
-| 14 | Fodor 2003-14, approximately `4.328428554` | Goldberg 1971 via Packomania, approximately `4.328428555` | Near-matching decimals registered; primary proof audit incomplete | General bounds only | Verify the exact value/certificate behind the rounded entries |
-| 15 | Michael 2026 nested radical; Pirl 1969 also listed | Kravitz 1967, same nested radical | Public computer-assisted prepublication claim with exact-rational verification materials; review status not established | General bounds only; certificate not imported | Audit certificate independently or formalize its checker |
-| 16 | Michael 2026, approximately `4.615425594873`; Pirl 1969 also listed | Goldberg 1971 via Packomania, approximately `4.615425595` | Public computer-assisted prepublication claim; review status not established | General bounds only; certificate not imported | Verify its finite certificate independently |
-| 17 | Nor 2026, approximately `4.792033748`; Pirl 1969 also listed | Reis 1975, approximately `4.792033749`; other constructions listed | Public computer-assisted prepublication claim; review status not established | General bounds only; certificate not imported | Verify its finite certificate independently |
-| 18 | Nor 2026, `1 + √2 + √6`; Pirl 1969 also listed | Kravitz 1967, same expression | Public computer-assisted claim and exact matching classical construction recorded; 2026 review status not established | General bounds only; certificate not imported | Audit classical lower proof and newer certificate independently |
-| 19 | Fodor 1999, `1 + √2 + √6`; Pirl 1969 also listed | Bateman–Erdős 1951, same expression | Matching exact classical expressions registered; primary proof audit incomplete | General bounds only | Inspect and formalize lower-bound proof |
-| 20 | Nor 2026, approximately `5.122320736`; Pirl 1969 also listed | Goldberg 1971 via Packomania, approximately `5.122320737` | Public computer-assisted prepublication claim; review status not established | General bounds only; certificate not imported | Verify its finite certificate independently |
+| 8 | Pirl 1969, `1 + 1/sin(π/7)` | Kravitz 1967, same expression | Pirl's journal paper proves the optimum for `n ≤ 10`; a separate 2026 Zenodo checker claim exists but was excluded from the registry because only its author had replayed it | General bounds only | Formalize the classical case; independently replay [Hendren's 2026 certificate](https://doi.org/10.5281/zenodo.24235151) if useful |
+| 9 | Pirl 1969, `1 + 1/sin(π/8)` | Kravitz 1967, same expression | Pirl's journal paper proves the optimum; the separate 2026 checker claim is not independently replayed in the fixed audit | General bounds only | Formalize the classical case; independently replay [Hendren's 2026 certificate](https://doi.org/10.5281/zenodo.24247460) if useful |
+| 10 | Pirl 1969, approximately `3.813025631` | Pirl 1969, approximately `3.813025632`; Kravitz construction also listed | Pirl proves the optimum; the tiny displayed decimal difference is rounding, not an open optimality gap. A separate 2026 checker claim is not independently replayed | General bounds only | Formalize Pirl's case; optionally replay [Hendren's 2026 certificate](https://doi.org/10.5281/zenodo.24426068) |
+| 11 | Melissen 1994b, `1 + 1/sin(π/9)`; Pirl 1969 also listed | Kravitz 1967, same expression | Melissen's journal paper proves the matching bound and identifies two optimal configurations | General bounds only | Formalize the exact case |
+| 12 | Fodor 2000, approximately `4.029601930`; Pirl 1969 also listed | Kravitz 1967, approximately `4.029601931` | Fodor proves the optimum; the registered decimals are rounded values of the exact bound/configuration | General bounds only | Formalize the exact case |
+| 13 | Fodor 2003, `2 + √5`; Pirl 1969 also listed | Kravitz 1967, `2 + √5` | Fodor's journal theorem proves the exact optimum | General bounds only | Formalize the exact case |
+| 14 | Fodor 2003-14, approximately `4.328428554` | Goldberg 1971 via Packomania, approximately `4.328428555` | Fodor's journal result is recorded via its zbMATH review; Ekanayake–LaFountain (2024) independently prove the optimum. Decimal difference is rounding | General bounds only | Formalize either published lower-bound proof |
+| 15 | Michael 2026 nested radical; Pirl 1969 also listed | Kravitz 1967, same nested radical | Public computer-assisted proofs by Michael (Lean), nor (exact arithmetic), and Zii Fave (Lean); not peer reviewed as of the fixed audit | General bounds only; external Lean proof/certificates not imported | Independently replay a certificate or formalize a checker in this repository |
+| 16 | Michael 2026, approximately `4.615425594873`; Pirl 1969 also listed | Goldberg 1971 via Packomania, approximately `4.615425595` | Public computer-assisted proofs (Michael's Lean and nor's exact-arithmetic checker); not peer reviewed as of the fixed audit | General bounds only; external Lean proof/certificates not imported | Independently replay a certificate or formalize a checker here |
+| 17 | Nor 2026, approximately `4.792033748`; Pirl 1969 also listed | Reis 1975, approximately `4.792033749`; other constructions listed | Public exact-rational computer-assisted proof by nor; not peer reviewed as of the fixed audit | General bounds only; certificate not imported | Independently replay or formalize its checker |
+| 18 | Nor 2026, `1 + √2 + √6`; Pirl 1969 also listed | Kravitz 1967, same expression | Public exact-rational proof by nor and a separate external Lean proof by Michael; the 2026 results are not peer reviewed | General bounds only; external proof/certificate not imported | Formalize an independent proof here or replay the exact-rational certificate |
+| 19 | Fodor 1999, `1 + √2 + √6`; Pirl 1969 also listed | Bateman–Erdős 1951, same expression | Fodor's journal result proves the matching exact optimum | General bounds only | Formalize the exact case |
+| 20 | Nor 2026, approximately `5.122320736`; Pirl 1969 also listed | Goldberg 1971 via Packomania, approximately `5.122320737` | Public exact-rational computer-assisted proof by nor; not peer reviewed as of the fixed audit | General bounds only; certificate not imported | Independently replay or formalize its checker |
 | 21 | Pirl 1969, approximately `4.8535` | Reis 1975, approximately `5.252317476` | Pinned registry shows a visible lower/upper gap; primary source status not audited | General bounds only | Find or prove a stronger lower bound and determine optimality |
-| 22 | No lower row in pinned CSV | Reis 1975, approximately `5.439718960` | No case-specific lower-bound source verified in this audit | General bounds only | Search primary literature and certify a useful lower bound |
-| 23 | No lower row in pinned CSV | Reis 1975, approximately `5.545204223` | No case-specific lower-bound source verified in this audit | General bounds only | Search primary literature and certify a useful lower bound |
-| 24 | No lower row in pinned CSV | Reis 1975, approximately `5.651661092` | No case-specific lower-bound source verified in this audit | General bounds only | Search primary literature and certify a useful lower bound |
-| 25 | No lower row in pinned CSV | Graham et al. 1998, approximately `5.752824331` (also a Reis 1975 construction listed) | No case-specific lower-bound source verified in this audit | General bounds only | Search primary literature and certify a useful lower bound |
-| 26 | No lower row in pinned CSV | Graham et al. 1998, approximately `5.828176537` | No case-specific lower-bound source verified in this audit | General bounds only | Search primary literature and certify a useful lower bound |
-| 27 | No lower row in pinned CSV | Graham et al. 1998, approximately `5.906397848` | No case-specific lower-bound source verified in this audit | General bounds only | Search primary literature and certify a useful lower bound |
-| 28 | No lower row in pinned CSV | Graham et al. 1998, approximately `6.014938098` | No case-specific lower-bound source verified in this audit | General bounds only | Search primary literature and certify a useful lower bound |
-| 29 | No lower row in pinned CSV | Graham et al. 1998, approximately `6.138597905` | No case-specific lower-bound source verified in this audit | General bounds only | Search primary literature and certify a useful lower bound |
-| 30 | No lower row in pinned CSV | Graham et al. 1998, approximately `6.197741071` | No case-specific lower-bound source verified in this audit | General bounds only | Search primary literature and certify a useful lower bound |
-| 31 | No lower row in pinned CSV | Graham et al. 1998, `1 + 2√7` | No case-specific lower-bound source verified in this audit | General bounds only | Search primary literature and certify a useful lower bound |
-| 32 | No lower row in pinned CSV | Graham et al. 1998, approximately `6.429462971` | No case-specific lower-bound source verified in this audit | General bounds only | Search primary literature and certify a useful lower bound |
-| 33 | No lower row in pinned CSV | Graham et al. 1998, approximately `6.486703124` | No case-specific lower-bound source verified in this audit | General bounds only | Search primary literature and certify a useful lower bound |
-| 34 | No lower row in pinned CSV | Graham et al. 1998, approximately `6.610957091` | No case-specific lower-bound source verified in this audit | General bounds only | Search primary literature and certify a useful lower bound |
-| 35 | No lower row in pinned CSV | Graham et al. 1998, approximately `6.697171092` | No case-specific lower-bound source verified in this audit | General bounds only | Search primary literature and certify a useful lower bound |
-| 36 | No lower row in pinned CSV | Lubachevsky–Graham 1997 via Graham et al. 1998, approximately `6.746753794` | No case-specific lower-bound source verified in this audit | General bounds only | Search primary literature and certify a useful lower bound |
+| 22 | No direct CSV row; `R(22) ≥ R(21) ≳ 4.8535` by monotonicity from Pirl's `n=21` bound | Reis 1975, approximately `5.439718960` | No exact optimum established in audited sources; lower bound follows from the published `n=21` result and monotonicity | General bounds only | Formalize monotonicity transfer; investigate whether a stronger specific lower bound is known |
+| 23 | No direct CSV row; `R(23) ≥ R(21) ≳ 4.8535` by monotonicity | Reis 1975, approximately `5.545204223` | No exact optimum established in audited sources; lower bound follows from the published `n=21` result and monotonicity | General bounds only | Formalize monotonicity transfer; investigate stronger specific bounds |
+| 24 | No direct CSV row; area bound `R ≥ √24` is stronger than inherited `R(21) ≳ 4.8535` | Reis 1975, approximately `5.651661092` | No exact optimum or case-specific lower proof located; general area bound is formalized here | General bounds only | Investigate whether sharper lower bounds are known |
+| 25 | No direct CSV row; area bound `R ≥ 5` | Graham et al. 1998, approximately `5.752824331` (also a Reis 1975 construction listed) | No exact optimum or case-specific lower proof located; general area bound is formalized here | General bounds only | Investigate whether sharper lower bounds are known |
+| 26 | No direct CSV row; area bound `R ≥ √26` | Graham et al. 1998, approximately `5.828176537` | No exact optimum or case-specific lower proof located; general area bound is formalized here | General bounds only | Investigate whether sharper lower bounds are known |
+| 27 | No direct CSV row; area bound `R ≥ √27` | Graham et al. 1998, approximately `5.906397848` | No exact optimum or case-specific lower proof located; general area bound is formalized here | General bounds only | Investigate whether sharper lower bounds are known |
+| 28 | No direct CSV row; area bound `R ≥ √28` | Graham et al. 1998, approximately `6.014938098` | No exact optimum or case-specific lower proof located; general area bound is formalized here | General bounds only | Investigate whether sharper lower bounds are known |
+| 29 | No direct CSV row; area bound `R ≥ √29` | Graham et al. 1998, approximately `6.138597905` | No exact optimum or case-specific lower proof located; general area bound is formalized here | General bounds only | Investigate whether sharper lower bounds are known |
+| 30 | No direct CSV row; area bound `R ≥ √30` | Graham et al. 1998, approximately `6.197741071` | No exact optimum or case-specific lower proof located; general area bound is formalized here | General bounds only | Investigate whether sharper lower bounds are known |
+| 31 | No direct CSV row; area bound `R ≥ √31` | Graham et al. 1998, `1 + 2√7` | No exact optimum or case-specific lower proof located; general area bound is formalized here | General bounds only | Investigate whether sharper lower bounds are known |
+| 32 | No direct CSV row; area bound `R ≥ √32` | Graham et al. 1998, approximately `6.429462971` | No exact optimum or case-specific lower proof located; general area bound is formalized here | General bounds only | Investigate whether sharper lower bounds are known |
+| 33 | No direct CSV row; area bound `R ≥ √33` | Graham et al. 1998, approximately `6.486703124` | No exact optimum or case-specific lower proof located; general area bound is formalized here | General bounds only | Investigate whether sharper lower bounds are known |
+| 34 | No direct CSV row; area bound `R ≥ √34` | Graham et al. 1998, approximately `6.610957091` | No exact optimum or case-specific lower proof located; general area bound is formalized here | General bounds only | Investigate whether sharper lower bounds are known |
+| 35 | No direct CSV row; area bound `R ≥ √35` | Graham et al. 1998, approximately `6.697171092` | No exact optimum or case-specific lower proof located; general area bound is formalized here | General bounds only | Investigate whether sharper lower bounds are known |
+| 36 | No direct CSV row; area bound `R ≥ 6` | Lubachevsky–Graham 1997 via Graham et al. 1998, approximately `6.746753794` | No exact optimum or case-specific lower proof located; general area bound is formalized here | General bounds only | Investigate whether sharper lower bounds are known |
 
-For every row, the strongest formal general lower bound is `3` for `N = 8,9` and `√N` for
-`N = 10..36`, as shown in the comparison table. No case-specific theorem for `N = 8..36` is
-present in this library. These questions are open tasks for this audit, not claims that no proof
-or source exists.
+For every row, the strongest formal general lower bound in this library is `3` for `N = 8,9`
+and `√N` for `N = 10..36`, as shown in the comparison table. For `N = 22,23`, the registered
+Pirl `N=21` lower bound transfers by monotonicity and is stronger than `√N`; for `N ≥ 24`, `√N`
+is stronger. The pinned CSV has no direct lower row for `N = 22..36`. No case-specific theorem
+for `N = 8..36` is present in this library. These are limits of this formalization and source
+snapshot, not claims that no stronger proof or source exists.
 
 ## Candidate routes to stronger general bounds
 
