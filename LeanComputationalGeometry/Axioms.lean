@@ -4333,6 +4333,26 @@ builds it.
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.isCompact_erodedRegion
 
+/-- info: 'ComputationalGeometry.maxSeparation_spec' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.maxSeparation_spec
+
+/-- info: 'ComputationalGeometry.maxSeparation_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.maxSeparation_nonneg
+
+/-- info: 'ComputationalGeometry.maxSeparation_antitone' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.maxSeparation_antitone
+
+/-- info: 'ComputationalGeometry.maxSeparation_mono_set' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.maxSeparation_mono_set
+
+/-- info: 'ComputationalGeometry.maxSeparation_isometryEquiv' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.maxSeparation_isometryEquiv
+
 /-- info: 'ComputationalGeometry.Interval.Ival.add_mem' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.Interval.Ival.add_mem

@@ -309,6 +309,11 @@ the region, radius reduction, positive-radius injectivity, and isometry equivari
 For normed additive groups, erosion is closed when `K` is closed and compact when `K` is compact
 and `r ≥ 0`.
 
+`Extremal/Packing/Compactness.lean` packages the existing `exists_optimal_sep` theorem as
+`maxSeparation K n ...` for compact nonempty regions and `n ≥ 2`. It proves attainment,
+nonnegativity, antitonicity in the number of points, monotonicity under compact region inclusion,
+and invariance under an isometry equivalence.
+
 The reusable separation and compact-maximin results are the starting point for
 circle packing. A disk-packing predicate, erosion theory, and circle-in-circle
 optimality theorems are not yet part of the API; the implementation is being

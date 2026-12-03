@@ -74,3 +74,7 @@ The `N = 1..7` values, classical angular bounds, area bound, and moment bound ar
   populate this worktree's initially absent build artifacts; it was interrupted after several
   thousand dependency modules to prioritize the staged module build. The full build and audits
   remain required final checks.
+- P2.1 now packages the existing compact maximin theorem as `maxSeparation` and proves attainment,
+  nonnegativity, cardinality antitonicity, compact-region monotonicity, and isometry-equivalence
+  invariance. Positivity under an explicit `n`-point distinctness hypothesis and similarity scaling
+  remain to be added.

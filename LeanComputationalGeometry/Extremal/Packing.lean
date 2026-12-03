@@ -1,4 +1,5 @@
 import LeanComputationalGeometry.Extremal.Packing.Basic
+import LeanComputationalGeometry.Extremal.Packing.Compactness
 
 /-! # Packing foundations
 
