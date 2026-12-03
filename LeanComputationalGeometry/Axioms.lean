@@ -4414,6 +4414,14 @@ builds it.
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.sum_ordered_dist_sq
 
+/-- info: 'ComputationalGeometry.moment_separation_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.moment_separation_bound
+
+/-- info: 'ComputationalGeometry.moment_lower_bound_of_circleInCirclePacking' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.moment_lower_bound_of_circleInCirclePacking
+
 /-- info: 'ComputationalGeometry.maxPackingRadius' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.maxPackingRadius

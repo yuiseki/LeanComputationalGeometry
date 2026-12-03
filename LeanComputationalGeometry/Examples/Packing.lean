@@ -58,4 +58,16 @@ example {n : ℕ} {x : Fin n → Point2D} :
       2 * ((n : ℝ) * (∑ i, ‖x i‖ ^ 2) - ‖∑ i, x i‖ ^ 2) :=
   sum_ordered_dist_sq x
 
+example {n : ℕ} {x : Fin n → Point2D} {δ ρ : ℝ}
+    (hδ : 0 ≤ δ) (hρ : 0 ≤ ρ)
+    (hsep : ∀ i j, i ≠ j → δ ≤ ‖x i - x j‖)
+    (hbound : ∀ i, ‖x i‖ ≤ ρ) :
+    ((n : ℝ) * ((n : ℝ) - 1) / 2) * δ ^ 2 ≤ (n : ℝ) ^ 2 * ρ ^ 2 :=
+  moment_separation_bound x hδ hρ hsep hbound
+
+example {n : ℕ} (hn : 2 ≤ n) {R : ℝ} {x : Fin n → Point2D}
+    (h : IsCircleInCirclePacking R x) :
+    1 + Real.sqrt (2 * ((n : ℝ) - 1) / n) ≤ R :=
+  moment_lower_bound_of_circleInCirclePacking hn h
+
 end ComputationalGeometry.Examples.Packing

@@ -112,5 +112,6 @@ The `N = 1..7` values, classical angular bounds, area bound, and moment bound ar
 - P4.3 applies that theorem to circle-in-circle configurations, proves `n * π ≤ R² * π` in
   `ℝ≥0∞`, then cancels the positive factor `π` and obtains the real lower bound `R ≥ √n`.
 - P4.4's ordered-pair intermediate identity is proved in any real inner-product space:
-  `∑ᵢ∑ⱼ ‖xᵢ-xⱼ‖² = 2 * (n * ∑ᵢ‖xᵢ‖² - ‖∑ᵢxᵢ‖²)`. The requested unordered-pair form and
-  the separation/moment corollary remain open.
+  `∑ᵢ∑ⱼ ‖xᵢ-xⱼ‖² = 2 * (n * ∑ᵢ‖xᵢ‖² - ‖∑ᵢxᵢ‖²)`. The requested unordered-pair form
+  remains open. P4.5's general separation/moment inequality is proved directly from the ordered
+  identity, and circle-in-circle specialization gives `R ≥ 1 + √(2(n - 1)/n)`.

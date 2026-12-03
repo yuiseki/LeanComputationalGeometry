@@ -1,6 +1,7 @@
 import LeanComputationalGeometry.Extremal.Packing.Compactness
 import LeanComputationalGeometry.Extremal.Packing.DiskGeometry
 import LeanComputationalGeometry.Extremal.Packing.AreaBound
+import LeanComputationalGeometry.Extremal.Packing.MomentBound
 import Mathlib.Analysis.Normed.Module.Ball.Pointwise
 import Mathlib.Algebra.Group.Pointwise.Set.Scalar
 
@@ -173,5 +174,23 @@ theorem sqrt_card_le_of_circleInCirclePacking {n : ℕ} (hn : 1 ≤ n) {R : ℝ}
   rw [mul_comm (n : ℝ) Real.pi, mul_comm (R ^ 2) Real.pi] at hreal
   have hsq : (n : ℝ) ≤ R ^ 2 := (mul_le_mul_iff_right₀ Real.pi_pos).mp hreal
   exact Real.sqrt_le_iff.mpr ⟨hR, hsq⟩
+
+/-- Second-moment lower bound for packing `n` unit circles in a disk. -/
+theorem moment_lower_bound_of_circleInCirclePacking {n : ℕ} (hn : 2 ≤ n) {R : ℝ}
+    {x : Fin n → Point2D} (h : IsCircleInCirclePacking R x) :
+    1 + Real.sqrt (2 * ((n : ℝ) - 1) / n) ≤ R := by
+  have hR : 1 ≤ R := one_le_radius_of_isCircleInCirclePacking (by omega) h
+  have hρ : 0 ≤ R - 1 := by linarith
+  have hnpos : 0 < (n : ℝ) := by exact_mod_cast (by omega : 0 < n)
+  have hmoment := moment_separation_bound x (δ := 2) (ρ := R - 1)
+    (by norm_num) hρ (by
+      intro i j hij
+      have hd := h.2 i j hij
+      simpa [dist_eq_norm, norm_sub_rev] using hd) (fun i => h.1 i)
+  have hrad : 2 * ((n : ℝ) - 1) / n ≤ (R - 1) ^ 2 := by
+    apply (div_le_iff₀ hnpos).2
+    nlinarith [hmoment]
+  have hsqrt := (Real.sqrt_le_iff).2 ⟨hρ, hrad⟩
+  linarith
 
 end ComputationalGeometry

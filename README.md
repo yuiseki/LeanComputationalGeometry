@@ -334,7 +334,10 @@ measure; no measurability assumption on the container is needed for this measure
 measure inequality `n * π ≤ R² * π` in `ℝ≥0∞`; `sqrt_card_le_of_circleInCirclePacking`
 cancels the positive factor and concludes `√n ≤ R` in the reals.
 `Extremal/Packing/MomentBound.lean` proves the ordered-pair second-moment identity in every real
-inner-product space; the unordered-pair form and its packing lower bound are in progress.
+inner-product space; the unordered-pair form is in progress.
+The same module proves the general separation/moment inequality
+`n(n - 1)δ² / 2 ≤ n²ρ²`; its circle-in-circle specialization gives
+`R ≥ 1 + √(2(n - 1)/n)` for `n ≥ 2`.
 
 For compact closed regions with nonempty complement in a real normed space, `packingClearance`
 is the minimum of boundary clearance and half the minimum center separation. For `n ≥ 2`,

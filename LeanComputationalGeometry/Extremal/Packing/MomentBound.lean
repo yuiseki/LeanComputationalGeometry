@@ -48,4 +48,72 @@ theorem sum_ordered_dist_sq {E : Type*} [NormedAddCommGroup E] [InnerProductSpac
   rw [hfirst, hthird, hmiddle]
   ring
 
+/-- A pairwise separation bound gives a lower bound on the ordered-pair
+second-moment sum. -/
+theorem card_mul_card_sub_one_mul_sq_le_sum_ordered_dist_sq
+    {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    {n : ℕ} (x : Fin n → E) {δ : ℝ} (hδ : 0 ≤ δ)
+    (hsep : ∀ i j, i ≠ j → δ ≤ ‖x i - x j‖) :
+    (n : ℝ) * ((n : ℝ) - 1) * δ ^ 2 ≤ ∑ i, ∑ j, ‖x i - x j‖ ^ 2 := by
+  classical
+  have hcount (i : Fin n) :
+      (∑ j : Fin n, if j = i then (0 : ℝ) else δ ^ 2) =
+        ((n : ℝ) - 1) * δ ^ 2 := by
+    calc
+      (∑ j : Fin n, if j = i then (0 : ℝ) else δ ^ 2) =
+          ∑ j : Fin n, (δ ^ 2 - if j = i then δ ^ 2 else 0) := by
+        apply Finset.sum_congr rfl
+        intro j hj
+        by_cases hji : j = i <;> simp [hji]
+      _ = (∑ j : Fin n, δ ^ 2) - (∑ j : Fin n, if j = i then δ ^ 2 else 0) := by
+        rw [Finset.sum_sub_distrib]
+      _ = ((n : ℝ) - 1) * δ ^ 2 := by
+        simp [Finset.sum_const, nsmul_eq_mul]
+        ring
+  have hrow (i : Fin n) :
+      ((n : ℝ) - 1) * δ ^ 2 ≤ ∑ j : Fin n, ‖x i - x j‖ ^ 2 := by
+    rw [← hcount i]
+    apply Finset.sum_le_sum
+    intro j hj
+    by_cases hji : j = i
+    · simp [hji]
+    · have hij : i ≠ j := fun h => hji h.symm
+      simpa [hji] using (sq_le_sq₀ hδ (norm_nonneg _)).2 (hsep i j hij)
+  calc
+    (n : ℝ) * ((n : ℝ) - 1) * δ ^ 2 =
+        ∑ i : Fin n, (((n : ℝ) - 1) * δ ^ 2) := by
+      simp [Finset.sum_const, nsmul_eq_mul]
+      ring
+    _ ≤ ∑ i : Fin n, ∑ j : Fin n, ‖x i - x j‖ ^ 2 :=
+      Finset.sum_le_sum fun i _ => hrow i
+
+/-- The ordered-pair second moment is bounded above when all points lie in a
+ball centered at the origin. -/
+theorem sum_ordered_dist_sq_le_of_norm_le
+    {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    {n : ℕ} (x : Fin n → E) {ρ : ℝ} (hρ : 0 ≤ ρ)
+    (hbound : ∀ i, ‖x i‖ ≤ ρ) :
+    (∑ i, ∑ j, ‖x i - x j‖ ^ 2) ≤ 2 * (n : ℝ) ^ 2 * ρ ^ 2 := by
+  have hnorms : (∑ i : Fin n, ‖x i‖ ^ 2) ≤ (n : ℝ) * ρ ^ 2 := by
+    calc
+      (∑ i : Fin n, ‖x i‖ ^ 2) ≤ ∑ i : Fin n, ρ ^ 2 :=
+        Finset.sum_le_sum fun i _ => (sq_le_sq₀ (norm_nonneg _) hρ).2 (hbound i)
+      _ = (n : ℝ) * ρ ^ 2 := by simp [Finset.sum_const, nsmul_eq_mul]
+  rw [sum_ordered_dist_sq]
+  have hn : 0 ≤ (n : ℝ) := Nat.cast_nonneg n
+  have hsum : 0 ≤ ‖∑ i : Fin n, x i‖ ^ 2 := sq_nonneg _
+  nlinarith [mul_le_mul_of_nonneg_left hnorms hn]
+
+/-- Moment bound for a separated finite configuration inside a centered ball. -/
+theorem moment_separation_bound
+    {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    {n : ℕ} (x : Fin n → E) {δ ρ : ℝ}
+    (hδ : 0 ≤ δ) (hρ : 0 ≤ ρ)
+    (hsep : ∀ i j, i ≠ j → δ ≤ ‖x i - x j‖)
+    (hbound : ∀ i, ‖x i‖ ≤ ρ) :
+    ((n : ℝ) * ((n : ℝ) - 1) / 2) * δ ^ 2 ≤ (n : ℝ) ^ 2 * ρ ^ 2 := by
+  have hlower := card_mul_card_sub_one_mul_sq_le_sum_ordered_dist_sq x hδ hsep
+  have hupper := sum_ordered_dist_sq_le_of_norm_le x hρ hbound
+  nlinarith [hlower, hupper]
+
 end ComputationalGeometry
