@@ -312,9 +312,11 @@ The `N = 1..7` values, classical angular bounds, area bound, and moment bound ar
   to positive sine-area formulas is now proved under nonnegative triangle
   orientations, including the equality of the two diagonal decompositions and
   the signed-area quadrilateral estimate. A concrete unit-square example in
-  `Examples/Packing.lean` now checks the two-triangulation sine-area identity.
-  Deriving those orientation, angle,
-  and longest-diagonal hypotheses from a convex quadrilateral remains open. The finite
+  `Examples/Packing.lean` checks the two-triangulation identity. The new
+  `OlerPolygon.lean` bridge derives all four required triangle orientations from
+  `RawPolygon.StrictlyConvex` for the ordered four-vertex ring, with a unit-square
+  regression example. Deriving the angle-sum selection and longest-diagonal
+  inequalities from the convex quadrilateral and packing configuration remains open. The finite
   simplicial-complex/Euler count, perimeter interface, and disk specialization remain open. No
   global Oler bound is claimed.
 - At `787f7f510052c5e8f2da96bb73af3d85736c4db9`, the full root build passed (9,204 jobs).

@@ -406,7 +406,9 @@ double area. Under nonnegative orientation hypotheses,
 `oler_quadrilateral_sine_area_eq_orient_of_ccw` identifies one split's sine-area sum with signed
 double area, `oler_quadrilateral_sine_area_diagonal_eq` proves the two splits have equal sine-area,
 and `oler_quadrilateral_inequality_of_diagonal_data_of_ccw` gives the signed-area local Oler
-estimate. Deriving the needed orientations, angles, and longest-diagonal conditions from
-convex-quadrilateral geometry remains open. The simplicial-complex counting/Euler argument and
+estimate. `OlerPolygon.lean` now derives all four nonnegative orientations from the existing
+`RawPolygon.StrictlyConvex` predicate for a four-vertex ring. The remaining bridge is to derive
+the angle-sum choice and longest-diagonal conditions from convex-quadrilateral geometry and the
+packing configuration. The simplicial-complex counting/Euler argument and
 reusable planar perimeter/area API are also missing. Oler therefore remains a research target
 rather than a derived circle-packing bound.

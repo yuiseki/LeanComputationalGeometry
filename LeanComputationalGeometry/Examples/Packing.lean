@@ -40,6 +40,27 @@ example :
       orient (Point2D.mk 1 0) (Point2D.mk 1 1) (Point2D.mk 0 1) := by
   exact orient_sum_eq_of_quadrilateral_diagonal
 
+/-- Strict convexity of the unit square supplies all four counterclockwise
+triangle orientations needed by the two Oler diagonal splits. -/
+example :
+    0 < orient (Point2D.mk 0 0) (Point2D.mk 1 0) (Point2D.mk 1 1) ∧
+      0 < orient (Point2D.mk 0 0) (Point2D.mk 1 1) (Point2D.mk 0 1) ∧
+      0 < orient (Point2D.mk 1 0) (Point2D.mk 1 1) (Point2D.mk 0 1) ∧
+      0 < orient (Point2D.mk 1 0) (Point2D.mk 0 1) (Point2D.mk 0 0) := by
+  apply RawPolygon.StrictlyConvex.quadrilateral_diagonal_orientations
+    (A := Point2D.mk 0 0) (B := Point2D.mk 1 0)
+    (C := Point2D.mk 1 1) (D := Point2D.mk 0 1)
+  change ∀ i j, j ≠ i → j ≠ finRotate 4 i →
+    0 < orient (![Point2D.mk 0 0, Point2D.mk 1 0,
+      Point2D.mk 1 1, Point2D.mk 0 1] i)
+      (![Point2D.mk 0 0, Point2D.mk 1 0,
+        Point2D.mk 1 1, Point2D.mk 0 1] (finRotate 4 i))
+      (![Point2D.mk 0 0, Point2D.mk 1 0,
+        Point2D.mk 1 1, Point2D.mk 0 1] j)
+  intro i j hij hnext
+  fin_cases i <;> fin_cases j <;>
+    norm_num [finRotate_apply, orient_def] at *
+
 /-- Both diagonal triangulations of the unit square have the same total
 sine-area, via the signed-area bridge for counterclockwise triangles. -/
 example :
