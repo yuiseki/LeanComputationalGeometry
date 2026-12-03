@@ -58,6 +58,23 @@ theorem isBallPacking_of_isSep [PseudoMetricSpace α] {n : ℕ} {K : Set α} {r 
   have htri := dist_triangle (x i) z (x j)
   linarith
 
+/-- For nonnegative radii in a real normed space, two open balls are disjoint
+exactly when one radius is zero or the center distance is at least the sum of
+the radii. A zero-radius open ball is empty, so it is a genuine exceptional
+case to the usual center-distance criterion.
+-/
+theorem disjoint_ball_ball_iff_of_nonneg [NormedAddCommGroup α] [NormedSpace ℝ α]
+    {x y : α} {r s : ℝ} (hr : 0 ≤ r) (hs : 0 ≤ s) :
+    Disjoint (ball x r) (ball y s) ↔ r = 0 ∨ s = 0 ∨ r + s ≤ dist x y := by
+  by_cases hr0 : r = 0
+  · simp [hr0]
+  by_cases hs0 : s = 0
+  · simp [hs0]
+  have hpos : 0 < r := lt_of_le_of_ne hr (Ne.symm hr0)
+  have hspos : 0 < s := lt_of_le_of_ne hs (Ne.symm hs0)
+  rw [disjoint_ball_ball_iff hpos hspos]
+  simp [hr0, hs0]
+
 /-- In a real normed space, disjoint open interiors are equivalent to center
 separation. The zero-radius case is handled separately because the open balls
 are empty there and the positive-radius metric theorem does not apply.
@@ -69,11 +86,11 @@ theorem isBallPacking_iff_isSep [NormedAddCommGroup α] [NormedSpace ℝ α]
   constructor
   · intro h
     refine ⟨h.1, h.2.1, fun i j hij => ?_⟩
-    by_cases hr : r = 0
-    · simp [hr]
-    · have hrpos : 0 < r := lt_of_le_of_ne h.1 (Ne.symm hr)
-      have := (disjoint_ball_ball_iff hrpos hrpos).mp (h.2.2 i j hij)
-      nlinarith
+    rcases (disjoint_ball_ball_iff_of_nonneg h.1 h.1).mp (h.2.2 i j hij) with
+      hrzero | hrzero | hdist
+    · simp [hrzero]
+    · simp [hrzero]
+    · nlinarith
   · rintro ⟨hr, h⟩
     exact isBallPacking_of_isSep hr h
 

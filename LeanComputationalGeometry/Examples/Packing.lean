@@ -13,6 +13,16 @@ namespace ComputationalGeometry.Examples.Packing
 open ComputationalGeometry MeasureTheory
 open Pointwise
 
+example (x y : Point2D) (s : ℝ) (hs : 0 ≤ s) :
+    Disjoint (Metric.ball x 0) (Metric.ball y s) := by
+  exact (disjoint_ball_ball_iff_of_nonneg (x := x) (y := y)
+    (r := 0) (s := s) (by norm_num) hs).2 (Or.inl rfl)
+
+example (x y : Point2D) {r s : ℝ} (hr : 0 < r) (hs : 0 < s) :
+    Disjoint (Metric.ball x r) (Metric.ball y s) ↔ r + s ≤ dist x y := by
+  rw [disjoint_ball_ball_iff_of_nonneg hr.le hs.le]
+  simp [ne_of_gt hr, ne_of_gt hs]
+
 example (z : ℂ) : 0 ≤ ComputationalGeometry.normalizedArgument z ∧
     ComputationalGeometry.normalizedArgument z ≤ 2 * Real.pi :=
   ComputationalGeometry.normalizedArgument_mem z

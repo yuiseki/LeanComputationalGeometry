@@ -74,6 +74,10 @@ The `N = 1..7` values, classical angular bounds, area bound, and moment bound ar
   `isBallPacking_of_isSep` for arbitrary pseudometric spaces.
 - P1 adds `isBallPacking_iff_isSep` in real normed additive groups,
   handling radius zero separately with Mathlib's positive-radius ball-disjointness theorem.
+  The unequal-radius criterion is also exposed as
+  `disjoint_ball_ball_iff_of_nonneg`: for nonnegative radii, disjointness is equivalent
+  to either radius being zero or the center distance being at least their sum. The equal-radius
+  packing/separation equivalence now reuses this lemma instead of duplicating its zero case.
   Erosion monotonicity, nonnegative-radius inclusion, packing restriction/relabeling/region/radius
   monotonicity, positive-radius injectivity, and isometry equivariance are also proved.
   Erosion closedness/compactness are proved for real normed additive groups by expressing erosion
