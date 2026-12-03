@@ -244,18 +244,20 @@ for `n = 15`; it should not be mistaken for independent validation of all five c
 
 | n range / cases | Literature evidence in this audit | Status of the best-known radius | LeanComputationalGeometry status |
 |---|---|---|---|
-| 8–10 | The fixed CSV attributes matching classical lower/upper values to Pirl/Kravitz. | Classical matching bounds are registered. | The generic lower bound is formalized; exact optimum is not re-proved here. |
-| 11–14 | Matching bounds are registered to Melissen/Fodor and earlier construction sources. | Classical matching bounds are registered. | The generic lower bound is formalized; exact optimum is not re-proved here. |
+| 8–10 | Later primary papers attribute matching Pirl results; their accounts differ on whether `n = 10` was proved or its optimum configuration found. Pirl's full text was not inspected. | Classical matching bounds are registered; decimal mismatch at `n=10` is rounding. | The generic lower bound is formalized; exact optimum is not re-proved here. |
+| 11–14 | Accessible primary text supports Melissen `n=11`, Fodor `n=12,13`, and the independent Ekanayake–LaFountain `n=14` proof; Fodor's original `n=14` text was not located. | Classical matching bounds are registered. | The generic lower bound is formalized; exact optimum is not re-proved here. |
 | 15–18, 20 | The fixed CSV has matching 2026 lower entries and classical construction upper entries; the separate 2026 paper provides exact-rational computer-assisted claims and runnable verification materials. | Public computer-assisted prepublication claims; review status not established by the inspected materials. | No case-specific lower-bound proof or import of those certificates. |
 | 19 | Fodor's lower result and Bateman–Erdős upper configuration are registered with the same exact radius. | Classical matching bounds are registered. | The generic lower bound is formalized; exact optimum is not re-proved here. |
 | 21 | Pirl's registered lower row is about `4.8535`; monotonicity also transfers the public N=20 claimed exact lower bound (numerically ≈`5.1223`). The listed construction upper is about `5.2523`. | The inherited stronger lower bound is computer-assisted and not peer-reviewed in the inspected material; matching bounds are not established. | Only the generic lower-bound theorems are formalized here. |
 | 22–26 | No direct Leaps lower rows; the public N=20 claimed exact lower bound transfers by monotonicity (numerically ≈`5.1223`). | Upper constructions are registered. The inherited lower evidence is computer-assisted and not peer-reviewed in the inspected material. | General bounds apply; no individual optimality theorem. |
 | 27–36 | No direct Leaps lower rows; the formal area bound `R(n) ≥ √n` is stronger than the inherited N=20 claim. | Registered upper constructions; no exact optimum established in the sources inspected here. | General bounds apply; no individual optimality theorem. |
 
-“Registered” means recorded in the pinned Leaps source snapshot, not independently re-proved in this
-repository. “Classical matching bounds” records the cited literature attribution and registry
-agreement; a full primary-source audit of every historical proof is still outstanding. Exact
-optimality is formalized in Lean here only for `n = 1..7`.
+"Registered" means recorded in the pinned Leaps source snapshot, not independently re-proved in this
+repository. The primary-text audit above covers the cited classical evidence for `n = 8..14,19`,
+with the stated access and attribution limits. It does not audit every source behind the full
+`n = 8..36` table: in particular, proof status for `n = 15..18,20` remains the separate
+computer-assisted review-status question, while a broader proof/source audit for `n = 21..36`
+remains open. Exact optimality is formalized in Lean here only for `n = 1..7`.
 
 `moment_separation_bound_eq_iff_boundary_centroid_equidistant` now characterizes equality in the
 general moment inequality: given the stated separation and radius bounds, equality is equivalent
@@ -274,11 +276,11 @@ exact gap when a source proves optimality. For `N = 22..36`, “no registry lowe
 only the pinned CSV, not the whole literature.
 
 Source records used for these classifications include Pirl's [1969 journal paper](https://doi.org/10.1002/mana.19690400110),
-which later primary literature attributes with proving optimality through `n = 10`; Melissen's [11-circle proof](https://doi.org/10.1007/BF01263647), Fodor's [12-circle paper](https://ftp.gwdg.de/pub/misc/EMIS/journals/BAG/vol.41/no.2/9.html)
+Melissen's [11-circle proof](https://doi.org/10.1007/BF01263647) (the accessible author copy is [here](https://www.academia.edu/125463335/Densest_packings_of_eleven_congruent_circles_in_a_circle)), Fodor's [12-circle paper](https://ftp.gwdg.de/pub/misc/EMIS/journals/BAG/vol.41/no.2/9.html)
 and [13-circle paper](https://www.maths.tcd.ie/EMIS/journals/BAG/vol.44/no.2/b44h2fod.pdf),
 Fodor's 14-circle paper as listed on [his university publication page](https://www.math.u-szeged.hu/~fodorf/publikaciok.htm)
 (Studies Univ. Zilina Math. Ser. 16 (2003), no. 1, 25–34; a full text or DOI was not located in this audit),
-and Ekanayake–LaFountain's [independent 14-circle proof](https://ijpam.uniud.it/online_issue/202451/10%20Ekanayake-LaFountain.pdf),
+Ekanayake–LaFountain's [independent 14-circle proof](https://ijpam.uniud.it/online_issue/202451/10%20Ekanayake-LaFountain.pdf), and Fodor's [19-circle paper](https://doi.org/10.1023/A:1005091317243),
 Goldberg's classical construction table for `n = 14, 16, 17, 20` ([1971 paper](https://doi.org/10.2307/2688222)), Reis's construction results ([1975 paper](https://doi.org/10.1080/0025570X.1975.11976434)), Kravitz's early constructions ([1967 paper](https://doi.org/10.1080/0025570X.1967.11975768)),
 and Graham et al.'s computational construction survey ([1998 paper](https://doi.org/10.1016/S0012-365X(97)00050-2)),
 Michael's [pinned Lean repository](https://github.com/peleg773/circle-packing-lean/tree/d2a2d68281b7b2e1fd4e1258ade2013c1318d139),
@@ -286,8 +288,17 @@ and nor's [paper and verification-material index](https://nor-git.pages.dev/circ
 The review labels for the 2026 results follow the fixed Leaps coverage audit, which reports them
 as not peer reviewed at that snapshot.
 
-The Pirl attribution is corroborated by Fodor's 2003 paper and by Graham et al. (1998), which
-explicitly credits Pirl with optimality through ten circles. The `n = 27..36` rows are deliberately
+The accessible primary-text evidence supports the following distinctions. Fodor's 2003 paper says
+Pirl proved optimality for `n ≤ 9` and found the optimal configuration for `n = 10`; Fodor's 1999
+paper's abstract attributes optimal packings through `n = 10` to Pirl. Thus the literature
+attributes the matching `n = 8..10` result to Pirl, but this audit did not inspect Pirl's full
+article text and does not resolve that difference in wording. The 1998 Graham et al. paper is a
+construction/algorithm paper, not the source used here for a lower-bound proof attribution.
+Melissen's accessible article text states that it proves the conjectured `n = 11` optimality;
+Fodor's primary papers state and prove the `n = 12`, `13`, and `19` cases. For `n = 14`, the
+original Fodor text remains unavailable in this audit, while the independent 2024 paper states and
+proves its Theorem 4.1 characterizing the optimum. This closes the proof-evidence audit for the
+listed cases without claiming that every original historical source was retrieved. The `n = 27..36` rows are deliberately
 worded as “not located in the inspected sources”: the pinned registry and the cited construction
 paper do not establish that no sharper result exists. The 2026 `n = 15..20` statuses are likewise
 snapshot-specific; this audit does not infer current peer-review status from the age or public
@@ -295,18 +306,18 @@ availability of a preprint.
 
 | N | Strongest lower evidence in this audit | Registered/construction upper | Proof evidence and review status in this audit | Lean status here | Concrete remaining question |
 |---:|---|---|---|---|---|
-| 8 | Pirl 1969, `1 + 1/sin(π/7)` | Kravitz 1967, same expression | Pirl's journal paper proves the optimum for `n ≤ 10`; a separate 2026 Zenodo checker claim exists but was excluded from the registry because only its author had replayed it | General bounds only | Formalize the classical case; independently replay [Hendren's 2026 certificate](https://doi.org/10.5281/zenodo.24235151) if useful |
-| 9 | Pirl 1969, `1 + 1/sin(π/8)` | Kravitz 1967, same expression | Pirl's journal paper proves the optimum; the separate 2026 checker claim is not independently replayed in the fixed audit | General bounds only | Formalize the classical case; independently replay [Hendren's 2026 certificate](https://doi.org/10.5281/zenodo.24247460) if useful |
-| 10 | Pirl 1969, approximately `3.813025631` | Pirl 1969, approximately `3.813025632`; Kravitz construction also listed | Pirl proves the optimum; the tiny displayed decimal difference is rounding, not an open optimality gap. A separate 2026 checker claim is not independently replayed | General bounds only | Formalize Pirl's case; optionally replay [Hendren's 2026 certificate](https://doi.org/10.5281/zenodo.24426068) |
-| 11 | Melissen 1994b, `1 + 1/sin(π/9)`; Pirl 1969 also listed | Kravitz 1967, same expression | Melissen's journal paper proves the matching bound and identifies two optimal configurations | General bounds only | Formalize the exact case |
-| 12 | Fodor 2000, approximately `4.029601930`; Pirl 1969 also listed | Kravitz 1967, approximately `4.029601931` | Fodor proves the optimum; the registered decimals are rounded values of the exact bound/configuration | General bounds only | Formalize the exact case |
-| 13 | Fodor 2003, `2 + √5`; Pirl 1969 also listed | Kravitz 1967, `2 + √5` | Fodor's journal theorem proves the exact optimum | General bounds only | Formalize the exact case |
-| 14 | Fodor 2003-14, approximately `4.328428554` | Goldberg 1971 via Packomania, approximately `4.328428555` | Fodor's journal result is recorded via its zbMATH review; Ekanayake–LaFountain (2024) independently prove the optimum. Decimal difference is rounding | General bounds only | Formalize either published lower-bound proof |
+| 8 | Pirl 1969, `1 + 1/sin(π/7)` | Kravitz 1967, same expression | The 1999 Fodor paper attributes optimal packings through `n = 10` to Pirl; Fodor's 2003 historical account says Pirl proved through 9 and found the `n = 10` optimum. Pirl's article text was not inspected. A separate 2026 Zenodo checker claim was not independently replayed | General bounds only | Formalize the classical case; independently replay [Hendren's 2026 certificate](https://doi.org/10.5281/zenodo.24235151) if useful |
+| 9 | Pirl 1969, `1 + 1/sin(π/8)` | Kravitz 1967, same expression | Fodor's 2003 paper attributes proof through `n = 9` to Pirl; the article itself was not inspected. The separate 2026 checker claim is not independently replayed | General bounds only | Formalize the classical case; independently replay [Hendren's 2026 certificate](https://doi.org/10.5281/zenodo.24247460) if useful |
+| 10 | Pirl 1969, approximately `3.813025631` | Pirl 1969, approximately `3.813025632`; Kravitz construction also listed | Later primary literature attributes the optimum to Pirl, though Fodor 2003 phrases this as finding the optimal configuration; the tiny displayed decimal difference is rounding, not an open gap. A separate 2026 checker claim is not independently replayed | General bounds only | Formalize the classical case; optionally replay [Hendren's 2026 certificate](https://doi.org/10.5281/zenodo.24426068) |
+| 11 | Melissen 1994b, `1 + 1/sin(π/9)`; Pirl 1969 also listed | Kravitz 1967, same expression | Melissen's accessible article states that it proves the conjectured optimum and identifies two optimal configurations | General bounds only | Formalize the exact case |
+| 12 | Fodor 2000, approximately `4.029601930`; Pirl 1969 also listed | Kravitz 1967, approximately `4.029601931` | Fodor's primary paper says it exhibits the densest packing and proves it is Kravitz's conjectured optimum; registry decimals are rounded | General bounds only | Formalize the exact case |
+| 13 | Fodor 2003, `2 + √5`; Pirl 1969 also listed | Kravitz 1967, `2 + √5` | Fodor's primary paper states the exact minimum radius and proves the optimal configurations | General bounds only | Formalize the exact case |
+| 14 | Fodor 2003-14, approximately `4.328428554` | Goldberg 1971 via Packomania, approximately `4.328428555` | Fodor's original paper is listed bibliographically but its full text was not located. The independent 2024 Ekanayake–LaFountain paper proves its Theorem 4.1 for the optimum; decimal difference is rounding | General bounds only | Formalize the independent published lower-bound proof |
 | 15 | Michael 2026 nested radical; Pirl 1969 also listed | Kravitz 1967, same nested radical | Public computer-assisted proofs by Michael (Lean), nor (exact arithmetic), and Zii Fave (Lean); not peer reviewed as of the fixed audit | General bounds only; external Lean proof/certificates not imported | Independently replay a certificate or formalize a checker in this repository |
 | 16 | Michael 2026, approximately `4.615425594873`; Pirl 1969 also listed | Goldberg 1971 via Packomania, approximately `4.615425595` | Public computer-assisted proofs (Michael's Lean and nor's exact-arithmetic checker); not peer reviewed as of the fixed audit | General bounds only; external Lean proof/certificates not imported | Independently replay a certificate or formalize a checker here |
 | 17 | Nor 2026, approximately `4.792033748`; Pirl 1969 also listed | Reis 1975, approximately `4.792033749`; other constructions listed | Public exact-rational computer-assisted proof by nor; not peer reviewed as of the fixed audit | General bounds only; certificate not imported | Independently replay or formalize its checker |
 | 18 | Nor 2026, `1 + √2 + √6`; Pirl 1969 also listed | Kravitz 1967, same expression | Public exact-rational proof by nor and a separate external Lean proof by Michael; the 2026 results are not peer reviewed | General bounds only; external proof/certificate not imported | Formalize an independent proof here or replay the exact-rational certificate |
-| 19 | Fodor 1999, `1 + √2 + √6`; Pirl 1969 also listed | Bateman–Erdős 1951, same expression | Fodor's journal result proves the matching exact optimum | General bounds only | Formalize the exact case |
+| 19 | Fodor 1999, `1 + √2 + √6`; Pirl 1969 also listed | Bateman–Erdős 1951, same expression | Fodor's journal abstract explicitly says the paper exhibits the densest packing for 19; the registered matching value is exact | General bounds only | Formalize the exact case |
 | 20 | Nor 2026, approximately `5.122320736`; Pirl 1969 also listed | Goldberg 1971 via Packomania, approximately `5.122320737` | Public exact-rational computer-assisted proof by nor; not peer reviewed as of the fixed audit | General bounds only; certificate not imported | Independently replay or formalize its checker |
 | 21 | Public N=20 exact lower-bound claim inherited by monotonicity (numerically ≈`5.1223`; the CSV row itself is Pirl 1969, approximately `4.8535`) | Reis 1975, approximately `5.252317476` | The inherited stronger bound depends on an exact-rational computer-assisted claim whose peer-review status is not established in inspected material | General bounds only | Replay the N=20 certificate and improve the lower bound or establish optimality |
 | 22 | Public N=20 exact lower-bound claim inherited by monotonicity (numerically ≈`5.1223`); no CSV lower row | Reis 1975, approximately `5.439718960` | No exact optimum established; inherited value relies on public computer-assisted evidence, not peer-reviewed in inspected material | General bounds only | Replay the N=20 certificate; investigate stronger bounds |
