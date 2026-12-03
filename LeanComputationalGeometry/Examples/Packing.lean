@@ -12,6 +12,22 @@ namespace ComputationalGeometry.Examples.Packing
 
 open EuclideanGeometry
 
+noncomputable def unitSquareOlerRing : RawPolygon :=
+  olerQuadrilateralRing (Point2D.mk 0 0) (Point2D.mk 1 0)
+    (Point2D.mk 1 1) (Point2D.mk 0 1)
+
+theorem unitSquareOlerRing_strictlyConvex : unitSquareOlerRing.StrictlyConvex := by
+  change ∀ i j, j ≠ i → j ≠ finRotate 4 i →
+    0 < orient (![Point2D.mk 0 0, Point2D.mk 1 0,
+      Point2D.mk 1 1, Point2D.mk 0 1] i)
+      (![Point2D.mk 0 0, Point2D.mk 1 0,
+        Point2D.mk 1 1, Point2D.mk 0 1] (finRotate 4 i))
+      (![Point2D.mk 0 0, Point2D.mk 1 0,
+        Point2D.mk 1 1, Point2D.mk 0 1] j)
+  intro i j hij hnext
+  fin_cases i <;> fin_cases j <;>
+    norm_num [finRotate_apply, orient_def] at *
+
 /-- The Oler angle estimate includes the endpoint at sixty degrees. -/
 example : Real.sqrt 3 / 2 ≤ Real.sin (2 * Real.pi / 3) := by
   exact sin_pi_div_three_le_of_mem_middle_third
@@ -50,16 +66,17 @@ example :
   apply RawPolygon.StrictlyConvex.quadrilateral_diagonal_orientations
     (A := Point2D.mk 0 0) (B := Point2D.mk 1 0)
     (C := Point2D.mk 1 1) (D := Point2D.mk 0 1)
-  change ∀ i j, j ≠ i → j ≠ finRotate 4 i →
-    0 < orient (![Point2D.mk 0 0, Point2D.mk 1 0,
-      Point2D.mk 1 1, Point2D.mk 0 1] i)
-      (![Point2D.mk 0 0, Point2D.mk 1 0,
-        Point2D.mk 1 1, Point2D.mk 0 1] (finRotate 4 i))
-      (![Point2D.mk 0 0, Point2D.mk 1 0,
-        Point2D.mk 1 1, Point2D.mk 0 1] j)
-  intro i j hij hnext
-  fin_cases i <;> fin_cases j <;>
-    norm_num [finRotate_apply, orient_def] at *
+  exact unitSquareOlerRing_strictlyConvex
+
+/-- A convex square supplies the angle-pair choice needed for Oler's local
+quadrilateral estimate, including the alternate-diagonal branch. -/
+example :
+    ∠ (Point2D.mk 0 0) (Point2D.mk 1 0) (Point2D.mk 1 1) +
+          ∠ (Point2D.mk 0 0) (Point2D.mk 0 1) (Point2D.mk 1 1) ≤ Real.pi ∨
+      ∠ (Point2D.mk 1 0) (Point2D.mk 0 0) (Point2D.mk 0 1) +
+          ∠ (Point2D.mk 1 0) (Point2D.mk 1 1) (Point2D.mk 0 1) ≤ Real.pi := by
+  simpa [unitSquareOlerRing] using
+    (unitSquareOlerRing_strictlyConvex.quadrilateral_opposite_angle_sum_choice)
 
 /-- Both diagonal triangulations of the unit square have the same total
 sine-area, via the signed-area bridge for counterclockwise triangles. -/
