@@ -318,6 +318,10 @@ points in a `T0` pseudometric space.
 In a real normed space, `maxSeparation_smul` proves that a positive dilation multiplies the
 optimal minimum separation by the same factor. `exists_isSep_smul_iff` then characterizes
 feasibility at any prescribed separation in a dilated region by comparison with that optimum.
+For the computational plane's unit disk, `unitDiskMaxSeparation` and
+`exists_circleInCirclePacking_iff_unitDiskMaxSeparation` give the equivalent threshold
+`2 ≤ (R - 1) * Dₙ` for `R > 1`, where `Dₙ` is the attained maximum separation of `n` points
+in the unit disk.
 
 For compact closed regions with nonempty complement in a real normed space, `packingClearance`
 is the minimum of boundary clearance and half the minimum center separation. For `n ≥ 2`,

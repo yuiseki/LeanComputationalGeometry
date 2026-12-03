@@ -1,4 +1,5 @@
 import LeanComputationalGeometry.Extremal.Packing
+import LeanComputationalGeometry.Extremal.Packing.CircleInCircleReduction
 import Mathlib.Algebra.Group.Pointwise.Set.Scalar
 
 /-! # Examples for finite ball packing -/
@@ -17,5 +18,10 @@ example {K : Set E} {n : ℕ} (hn : 2 ≤ n) (hK : IsCompact K) (hne : K.Nonempt
     (∃ x : Fin n → E, IsSep (c • K) δ x) ↔
       δ ≤ c * maxSeparation (K := K) (n := n) hn hK hne :=
   exists_isSep_smul_iff hn hK hne hc
+
+example {n : ℕ} (hn : 2 ≤ n) {R : ℝ} (hR : 1 < R) :
+    (∃ x : Fin n → Point2D, IsCircleInCirclePacking R x) ↔
+      2 ≤ (R - 1) * unitDiskMaxSeparation n hn :=
+  exists_circleInCirclePacking_iff_unitDiskMaxSeparation hn hR
 
 end ComputationalGeometry.Examples.Packing
