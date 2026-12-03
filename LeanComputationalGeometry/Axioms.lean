@@ -4361,6 +4361,26 @@ builds it.
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.maxSeparation_smul
 
+/-- info: 'ComputationalGeometry.maxPackingRadius' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.maxPackingRadius
+
+/-- info: 'ComputationalGeometry.maxPackingRadius_spec' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.maxPackingRadius_spec
+
+/-- info: 'ComputationalGeometry.maxPackingRadius_antitone' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.maxPackingRadius_antitone
+
+/-- info: 'ComputationalGeometry.exists_unitPacking_smul_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.exists_unitPacking_smul_iff
+
+/-- info: 'ComputationalGeometry.exists_minimal_unitContainerScale' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.exists_minimal_unitContainerScale
+
 /-- info: 'ComputationalGeometry.packingClearance' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.packingClearance

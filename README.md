@@ -327,6 +327,12 @@ nonnegative radius and has no finite maximum, while the `n = 1` case attains the
 clearance. These statements require a closed region and nonempty complement; the positive-cardinality
 maximum theorem also requires compactness and nonemptiness of the region.
 
+For `n ≥ 2`, `ContainerScale.lean` connects this maximum radius to container dilation: if the
+maximum radius in a compact closed shape is positive, unit balls fit in its dilation by `c > 0`
+exactly when `1 ≤ c * maxPackingRadius`. The least such positive scale is attained at the reciprocal
+maximum radius. `maxPackingRadius_antitone` proves that the maximum radius cannot increase as the
+number of centers grows. The origin-centered disk specialization remains open.
+
 The reusable separation and compact-maximin results are the starting point for
 circle packing. General erosion, equal-radius packing, and compact maximum-radius existence for
 `n ≥ 1` are now in the API; disk geometry, area and moment bounds, angular estimates, exact

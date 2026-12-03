@@ -1,5 +1,7 @@
 import LeanComputationalGeometry.Extremal.Packing.Basic
 import LeanComputationalGeometry.Extremal.Packing.Compactness
+import LeanComputationalGeometry.Extremal.Packing.ContainerScale
+import LeanComputationalGeometry.Extremal.Packing.ContainerScale
 
 /-! # Packing foundations
 

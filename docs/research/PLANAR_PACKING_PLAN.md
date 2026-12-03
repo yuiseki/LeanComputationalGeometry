@@ -90,4 +90,7 @@ The `N = 1..7` values, classical angular bounds, area bound, and moment bound ar
   compact `K^n`; the radius-center feasible set is proved closed and compact using the resulting
   finite upper bound. For `n = 0`, every nonnegative radius is feasible and no finite maximum
   exists. For `n = 1`, the maximum boundary clearance is attained on compact nonempty `K`.
-- P2.3, the minimum scaled container size for `N` unit balls, is not implemented yet.
+- P2.3 has a general homothety theorem for `n ≥ 2`: when a compact closed region has a positive
+  attained maximum packing radius, the least positive scale whose dilation contains unit balls is
+  the reciprocal of that radius. `maxPackingRadius_antitone` proves cardinality monotonicity.
+  The origin-centered disk specialization and the `n = 1` case remain open.
