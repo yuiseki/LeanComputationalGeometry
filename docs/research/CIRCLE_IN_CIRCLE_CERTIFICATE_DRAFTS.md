@@ -92,7 +92,11 @@ LEAPS_PYTHON=/path/to/leaps/.venv/bin/python \
 
 On 2026-12-04, the structural check recognized all three as new lower bounds,
 and `verify_certificates.py ... --dry-run --base HEAD` reported `Lean: 3 of 3
-ok` and `3 of 3 certificates passed`. That official check builds the proof
+ok` and `3 of 3 certificates passed`. The fixed snapshot's complete default
+`lake build` then succeeded with `Build completed successfully (18530 jobs)`.
+That upstream build emitted existing warnings in unrelated modules (module
+system imports and linter warnings); the added module compiled without a
+warning. The official check builds the proof
 module, compares each theorem with the trusted generated statement, replays
 proof declarations through the kernel, and checks the allowed axiom set. The
-fixed snapshot's full `lake build` result is recorded below once it completes.
+fixed snapshot's `lean-toolchain` is v4.36.0 and was not modified.
