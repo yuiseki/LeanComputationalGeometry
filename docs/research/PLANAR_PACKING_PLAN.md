@@ -120,6 +120,10 @@ The `N = 1..7` values, classical angular bounds, area bound, and moment bound ar
   ordered sum is twice the sum over `i < j`, counting each unordered pair once. P4.5's general
   separation/moment inequality is proved directly from the ordered
   identity, and circle-in-circle specialization gives `R ≥ 1 + √(2(n - 1)/n)`.
+  `moment_separation_bound_eq_of_boundary_centroid_equidistant` proves that a configuration whose
+  points all lie on the radius-`ρ` boundary, whose centroid is zero, and whose pairwise distances
+  are all `δ` attains equality. The converse characterization and the planar obstruction for
+  four or more equidistant points are still open formalization targets.
 - P7 has begun: `Certificate.lean` represents common-denominator integer coordinates and
   container radius, checks all containment and separation inequalities with exact integer
   decisions, and proves `checkCirclePacking_sound`. `Examples/Packing.lean` accepts valid and

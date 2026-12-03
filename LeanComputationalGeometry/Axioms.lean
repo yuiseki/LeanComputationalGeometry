@@ -4829,3 +4829,7 @@ builds it.
 /-- info: 'ComputationalGeometry.circleInCircle_natSqrt_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.circleInCircle_natSqrt_lower_bound
+
+/-- info: 'ComputationalGeometry.moment_separation_bound_eq_of_boundary_centroid_equidistant' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.moment_separation_bound_eq_of_boundary_centroid_equidistant

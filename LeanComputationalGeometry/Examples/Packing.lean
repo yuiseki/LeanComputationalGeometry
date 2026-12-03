@@ -235,6 +235,14 @@ example {n : ℕ} (x : Fin n → Point2D) :
       2 * (∑ i, ∑ j, if i < j then ‖x i - x j‖ ^ 2 else 0) :=
   sum_unordered_dist_sq x
 
+example {n : ℕ} (x : Fin n → Point2D) {δ ρ : ℝ}
+    (hnorm : ∀ i, ‖x i‖ = ρ)
+    (hcentroid : ∑ i, x i = 0)
+    (hequidistant : ∀ i j, i ≠ j → dist (x i) (x j) = δ) :
+    ((n : ℝ) * ((n : ℝ) - 1) / 2) * δ ^ 2 = (n : ℝ) ^ 2 * ρ ^ 2 :=
+  moment_separation_bound_eq_of_boundary_centroid_equidistant
+    x hnorm hcentroid hequidistant
+
 example {n : ℕ} {x : Fin n → Point2D} {δ ρ : ℝ}
     (hδ : 0 ≤ δ) (hρ : 0 ≤ ρ)
     (hsep : ∀ i j, i ≠ j → δ ≤ ‖x i - x j‖)

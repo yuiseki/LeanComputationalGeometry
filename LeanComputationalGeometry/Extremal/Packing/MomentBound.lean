@@ -175,4 +175,64 @@ theorem moment_separation_bound
   have hupper := sum_ordered_dist_sq_le_of_norm_le x hρ hbound
   nlinarith [hlower, hupper]
 
+/-- Boundary points with zero centroid and a common pairwise distance make the
+second-moment separation bound an equality. These are the geometric equality
+conditions used in the circle-packing specialization. -/
+theorem moment_separation_bound_eq_of_boundary_centroid_equidistant
+    {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    {n : ℕ} (x : Fin n → E) {δ ρ : ℝ}
+    (hnorm : ∀ i, ‖x i‖ = ρ)
+    (hcentroid : ∑ i, x i = 0)
+    (hequidistant : ∀ i j, i ≠ j → dist (x i) (x j) = δ) :
+    ((n : ℝ) * ((n : ℝ) - 1) / 2) * δ ^ 2 = (n : ℝ) ^ 2 * ρ ^ 2 := by
+  classical
+  have hpair : (∑ i : Fin n, ∑ j : Fin n, ‖x i - x j‖ ^ 2) =
+      (n : ℝ) * ((n : ℝ) - 1) * δ ^ 2 := by
+    have hrow (i : Fin n) :
+        (∑ j : Fin n, if j = i then (0 : ℝ) else δ ^ 2) =
+          ((n : ℝ) - 1) * δ ^ 2 := by
+      calc
+        (∑ j : Fin n, if j = i then (0 : ℝ) else δ ^ 2) =
+            ∑ j : Fin n, (δ ^ 2 - if j = i then δ ^ 2 else 0) := by
+          apply Finset.sum_congr rfl
+          intro j hj
+          by_cases hji : j = i <;> simp [hji]
+        _ = (∑ j : Fin n, δ ^ 2) - (∑ j : Fin n, if j = i then δ ^ 2 else 0) := by
+          rw [Finset.sum_sub_distrib]
+        _ = ((n : ℝ) - 1) * δ ^ 2 := by
+          simp [Finset.sum_const, nsmul_eq_mul]
+          ring
+    calc
+      (∑ i : Fin n, ∑ j : Fin n, ‖x i - x j‖ ^ 2) =
+          ∑ i : Fin n, ∑ j : Fin n, if j = i then (0 : ℝ) else δ ^ 2 := by
+        apply Finset.sum_congr rfl
+        intro i hi
+        apply Finset.sum_congr rfl
+        intro j hj
+        by_cases hji : j = i
+        · simp [hji]
+        · have hd := hequidistant i j (fun h => hji h.symm)
+          have hnormdist : ‖x i - x j‖ = δ := by
+            simpa [dist_eq_norm] using hd
+          simp [hji, hnormdist]
+      _ = ∑ i : Fin n, ((n : ℝ) - 1) * δ ^ 2 := by
+        apply Finset.sum_congr rfl
+        intro i hi
+        exact hrow i
+      _ = (n : ℝ) * ((n : ℝ) - 1) * δ ^ 2 := by
+        simp [Finset.sum_const, nsmul_eq_mul]
+        ring
+  have hnormsum : (∑ i : Fin n, ‖x i‖ ^ 2) = (n : ℝ) * ρ ^ 2 := by
+    calc
+      (∑ i : Fin n, ‖x i‖ ^ 2) = ∑ i : Fin n, ρ ^ 2 := by
+        apply Finset.sum_congr rfl
+        intro i hi
+        rw [hnorm i]
+      _ = (n : ℝ) * ρ ^ 2 := by simp [Finset.sum_const, nsmul_eq_mul]
+  have htotal := sum_ordered_dist_sq x
+  rw [hnormsum, hcentroid] at htotal
+  simp at htotal
+  rw [hpair] at htotal
+  nlinarith [htotal]
+
 end ComputationalGeometry
