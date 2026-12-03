@@ -26,6 +26,10 @@ example {n : ℕ} (x : Fin n → Point2D) :
   ComputationalGeometry.angularOrder_pairwise x
 
 example {n : ℕ} (x : Fin n → Point2D) :
+    List.Nodup (ComputationalGeometry.angularOrder x) :=
+  ComputationalGeometry.angularOrder_nodup x
+
+example {n : ℕ} (x : Fin n → Point2D) :
     (ComputationalGeometry.angularArguments x).length = n :=
   ComputationalGeometry.angularArguments_length x
 
@@ -69,6 +73,18 @@ example {l : List ℝ} (hne : l ≠ []) :
 example {l : List ℝ} (hne : l ≠ []) :
     ∃ a ∈ l, a ≤ l.sum / (l.length : ℝ) :=
   ComputationalGeometry.exists_mem_le_average hne
+
+example {l : List ℝ} {gap : ℝ} (hgap : gap ∈ ComputationalGeometry.linearGaps l) :
+    ∃ a b, (a, b) ∈ ComputationalGeometry.linearGapPairs l ∧ gap = b - a :=
+  ComputationalGeometry.exists_linearGapPair_of_mem hgap
+
+example {n : ℕ} (x : Fin n → Point2D) {gap : ℝ}
+    (hgap : gap ∈ ComputationalGeometry.linearGaps
+      (ComputationalGeometry.angularArguments x)) :
+    ∃ e₁ e₂, (e₁, e₂) ∈ ComputationalGeometry.linearGapPairs
+      (ComputationalGeometry.angularOrder x) ∧
+      gap = (ofLex e₂).1 - (ofLex e₁).1 :=
+  ComputationalGeometry.exists_adjacentAngularEntries_of_linearGap_mem x hgap
 
 example {n : ℕ} (hn : 0 < n) (x : Fin n → Point2D) :
     ∃ gap ∈ ComputationalGeometry.angularGaps x,

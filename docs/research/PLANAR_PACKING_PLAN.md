@@ -145,7 +145,10 @@ The `N = 1..7` values, classical angular bounds, area bound, and moment bound ar
   projected value remains in `[0, 2π]`. For each nonempty configuration, `angularGaps` gives one
   nonnegative gap per point and sums to `2π`; `exists_mem_le_average` then yields a cyclic gap at
   most `2π/n`. Extracting the endpoints of that gap and transferring it to the usual angle between
-  two distinct points remain outstanding.
+  two distinct points remain outstanding. `linearGapPairs` now records the adjacent indexed
+  entries behind each linear gap, with membership recovery through `exists_linearGapPair_of_mem`
+  and `exists_adjacentAngularEntries_of_linearGap_mem`; `angularOrder_nodup` records that sorting
+  retains each source index exactly once.
   `linearGapSum_eq_last_sub_head` and `cyclicGapSum_eq_two_pi` now prove the telescoping identity
   for an arbitrary nonempty real list. `linearGapSum_nonneg` and `cyclicGapSum_nonneg` establish
   nonnegativity from sortedness and endpoint bounds. Applying these results to `angularOrder` and

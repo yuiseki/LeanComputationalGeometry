@@ -52,6 +52,15 @@ theorem angularOrder_perm {n : ℕ} (x : Fin n → Point2D) :
   unfold angularOrder
   exact List.mergeSort_perm _ _
 
+/-- Distinct source indices remain distinct entries after angular sorting. -/
+theorem angularOrder_nodup {n : ℕ} (x : Fin n → Point2D) :
+    List.Nodup (angularOrder x) := by
+  apply (angularOrder_perm x).nodup_iff.mpr
+  apply List.nodup_ofFn_ofInjective
+  intro i j hij
+  have hindex := congrArg (fun e : ℝ ×ₗ Fin n => (ofLex e).2) hij
+  simpa using hindex
+
 /-- The angular entries are in nondecreasing lexicographic order. -/
 theorem angularOrder_pairwise {n : ℕ} (x : Fin n → Point2D) :
     List.Pairwise (· ≤ ·) (angularOrder x) := by
@@ -144,11 +153,65 @@ def linearGapSum : List ℝ → ℝ
   | [_] => 0
   | a :: b :: rest => (b - a) + linearGapSum (b :: rest)
 
+/-- The adjacent pairs of a list, in their original order. -/
+def linearGapPairs {α : Type*} : List α → List (α × α)
+  | [] => []
+  | [_] => []
+  | a :: b :: rest => (a, b) :: linearGapPairs (b :: rest)
+
 /-- The list of forward differences between adjacent entries. -/
 def linearGaps : List ℝ → List ℝ
   | [] => []
   | [_] => []
   | a :: b :: rest => (b - a) :: linearGaps (b :: rest)
+
+/-- Mapping entries maps each adjacent pair componentwise. -/
+theorem linearGapPairs_map {α β : Type*} (f : α → β) : ∀ l : List α,
+    linearGapPairs (l.map f) = (linearGapPairs l).map (fun p => (f p.1, f p.2)) := by
+  intro l
+  induction l with
+  | nil => simp [linearGapPairs]
+  | cons a rest ih =>
+    cases rest with
+    | nil => simp [linearGapPairs]
+    | cons b tail =>
+      simp only [List.map_cons, linearGapPairs]
+      rw [← List.map_cons]
+      rw [ih]
+
+/-- `linearGaps` is the list of differences carried by `linearGapPairs`. -/
+theorem linearGaps_eq_map_gapPairs (l : List ℝ) :
+    linearGaps l = (linearGapPairs l).map (fun p => p.2 - p.1) := by
+  induction l with
+  | nil => simp [linearGaps, linearGapPairs]
+  | cons a rest ih =>
+    cases rest with
+    | nil => simp [linearGaps, linearGapPairs]
+    | cons b tail => simp [linearGaps, linearGapPairs, ih]
+
+/-- Any linear gap value comes from a consecutive pair of list entries. -/
+theorem exists_linearGapPair_of_mem {l : List ℝ} {gap : ℝ}
+    (hgap : gap ∈ linearGaps l) :
+    ∃ a b, (a, b) ∈ linearGapPairs l ∧ gap = b - a := by
+  rw [linearGaps_eq_map_gapPairs] at hgap
+  rcases List.mem_map.mp hgap with ⟨⟨a, b⟩, hp, heq⟩
+  exact ⟨a, b, hp, heq.symm⟩
+
+/-- A linear angular gap is realized by a consecutive pair of indexed entries
+in the sorted order. -/
+theorem exists_adjacentAngularEntries_of_linearGap_mem {n : ℕ}
+    (x : Fin n → Point2D) {gap : ℝ}
+    (hgap : gap ∈ linearGaps (angularArguments x)) :
+    ∃ e₁ e₂, (e₁, e₂) ∈ linearGapPairs (angularOrder x) ∧
+      gap = (ofLex e₂).1 - (ofLex e₁).1 := by
+  obtain ⟨a, b, hp, hvalue⟩ := exists_linearGapPair_of_mem hgap
+  change (a, b) ∈ linearGapPairs
+    ((angularOrder x).map (fun e => (ofLex e).1)) at hp
+  rw [linearGapPairs_map] at hp
+  rcases List.mem_map.mp hp with ⟨⟨e₁, e₂⟩, he, hpair⟩
+  have hpair' := Prod.mk.inj hpair
+  rcases hpair' with ⟨rfl, rfl⟩
+  exact ⟨e₁, e₂, he, hvalue⟩
 
 /-- A nonempty list of `n` values has `n - 1` linear gaps. -/
 theorem linearGaps_length : ∀ {l : List ℝ}, l ≠ [] →
