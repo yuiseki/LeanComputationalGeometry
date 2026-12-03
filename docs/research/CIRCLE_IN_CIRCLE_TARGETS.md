@@ -148,7 +148,7 @@ there are no registered lower-bound rows for `n = 22..36`; the general formal ar
 supplies `√n` for each of them.
 
 The following comparison uses the current Packomania `ratio` column (the unit-disk container
-radius), read on 2026-12-03, and the strongest general lower bound proved here. The displayed lower
+radius), read on 2026-12-04, and the strongest general lower bound proved here. The displayed lower
 decimal is only for visual comparison; the exact theorem is `3` or `√n` as specified above.
 
 | n | Current best-known upper `R` | Formal general lower bound |
@@ -218,24 +218,27 @@ rounding.
 
 ## 2026 computer-assisted results and evidence status
 
-As of 2026-12-03, a paper and supplementary verification materials titled *Equal circles in a
+As of 2026-12-04, a paper and supplementary verification materials titled *Equal circles in a
 circle: optimal radii for 15, 16, 17, 18, and 20 circles* are publicly available. They claim
 matching optimality proofs for `n = 15,16,17,18,20`, using finite subdivisions and exact rational
 certificates, and give approximate optimum radii matching the constructions in the table. The
 author's accompanying post says the proofs were computer-assisted and involved GPT-6 Astra with
 human steering, checking, and rewriting. The paper maps its computations to supplementary Python
-and C++ verification programs. This is meaningful public proof evidence, but this audit found no
-peer-review or journal-publication status stated in those materials; therefore this ledger labels
-these five results **public computer-assisted prepublication claims**, not peer-reviewed results
-and not Lean-verified results. The `Michael 2026` / `Nor 2026` labels in the fixed external CSV are
-the registry's provenance strings and are not by themselves a review-status classification.
+and C++ verification programs. The PDF and author materials remain public; the author PDF itself
+does not state a journal venue or submission status. AI Proof Watch records the result as published
+on its platform on 2026-11-12 and last revised 2026-11-23, but that is an archive record rather than
+evidence of journal peer review. As of this audit, no journal publication or peer-review record was
+located. This ledger therefore labels the five results **public computer-assisted claims with
+unestablished journal review status**, not Lean-verified results. The `Michael 2026` / `Nor 2026`
+labels in the fixed external CSV are provenance strings, not review-status classifications.
 
 Sources: [the paper and supplementary-material index](https://nor-git.pages.dev/circle-packing/),
 [the paper PDF](https://nor-git.pages.dev/circle-packing/paper.pdf),
 [the author's October 2026 explanation](https://nor-blog.pages.dev/posts/2026-10-11-circle-in-circle-packing-15-20/),
-and the [current Packomania equal-circle table](https://www.packomania.com/cci/). Packomania's
-2026 update log separately notes an announced computer-assisted proof for `n = 15`; it should not
-be mistaken for independent validation of all five cases.
+the [AI Proof Watch record and its revision history](https://aiproofwatch.com/updates/equal-circles-in-a-circle-optimal-radii-for-15-16-17-18-and-20-circles-d610dafa),
+and the [current Packomania equal-circle table](https://www.packomania.com/cci/cci.html) (last
+updated 2026-11-30). Packomania's update log separately notes an announced computer-assisted proof
+for `n = 15`; it should not be mistaken for independent validation of all five cases.
 
 ### N = 8..36 proof-status ledger
 
