@@ -371,7 +371,9 @@ nonempty configuration forces `R ≥ 1`.
 `CircleInCircleReduction.lean` characterizes feasibility through the attained maximum
 separation of the unit disk and proves that this maximum is positive for `n ≥ 2`.
 `AreaBound.lean` gives a finite area bound for arbitrary measurable or nonmeasurable containers
-using outer measure, and derives `R ≥ √n`. `MomentBound.lean` proves the ordered-pair second
+using outer measure. `IsBallPacking.area_bound` connects closed-ball containment and disjoint open
+interiors directly to that bound; the circle-in-circle theorem derives `R ≥ √n` from it.
+`MomentBound.lean` proves the ordered-pair second
 moment identity and the general separation bound `R ≥ 1 + √(2(n - 1)/n)`.
 `Certificate.lean` checks common-denominator integer witnesses without floating point and proves
 `checkCirclePacking_sound`; positive, overlapping, and wrong-count examples are in
