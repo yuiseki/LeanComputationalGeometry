@@ -323,8 +323,8 @@ For the computational plane's unit disk, `unitDiskMaxSeparation` and
 `2 ≤ (R - 1) * Dₙ` for `R > 1`, where `Dₙ` is the attained maximum separation of `n` points
 in the unit disk.
 The theorem `exists_circleInCirclePacking_iff_unitDiskOptimalRadius` proves the exact threshold
-`R(N) = 1 + 2 / Dₙ` for every `n ≥ 2`; positivity of `Dₙ` is established by an explicit
-arbitrary-size family of distinct points in the disk.
+`R(N) = 1 + 2 / Dₙ` for every `n ≥ 2`; positivity of `Dₙ` follows from an explicit family of
+arbitrarily many distinct points in the disk.
 
 For compact closed regions with nonempty complement in a real normed space, `packingClearance`
 is the minimum of boundary clearance and half the minimum center separation. For `n ≥ 2`,
@@ -339,7 +339,8 @@ For `n ≥ 2`, `ContainerScale.lean` connects this maximum radius to container d
 maximum radius in a compact closed shape is positive, unit balls fit in its dilation by `c > 0`
 exactly when `1 ≤ c * maxPackingRadius`. The least such positive scale is attained at the reciprocal
 maximum radius. `maxPackingRadius_antitone` proves that the maximum radius cannot increase as the
-number of centers grows. The origin-centered disk specialization remains open.
+number of centers grows. The circle-in-circle threshold is separately characterized through
+`unitDiskMaxSeparation`; its direct identification with `maxPackingRadius` remains open.
 
 `DiskGeometry.lean` proves that a closed ball of radius `r ≥ 0` centered at `x` lies in the
 origin-centered closed ball of radius `R` exactly when `‖x‖ + r ≤ R`. The result applies in every
