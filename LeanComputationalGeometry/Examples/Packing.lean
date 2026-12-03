@@ -485,4 +485,14 @@ example {n : ℕ} (hn : 2 ≤ n) {ρ : ℝ} (hρ : 0 ≤ ρ) :
         2 * ρ * Real.sin (Real.pi / (n : ℝ)) :=
   regularPolygon_minimum_distance hn hρ
 
+example {n : ℕ} (hn : 2 ≤ n) {ρ : ℝ} (hρ : 0 ≤ ρ)
+    (f : Point2D ≃ₗᵢ[ℝ] Point2D) :
+    (∀ i j : Fin n, i ≠ j →
+      2 * ρ * Real.sin (Real.pi / (n : ℝ)) ≤
+        dist (f (regularPolygonPoint ρ i)) (f (regularPolygonPoint ρ j))) ∧
+    ∃ i j : Fin n, i ≠ j ∧
+      dist (f (regularPolygonPoint ρ i)) (f (regularPolygonPoint ρ j)) =
+        2 * ρ * Real.sin (Real.pi / (n : ℝ)) :=
+  regularPolygon_minimum_distance_isometry hn hρ f
+
 end ComputationalGeometry.Examples.Packing

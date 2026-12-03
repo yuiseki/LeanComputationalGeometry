@@ -189,4 +189,22 @@ theorem regularPolygon_minimum_distance {n : ℕ} (hn : 2 ≤ n) {ρ : ℝ}
     norm_num at this
   · simpa [i, j] using dist_regularPolygonPoint_adjacent hn hρ
 
+/-- Rotation and reflection by a linear isometry preserve the regular polygon's
+minimum pairwise distance and its adjacent-vertex equality case. -/
+theorem regularPolygon_minimum_distance_isometry {n : ℕ} (hn : 2 ≤ n) {ρ : ℝ}
+    (hρ : 0 ≤ ρ) (f : Point2D ≃ₗᵢ[ℝ] Point2D) :
+    (∀ i j : Fin n, i ≠ j →
+      2 * ρ * Real.sin (Real.pi / (n : ℝ)) ≤
+        dist (f (regularPolygonPoint ρ i)) (f (regularPolygonPoint ρ j))) ∧
+    ∃ i j : Fin n, i ≠ j ∧
+      dist (f (regularPolygonPoint ρ i)) (f (regularPolygonPoint ρ j)) =
+        2 * ρ * Real.sin (Real.pi / (n : ℝ)) := by
+  obtain ⟨hlower, ⟨i, j, hij, hadj⟩⟩ := regularPolygon_minimum_distance hn hρ
+  refine ⟨?_, ⟨i, j, hij, ?_⟩⟩
+  · intro i j hij
+    rw [f.isometry.dist_eq]
+    exact hlower i j hij
+  · rw [f.isometry.dist_eq]
+    exact hadj
+
 end ComputationalGeometry

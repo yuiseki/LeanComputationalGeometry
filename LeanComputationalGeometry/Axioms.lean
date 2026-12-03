@@ -4833,3 +4833,7 @@ builds it.
 /-- info: 'ComputationalGeometry.moment_separation_bound_eq_of_boundary_centroid_equidistant' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.moment_separation_bound_eq_of_boundary_centroid_equidistant
+
+/-- info: 'ComputationalGeometry.regularPolygon_minimum_distance_isometry' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.regularPolygon_minimum_distance_isometry

@@ -146,6 +146,8 @@ The `N = 1..7` values, classical angular bounds, area bound, and moment bound ar
   defined by exact trigonometric coordinates, their norms are proved to equal the chosen radius,
   and the minimum pairwise distance is exactly `2ρ sin (π/n)` for every `n ≥ 2`. The lower bound
   applies to all distinct vertices, and equality is witnessed by adjacent vertices.
+  `regularPolygon_minimum_distance_isometry` transfers both facts under every linear isometry,
+  covering rotations and reflections.
 - P8 has a local fixed-snapshot interface mirror in `LeapsInBounds.lean`. It reproduces the
   `Plane`, `IsPacking`, `LowerBound`, `UpperBound`, and `radical` expressions from Leaps in Bounds
   commit `a6ae5665c5c18bafae09da57a4693987a29082e7`, proves the packing-predicate bridge for
