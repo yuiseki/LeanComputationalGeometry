@@ -4789,3 +4789,7 @@ builds it.
 /-- info: 'ComputationalGeometry.unitDiskContainerScale_mono' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.unitDiskContainerScale_mono
+
+/-- info: 'ComputationalGeometry.exists_unitDiskPacking_one_iff_scale' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.exists_unitDiskPacking_one_iff_scale

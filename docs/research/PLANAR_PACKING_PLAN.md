@@ -96,7 +96,8 @@ The `N = 1..7` values, classical angular bounds, area bound, and moment bound ar
   The origin-centered unit disk specialization is now explicit for `n ≥ 2`: a regular polygon of
   circumradius `1/2` proves the maximum equal-ball radius is positive;
   `unitDiskContainerScale` is its reciprocal, the feasibility iff theorem proves attainment, and
-  the scale is monotone in `n`. The separate `n = 1` scale statement remains to be added.
+  the scale is monotone in `n`. For `n = 1`, `exists_unitDiskPacking_one_iff_scale` proves the
+  exact threshold directly: the least dilation is `1`.
 - P3.1's closed-ball containment criterion is proved for `r ≥ 0` in every nontrivial real normed
   space by constructing a radial unit direction.
 - P3.2's unit-circle-in-circle condition is equivalent to `IsBallPacking` on an origin-centered

@@ -142,6 +142,31 @@ theorem unitDiskContainerScale_mono {n m : ℕ} (hn : 2 ≤ n) (hm : 2 ≤ m)
   simpa [unitDiskContainerScale, one_div] using
     (one_div_le_one_div_of_le hMpos hMmono)
 
+/-- One unit ball fits in a positive dilation of the unit disk exactly when
+the dilation factor is at least one. -/
+theorem exists_unitDiskPacking_one_iff_scale {c : ℝ} (hc : 0 < c) :
+    (∃ x : Fin 1 → Point2D,
+      IsBallPacking (c • Metric.closedBall (0 : Point2D) 1) 1 x) ↔
+      1 ≤ c := by
+  have hball : c • Metric.closedBall (0 : Point2D) 1 =
+      Metric.closedBall (0 : Point2D) c :=
+    smul_unitClosedBall_of_nonneg (E := Point2D) hc.le
+  rw [hball]
+  constructor
+  · rintro ⟨x, hx⟩
+    exact one_le_radius_of_isCircleInCirclePacking (by omega)
+      ((isBallPacking_iff_isCircleInCirclePacking).mp hx)
+  · intro hc1
+    let x : Fin 1 → Point2D := fun _ => 0
+    refine ⟨x, (isBallPacking_iff_isCircleInCirclePacking).mpr ?_⟩
+    constructor
+    · intro i
+      simp [x]
+      linarith
+    · intro i j hij
+      have hEq : i = j := Subsingleton.elim i j
+      exact (hij hEq).elim
+
 /-- The unit disk contains any finite number of distinct points. -/
 theorem exists_injective_points_unitDisk {n : ℕ} (hn : 1 ≤ n) :
     ∃ x : Fin n → Point2D, Function.Injective x ∧

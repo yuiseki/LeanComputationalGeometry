@@ -386,6 +386,12 @@ example {n : ℕ} (hn : 2 ≤ n) {c : ℝ} (hc : 0 < c) :
       unitDiskContainerScale n hn ≤ c :=
   exists_unitDiskPacking_iff_scale hn hc
 
+example {c : ℝ} (hc : 0 < c) :
+    (∃ x : Fin 1 → Point2D,
+      IsBallPacking (c • Metric.closedBall (0 : Point2D) 1) 1 x) ↔
+      1 ≤ c :=
+  exists_unitDiskPacking_one_iff_scale hc
+
 example {n : ℕ} (hn : 2 ≤ n) {R : ℝ}
     (h : ∃ x : Fin n → Point2D, IsCircleInCirclePacking R x) :
     1 + 2 / max 1 (2 * Real.sin (Real.pi / (n : ℝ))) ≤ R :=
