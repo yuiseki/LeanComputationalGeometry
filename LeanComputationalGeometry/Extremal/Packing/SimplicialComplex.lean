@@ -138,6 +138,35 @@ theorem existsUnique_thirdVertex {e t : Finset (Fin n)}
     rw [hdiff_eq] at hv'
     exact Finset.mem_singleton.mp hv'
 
+/-- The exact face-intersection axiom of a planar complex implies that two
+triangular faces sharing exactly the edge `{a,b}` have disjoint interiors,
+once the first triangle is oriented counterclockwise. -/
+theorem disjoint_triangle_interiors_of_edge_face_pair
+    {a b c d : Fin n}
+    (h₁ : ({a, b, c} : Finset (Fin n)) ∈ K.triangles)
+    (h₂ : ({a, b, d} : Finset (Fin n)) ∈ K.triangles)
+    (habc : 0 < orient (x a) (x b) (x c))
+    (hdistinct : a ≠ b ∧ a ≠ c ∧ b ≠ c ∧ a ≠ d ∧ b ≠ d ∧ c ≠ d) :
+    Disjoint (interior (convexHull ℝ ({x a, x b, x c} : Set Point2D)))
+      (interior (convexHull ℝ ({x a, x b, x d} : Set Point2D))) := by
+  have hfaces := K.geometric_intersection (K.triangle_mem_faces h₁) (K.triangle_mem_faces h₂)
+  rcases hdistinct with ⟨hab, hac, hbc, had, hbd, hcd⟩
+  have hindices : ({a, b, c} : Finset (Fin n)) ∩ {a, b, d} = {a, b} := by
+    ext i
+    simp only [Finset.mem_inter, Finset.mem_insert, Finset.mem_singleton]
+    aesop
+  have hsimplex₁ : simplexHull x ({a, b, c} : Finset (Fin n)) =
+      convexHull ℝ ({x a, x b, x c} : Set Point2D) := by
+    simp [simplexHull, Set.image_insert_eq]
+  have hsimplex₂ : simplexHull x ({a, b, d} : Finset (Fin n)) =
+      convexHull ℝ ({x a, x b, x d} : Set Point2D) := by
+    simp [simplexHull, Set.image_insert_eq]
+  have hsimplex₃ : simplexHull x ({a, b} : Finset (Fin n)) =
+      convexHull ℝ ({x a, x b} : Set Point2D) := by
+    simp [simplexHull, Set.image_insert_eq]
+  rw [hindices, hsimplex₁, hsimplex₂, hsimplex₃] at hfaces
+  exact disjoint_triangle_interiors_of_inter_eq_edge habc hfaces
+
 theorem mem_incidentTriangles_iff {e t : Finset (Fin n)} :
     t ∈ K.incidentTriangles e ↔ t ∈ K.triangles ∧ e ⊆ t := by
   simp [incidentTriangles]

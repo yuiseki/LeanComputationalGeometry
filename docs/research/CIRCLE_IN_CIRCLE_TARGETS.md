@@ -452,7 +452,9 @@ at most two nonzero side labels can be pairwise opposite; this isolates the fina
 once the geometric sign reversal for incident triangles is established.
 `disjoint_triangle_interiors_of_inter_eq_edge` now proves that triangles whose intersection is
 exactly a shared side have disjoint interiors, using the strict orientation characterization of
-triangle interiors. The module and public-theorem axiom audit build successfully. The geometric
+triangle interiors. `PlanarSimplicialComplex.disjoint_triangle_interiors_of_edge_face_pair`
+connects that result to the exact geometric intersection axiom for two faces with exactly two
+shared indices. The module and public-theorem axiom audit build successfully. The geometric
 edge-incidence bound,
 area/perimeter change formulas, finite minimum-complex construction, edge flip, induction, and
 convex-hull specialization remain unproved. In particular, the area sum is not yet proved equal

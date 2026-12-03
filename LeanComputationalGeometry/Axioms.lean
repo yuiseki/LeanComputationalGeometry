@@ -4989,3 +4989,7 @@ builds it.
 /-- info: 'ComputationalGeometry.disjoint_triangle_interiors_of_inter_eq_edge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.disjoint_triangle_interiors_of_inter_eq_edge
+
+/-- info: 'ComputationalGeometry.PlanarSimplicialComplex.disjoint_triangle_interiors_of_edge_face_pair' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.PlanarSimplicialComplex.disjoint_triangle_interiors_of_edge_face_pair
