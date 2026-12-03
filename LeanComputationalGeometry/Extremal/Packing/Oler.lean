@@ -129,4 +129,37 @@ theorem oler_quadrilateral_inequality_of_area_lower_bound
       nlinarith
     _ ≤ 4 / Real.sqrt 3 * A + 2 := by linarith
 
+/-- **Oler's quadrilateral estimate from its angle data.** The area is written
+as the sum of the two triangle areas along a diagonal. The geometric argument
+that supplies the two angle lower bounds and their sum constraint is separate. -/
+theorem oler_quadrilateral_inequality_of_angle_data
+    {s t u v θ φ : ℝ}
+    (hs : 1 ≤ s) (ht : 1 ≤ t) (hu : 1 ≤ u) (hv : 1 ≤ v)
+    (hθ : Real.pi / 3 ≤ θ) (hφ : Real.pi / 3 ≤ φ)
+    (hsum : θ + φ ≤ Real.pi) :
+    s + t + u + v ≤
+      4 / Real.sqrt 3 * ((s * t * Real.sin θ + u * v * Real.sin φ) / 2) + 2 := by
+  have hsin := sin_pi_div_three_le_of_two_angles hθ hφ hsum
+  have hroot : 0 < Real.sqrt 3 := Real.sqrt_pos.2 (by norm_num)
+  have hroot_sq : (Real.sqrt 3) ^ 2 = 3 := Real.sq_sqrt (by norm_num)
+  have hst : 0 ≤ s * t := mul_nonneg (by linarith) (by linarith)
+  have huv : 0 ≤ u * v := mul_nonneg (by linarith) (by linarith)
+  have hweighted : Real.sqrt 3 / 2 * (s * t + u * v) ≤
+      s * t * Real.sin θ + u * v * Real.sin φ := by
+    have hst' := mul_nonneg hst (sub_nonneg.mpr hsin.1)
+    have huv' := mul_nonneg huv (sub_nonneg.mpr hsin.2)
+    nlinarith
+  have hArea : s * t + u * v ≤ 4 / Real.sqrt 3 *
+      ((s * t * Real.sin θ + u * v * Real.sin φ) / 2) := by
+    calc
+      s * t + u * v =
+          2 / Real.sqrt 3 * (Real.sqrt 3 / 2 * (s * t + u * v)) := by
+        field_simp [ne_of_gt hroot]
+      _ ≤ 2 / Real.sqrt 3 *
+          (s * t * Real.sin θ + u * v * Real.sin φ) :=
+        mul_le_mul_of_nonneg_left hweighted (by positivity)
+      _ = 4 / Real.sqrt 3 *
+          ((s * t * Real.sin θ + u * v * Real.sin φ) / 2) := by ring
+  exact oler_quadrilateral_inequality_of_area_lower_bound hs ht hu hv hArea
+
 end ComputationalGeometry

@@ -4858,6 +4858,10 @@ builds it.
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.pi_div_three_le_angle_of_longest_side
 
+/-- info: 'ComputationalGeometry.oler_quadrilateral_inequality_of_angle_data' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.oler_quadrilateral_inequality_of_angle_data
+
 /-- info: 'ComputationalGeometry.circleInCircle_natSqrt_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.circleInCircle_natSqrt_lower_bound

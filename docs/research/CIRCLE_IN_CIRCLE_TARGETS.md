@@ -390,9 +390,11 @@ The geometric connection is explicit as a hypothesis, so future work must prove 
 for Euclidean triangles and treat degenerate simplices separately. It also proves the quadrilateral
 side-length algebra from the area premise `s*t + u*v ≤ 4 A / √3` and sides at least one. The
 geometric step deriving that premise from convexity, diagonals, and angles is not yet formalized.
-The reusable trigonometric component `sin_pi_div_three_le_of_two_angles` now derives both sine
-bounds from two lower angle bounds and their sum being at most `π`; its endpoint cases are tested.
-For an actual convex quadrilateral, the remaining local geometry is to derive those lower angle
-bounds from the diagonal comparisons and then sum the two triangle areas. The simplicial-complex
-counting/Euler argument and reusable planar perimeter/area API are also missing. Oler therefore
-remains a research target rather than a derived circle-packing bound.
+The reusable trigonometric component `sin_pi_div_three_le_of_two_angles` derives both sine bounds
+from two lower angle bounds and their sum being at most `π`. The theorem
+`oler_quadrilateral_inequality_of_angle_data` combines these estimates with the two-triangle area
+formula and side-length algebra, with a right-angle example. For an actual convex quadrilateral,
+the remaining local geometry is to derive the angle lower bounds from diagonal comparisons and
+prove the relevant angle-sum constraint. The simplicial-complex counting/Euler argument and
+reusable planar perimeter/area API are also missing. Oler therefore remains a research target
+rather than a derived circle-packing bound.

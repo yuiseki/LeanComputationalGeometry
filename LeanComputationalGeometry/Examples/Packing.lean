@@ -23,6 +23,20 @@ example :
     (by linarith [Real.pi_pos]) (by linarith [Real.pi_pos])
     (by rw [show Real.pi / 3 + 2 * Real.pi / 3 = Real.pi by ring])
 
+/-- The angle-data theorem gives the quadrilateral estimate for a right-angle
+split with unit side lengths. -/
+example :
+    4 ≤ 4 / Real.sqrt 3 *
+      ((Real.sin (Real.pi / 2) + Real.sin (Real.pi / 2)) / 2) + 2 := by
+  have h := oler_quadrilateral_inequality_of_angle_data
+    (s := 1) (t := 1) (u := 1) (v := 1)
+    (θ := Real.pi / 2) (φ := Real.pi / 2)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by linarith [Real.pi_pos]) (by linarith [Real.pi_pos])
+    (by rw [show Real.pi / 2 + Real.pi / 2 = Real.pi by ring])
+  norm_num [Real.sin_pi_div_two] at h
+  simpa [Real.sin_pi_div_two] using h
+
 /-- The Oler triangle estimate applies to a concrete nondegenerate 3-4-5 triangle. -/
 example : 4 / Real.sqrt 3 * 6 + 5 ≥ 4 + 3 := by
   exact oler_triangle_inequality_of_heron
