@@ -4390,6 +4390,10 @@ builds it.
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.exists_circleInCirclePacking_iff_unitDiskOptimalRadius
 
+/-- info: 'ComputationalGeometry.unitDiskContainerScale_eq_circleInCircleOptimalRadius' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.unitDiskContainerScale_eq_circleInCircleOptimalRadius
+
 /-- info: 'ComputationalGeometry.volume_planarBall' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.volume_planarBall

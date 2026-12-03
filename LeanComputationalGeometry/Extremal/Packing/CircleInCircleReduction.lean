@@ -288,6 +288,46 @@ theorem exists_circleInCirclePacking_iff_unitDiskOptimalRadius
     apply (div_le_iff₀ hD).1
     nlinarith
 
+/-- The least scale of the unit disk that contains `n` unit balls equals the
+circle-in-circle optimal radius. Equivalently, the maximum equal-ball radius
+inside the unit disk is `Dₙ / (Dₙ + 2)`. -/
+theorem unitDiskContainerScale_eq_circleInCircleOptimalRadius
+    {n : ℕ} (hn : 2 ≤ n) :
+    unitDiskContainerScale n hn = 1 + 2 / unitDiskMaxSeparation n hn := by
+  apply le_antisymm
+  · let c := 1 + 2 / unitDiskMaxSeparation n hn
+    have hD : 0 < unitDiskMaxSeparation n hn := unitDiskMaxSeparation_pos hn
+    have hc : 0 < c := by dsimp [c]; positivity
+    have hcic : ∃ x : Fin n → Point2D, IsCircleInCirclePacking c x :=
+      (exists_circleInCirclePacking_iff_unitDiskOptimalRadius hn).2 (le_of_eq rfl)
+    have hball : c • Metric.closedBall (0 : Point2D) 1 =
+        Metric.closedBall (0 : Point2D) c :=
+      smul_unitClosedBall_of_nonneg (E := Point2D) hc.le
+    have hpack : ∃ x : Fin n → Point2D,
+        IsBallPacking (c • Metric.closedBall (0 : Point2D) 1) 1 x := by
+      rcases hcic with ⟨x, hx⟩
+      refine ⟨x, ?_⟩
+      rw [hball]
+      exact (isBallPacking_iff_isCircleInCirclePacking).mpr hx
+    have hscale := (exists_unitDiskPacking_iff_scale hn hc).mp hpack
+    simpa [c] using hscale
+  · let c := unitDiskContainerScale n hn
+    have hc : 0 < c := by
+      dsimp [c, unitDiskContainerScale]
+      exact inv_pos.mpr (unitDiskMaxPackingRadius_pos hn)
+    have hpack : ∃ x : Fin n → Point2D,
+        IsBallPacking (c • Metric.closedBall (0 : Point2D) 1) 1 x :=
+      (exists_unitDiskPacking_iff_scale hn hc).2 (le_of_eq rfl)
+    have hball : c • Metric.closedBall (0 : Point2D) 1 =
+        Metric.closedBall (0 : Point2D) c :=
+      smul_unitClosedBall_of_nonneg (E := Point2D) hc.le
+    rcases hpack with ⟨x, hx⟩
+    rw [hball] at hx
+    have hcic : ∃ x : Fin n → Point2D, IsCircleInCirclePacking c x :=
+      ⟨x, (isBallPacking_iff_isCircleInCirclePacking).mp hx⟩
+    have hthreshold := (exists_circleInCirclePacking_iff_unitDiskOptimalRadius hn).mp hcic
+    simpa [c] using hthreshold
+
 /-- Area bound for unit circles packed in a radius-`R` disk: the total area
 of their open interiors is at most the container's area. -/
 theorem circleInCircle_area_bound {n : ℕ} (hn : 1 ≤ n) {R : ℝ}

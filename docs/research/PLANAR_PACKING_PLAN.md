@@ -120,6 +120,9 @@ The `N = 1..7` values, classical angular bounds, area bound, and moment bound ar
   `∃ packing in radius R ↔ 1 + 2 / Dₙ ≤ R` for every `n ≥ 2` and real `R`. The proof first
   treats `R > 1` by the general maximin dilation theorem and derives `R > 1` from any feasible
   configuration, so the degenerate container case is covered as well.
+- `unitDiskContainerScale_eq_circleInCircleOptimalRadius` identifies the reciprocal of the
+  attained maximum equal-ball radius in the unit disk with `1 + 2 / Dₙ`. Equivalently, the
+  maximum equal-ball radius is `Dₙ / (Dₙ + 2)`, connecting the two compact extremal formulations.
 - P4.1 reuses Mathlib's `EuclideanSpace.volume_ball_fin_two` and closed-ball counterpart for
   `Point2D`, proves disk measurability, and derives zero area for every boundary circle.
 - P4.2 has a finite area inequality for pairwise disjoint open disks contained in an arbitrary

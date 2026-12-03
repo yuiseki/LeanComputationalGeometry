@@ -352,8 +352,12 @@ For `n ≥ 2`, `ContainerScale.lean` connects this maximum radius to container d
 maximum radius in a compact closed shape is positive, unit balls fit in its dilation by `c > 0`
 exactly when `1 ≤ c * maxPackingRadius`. The least such positive scale is attained at the reciprocal
 maximum radius. `maxPackingRadius_antitone` proves that the maximum radius cannot increase as the
-number of centers grows. The circle-in-circle threshold is separately characterized through
-`unitDiskMaxSeparation`; its direct identification with `maxPackingRadius` remains open.
+number of centers grows. The circle-in-circle threshold is characterized through
+`unitDiskMaxSeparation`.
+`unitDiskContainerScale_eq_circleInCircleOptimalRadius` now identifies the two attained
+thresholds exactly: the reciprocal of the largest equal-ball radius in the unit disk is
+`1 + 2 / Dₙ`, where `Dₙ` is the unit-disk maximum separation. Equivalently, that largest
+radius is `Dₙ / (Dₙ + 2)`.
 
 `DiskGeometry.lean` proves that a closed ball of radius `r ≥ 0` centered at `x` lies in the
 origin-centered closed ball of radius `R` exactly when `‖x‖ + r ≤ R`. The result applies in every
