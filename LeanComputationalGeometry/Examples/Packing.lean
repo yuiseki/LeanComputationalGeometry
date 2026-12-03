@@ -78,6 +78,33 @@ example :
   simpa [unitSquareOlerRing] using
     (unitSquareOlerRing_strictlyConvex.quadrilateral_opposite_angle_sum_choice)
 
+/-- The integrated local Oler estimate applies to the unit square: both
+diagonals dominate its unit sides, and its signed double area is `2`. -/
+example :
+    4 ≤ 4 / Real.sqrt 3 *
+      ((orient (Point2D.mk 0 0) (Point2D.mk 1 0) (Point2D.mk 1 1) +
+        orient (Point2D.mk 0 0) (Point2D.mk 1 1) (Point2D.mk 0 1)) / 2) + 2 := by
+  have h := unitSquareOlerRing_strictlyConvex.oler_local_estimate_of_both_diagonals_longest
+    (hAB := by norm_num [dist_eq_sqrt_sqDist, sqDist, Point2D.mk, Point2D.x, Point2D.y])
+    (hBC := by norm_num [dist_eq_sqrt_sqDist, sqDist, Point2D.mk, Point2D.x, Point2D.y])
+    (hCD := by norm_num [dist_eq_sqrt_sqDist, sqDist, Point2D.mk, Point2D.x, Point2D.y])
+    (hDA := by norm_num [dist_eq_sqrt_sqDist, sqDist, Point2D.mk, Point2D.x, Point2D.y])
+    (hAB_AC := by norm_num [dist_eq_sqrt_sqDist, sqDist, Point2D.mk, Point2D.x, Point2D.y])
+    (hBC_AC := by norm_num [dist_eq_sqrt_sqDist, sqDist, Point2D.mk, Point2D.x, Point2D.y])
+    (hCD_AC := by norm_num [dist_eq_sqrt_sqDist, sqDist, Point2D.mk, Point2D.x, Point2D.y])
+    (hDA_AC := by norm_num [dist_eq_sqrt_sqDist, sqDist, Point2D.mk, Point2D.x, Point2D.y])
+    (hAB_BD := by norm_num [dist_eq_sqrt_sqDist, sqDist, Point2D.mk, Point2D.x, Point2D.y])
+    (hBC_BD := by norm_num [dist_eq_sqrt_sqDist, sqDist, Point2D.mk, Point2D.x, Point2D.y])
+    (hCD_BD := by norm_num [dist_eq_sqrt_sqDist, sqDist, Point2D.mk, Point2D.x, Point2D.y])
+    (hDA_BD := by norm_num [dist_eq_sqrt_sqDist, sqDist, Point2D.mk, Point2D.x, Point2D.y])
+  norm_num [dist_eq_sqrt_sqDist, sqDist, Point2D.mk, Point2D.x, Point2D.y,
+    orient_def, cross] at h ⊢
+  have hsqrt3 : Real.sqrt 3 ≤ 2 := by
+    nlinarith [Real.sq_sqrt (show (0 : ℝ) ≤ 3 by norm_num), Real.sqrt_nonneg 3]
+  have hcoef : 2 ≤ 4 / Real.sqrt 3 := (le_div_iff₀ (Real.sqrt_pos.2 (by norm_num))).2
+    (by nlinarith)
+  linarith
+
 /-- Both diagonal triangulations of the unit square have the same total
 sine-area, via the signed-area bridge for counterclockwise triangles. -/
 example :
