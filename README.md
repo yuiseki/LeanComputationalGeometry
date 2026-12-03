@@ -378,8 +378,9 @@ exact small-`N` optimality beyond `N = 1,2,3` also remain future work. The theor
 `AngularOrder.lean` now bridges nonzero plane points to a positive-radius polar form through
 Mathlib's complex argument, and identifies a quotient's argument with the oriented angle
 difference. It also proves that the unoriented inner-product angle is the absolute value of that
-argument difference. `RadialDistance.lean` proves the equal-radius chord formula in any real
-inner-product space; finite circular ordering and the unequal-radius estimate remain future work.
+argument difference. `RadialDistance.lean` proves both the unequal-radius maximum estimate and
+the equal-radius chord formula in any real inner-product space. Finite circular ordering and
+the resulting all-`N` packing bounds remain future work.
 The implementation reuses `IsSep` rather than
 duplicating it. See the
 [planar packing research plan](docs/research/PLANAR_PACKING_PLAN.md) and the

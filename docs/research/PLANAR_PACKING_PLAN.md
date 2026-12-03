@@ -135,6 +135,7 @@ The `N = 1..7` values, classical angular bounds, area bound, and moment bound ar
   that the usual non-oriented angle is the absolute value of that argument difference, using a
   norm-preserving complex bridge and Mathlib's complex angle theorem. Finite circular ordering
   and angle bounds remain open.
-- P5.3 now includes the equal-radius chord formula in any real inner-product space:
-  `dist_eq_two_mul_radius_sin_half_angle`. The requested unequal-radius maximum bound is still
-  open; this specialization does not claim the full radial estimate.
+- P5.3 is complete in `RadialDistance.lean`: `norm_sub_le_radial_angle_bound` proves the stated
+  unequal-radius maximum estimate in every real inner-product space, including configurations
+  with the origin. `dist_eq_two_mul_radius_sin_half_angle` additionally gives equality for
+  equal-norm vectors.

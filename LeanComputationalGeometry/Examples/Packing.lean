@@ -181,4 +181,9 @@ example {p q : Point2D} (h : ‖p‖ = ‖q‖) :
     dist p q = 2 * ‖p‖ * Real.sin (InnerProductGeometry.angle p q / 2) :=
   dist_eq_two_mul_radius_sin_half_angle p q h
 
+example {p q : Point2D} {ρ : ℝ} (hρ : 0 ≤ ρ)
+    (hp : ‖p‖ ≤ ρ) (hq : ‖q‖ ≤ ρ) :
+    dist p q ≤ ρ * max 1 (2 * Real.sin (InnerProductGeometry.angle p q / 2)) :=
+  norm_sub_le_radial_angle_bound p q hρ hp hq
+
 end ComputationalGeometry.Examples.Packing
