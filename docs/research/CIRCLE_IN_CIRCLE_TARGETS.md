@@ -95,8 +95,9 @@ Commit `8bee454` connects the cyclic-direction angle bound and the disk pair-dis
 attained `unitDiskMaxSeparation`, proving the general feasibility lower bound
 `1 + 2 / max 1 (2 * sin (π/n)) ≤ R` for every `n ≥ 2`. The pair-distance argument handles
 configurations containing the origin separately. Commit `d26b6fe` also proves the classical
-specializations `1 + 1/sin(π/n) ≤ R` for `2 ≤ n ≤ 6` and `3 ≤ R` for `n ≥ 6`. Exact optima for
-`n = 1..7` remain open beyond the already formalized cases `n = 1,2,3`. These are formalization
-milestones for classical bounds, not new packing records.
+specializations `1 + 1/sin(π/n) ≤ R` for `2 ≤ n ≤ 6` and `3 ≤ R` for `n ≥ 6`. Commit `86e8766`
+proves the exact global optimum for `n = 4`, including the square construction. Exact optima for
+`n = 5..7` remain open. These are formalization milestones for classical bounds, not new packing
+records.
 
 The all-`n` tasks formalize known bounds. They do not claim a new numerical record. In particular, `n = 15` has a nested-radical expression not directly represented by the external `radical` syntax (a sum of rational multiples of square roots); `n = 5`'s trigonometric expression also needs a proved algebraic conversion or a conservative rational bound before it can be emitted through that interface.
