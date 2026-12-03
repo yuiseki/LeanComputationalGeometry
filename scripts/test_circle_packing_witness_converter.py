@@ -3,7 +3,7 @@
 import unittest
 from fractions import Fraction
 
-from convert_circle_packing_witness import parse_points, to_lean
+from convert_circle_packing_witness import extract_points_data, parse_points, to_lean
 
 
 class ConverterTests(unittest.TestCase):
@@ -14,6 +14,23 @@ class ConverterTests(unittest.TestCase):
         self.assertIn("radiusNumerator := 5", output)
         self.assertIn("centers := ![(-2, -2), (2, -2), (-2, 2), (2, 2)]", output)
         self.assertIn("checkCirclePacking importedCirclePackingCertificate = true", output)
+
+    def test_extracts_inline_leaps_points_yaml(self):
+        yaml = """constant: circle-in-circle-4
+bound: upper
+value: '1+\\sqrt{2}'
+witness:
+  format: points
+  data: |
+    -1, -1
+    1, -1
+    -1, 1
+    1, 1
+submitted_by: test
+"""
+        data = extract_points_data(yaml)
+        self.assertEqual(len(parse_points(data)), 4)
+        self.assertIn("-1, -1", data)
 
     def test_rejects_radical_coordinate_and_bad_radius(self):
         with self.assertRaises(ValueError):

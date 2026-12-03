@@ -5,6 +5,7 @@ from fractions import Fraction
 from math import lcm
 from pathlib import Path
 import argparse
+import re
 
 
 def parse_points(text: str) -> list[tuple[Fraction, Fraction]]:
@@ -21,6 +22,24 @@ def parse_points(text: str) -> list[tuple[Fraction, Fraction]]:
         except (ValueError, ZeroDivisionError) as exc:
             raise ValueError(f"line {line_no}: coordinates must be rational numbers") from exc
     return points
+
+
+def extract_points_data(text: str) -> str:
+    """Accept either raw points data or an inline Leaps YAML points witness."""
+    if "witness:" not in text:
+        return text
+    if not re.search(r"(?m)^\s*format:\s*points\s*$", text):
+        raise ValueError("YAML witness must use format: points")
+    match = re.search(r"(?m)^\s*data:\s*\|\s*$", text)
+    if not match:
+        raise ValueError("YAML witness must contain inline data: |")
+    body = text[match.end():]
+    lines = []
+    for line in body.splitlines():
+        if line.strip() and not line[0].isspace():
+            break
+        lines.append(line.strip())
+    return "\n".join(lines)
 
 
 def to_lean(points: list[tuple[Fraction, Fraction]], radius: Fraction,
@@ -40,12 +59,13 @@ def to_lean(points: list[tuple[Fraction, Fraction]], radius: Fraction,
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("witness", type=Path, help="text file with one rational x,y pair per line")
+    parser.add_argument("witness", type=Path, help="points text or inline Leaps points YAML")
     parser.add_argument("--radius", required=True, help="rational container radius, e.g. 5/2")
     parser.add_argument("--name", default="importedCirclePackingCertificate")
     args = parser.parse_args()
     try:
-        print(to_lean(parse_points(args.witness.read_text()), Fraction(args.radius), args.name), end="")
+        data = extract_points_data(args.witness.read_text())
+        print(to_lean(parse_points(data), Fraction(args.radius), args.name), end="")
     except (OSError, ValueError) as exc:
         parser.error(str(exc))
 
