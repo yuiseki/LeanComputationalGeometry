@@ -50,7 +50,7 @@ The table below transcribes all lower- and upper-bound rows in `literature/bound
 | 18 | $1+\sqrt2+\sqrt6$ (Nor 2026); ≈4.4722 (Pirl 1969) | $1+\sqrt2+\sqrt6$ (Kravitz 1967) |
 | 19 | $1+\sqrt2+\sqrt6$ (Fodor 1999); $1+1/\sin(\pi/11)$ (Pirl 1969) | $1+\sqrt2+\sqrt6$ (Bateman–Erdős 1951) |
 | 20 | ≈5.122320736 (Nor 2026); ≈4.69 (Pirl 1969) | ≈5.122320737 (Goldberg 1971, via Packomania); ≈5.1786 (Kravitz 1967) |
-| 21 | ≈4.8535 (Pirl 1969; the public N=20 2026 exact lower claim gives a stronger inherited bound (numerically ≈5.1223)) | ≈5.252317476 (Reis 1975) |
+| 21 | ≈4.8535 (Pirl 1969; the public N=20 2026 exact lower claim gives a stronger inherited bound, numerically ≈5.1223) | ≈5.252317476 (Reis 1975) |
 | 22 | — | ≈5.439718960 (Reis 1975) |
 | 23 | — | ≈5.545204223 (Reis 1975) |
 | 24 | — | ≈5.651661092 (Reis 1975) |
