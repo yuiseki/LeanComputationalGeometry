@@ -92,9 +92,33 @@ private def wrongCountCertificate : CirclePackingCertificate where
   radiusNumerator := 3
   centers := ![(-1, 0), (1, 0)]
 
+private def zeroDenominatorCertificate : CirclePackingCertificate where
+  n := 1
+  declaredN := 1
+  denominator := 0
+  radiusNumerator := 3
+  centers := ![(0, 0)]
+
+private def tooSmallRadiusCertificate : CirclePackingCertificate where
+  n := 1
+  declaredN := 1
+  denominator := 2
+  radiusNumerator := 1
+  centers := ![(0, 0)]
+
+private def outsideContainerCertificate : CirclePackingCertificate where
+  n := 1
+  declaredN := 1
+  denominator := 1
+  radiusNumerator := 3
+  centers := ![(3, 0)]
+
 example : checkCirclePacking validCertificate = true := by decide
 example : checkCirclePacking overlappingCertificate = false := by decide
 example : checkCirclePacking wrongCountCertificate = false := by decide
+example : checkCirclePacking zeroDenominatorCertificate = false := by decide
+example : checkCirclePacking tooSmallRadiusCertificate = false := by decide
+example : checkCirclePacking outsideContainerCertificate = false := by decide
 
 example (c : CirclePackingCertificate) (h : checkCirclePacking c = true) :
     ∃ x : Fin c.n → Point2D,
