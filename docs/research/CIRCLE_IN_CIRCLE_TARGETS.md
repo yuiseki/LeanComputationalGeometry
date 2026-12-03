@@ -197,6 +197,22 @@ and the [current Packomania equal-circle table](https://www.packomania.com/cci/)
 2026 update log separately notes an announced computer-assisted proof for `n = 15`; it should not
 be mistaken for independent validation of all five cases.
 
+### N = 8..36 proof-status ledger
+
+| n range / cases | Literature evidence in this audit | Status of the best-known radius | LeanComputationalGeometry status |
+|---|---|---|---|
+| 8–10 | The fixed CSV attributes matching classical lower/upper values to Pirl/Kravitz. | Classical matching bounds are registered. | The generic lower bound is formalized; exact optimum is not re-proved here. |
+| 11–14 | Matching bounds are registered to Melissen/Fodor and earlier construction sources. | Classical matching bounds are registered. | The generic lower bound is formalized; exact optimum is not re-proved here. |
+| 15–18, 20 | The fixed CSV has matching 2026 lower entries and classical construction upper entries; the separate 2026 paper provides exact-rational computer-assisted claims and runnable verification materials. | Public computer-assisted prepublication claims; review status not established by the inspected materials. | No case-specific lower-bound proof or import of those certificates. |
+| 19 | Fodor's lower result and Bateman–Erdős upper configuration are registered with the same exact radius. | Classical matching bounds are registered. | The generic lower bound is formalized; exact optimum is not re-proved here. |
+| 21 | Pirl lower entry is about `4.8535`, while the current listed construction upper is about `5.2523`. | The audited sources do not establish matching bounds. | Only the generic lower-bound theorems apply. |
+| 22–36 | The fixed Leaps CSV has no lower-bound rows; current Packomania supplies construction upper values. | Best-known constructions only in the sources inspected here; absence of a CSV row is not evidence of novelty or nonexistence of another proof. | Generic area, moment, and angular lower bounds apply; no individual optimality theorem. |
+
+“Registered” means recorded in the pinned Leaps source snapshot, not independently re-proved in this
+repository. “Classical matching bounds” records the cited literature attribution and registry
+agreement; a full primary-source audit of every historical proof is still outstanding. Exact
+optimality is formalized in Lean here only for `n = 1..7`.
+
 ## Candidate routes to stronger general bounds
 
 This is a formalization-priority assessment, not a claim that any route below has already been

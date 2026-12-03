@@ -173,6 +173,11 @@ The `N = 1..7` values, classical angular bounds, area bound, and moment bound ar
   the public 2026 computer-assisted prepublication claims for `n = 15,16,17,18,20` separately
   from peer-reviewed results and from Lean verification. The complete P9 literature and methods
   review is still in progress.
+- `CIRCLE_IN_CIRCLE_TARGETS.md` now classifies N=8..36 in ranges: registered classical matching
+  bounds at 8..14 and 19; public but not independently peer-review-verified computer-assisted
+  claims at 15..18 and 20; a remaining registered lower/upper gap at 21; and upper constructions
+  without a registered lower row at 22..36. This is explicitly a source audit, not a claim that
+  absent registry entries prove the mathematical literature has no result.
 - The P9.3 methods assessment now prioritizes Oler's finite packing inequality. For center
   separation `2` in a compact convex region `C`, it would give
   `n ≤ Area(C)/(2√3) + Perimeter(C)/4 + 1`; on the radius-`R−1` center disk this has the right
