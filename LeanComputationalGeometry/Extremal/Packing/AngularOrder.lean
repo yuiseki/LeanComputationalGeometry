@@ -1,6 +1,8 @@
 import LeanComputationalGeometry.Point
 import Mathlib.Analysis.SpecialFunctions.Complex.Arg
 import Mathlib.Analysis.Complex.Angle
+import Mathlib.Data.List.Sort
+import Mathlib.Order.Prod.Lex.Basic
 
 /-! # Polar coordinates for planar configurations -/
 
@@ -28,6 +30,28 @@ theorem normalizedArgument_mem (z : ℂ) :
 
 /-- Identify a planar point with the complex number having the same coordinates. -/
 noncomputable def Point2D.toComplex (p : Point2D) : ℂ := p.x + p.y * Complex.I
+
+/-- The entries of a finite planar configuration, sorted by normalized argument
+and then by original index. The lexicographic tie-break retains distinct indices
+even when multiple points lie on the same ray. -/
+noncomputable def angularOrder {n : ℕ} (x : Fin n → Point2D) :
+    List (ℝ ×ₗ Fin n) :=
+  (List.ofFn fun i : Fin n =>
+    toLex (normalizedArgument (x i).toComplex, i)).mergeSort
+      (fun a b => decide (a ≤ b))
+
+/-- Sorting the angular entries preserves the number of configuration indices. -/
+theorem angularOrder_length {n : ℕ} (x : Fin n → Point2D) :
+    (angularOrder x).length = n := by
+  simp [angularOrder]
+
+/-- The angular entries are in nondecreasing lexicographic order. -/
+theorem angularOrder_pairwise {n : ℕ} (x : Fin n → Point2D) :
+    List.Pairwise (· ≤ ·) (angularOrder x) := by
+  simpa [angularOrder, decide_eq_true_eq] using
+    (List.pairwise_mergeSort' (r := (· ≤ ·))
+      (List.ofFn fun i : Fin n =>
+        toLex (normalizedArgument (x i).toComplex, i)))
 
 @[simp] theorem Point2D.re_toComplex (p : Point2D) : p.toComplex.re = p.x := by
   simp [Point2D.toComplex]

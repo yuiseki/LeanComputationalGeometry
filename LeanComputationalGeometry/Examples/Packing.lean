@@ -17,6 +17,14 @@ example (z : ℂ) : 0 ≤ ComputationalGeometry.normalizedArgument z ∧
     ComputationalGeometry.normalizedArgument z ≤ 2 * Real.pi :=
   ComputationalGeometry.normalizedArgument_mem z
 
+example {n : ℕ} (x : Fin n → Point2D) :
+    (ComputationalGeometry.angularOrder x).length = n :=
+  ComputationalGeometry.angularOrder_length x
+
+example {n : ℕ} (x : Fin n → Point2D) :
+    List.Pairwise (· ≤ ·) (ComputationalGeometry.angularOrder x) :=
+  ComputationalGeometry.angularOrder_pairwise x
+
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 /-- Feasibility at a prescribed separation in a dilated compact region is
