@@ -4233,10 +4233,6 @@ builds it.
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.isSep_iff_isSpread
 
-/-- info: 'ComputationalGeometry.isBallPacking_of_isSep' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms ComputationalGeometry.isBallPacking_of_isSep
-
 /-- info: 'ComputationalGeometry.IsSep.injective' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.IsSep.injective
@@ -4272,6 +4268,70 @@ builds it.
 /-- info: 'ComputationalGeometry.IsSep.smul' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.IsSep.smul
+
+/-- info: 'ComputationalGeometry.isBallPacking_of_isSep' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.isBallPacking_of_isSep
+
+/-- info: 'ComputationalGeometry.mem_erodedRegion' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.mem_erodedRegion
+
+/-- info: 'ComputationalGeometry.erodedRegion_mono' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.erodedRegion_mono
+
+/-- info: 'ComputationalGeometry.erodedRegion_antitone_radius' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.erodedRegion_antitone_radius
+
+/-- info: 'ComputationalGeometry.erodedRegion_subset' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.erodedRegion_subset
+
+/-- info: 'ComputationalGeometry.IsBallPacking.centers_in_erodedRegion' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.IsBallPacking.centers_in_erodedRegion
+
+/-- info: 'ComputationalGeometry.isBallPacking_iff_isSep' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.isBallPacking_iff_isSep
+
+/-- info: 'ComputationalGeometry.IsBallPacking.mono_set' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.IsBallPacking.mono_set
+
+/-- info: 'ComputationalGeometry.IsBallPacking.comp_embedding' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.IsBallPacking.comp_embedding
+
+/-- info: 'ComputationalGeometry.IsBallPacking.comp_perm' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.IsBallPacking.comp_perm
+
+/-- info: 'ComputationalGeometry.IsBallPacking.mono_radius' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.IsBallPacking.mono_radius
+
+/-- info: 'ComputationalGeometry.IsBallPacking.injective' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.IsBallPacking.injective
+
+/-- info: 'ComputationalGeometry.erodedRegion_isometryEquiv' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.erodedRegion_isometryEquiv
+
+/-- info: 'ComputationalGeometry.erodedRegion_eq_iInter_add' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.erodedRegion_eq_iInter_add
+
+/-- info: 'ComputationalGeometry.isClosed_erodedRegion' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.isClosed_erodedRegion
+
+/-- info: 'ComputationalGeometry.isCompact_erodedRegion' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.isCompact_erodedRegion
 
 /-- info: 'ComputationalGeometry.Interval.Ival.add_mem' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in

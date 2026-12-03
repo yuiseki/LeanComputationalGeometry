@@ -63,9 +63,13 @@ The `N = 1..7` values, classical angular bounds, area bound, and moment bound ar
 
 - `eb2711a` completes the initial foundation audit, fixed external specification snapshot, and target ledger (P0).
 - `3d4f297` starts P1 with `IsBallPacking`, `erodedRegion`, erosion monotonicity, and
-  `isBallPacking_of_isSep`. The latter is proved for an arbitrary pseudometric space in the
-  separation-to-disjoint-interiors direction. The reverse direction, midpoint equivalence,
-  compactness/closedness laws, and packing invariances remain open work.
+  `isBallPacking_of_isSep` for arbitrary pseudometric spaces.
+- The uncommitted P1 continuation adds `isBallPacking_iff_isSep` in real normed additive groups,
+  handling radius zero separately with Mathlib's positive-radius ball-disjointness theorem.
+  Erosion monotonicity, nonnegative-radius inclusion, packing restriction/relabeling/region/radius
+  monotonicity, positive-radius injectivity, and isometry equivariance are also proved.
+  Erosion closedness/compactness are proved for real normed additive groups by expressing erosion
+  as the intersection of translates of `K`. Packing similarities remain open work.
 - The packing module target builds under Mathlib v4.35.0. A full root build was started to
   populate this worktree's initially absent build artifacts; it was interrupted after several
   thousand dependency modules to prioritize the staged module build. The full build and audits

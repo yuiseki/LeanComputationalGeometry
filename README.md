@@ -302,8 +302,12 @@ Completeness is not claimed: an expression touching zero is never proved positiv
 requires nonnegative `r`, closed-ball containment, and disjoint open interiors; hence tangent
 balls are allowed. `erodedRegion K r` is the set of centers whose closed `r`-ball is in `K`.
 Its region monotonicity, radius antitonicity, and inclusion in `K` for `r ≥ 0` are proved.
-In any pseudometric space, separation by `2r` implies disjoint open interiors; the converse
-requires additional midpoint structure and is not asserted here.
+In any pseudometric space, separation by `2r` implies disjoint open interiors. In real normed
+additive groups, the converse also holds (including the degenerate radius-zero case), so packing
+is equivalent to `IsSep (erodedRegion K r) (2 * r) x`. Restriction, relabeling, enlargement of
+the region, radius reduction, positive-radius injectivity, and isometry equivariance are included.
+For normed additive groups, erosion is closed when `K` is closed and compact when `K` is compact
+and `r ≥ 0`.
 
 The reusable separation and compact-maximin results are the starting point for
 circle packing. A disk-packing predicate, erosion theory, and circle-in-circle
