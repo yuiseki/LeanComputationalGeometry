@@ -4381,6 +4381,26 @@ builds it.
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.exists_minimal_unitContainerScale
 
+/-- info: 'ComputationalGeometry.closedBall_subset_originClosedBall_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.closedBall_subset_originClosedBall_iff
+
+/-- info: 'ComputationalGeometry.closedBall_subset_originClosedBall_iff_of_nontrivial' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.closedBall_subset_originClosedBall_iff_of_nontrivial
+
+/-- info: 'ComputationalGeometry.IsCircleInCirclePacking' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.IsCircleInCirclePacking
+
+/-- info: 'ComputationalGeometry.isBallPacking_iff_isCircleInCirclePacking' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.isBallPacking_iff_isCircleInCirclePacking
+
+/-- info: 'ComputationalGeometry.one_le_radius_of_isCircleInCirclePacking' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.one_le_radius_of_isCircleInCirclePacking
+
 /-- info: 'ComputationalGeometry.packingClearance' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.packingClearance

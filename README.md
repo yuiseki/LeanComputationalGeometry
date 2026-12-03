@@ -333,6 +333,13 @@ exactly when `1 ≤ c * maxPackingRadius`. The least such positive scale is atta
 maximum radius. `maxPackingRadius_antitone` proves that the maximum radius cannot increase as the
 number of centers grows. The origin-centered disk specialization remains open.
 
+`DiskGeometry.lean` proves that a closed ball of radius `r ≥ 0` centered at `x` lies in the
+origin-centered closed ball of radius `R` exactly when `‖x‖ + r ≤ R`. The result applies in every
+nontrivial real normed space.
+The same module connects unit-ball packing in an origin-centered disk to the center constraints
+`‖xᵢ‖ ≤ R - 1` and pairwise distance `≥ 2`; the empty configuration stays vacuous, while any
+nonempty configuration forces `R ≥ 1`.
+
 The reusable separation and compact-maximin results are the starting point for
 circle packing. General erosion, equal-radius packing, and compact maximum-radius existence for
 `n ≥ 1` are now in the API; disk geometry, area and moment bounds, angular estimates, exact

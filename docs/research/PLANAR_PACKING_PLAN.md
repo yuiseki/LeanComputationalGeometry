@@ -94,3 +94,8 @@ The `N = 1..7` values, classical angular bounds, area bound, and moment bound ar
   attained maximum packing radius, the least positive scale whose dilation contains unit balls is
   the reciprocal of that radius. `maxPackingRadius_antitone` proves cardinality monotonicity.
   The origin-centered disk specialization and the `n = 1` case remain open.
+- P3.1's closed-ball containment criterion is proved for `r ≥ 0` in every nontrivial real normed
+  space by constructing a radial unit direction.
+- P3.2's unit-circle-in-circle condition is equivalent to `IsBallPacking` on an origin-centered
+  closed ball: centers satisfy `‖xᵢ‖ ≤ R - 1`, and pairwise distances are at least `2`. The
+  equivalence also handles `n = 0`; for `n ≥ 1`, it proves `R ≥ 1` separately.
