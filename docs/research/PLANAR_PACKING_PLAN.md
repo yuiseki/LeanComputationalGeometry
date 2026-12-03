@@ -127,6 +127,9 @@ The `N = 1..7` values, classical angular bounds, area bound, and moment bound ar
   measurability and finite-measure assumptions unnecessary at this level.
 - P4.3 applies that theorem to circle-in-circle configurations, proves `n * π ≤ R² * π` in
   `ℝ≥0∞`, then cancels the positive factor `π` and obtains the real lower bound `R ≥ √n`.
+  The computable corollaries `circleInCircle_integer_lower_bound_of_sq_le` and
+  `circleInCircle_lower_bounds_22_to_36` turn natural-square comparisons into exact rational
+  bounds, including `R ≥ 4` for `n = 22..36`, `R ≥ 5` for `25..36`, and `R ≥ 6` at `n = 36`.
 - P4.4's ordered-pair identity is proved in any real inner-product space:
   `∑ᵢ∑ⱼ ‖xᵢ-xⱼ‖² = 2 * (n * ∑ᵢ‖xᵢ‖² - ‖∑ᵢxᵢ‖²)`. `sum_unordered_dist_sq` also proves this
   ordered sum is twice the sum over `i < j`, counting each unordered pair once. P4.5's general

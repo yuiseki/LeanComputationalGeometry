@@ -332,6 +332,33 @@ theorem circleInCircle_natSqrt_lower_bound {n : ℕ} (hn : 1 ≤ n) {R : ℝ}
     Real.le_sqrt_of_sq_le (by exact_mod_cast Nat.sqrt_le' n)
   exact hnat.trans (sqrt_card_le_of_circleInCirclePacking hn h)
 
+/-- Any integer whose square is at most the packing cardinality is a rational
+lower bound for the container radius. This form is convenient for producing
+small exact bounds without introducing square roots into downstream statements.
+-/
+theorem circleInCircle_integer_lower_bound_of_sq_le {m n : ℕ} (hn : 1 ≤ n)
+    (hm : m ^ 2 ≤ n) {R : ℝ} {x : Fin n → Point2D}
+    (h : IsCircleInCirclePacking R x) : (m : ℝ) ≤ R := by
+  have hroot : m ≤ Nat.sqrt n := (Nat.le_sqrt').2 hm
+  have hroot_real : (m : ℝ) ≤ (Nat.sqrt n : ℝ) := by exact_mod_cast hroot
+  exact hroot_real.trans (circleInCircle_natSqrt_lower_bound hn h)
+
+/-- Explicit integer consequences of the area bound throughout `n = 22..36`:
+the radius is at least four, at least five from `n = 25`, and at least six at
+`n = 36`. These are exact rational bounds, not rounded decimal comparisons.
+-/
+theorem circleInCircle_lower_bounds_22_to_36 {n : ℕ} (hn22 : 22 ≤ n)
+    (hn36 : n ≤ 36) {R : ℝ} {x : Fin n → Point2D}
+    (h : IsCircleInCirclePacking R x) :
+    (4 : ℝ) ≤ R ∧ (25 ≤ n → (5 : ℝ) ≤ R) ∧ (n = 36 → (6 : ℝ) ≤ R) := by
+  have hn : 1 ≤ n := by omega
+  refine ⟨?_, ?_, ?_⟩
+  · exact circleInCircle_integer_lower_bound_of_sq_le hn (by norm_num; omega) h
+  · intro hn25
+    exact circleInCircle_integer_lower_bound_of_sq_le hn (by norm_num; omega) h
+  · intro hn_eq
+    exact circleInCircle_integer_lower_bound_of_sq_le hn (by norm_num; omega) h
+
 /-- Second-moment lower bound for packing `n` unit circles in a disk. -/
 theorem moment_lower_bound_of_circleInCirclePacking {n : ℕ} (hn : 2 ≤ n) {R : ℝ}
     {x : Fin n → Point2D} (h : IsCircleInCirclePacking R x) :

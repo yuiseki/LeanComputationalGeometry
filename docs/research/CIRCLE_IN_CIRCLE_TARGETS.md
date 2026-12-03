@@ -189,7 +189,10 @@ that range, so the formal general theory is a baseline rather than a competitive
 there. The public N=20 exact lower claim also transfers by monotonicity through N=26; for N=27..36,
 the formal `√n` area bound is stronger. These lower bounds still leave gaps to the registered
 construction upper bounds. The integer consequences `R ≥ 4` (`n ≥ 22`), `R ≥ 5` (`n ≥ 25`), and
-`R ≥ 6` (`n ≥ 36`) are exact corollaries, not rounded numerical claims.
+`R ≥ 6` (`n = 36`) are proved together by
+`circleInCircle_lower_bounds_22_to_36`, not inferred from rounded numerical comparisons. More
+generally, `circleInCircle_integer_lower_bound_of_sq_le` converts any natural-square witness
+`m^2 ≤ n` into the rational bound `m ≤ R`.
 
 ## 2026 computer-assisted results and evidence status
 

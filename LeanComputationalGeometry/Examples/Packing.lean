@@ -13,6 +13,12 @@ namespace ComputationalGeometry.Examples.Packing
 open ComputationalGeometry MeasureTheory
 open Pointwise
 
+example {n : ℕ} {R : ℝ} {x : Fin n → Point2D}
+    (hn22 : 22 ≤ n) (hn36 : n ≤ 36)
+    (h : IsCircleInCirclePacking R x) :
+    (4 : ℝ) ≤ R ∧ (25 ≤ n → (5 : ℝ) ≤ R) ∧ (n = 36 → (6 : ℝ) ≤ R) :=
+  circleInCircle_lower_bounds_22_to_36 hn22 hn36 h
+
 example (x y : Point2D) (s : ℝ) (hs : 0 ≤ s) :
     Disjoint (Metric.ball x 0) (Metric.ball y s) := by
   exact (disjoint_ball_ball_iff_of_nonneg (x := x) (y := y)

@@ -4274,6 +4274,10 @@ builds it.
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.isBallPacking_of_isSep
 
+/-- info: 'ComputationalGeometry.disjoint_ball_ball_iff_of_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.disjoint_ball_ball_iff_of_nonneg
+
 /-- info: 'ComputationalGeometry.mem_erodedRegion' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.mem_erodedRegion
@@ -4829,6 +4833,14 @@ builds it.
 /-- info: 'ComputationalGeometry.circleInCircle_natSqrt_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.circleInCircle_natSqrt_lower_bound
+
+/-- info: 'ComputationalGeometry.circleInCircle_integer_lower_bound_of_sq_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.circleInCircle_integer_lower_bound_of_sq_le
+
+/-- info: 'ComputationalGeometry.circleInCircle_lower_bounds_22_to_36' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.circleInCircle_lower_bounds_22_to_36
 
 /-- info: 'ComputationalGeometry.moment_separation_bound_eq_of_boundary_centroid_equidistant' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
