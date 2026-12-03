@@ -24,4 +24,9 @@ example {n : ℕ} (hn : 2 ≤ n) {R : ℝ} (hR : 1 < R) :
       2 ≤ (R - 1) * unitDiskMaxSeparation n hn :=
   exists_circleInCirclePacking_iff_unitDiskMaxSeparation hn hR
 
+example {n : ℕ} (hn : 2 ≤ n) :
+    (∃ x : Fin n → Point2D, IsCircleInCirclePacking 3 x) ↔
+      1 + 2 / unitDiskMaxSeparation n hn ≤ 3 :=
+  exists_circleInCirclePacking_iff_unitDiskOptimalRadius hn
+
 end ComputationalGeometry.Examples.Packing

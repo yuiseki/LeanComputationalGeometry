@@ -99,7 +99,8 @@ The `N = 1..7` values, classical angular bounds, area bound, and moment bound ar
 - P3.2's unit-circle-in-circle condition is equivalent to `IsBallPacking` on an origin-centered
   closed ball: centers satisfy `‖xᵢ‖ ≤ R - 1`, and pairwise distances are at least `2`. The
   equivalence also handles `n = 0`; for `n ≥ 1`, it proves `R ≥ 1` separately.
-- P3.3 now defines `unitDiskMaxSeparation` and proves the scale threshold
-  `∃ packing in radius R ↔ 2 ≤ (R - 1) * Dₙ` for `R > 1`, by applying the general maximin
-  dilation theorem. Positivity of `Dₙ`, the `R ≤ 1` impossibility case for `n ≥ 2`, and the
-  reciprocal formula for the optimal radius remain to be proved.
+- P3.3 defines `unitDiskMaxSeparation`, proves its positivity using explicit distinct points in
+  the disk, and proves the exact threshold
+  `∃ packing in radius R ↔ 1 + 2 / Dₙ ≤ R` for every `n ≥ 2` and real `R`. The proof first
+  treats `R > 1` by the general maximin dilation theorem and derives `R > 1` from any feasible
+  configuration, so the degenerate container case is covered as well.

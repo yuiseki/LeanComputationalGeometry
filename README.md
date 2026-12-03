@@ -322,6 +322,9 @@ For the computational plane's unit disk, `unitDiskMaxSeparation` and
 `exists_circleInCirclePacking_iff_unitDiskMaxSeparation` give the equivalent threshold
 `2 ≤ (R - 1) * Dₙ` for `R > 1`, where `Dₙ` is the attained maximum separation of `n` points
 in the unit disk.
+The theorem `exists_circleInCirclePacking_iff_unitDiskOptimalRadius` proves the exact threshold
+`R(N) = 1 + 2 / Dₙ` for every `n ≥ 2`; positivity of `Dₙ` is established by an explicit
+arbitrary-size family of distinct points in the disk.
 
 For compact closed regions with nonempty complement in a real normed space, `packingClearance`
 is the minimum of boundary clearance and half the minimum center separation. For `n ≥ 2`,

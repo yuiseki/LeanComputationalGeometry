@@ -4370,6 +4370,22 @@ builds it.
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.exists_circleInCirclePacking_iff_unitDiskMaxSeparation
 
+/-- info: 'ComputationalGeometry.exists_injective_points_unitDisk' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.exists_injective_points_unitDisk
+
+/-- info: 'ComputationalGeometry.unitDiskMaxSeparation_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.unitDiskMaxSeparation_pos
+
+/-- info: 'ComputationalGeometry.one_lt_radius_of_circleInCirclePacking' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.one_lt_radius_of_circleInCirclePacking
+
+/-- info: 'ComputationalGeometry.exists_circleInCirclePacking_iff_unitDiskOptimalRadius' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.exists_circleInCirclePacking_iff_unitDiskOptimalRadius
+
 /-- info: 'ComputationalGeometry.maxPackingRadius' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.maxPackingRadius
