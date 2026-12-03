@@ -4986,6 +4986,10 @@ builds it.
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.PlanarSimplicialComplex.existsUnique_thirdVertex
 
+/-- info: 'ComputationalGeometry.PlanarSimplicialComplex.orient_ne_zero_of_triangle_face' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.PlanarSimplicialComplex.orient_ne_zero_of_triangle_face
+
 /-- info: 'ComputationalGeometry.disjoint_triangle_interiors_of_inter_eq_edge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.disjoint_triangle_interiors_of_inter_eq_edge
@@ -4993,3 +4997,15 @@ builds it.
 /-- info: 'ComputationalGeometry.PlanarSimplicialComplex.disjoint_triangle_interiors_of_edge_face_pair' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.PlanarSimplicialComplex.disjoint_triangle_interiors_of_edge_face_pair
+
+/-- info: 'ComputationalGeometry.PlanarSimplicialComplex.orient_lt_zero_of_shared_edge_faces' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.PlanarSimplicialComplex.orient_lt_zero_of_shared_edge_faces
+
+/-- info: 'ComputationalGeometry.PlanarSimplicialComplex.orient_mul_neg_of_shared_edge_faces' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.PlanarSimplicialComplex.orient_mul_neg_of_shared_edge_faces
+
+/-- info: 'ComputationalGeometry.orient_mul_map_sub_eq_of_map_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.orient_mul_map_sub_eq_of_map_eq

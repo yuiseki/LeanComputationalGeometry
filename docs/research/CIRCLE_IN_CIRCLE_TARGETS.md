@@ -455,7 +455,13 @@ exactly a shared side have disjoint interiors, using the strict orientation char
 triangle interiors. `PlanarSimplicialComplex.disjoint_triangle_interiors_of_edge_face_pair`
 connects that result to the exact geometric intersection axiom for two faces with exactly two
 shared indices. The module and public-theorem axiom audit build successfully. The geometric
-edge-incidence bound,
+orientation lemma `orient_lt_zero_of_shared_edge_faces` now proves opposite signs for the two
+third vertices. `orient_ne_zero_of_triangle_face` obtains nonzero orientation directly from the
+face's stored affine independence, by restricting that independent family to `Fin 3`.
+`orient_mul_neg_of_shared_edge_faces` packages the result for either ordering of the two faces.
+The separating-functional step uses an explicit determinant identity. What remains at this local
+stage is to encode the third vertex as a function of each incident triangle and derive the
+all-triangles incidence count. The geometric edge-incidence bound,
 area/perimeter change formulas, finite minimum-complex construction, edge flip, induction, and
 convex-hull specialization remain unproved. In particular, the area sum is not yet proved equal
 to the measure of the realization.

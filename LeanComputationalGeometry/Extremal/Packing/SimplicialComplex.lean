@@ -1,4 +1,5 @@
 import LeanComputationalGeometry.Extremal.Area
+import LeanComputationalGeometry.Extremal.TriangulationFaces
 
 /-!
 # Finite planar simplicial complexes
@@ -12,6 +13,41 @@ disconnected realizations are permitted.
 namespace ComputationalGeometry
 
 open Set MeasureTheory
+
+/-- A linear functional has proportional values and signed areas when its
+kernel contains the direction of a fixed edge. -/
+theorem orient_mul_map_sub_eq_of_map_eq
+    (f : Point2D →L[ℝ] ℝ) {a b c d : Point2D} (hab : f a = f b) :
+    orient a b c * (f d - f a) = orient a b d * (f c - f a) := by
+  let u := b - a
+  let v := c - a
+  let w := d - a
+  let α := f (Point2D.mk 1 0)
+  let β := f (Point2D.mk 0 1)
+  have hcoord (p : Point2D) : f p = α * p.x + β * p.y := by
+    have hp : p = p.x • Point2D.mk 1 0 + p.y • Point2D.mk 0 1 := by
+      apply Point2D.ext <;> simp
+    rw [hp]
+    simp [α, β, mul_comm]
+  have hu : α * u.x + β * u.y = 0 := by
+    have hu' : f u = 0 := by
+      dsimp [u]
+      rw [map_sub, hab]
+      ring
+    rw [← hcoord u]
+    exact hu'
+  have hpoly : cross u v * (α * w.x + β * w.y) -
+      cross u w * (α * v.x + β * v.y) =
+      -(α * u.x + β * u.y) * cross v w := by
+    simp only [cross]
+    ring
+  have hdet : cross u v * f w = cross u w * f v := by
+    rw [hcoord w, hcoord v]
+    have := hpoly
+    have hzero : cross u v * (α * w.x + β * w.y) -
+        cross u w * (α * v.x + β * v.y) = 0 := by simpa [hu] using this
+    linarith
+  simpa [u, v, w, orient_def, cross, map_sub] using hdet
 
 /-- The geometric realization of a finite vertex-index set as its convex
 hull. -/
@@ -121,6 +157,26 @@ theorem card_eq_two_of_mem_edges {e : Finset (Fin n)} (he : e ∈ K.edges) :
 theorem card_eq_three_of_mem_triangles {t : Finset (Fin n)} (ht : t ∈ K.triangles) :
     t.card = 3 := (Finset.mem_filter.mp ht).2
 
+/-- Affine independence of a triangular face implies that the orientation of
+any ordering of its three vertices is nonzero. -/
+theorem orient_ne_zero_of_triangle_face {a b c : Fin n}
+    (ht : ({a, b, c} : Finset (Fin n)) ∈ K.triangles)
+    (hdistinct : a ≠ b ∧ a ≠ c ∧ b ≠ c) :
+    orient (x a) (x b) (x c) ≠ 0 := by
+  let e : Fin 3 ↪ {i // i ∈ ({a, b, c} : Finset (Fin n))} := {
+    toFun := ![⟨a, by simp⟩, ⟨b, by simp⟩, ⟨c, by simp⟩]
+    inj' := by
+      intro i j hij
+      fin_cases i <;> fin_cases j <;> simp_all
+  }
+  have hAI := (K.face_affineIndependent (K.triangle_mem_faces ht)).comp_embedding e
+  change AffineIndependent ℝ (fun i : Fin 3 => x (e i).val) at hAI
+  have htuple : (fun i : Fin 3 => x (e i).val) = ![x a, x b, x c] := by
+    funext i
+    fin_cases i <;> rfl
+  rw [htuple] at hAI
+  exact (orient_ne_zero_iff_affineIndependent _ _ _).2 hAI
+
 /-- A triangle containing a two-vertex edge has a unique third vertex. -/
 theorem existsUnique_thirdVertex {e t : Finset (Fin n)}
     (het : e ⊆ t) (he : e.card = 2) (ht : t.card = 3) :
@@ -166,6 +222,79 @@ theorem disjoint_triangle_interiors_of_edge_face_pair
     simp [simplexHull, Set.image_insert_eq]
   rw [hindices, hsimplex₁, hsimplex₂, hsimplex₃] at hfaces
   exact disjoint_triangle_interiors_of_inter_eq_edge habc hfaces
+
+/-- In a planar simplicial complex, two triangular faces sharing an edge lie
+on opposite sides of its supporting line. The fourth vertex is assumed
+noncollinear with the shared edge; nondegeneracy of a face supplies this in
+applications. -/
+theorem orient_lt_zero_of_shared_edge_faces
+    {a b c d : Fin n}
+    (h₁ : ({a, b, c} : Finset (Fin n)) ∈ K.triangles)
+    (h₂ : ({a, b, d} : Finset (Fin n)) ∈ K.triangles)
+    (habc : 0 < orient (x a) (x b) (x c))
+    (hdistinct : a ≠ b ∧ a ≠ c ∧ b ≠ c ∧ a ≠ d ∧ b ≠ d ∧ c ≠ d) :
+    orient (x a) (x b) (x d) < 0 := by
+  rcases hdistinct with ⟨hab, hac, hbc, had, hbd, hcd⟩
+  have habd_ne := K.orient_ne_zero_of_triangle_face h₂ ⟨hab, had, hbd⟩
+  rcases lt_or_gt_of_ne habd_ne with habd_neg | habd_pos
+  · exact habd_neg
+  · have hdisj := K.disjoint_triangle_interiors_of_edge_face_pair
+      h₁ h₂ habc ⟨hab, hac, hbc, had, hbd, hcd⟩
+    obtain ⟨f, u, hf0, hf1, hf2⟩ := exists_separating_line habc habd_pos hdisj
+    have ha₁ : f (x a) ≤ u := hf1 (x a) (subset_convexHull ℝ _ (by simp))
+    have ha₂ : u ≤ f (x a) := hf2 (x a) (subset_convexHull ℝ _ (by simp))
+    have hb₁ : f (x b) ≤ u := hf1 (x b) (subset_convexHull ℝ _ (by simp))
+    have hb₂ : u ≤ f (x b) := hf2 (x b) (subset_convexHull ℝ _ (by simp))
+    have haf : f (x a) = u := le_antisymm ha₁ ha₂
+    have hbf : f (x b) = u := le_antisymm hb₁ hb₂
+    have hc₁ : f (x c) ≤ u := hf1 (x c) (subset_convexHull ℝ _ (by simp))
+    have hd₂ : u ≤ f (x d) := hf2 (x d) (subset_convexHull ℝ _ (by simp))
+    have hc_ne : f (x c) ≠ u := by
+      intro heq
+      exact (ne_of_gt habc) (orient_eq_zero_of_level hf0 haf hbf heq)
+    have hd_ne : f (x d) ≠ u := by
+      intro heq
+      exact habd_ne (orient_eq_zero_of_level hf0 haf hbf heq)
+    have hc_lt : f (x c) < u := lt_of_le_of_ne hc₁ hc_ne
+    have hd_gt : u < f (x d) := lt_of_le_of_ne hd₂ (Ne.symm hd_ne)
+    have hratio := orient_mul_map_sub_eq_of_map_eq f (haf.trans hbf.symm)
+      (c := x c) (d := x d)
+    have hleft : 0 < orient (x a) (x b) (x c) * (f (x d) - f (x a)) :=
+      mul_pos habc (by rw [haf]; exact sub_pos.mpr hd_gt)
+    have hright : orient (x a) (x b) (x d) * (f (x c) - f (x a)) < 0 :=
+      mul_neg_of_pos_of_neg habd_pos (by rw [haf]; exact sub_neg.mpr hc_lt)
+    linarith
+
+/-- The two nonzero orientations of triangular faces incident to one edge
+have negative product, regardless of their vertex ordering. -/
+theorem orient_mul_neg_of_shared_edge_faces
+    {a b c d : Fin n}
+    (h₁ : ({a, b, c} : Finset (Fin n)) ∈ K.triangles)
+    (h₂ : ({a, b, d} : Finset (Fin n)) ∈ K.triangles)
+    (hdistinct : a ≠ b ∧ a ≠ c ∧ b ≠ c ∧ a ≠ d ∧ b ≠ d ∧ c ≠ d) :
+    orient (x a) (x b) (x c) * orient (x a) (x b) (x d) < 0 := by
+  rcases hdistinct with ⟨hab, hac, hbc, had, hbd, hcd⟩
+  have h₁ne := K.orient_ne_zero_of_triangle_face h₁ ⟨hab, hac, hbc⟩
+  have h₂ne := K.orient_ne_zero_of_triangle_face h₂ ⟨hab, had, hbd⟩
+  rcases lt_or_gt_of_ne h₁ne with h₁neg | h₁pos
+  · have h₂pos : 0 < orient (x a) (x b) (x d) := by
+      rcases lt_or_gt_of_ne h₂ne with h₂neg | h₂pos
+      ·
+        have h₂' : ({b, a, d} : Finset (Fin n)) ∈ K.triangles := by
+          simpa [Finset.insert_comm] using h₂
+        have h₁' : ({b, a, c} : Finset (Fin n)) ∈ K.triangles := by
+          simpa [Finset.insert_comm] using h₁
+        have hswap := K.orient_lt_zero_of_shared_edge_faces
+          (a := b) (b := a) (c := d) (d := c) h₂' h₁'
+          (by rw [orient_swap₁₂]; linarith)
+          ⟨hab.symm, hbd, had, hbc, hac, hcd.symm⟩
+        rw [orient_swap₁₂] at hswap
+        linarith
+      · exact h₂pos
+    exact mul_neg_of_neg_of_pos h₁neg h₂pos
+  · have h₂neg := K.orient_lt_zero_of_shared_edge_faces h₁ h₂ h₁pos
+      ⟨hab, hac, hbc, had, hbd, hcd⟩
+    exact mul_neg_of_pos_of_neg h₁pos h₂neg
 
 theorem mem_incidentTriangles_iff {e t : Finset (Fin n)} :
     t ∈ K.incidentTriangles e ↔ t ∈ K.triangles ∧ e ⊆ t := by
