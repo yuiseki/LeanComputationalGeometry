@@ -298,6 +298,15 @@ Completeness is not claimed: an expression touching zero is never proved positiv
 | Maximal packings cover; no `n + 1` points `δ`-separated gives a cover by `≤ n` balls | none | `IsSep.snoc`, `IsSep.cover_of_maximal`, `exists_cover_of_not_isSep` |
 | Isometries keep separation; scaling by `c` scales it by `|c|` | none | `IsSep.isometry`, `IsSep.smul` |
 
+The reusable separation and compact-maximin results are the starting point for
+circle packing. A disk-packing predicate, erosion theory, and circle-in-circle
+optimality theorems are not yet part of the API; the implementation is being
+developed against the existing `IsSep` rather than duplicating it. See the
+[planar packing research plan](docs/research/PLANAR_PACKING_PLAN.md) and the
+[fixed circle-in-circle target ledger](docs/research/CIRCLE_IN_CIRCLE_TARGETS.md)
+for the audited foundations, external specification snapshot, and staged proof
+targets.
+
 ### One-dimensional searching and cost bounds
 
 The first cost bounds of the library, in an explicit model: a search costs the number of key
@@ -960,6 +969,8 @@ import its examples, and runs the joint check against the sibling libraries.
 | `LeanComputationalGeometry/Interval/Arith.lean` | exact rational interval arithmetic and interval evaluation of expressions |
 | `LeanComputationalGeometry/Interval/BranchBound.lean` | verified bisection and branch and bound |
 | `LeanComputationalGeometry/Extremal/Configuration.lean` | scores of `k` points, separation, packing against covering |
+| `docs/research/PLANAR_PACKING_PLAN.md` | audit and dependency-ordered plan for general planar packing foundations |
+| `docs/research/CIRCLE_IN_CIRCLE_TARGETS.md` | fixed Leaps in Bounds specification and circle-in-circle literature ledger |
 | `LeanComputationalGeometry/KdTree.lean` | 2-d trees and orthogonal range reporting |
 | `LeanComputationalGeometry/IntervalTree.lean` | centered interval trees and stabbing queries |
 | `LeanComputationalGeometry/GreedyStab.lean` | greedy interval stabbing, sound and optimal |

@@ -1,0 +1,60 @@
+# Planar packing foundations: research plan
+
+## Scope and baseline
+
+This work develops reusable finite-configuration, packing, covering, and extremal-geometry foundations in this repository. The immediate application is packing unit disks in a disk; the intended abstractions should also apply to squares, equilateral triangles, disk covering, and compact planar regions. No independent repository or sibling-library dependency is introduced.
+
+Baseline checkout: `codex` at `7f12ee304846bd382f01f3f4f4e460d16d741a35` (`origin/main` at audit time). Lean is `v4.35.0`; Mathlib is pinned by `lake-manifest.json` to `56a005855ea17e0b0958f73ec801ae140b0a1679`. The working tree was clean at the start of the audit.
+
+## Existing foundations (P0.1)
+
+The plane is already Mathlib's `EuclideanSpace ℝ (Fin 2)`: `ComputationalGeometry.Point2D` is a reducible abbreviation, as required by `AGENTS.md`. No new point type is appropriate.
+
+`Extremal/Configuration.lean` already supplies the general finite-point score predicate and separation theory. In particular:
+
+* `IsSpread k f K a x` says all indexed points lie in `K`, and every embedding of a `k`-point subconfiguration has score at least `a`.
+* `exists_optimal` applies when `k ≤ n`, `f` is continuous, `K` is compact and nonempty. It attains the maximum of the minimum score.
+* `IsSep K δ x` is exactly membership in `K` plus pairwise distance at least `δ`. `isSep_iff_isSpread` identifies it with the score `dist` at arity two.
+* `exists_optimal_sep` requires `2 ≤ n`, compact `K`, and nonempty `K`. It attains a maximum separation, which can be zero for degenerate regions; positivity is not implicit.
+* `IsSep.injective` separately requires `0 < δ`. `IsSep.le_of_cover` uses a cover by fewer than `n` closed balls and yields `δ ≤ 2r`. `IsSep.eventually_le` requires compact `K` and `ε > 0`.
+* `IsSep.snoc` adds a point whose distance from every existing point is at least `δ`; `IsSep.cover_of_maximal` and `exists_cover_of_not_isSep` give the corresponding finite-cover statement.
+* `IsSep.isometry` maps points from `K` into a target set under an isometry. `IsSep.smul` scales separation by `|c|`; it does not assume `c > 0`.
+* `IsSpread` already provides relabelling, restriction to embeddings, deletion, region monotonicity, and score-preserving maps. These are the right sources for packing reindexing and monotonicity lemmas.
+
+Other audited modules provide adjacent tools, not a disk-packing API: `Distance.lean` identifies `sqDist` with the square of Mathlib distance; `Circle.lean` treats circumcentres and the Delaunay InCircle determinant; `ExactCircle.lean` gives exact integer-coordinate circle predicates. `Voronoi.lean`, `FarthestVoronoi.lean`, `Delaunay.lean`, and `VoronoiCover.lean` formalize nearest/farthest cells, empty circles, and exact covering radii of rational convex polygons. `Extremal/Area.lean` already proves triangle-area and finite additivity bounds. None of these defines equal-radius disks packed inside an arbitrary region, erosion, circle-in-circle optimality, or a circle-packing witness checker.
+
+### Design consequences
+
+1. Reuse `IsSep`; do not create another pairwise-distance predicate.
+2. Keep geometric feasibility (closed-ball inclusion and open-ball disjointness) explicit and connect it to `IsSep` only under hypotheses that justify the connection.
+3. For arbitrary metric spaces, do not infer a center-distance bound from disjoint open balls. Such an implication needs a suitable geodesic/midpoint or normed-space hypothesis.
+4. Treat `n = 0`, `n = 1`, zero radius, empty regions, and degenerate compact regions explicitly. The compact maximin theorem is not itself a positive-radius theorem.
+5. Keep the rational checker executable and its soundness theorem separate from optimality proofs. An upper-bound witness cannot establish a lower bound.
+6. Keep the dependency direction general theory → planar specialization → external statement adapter. Avoid making the general packing API depend on Leaps in Bounds.
+
+## External specification snapshot (P0.2)
+
+The canonical external repository is `daniel-munro/leaps-in-bounds`. Its `main` was fixed at commit [`a6ae5665c5c18bafae09da57a4693987a29082e7`](https://github.com/daniel-munro/leaps-in-bounds/commit/a6ae5665c5c18bafae09da57a4693987a29082e7) during this audit. The fixed source set and registered circle-in-circle rows are recorded in [CIRCLE_IN_CIRCLE_TARGETS.md](CIRCLE_IN_CIRCLE_TARGETS.md).
+
+The external trusted statement defines `Plane := EuclideanSpace ℝ (Fin 2)`. `IsPacking R c` requires `0 ≤ R`, inclusion of every closed unit disk in the closed radius-`R` disk centered at zero, and disjointness of the open unit disks for distinct indices. `LowerBound n a` quantifies over every `R` and every packing; `UpperBound n a` supplies a packing. The existing Python witness checker accepts `format: points` and checks upper bounds exactly; it is not a lower-bound prover. Do not modify that external trusted statement.
+
+## Dependency-ordered implementation plan
+
+| Milestone | Work | Main dependencies | Completion evidence |
+|---|---|---|---|
+| P0 | Audit existing definitions and external source snapshot; keep this plan and the target ledger current | Existing modules and fixed external SHA | Audited signatures and provenance are recorded; README links to both documents |
+| P1 | Define equal-radius ball packing and erosion; prove erosion laws, the normed-space open-ball/separation equivalence, and packing invariances | Metric balls, `IsSep`, isometries, scalar actions | Theorems state their metric/geodesic/normed hypotheses and explicitly cover degenerate radii |
+| P2 | Maximal separation and maximal feasible radius on compact regions | `exists_optimal`, closedness of feasibility, compact products | Existence of an attained optimum, with all nonemptiness and boundedness hypotheses visible |
+| P3 | Disk containment, circle-in-circle specialization, and equivalence with separation in the unit disk | P1, P2, closed-ball geometry | Both directions and `D_N > 0` prove `R(N) = 1 + 2 / D_N` for `N ≥ 2` |
+| P4 | Area and second-moment lower bounds | Mathlib Lebesgue measure and inner-product identities | General bounds, equality conditions, and exact `N = 2,3` consequences |
+| P5 | Circular order of directions and radial distance inequalities | `Real.Angle`/`Complex.arg` or Mathlib angle APIs | Cyclic-gap theorem, unequal-radius distance bound, and resulting all-`N` circle bound |
+| P6 | Construct regular polygons and prove exact global optimality for `N = 1..7` | P2–P5 | Feasibility and lower bound are both proved for every real container radius |
+| P7 | Rational-coordinate checker, soundness, negative cases, and external witness conversion | Exact rational/integer geometry; P1 and P3 | Soundness theorem, acceptance/rejection examples, and no float-based proof assumptions |
+| P8 | External RadicalBound adapter and certificate drafts for `N = 4,6,7` | Exact internal theorems; fixed external definitions | Definitional/equivalence checks against the fixed SHA; drafts do not change trusted statements |
+| Final | Update README and research ledgers; run module builds, full build, axiom audit, negative/positive checks, and four-library joint check | All milestones; unchanged sibling APIs | All required checks pass; report exact SHA, assumptions, theorem types, and remaining blockers |
+
+P9 (a literature and methods ledger for `N = 8..36`, plus comparison of general bounds and future proof methods) begins only after P0–P8. Large numerical searches are explicitly out of scope for this mission.
+
+## Novelty and trust cautions
+
+The `N = 1..7` values, classical angular bounds, area bound, and moment bound are known mathematics; formalizing them is not a claim of a new packing record. Leaps in Bounds' literature table is a source snapshot, not by itself a proof that every listed lower bound has a machine-checked proof. Decimal witnesses prove only their exact rounded upper bound. The 2026 entries and any claimed proof gaps must be cited to their sources and distinguished from this repository's Lean results. Keep numerical experiments, literature claims, and kernel-checked theorems in separate columns.
