@@ -12,6 +12,30 @@ namespace ComputationalGeometry.Examples.Packing
 
 open EuclideanGeometry
 
+/-- Heron's identity and the geometric triangle form of Oler's local bound
+apply to a rationally scaled `3-4-5` triangle. -/
+example :
+    4 / Real.sqrt 3 *
+        (|orient (Point2D.mk 0 0) (Point2D.mk (5 / 3) 0)
+          (Point2D.mk (3 / 5) (4 / 5))| / 2) +
+        dist (Point2D.mk 0 0) (Point2D.mk (5 / 3) 0) ≥
+      dist (Point2D.mk (5 / 3) 0) (Point2D.mk (3 / 5) (4 / 5)) +
+        dist (Point2D.mk (3 / 5) (4 / 5)) (Point2D.mk 0 0) := by
+  have hsqrt9 : Real.sqrt 9 = 3 :=
+    (Real.sqrt_eq_iff_eq_sq (by norm_num) (by norm_num)).2 (by norm_num)
+  have hsqrt16 : Real.sqrt 16 = 4 :=
+    (Real.sqrt_eq_iff_eq_sq (by norm_num) (by norm_num)).2 (by norm_num)
+  have hsqrt25 : Real.sqrt 25 = 5 :=
+    (Real.sqrt_eq_iff_eq_sq (by norm_num) (by norm_num)).2 (by norm_num)
+  apply oler_triangle_inequality_of_points
+  · norm_num [dist_eq_sqrt_sqDist, sqDist, Point2D.mk, Point2D.x, Point2D.y]
+  · norm_num [dist_eq_sqrt_sqDist, sqDist, Point2D.mk, Point2D.x, Point2D.y]
+    rw [hsqrt16, hsqrt9]
+    norm_num
+  · norm_num [dist_eq_sqrt_sqDist, sqDist, Point2D.mk, Point2D.x, Point2D.y]
+    rw [hsqrt16, hsqrt25, hsqrt9]
+    norm_num
+
 noncomputable def unitSquareOlerRing : RawPolygon :=
   olerQuadrilateralRing (Point2D.mk 0 0) (Point2D.mk 1 0)
     (Point2D.mk 1 1) (Point2D.mk 0 1)

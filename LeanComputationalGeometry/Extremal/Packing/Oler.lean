@@ -48,6 +48,44 @@ theorem abs_orient_eq_dist_mul_sin_angle (a b c : Point2D) :
   simp only [vsub_eq_sub]
   simpa only [norm_sub_rev] using abs_cross_eq_sin_angle_mul_norms (b - a) (c - a)
 
+/-- Heron's identity for a Euclidean triangle, with its area represented by
+half the absolute orientation determinant. -/
+theorem heron_identity_of_orient (A B C : Point2D) :
+    4 * orient A B C ^ 2 =
+      (dist B C + dist A B + dist A C) *
+        (dist B C + dist A B - dist A C) *
+        (dist B C - dist A B + dist A C) *
+        (-dist B C + dist A B + dist A C) := by
+  let a := dist B C
+  let b := dist A C
+  let c := dist A B
+  let θ := ∠ B A C
+  have hcos := EuclideanGeometry.law_cos B A C
+  have hcos' : a ^ 2 = b ^ 2 + c ^ 2 - 2 * b * c * Real.cos θ := by
+    dsimp [a, b, c, θ]
+    rw [dist_comm B A, dist_comm C A] at hcos
+    linear_combination hcos
+  have harea := abs_orient_eq_dist_mul_sin_angle A B C
+  have hareaSq : orient A B C ^ 2 = (b * c) ^ 2 * Real.sin θ ^ 2 := by
+    dsimp [b, c, θ]
+    rw [← sq_abs (orient A B C), harea]
+    ring
+  have htrig := Real.sin_sq_add_cos_sq θ
+  have hquad : 4 * orient A B C ^ 2 =
+      4 * (b * c) ^ 2 - (b ^ 2 + c ^ 2 - a ^ 2) ^ 2 := by
+    calc
+      4 * orient A B C ^ 2 = 4 * (b * c) ^ 2 * Real.sin θ ^ 2 := by rw [hareaSq]; ring
+      _ = 4 * (b * c) ^ 2 * (1 - Real.cos θ ^ 2) := by rw [← htrig]; ring
+      _ = 4 * (b * c) ^ 2 - (b ^ 2 + c ^ 2 - a ^ 2) ^ 2 := by rw [hcos']; ring
+  have hfactor :
+      (a + c + b) * (a + c - b) * (a - c + b) * (-a + c + b) =
+        4 * (b * c) ^ 2 - (b ^ 2 + c ^ 2 - a ^ 2) ^ 2 := by ring
+  calc
+    4 * orient A B C ^ 2 =
+        4 * (b * c) ^ 2 - (b ^ 2 + c ^ 2 - a ^ 2) ^ 2 := hquad
+    _ = (a + c + b) * (a + c - b) * (a - c + b) * (-a + c + b) := hfactor.symm
+    _ = _ := by simp [a, b, c]
+
 /-- For a counterclockwise triangle, the sine-area formula equals its signed
 double area. -/
 theorem sine_area_eq_orient_of_nonneg {a b c : Point2D}
@@ -203,6 +241,44 @@ theorem oler_triangle_inequality_of_heron {a b c A : ℝ}
     exact hgapSq
   dsimp [gap] at hscaled
   linarith
+
+/-- Oler's local triangle inequality for an actual Euclidean triangle. The
+area is half the absolute orientation, and Heron's identity is discharged
+from the point coordinates and Euclidean distance. -/
+theorem oler_triangle_inequality_of_points
+    {A B C : Point2D}
+    (hC : 1 ≤ dist C A) (hCB : dist C A ≤ dist B C)
+    (hBA : dist B C ≤ dist A B) :
+    4 / Real.sqrt 3 * (|orient A B C| / 2) + dist A B ≥
+      dist B C + dist C A := by
+  let area : ℝ := |orient A B C| / 2
+  have htriangle : dist A B ≤ dist B C + dist C A := by
+    simpa [dist_comm] using (dist_triangle B C A)
+  have harea : 0 ≤ area := by
+    dsimp [area]
+    positivity
+  have hHeron : 16 * area ^ 2 =
+      (dist A B + dist B C + dist C A) *
+        (dist A B + dist B C - dist C A) *
+        (dist A B - dist B C + dist C A) *
+        (-dist A B + dist B C + dist C A) := by
+    have hh := heron_identity_of_orient A B C
+    calc
+      16 * area ^ 2 = 4 * orient A B C ^ 2 := by
+        dsimp [area]
+        rw [div_pow, sq_abs]
+        ring
+      _ = (dist B C + dist A B + dist A C) *
+            (dist B C + dist A B - dist A C) *
+            (dist B C - dist A B + dist A C) *
+            (-dist B C + dist A B + dist A C) := hh
+      _ = (dist A B + dist B C + dist C A) *
+            (dist A B + dist B C - dist C A) *
+            (dist A B - dist B C + dist C A) *
+            (-dist A B + dist B C + dist C A) := by
+          rw [dist_comm C A]
+          ring
+  exact oler_triangle_inequality_of_heron hC hCB hBA htriangle harea hHeron
 
 /-- **Quadrilateral estimate after the geometric area step.** For four sides
 at least one, the lower bound `A ≥ √3 (s*t + u*v) / 4` implies the local

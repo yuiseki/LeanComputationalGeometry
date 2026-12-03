@@ -309,8 +309,11 @@ The `N = 1..7` values, classical angular bounds, area bound, and moment bound ar
   ignored `.lake/joint-check-d8c9055/` path.
 - Oler proof progress: `Extremal/Packing/Oler.lean` now contains
   `pi_div_three_le_angle_of_longest_side`, reusing Mathlib's triangle side-angle order and angle
-  sum, `oler_triangle_inequality_of_heron`, the ordered-side local triangle estimate derived from
-  Heron's identity, and `oler_quadrilateral_inequality_of_area_lower_bound`, the side-length
+  sum, `heron_identity_of_orient`, which proves Heron's formula from Euclidean distance and the
+  orientation determinant, and `oler_triangle_inequality_of_points`, which applies the
+  ordered-side local triangle estimate to actual point triangles. The algebraic
+  `oler_triangle_inequality_of_heron` remains as its reusable core. The module also proves
+  `oler_quadrilateral_inequality_of_area_lower_bound`, the side-length
   algebra in the quadrilateral case. `sin_pi_div_three_le_of_two_angles` derives both sine bounds
   directly from the lower bounds on two angles and their sum; `oler_quadrilateral_inequality_of_angle_data`
   now combines them with the two-triangle area formula and side-length algebra.
@@ -335,7 +338,9 @@ The `N = 1..7` values, classical angular bounds, area bound, and moment bound ar
   every side, together with the matching opposite-angle sum bound. This condition is still not
   established for general packed convex quadrilaterals. The local proof beyond this condition and
   the finite simplicial-complex/Euler count, perimeter interface, and disk specialization remain
-  open. No global Oler bound is claimed.
+  open. `Examples/Packing.lean` applies the new geometric triangle theorem to a rational 3-4-5
+  triangle, and the target build including `Axioms.lean` passes all 9,204 jobs. No global Oler
+  bound is claimed.
 - The integrated Oler estimate now has a concrete unit-square application in `Examples/Packing.lean`.
   The four converter unit tests pass, and `scripts/check_circle_packing_witness_fixtures.py`
   again accepted the pinned N=1, N=2, and rationally raised N=4 witnesses through Lean's checker.

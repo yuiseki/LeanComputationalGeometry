@@ -384,12 +384,13 @@ noncollinear Euclidean triangle and a side at least as long as the other two, it
 at least `π/3`. The proof reuses Mathlib's `angle_le_iff_dist_le` and
 `pi_div_three_le_angle_of_le_of_le` rather than duplicating the triangle-angle theory.
 
-`LeanComputationalGeometry/Extremal/Packing/Oler.lean` proves the local triangle estimate
-`4 A / √3 + a ≥ b + c` from `a ≥ b ≥ c ≥ 1`, `a ≤ b + c`, `A ≥ 0`, and Heron's identity.
-The geometric connection is explicit as a hypothesis, so future work must prove Heron's identity
-for Euclidean triangles and treat degenerate simplices separately. It also proves the quadrilateral
-side-length algebra from the area premise `s*t + u*v ≤ 4 A / √3` and sides at least one. The
-geometric step deriving that premise from convexity, diagonals, and angles is not yet formalized.
+`LeanComputationalGeometry/Extremal/Packing/Oler.lean` proves Heron's identity directly from the
+orientation determinant and Euclidean distances as `heron_identity_of_orient`; the derived
+`oler_triangle_inequality_of_points` applies the local triangle estimate to actual point triangles
+with ordered side lengths. The lower bound `4 A / √3 + a ≥ b + c` remains available in its
+algebraic Heron-hypothesis form as well. The module also proves the quadrilateral side-length
+algebra from the area premise `s*t + u*v ≤ 4 A / √3` and sides at least one. The geometric step
+deriving that premise from convexity, diagonals, and angles is not yet formalized.
 The reusable trigonometric component `sin_pi_div_three_le_of_two_angles` derives both sine bounds
 from two lower angle bounds and their sum being at most `π`. The theorem
 `oler_quadrilateral_inequality_of_angle_data` combines these estimates with the two-triangle area

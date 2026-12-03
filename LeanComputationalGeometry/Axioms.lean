@@ -4854,6 +4854,14 @@ builds it.
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.oler_triangle_inequality_of_heron
 
+/-- info: 'ComputationalGeometry.heron_identity_of_orient' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.heron_identity_of_orient
+
+/-- info: 'ComputationalGeometry.oler_triangle_inequality_of_points' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.oler_triangle_inequality_of_points
+
 /-- info: 'ComputationalGeometry.oler_quadrilateral_inequality_of_area_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.oler_quadrilateral_inequality_of_area_lower_bound
