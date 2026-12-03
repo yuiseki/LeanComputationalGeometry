@@ -58,3 +58,15 @@ P9 (a literature and methods ledger for `N = 8..36`, plus comparison of general 
 ## Novelty and trust cautions
 
 The `N = 1..7` values, classical angular bounds, area bound, and moment bound are known mathematics; formalizing them is not a claim of a new packing record. Leaps in Bounds' literature table is a source snapshot, not by itself a proof that every listed lower bound has a machine-checked proof. Decimal witnesses prove only their exact rounded upper bound. The 2026 entries and any claimed proof gaps must be cited to their sources and distinguished from this repository's Lean results. Keep numerical experiments, literature claims, and kernel-checked theorems in separate columns.
+
+## Implementation log
+
+- `eb2711a` completes the initial foundation audit, fixed external specification snapshot, and target ledger (P0).
+- `3d4f297` starts P1 with `IsBallPacking`, `erodedRegion`, erosion monotonicity, and
+  `isBallPacking_of_isSep`. The latter is proved for an arbitrary pseudometric space in the
+  separation-to-disjoint-interiors direction. The reverse direction, midpoint equivalence,
+  compactness/closedness laws, and packing invariances remain open work.
+- The packing module target builds under Mathlib v4.35.0. A full root build was started to
+  populate this worktree's initially absent build artifacts; it was interrupted after several
+  thousand dependency modules to prioritize the staged module build. The full build and audits
+  remain required final checks.
