@@ -314,6 +314,11 @@ The `N = 1..7` values, classical angular bounds, area bound, and moment bound ar
   `56a005855ea17e0b0958f73ec801ae140b0a1679`. The build passed all 9,403 jobs, including both
   joint axiom audits, and the false proposition was rejected. The generated project is retained
   under `.lake/joint-check-06e3e24/`.
+- At commit `8de8391`, after adding the strictly convex thin-trapezoid example, the four-library
+  check again matched Lean `v4.35.0` and Mathlib
+  `56a005855ea17e0b0958f73ec801ae140b0a1679`. All 9,403 jobs passed, both joint axiom audits
+  succeeded, and the false proposition was rejected. The generated project is retained under
+  `.lake/joint-check-8de8391/`.
 - Oler proof progress: `Extremal/Packing/Oler.lean` now contains
   `pi_div_three_le_angle_of_longest_side`, reusing Mathlib's triangle side-angle order and angle
   sum, `heron_identity_of_orient`, which proves Heron's formula from Euclidean distance and the
