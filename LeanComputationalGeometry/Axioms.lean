@@ -4926,6 +4926,10 @@ builds it.
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.RawPolygon.StrictlyConvex.oler_local_estimate_of_both_diagonals_longest
 
+/-- info: 'ComputationalGeometry.Examples.Packing.thinOlerRing_strictlyConvex' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Examples.Packing.thinOlerRing_strictlyConvex
+
 /-- info: 'ComputationalGeometry.pi_div_three_le_angle_of_longest_side' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.pi_div_three_le_angle_of_longest_side

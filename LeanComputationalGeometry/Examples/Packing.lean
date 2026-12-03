@@ -52,6 +52,36 @@ theorem unitSquareOlerRing_strictlyConvex : unitSquareOlerRing.StrictlyConvex :=
   fin_cases i <;> fin_cases j <;>
     norm_num [finRotate_apply, orient_def] at *
 
+noncomputable def thinOlerRing : RawPolygon :=
+  olerQuadrilateralRing (Point2D.mk 0 0) (Point2D.mk 10 0)
+    (Point2D.mk 9 (1 / 10)) (Point2D.mk 1 (1 / 10))
+
+/-- A thin rational trapezoid is still strictly convex even though both
+diagonals are shorter than its long side. Thus a longest-diagonal hypothesis
+cannot cover every convex quadrilateral. -/
+theorem thinOlerRing_strictlyConvex : thinOlerRing.StrictlyConvex := by
+  change ∀ i j, j ≠ i → j ≠ finRotate 4 i →
+    0 < orient (![Point2D.mk 0 0, Point2D.mk 10 0,
+      Point2D.mk 9 (1 / 10), Point2D.mk 1 (1 / 10)] i)
+      (![Point2D.mk 0 0, Point2D.mk 10 0,
+        Point2D.mk 9 (1 / 10), Point2D.mk 1 (1 / 10)] (finRotate 4 i))
+      (![Point2D.mk 0 0, Point2D.mk 10 0,
+        Point2D.mk 9 (1 / 10), Point2D.mk 1 (1 / 10)] j)
+  intro i j hij hnext
+  fin_cases i <;> fin_cases j <;>
+    norm_num [finRotate_apply, orient_def] at *
+
+example :
+    dist (Point2D.mk 0 0) (Point2D.mk 9 (1 / 10)) <
+        dist (Point2D.mk 0 0) (Point2D.mk 10 0) ∧
+      dist (Point2D.mk 10 0) (Point2D.mk 1 (1 / 10)) <
+        dist (Point2D.mk 0 0) (Point2D.mk 10 0) := by
+  constructor
+  · rw [dist_lt_dist_iff_sqDist]
+    norm_num [sqDist, Point2D.mk, Point2D.x, Point2D.y]
+  · rw [dist_lt_dist_iff_sqDist]
+    norm_num [sqDist, Point2D.mk, Point2D.x, Point2D.y]
+
 /-- The Oler angle estimate includes the endpoint at sixty degrees. -/
 example : Real.sqrt 3 / 2 ≤ Real.sin (2 * Real.pi / 3) := by
   exact sin_pi_div_three_le_of_mem_middle_third

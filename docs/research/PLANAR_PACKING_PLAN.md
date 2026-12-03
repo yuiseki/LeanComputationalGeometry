@@ -346,8 +346,9 @@ The `N = 1..7` values, classical angular bounds, area bound, and moment bound ar
   established for general packed convex quadrilaterals. The local proof beyond this condition and
   the finite simplicial-complex/Euler count, perimeter interface, and disk specialization remain
   open. `Examples/Packing.lean` applies the new geometric triangle theorem to a rational 3-4-5
-  triangle, and the target build including `Axioms.lean` passes all 9,204 jobs. No global Oler
-  bound is claimed.
+  triangle. It also exhibits a strictly convex rational trapezoid whose diagonals are both shorter
+  than its longest side, ruling out an unsupported generic longest-diagonal shortcut. The target
+  build including `Axioms.lean` passes all 9,204 jobs. No global Oler bound is claimed.
 - The integrated Oler estimate now has a concrete unit-square application in `Examples/Packing.lean`.
   The four converter unit tests pass, and `scripts/check_circle_packing_witness_fixtures.py`
   again accepted the pinned N=1, N=2, and rationally raised N=4 witnesses through Lean's checker.

@@ -414,5 +414,9 @@ either single diagonal when it dominates every side and the matching opposite-an
 `π`; it does not require the other diagonal to be long. This condition is still restrictive and
 has not been derived for general packing cells. The remaining local proof must handle cells
 without that condition and derive all needed side constraints from separation. The
+unit-square example validates the sufficient condition, while
+`Examples.Packing.thinOlerRing_strictlyConvex` gives a strictly convex rational trapezoid whose
+two diagonals are both shorter than its long side. Thus no theorem asserting that an arbitrary
+convex quadrilateral has a longest diagonal can discharge this hypothesis. The
 simplicial-complex counting/Euler argument and reusable planar perimeter/area API are also
 missing. Oler therefore remains a research target rather than a derived circle-packing bound.
