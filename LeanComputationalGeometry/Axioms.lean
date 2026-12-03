@@ -4946,6 +4946,10 @@ builds it.
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.oler_quadrilateral_inequality_of_diagonal_data
 
+/-- info: 'ComputationalGeometry.PlanarSimplicialComplex.edge_face_of_triangle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.PlanarSimplicialComplex.edge_face_of_triangle
+
 /-- info: 'ComputationalGeometry.circleInCircle_natSqrt_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.circleInCircle_natSqrt_lower_bound

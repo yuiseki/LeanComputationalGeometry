@@ -1061,6 +1061,7 @@ import its examples, and runs the joint check against the sibling libraries.
 | `LeanComputationalGeometry/Interval/BranchBound.lean` | verified bisection and branch and bound |
 | `LeanComputationalGeometry/Extremal/Configuration.lean` | scores of `k` points, separation, packing against covering |
 | `LeanComputationalGeometry/Extremal/Packing/Basic.lean` | equal-radius ball packing and erosion definitions |
+| `LeanComputationalGeometry/Extremal/Packing/SimplicialComplex.lean` | finite planar simplicial complexes with closed faces, geometric intersections, realization, area sum and Euler characteristic |
 | `LeanComputationalGeometry/Extremal/Packing/Compactness.lean` | maximum separation for compact regions |
 | `LeanComputationalGeometry/Extremal/Packing/Certificate.lean` | exact rational circle-packing checker and soundness |
 | `LeanComputationalGeometry/Extremal/Packing/AngularOrder.lean` | norm-preserving complex bridge and nonzero polar form |
@@ -1070,7 +1071,7 @@ import its examples, and runs the joint check against the sibling libraries.
 | `scripts/convert_circle_packing_witness.py` | rational external point-list to Lean certificate conversion |
 | `docs/research/PLANAR_PACKING_PLAN.md` | audit and dependency-ordered plan for general planar packing foundations |
 | `docs/research/CIRCLE_IN_CIRCLE_TARGETS.md` | fixed Leaps in Bounds specification and circle-in-circle literature ledger |
-| `docs/research/CIRCLE_IN_CIRCLE_CERTIFICATE_DRAFTS.md` | candidate N=4,6,7 lower-bound certificate records and external proof-port requirements |
+| `docs/research/CIRCLE_IN_CIRCLE_CERTIFICATE_DRAFTS.md` | N=4,6,7 lower-bound certificate records and the fixed-snapshot ingestion procedure |
 | `LeanComputationalGeometry/KdTree.lean` | 2-d trees and orthogonal range reporting |
 | `LeanComputationalGeometry/IntervalTree.lean` | centered interval trees and stabbing queries |
 | `LeanComputationalGeometry/GreedyStab.lean` | greedy interval stabbing, sound and optimal |

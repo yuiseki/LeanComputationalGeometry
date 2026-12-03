@@ -4,6 +4,7 @@ import LeanComputationalGeometry.Extremal.Packing.AreaBound
 import LeanComputationalGeometry.Extremal.Packing.MomentBound
 import LeanComputationalGeometry.Extremal.Packing.Certificate
 import LeanComputationalGeometry.Extremal.Packing.CircleInCircleOptimal
+import LeanComputationalGeometry.Extremal.Packing.SimplicialComplex
 import Mathlib.Algebra.Group.Pointwise.Set.Scalar
 
 /-! # Examples for finite ball packing -/
@@ -11,6 +12,13 @@ import Mathlib.Algebra.Group.Pointwise.Set.Scalar
 namespace ComputationalGeometry.Examples.Packing
 
 open EuclideanGeometry
+
+/-- The finite-complex API retains every edge face of a triangle, even when
+the complex has no polygonal boundary. -/
+example {n : ℕ} {x : Fin n → Point2D} (K : PlanarSimplicialComplex x)
+    {t e : Finset (Fin n)} (ht : t ∈ K.triangles) (he : e ⊆ t) (he2 : e.card = 2) :
+    e ∈ K.edges :=
+  K.edge_face_of_triangle ht he he2
 
 /-- Heron's identity and the geometric triangle form of Oler's local bound
 apply to a rationally scaled `3-4-5` triangle. -/

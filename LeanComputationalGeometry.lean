@@ -95,6 +95,7 @@ import LeanComputationalGeometry.Extremal.Ear
 import LeanComputationalGeometry.Extremal.ConvexPolygon
 import LeanComputationalGeometry.Extremal.Triangulation
 import LeanComputationalGeometry.Extremal.TriangulationFaces
+import LeanComputationalGeometry.Extremal.Packing.SimplicialComplex
 import LeanComputationalGeometry.Extremal.KEdge
 import LeanComputationalGeometry.Extremal.KEdgeHull
 import LeanComputationalGeometry.Extremal.Heilbronn

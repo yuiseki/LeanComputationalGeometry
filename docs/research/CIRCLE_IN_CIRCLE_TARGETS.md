@@ -425,3 +425,28 @@ for arbitrary convex quadrilaterals, even with unit minimum side length; its geo
 hypotheses cannot be dropped. The
 simplicial-complex counting/Euler argument and reusable planar perimeter/area API are also
 missing. Oler therefore remains a research target rather than a derived circle-packing bound.
+
+### Folkman–Graham proof review and complex foundation
+
+The primary paper's pages 746–751 have now been checked. Its finite complex is closed under
+nonempty faces, and distinct simplexes intersect in a common face. It defines area by summing
+2-simplex areas, perimeter as the sum over 1-simplexes of `(2 - e(edge,K)) * length`, where
+`e` is the number of incident 2-simplexes, and Euler characteristic as `V - E + F`. The theorem
+is proved by choosing, among complexes with the same realization and vertices, one with minimum
+total edge length; induction removes a longest edge with incidence 0, 1, or 2. In the two-face
+case the common-edge intersection axiom puts the third vertices on opposite sides. The four
+remaining edges are shorter than the selected longest edge, and replacing it by the other diagonal
+would contradict minimum total length if that diagonal were shorter. Only then can the existing
+local quadrilateral estimate apply. This is the needed restriction: the estimate is not asserted
+for arbitrary convex quadrilaterals.
+
+`Extremal/Packing/SimplicialComplex.lean` now introduces
+`PlanarSimplicialComplex`, a finite family of nonempty affine-independent vertex sets of size at
+most three, closed under nonempty subsets and with exact geometric face intersections. Its face
+sets include isolated vertices and edges, so the representation is not tied to a convex polygon
+or a simply connected realization. It exposes vertex, edge, and triangle sets, the realization,
+the sum of triangle areas, and `V - E + F`; face closure proves that triangle edges and vertices
+are present. The module, example, and public-theorem axiom audit build successfully. The edge
+incidence bound, area/perimeter change formulas, finite minimum-complex construction, edge flip,
+induction, and convex-hull specialization remain unproved. In particular, the area sum is not yet
+proved equal to the measure of the realization.
