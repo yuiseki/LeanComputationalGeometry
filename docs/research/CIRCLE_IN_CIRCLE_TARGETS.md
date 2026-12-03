@@ -116,3 +116,83 @@ The statement modules were built at the pinned external SHA in a temporary v4.36
 mirror; six `rfl` checks for `IsPacking`, both plain bounds, `radical`, and both Radical bounds
 pass. `LeapsInBounds.lean` remains dependency-free in the main project. The full external root
 library was not built as part of this interface check.
+
+## General formal lower bounds compared with current records
+
+The formally proved general bounds in this repository are the area bound `R(n) ≥ √n`, the
+moment bound `R(n) ≥ 1 + √(2(n−1)/n)`, and the angular bound
+`R(n) ≥ 1 + 2 / max(1, 2 sin(π/n))` for `n ≥ 2`. Comparing these exact expressions gives the
+strongest of this set as follows: `R(1) ≥ 1`; for `n = 2..5`, the angular bound
+`1 + 2/(2 sin(π/n))`; for `n = 6..9`, `R(n) ≥ 3`; and for `n = 10..36`, the area bound
+`R(n) ≥ √n`. The moment bound is no stronger in these ranges. The formula selection is an
+arithmetic comparison of the already-proved inequalities; the Lean theorems remain the source of
+the bounds. For `n = 8..36`, compare these with the current best-known Packomania radii listed
+above: the lower bounds are respectively `3` for `8,9`, then `√10, √11, …, √36`. Packomania's
+table is a best-known construction table, not a lower-bound proof. At the fixed Leaps snapshot,
+there are no registered lower-bound rows for `n = 22..36`; the general formal area theorem still
+supplies `√n` for each of them.
+
+The following comparison uses the current Packomania `ratio` column (the unit-disk container
+radius), read on 2026-12-03, and the strongest general lower bound proved here. The displayed lower
+decimal is only for visual comparison; the exact theorem is `3` or `√n` as specified above.
+
+| n | Current best-known upper `R` | Formal general lower bound |
+|---:|---:|---:|
+| 8 | 3.3047648710 | 3 |
+| 9 | 3.6131259298 | 3 |
+| 10 | 3.8130256314 | √10 ≈ 3.162 |
+| 11 | 3.9238044002 | √11 ≈ 3.317 |
+| 12 | 4.0296019301 | √12 ≈ 3.464 |
+| 13 | 4.2360679775 | √13 ≈ 3.606 |
+| 14 | 4.3284285549 | √14 ≈ 3.742 |
+| 15 | 4.5213569647 | √15 ≈ 3.873 |
+| 16 | 4.6154255949 | 4 |
+| 17 | 4.7920337483 | √17 ≈ 4.123 |
+| 18 | 4.8637033051 | √18 ≈ 4.243 |
+| 19 | 4.8637033051 | √19 ≈ 4.359 |
+| 20 | 5.1223207370 | √20 ≈ 4.472 |
+| 21 | 5.2523174750 | √21 ≈ 4.583 |
+| 22 | 5.4397189591 | √22 ≈ 4.690 |
+| 23 | 5.5452042226 | √23 ≈ 4.796 |
+| 24 | 5.6516610918 | √24 ≈ 4.899 |
+| 25 | 5.7528243309 | 5 |
+| 26 | 5.8281765369 | √26 ≈ 5.099 |
+| 27 | 5.9063978474 | √27 ≈ 5.196 |
+| 28 | 6.0149380974 | √28 ≈ 5.292 |
+| 29 | 6.1385979040 | √29 ≈ 5.385 |
+| 30 | 6.1977410709 | √30 ≈ 5.477 |
+| 31 | 6.2915026221 | √31 ≈ 5.568 |
+| 32 | 6.4294629709 | √32 ≈ 5.657 |
+| 33 | 6.4867031236 | √33 ≈ 5.745 |
+| 34 | 6.6109570900 | √34 ≈ 5.831 |
+| 35 | 6.6971710918 | √35 ≈ 5.916 |
+| 36 | 6.7467537934 | 6 |
+
+The strongest lower bounds currently registered in the fixed CSV for `n = 8..21` are the Pirl,
+Melissen, Fodor, and 2026 entries shown in the snapshot table above. They substantially exceed
+the general bounds for most of that range, so the formal general theory is a baseline rather than
+a competitive record bound there. For `n = 22..36`, the gap between the formal `√n` lower bound
+and the known construction upper bounds remains open; the three integer consequences `R ≥ 4`
+(`n ≥ 22`), `R ≥ 5` (`n ≥ 25`), and `R ≥ 6` (`n ≥ 36`) are exact corollaries, not rounded
+numerical claims.
+
+## 2026 computer-assisted results and evidence status
+
+As of 2026-12-03, a paper and supplementary verification materials titled *Equal circles in a
+circle: optimal radii for 15, 16, 17, 18, and 20 circles* are publicly available. They claim
+matching optimality proofs for `n = 15,16,17,18,20`, using finite subdivisions and exact rational
+certificates, and give approximate optimum radii matching the constructions in the table. The
+author's accompanying post says the proofs were computer-assisted and involved GPT-6 Astra with
+human steering, checking, and rewriting. The paper maps its computations to supplementary Python
+and C++ verification programs. This is meaningful public proof evidence, but this audit found no
+peer-review or journal-publication status stated in those materials; therefore this ledger labels
+these five results **public computer-assisted prepublication claims**, not peer-reviewed results
+and not Lean-verified results. The `Michael 2026` / `Nor 2026` labels in the fixed external CSV are
+the registry's provenance strings and are not by themselves a review-status classification.
+
+Sources: [the paper and supplementary-material index](https://nor-git.pages.dev/circle-packing/),
+[the paper PDF](https://nor-git.pages.dev/circle-packing/paper.pdf),
+[the author's October 2026 explanation](https://nor-blog.pages.dev/posts/2026-10-11-circle-in-circle-packing-15-20/),
+and the [current Packomania equal-circle table](https://www.packomania.com/cci/). Packomania's
+2026 update log separately notes an announced computer-assisted proof for `n = 15`; it should not
+be mistaken for independent validation of all five cases.

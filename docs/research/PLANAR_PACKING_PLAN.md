@@ -162,6 +162,13 @@ The `N = 1..7` values, classical angular bounds, area bound, and moment bound ar
   uniform consequences `R ≥ 4` for `n ≥ 22`, `R ≥ 5` for `n ≥ 25`, and `R ≥ 6` for `n ≥ 36`.
   These cover the requested `n = 22..36` rational lower-bound range, but do not replace the
   complete literature comparison and methods ledger planned for P9.
+- The lower-bound comparison for the general formal inequalities is now recorded in
+  `CIRCLE_IN_CIRCLE_TARGETS.md`: the strongest is the angular expression through `n = 5`, `3`
+  for `n = 6..9`, and `√n` for `n ≥ 10`. The fixed CSV's registered lower rows remain stronger
+  for many `n = 8..21`; no lower rows are registered for `n = 22..36`. The same ledger records
+  the public 2026 computer-assisted prepublication claims for `n = 15,16,17,18,20` separately
+  from peer-reviewed results and from Lean verification. The complete P9 literature and methods
+  review is still in progress.
 - P5.1 is implemented in `AngularOrder.lean`: `Point2D.toComplex` bridges coordinates to `ℂ`,
   `Point2D.norm_toComplex` preserves the Euclidean norm, and `Point2D.exists_polar` gives a
   positive-radius polar representation for nonzero points. `Point2D.arg_div_coe_angle` connects
