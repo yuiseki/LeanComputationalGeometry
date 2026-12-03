@@ -120,7 +120,9 @@ The `N = 1..7` values, classical angular bounds, area bound, and moment bound ar
   decisions, and proves `checkCirclePacking_sound`. Positive, overlap-rejection, and declared
   count mismatch examples are checked in `Examples/Packing.lean`. External witness conversion,
   now has a standard-library Python converter for rational `points` data and a rational square
-  witness regression that passes the Lean checker. Radical/decimal witness parsing and full P7
+  witness regression that passes the Lean checker. Regression cases cover the registered N=1,
+  N=2, and N=4 Leaps witnesses (the irrational N=4 radius is safely raised to `5/2`); the N=1
+  and N=2 values are also accepted by Lean `decide`. Radical/decimal witness parsing and full P7
   completion remain outstanding.
 - P6 has exact cases `N = 1,2,3`: `exists_circleInCirclePacking_one_iff` proves threshold `1`,
   `exists_circleInCirclePacking_two_iff` proves `2`, and

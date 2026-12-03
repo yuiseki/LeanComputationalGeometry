@@ -32,6 +32,23 @@ submitted_by: test
         self.assertEqual(len(parse_points(data)), 4)
         self.assertIn("-1, -1", data)
 
+    def test_registered_rational_upper_witnesses(self):
+        cases = [
+            ("circle-in-circle-1-upper-1", "0, 0", Fraction(1), "centers := ![(0, 0)]"),
+            ("circle-in-circle-2-upper-2", "-1, 0\n1, 0", Fraction(2),
+             "centers := ![(-1, 0), (1, 0)]"),
+            ("circle-in-circle-4-upper-1-sqrt2", "-1, -1\n1, -1\n-1, 1\n1, 1",
+             Fraction(5, 2), "centers := ![(-2, -2), (2, -2), (-2, 2), (2, 2)]"),
+        ]
+        for name, points, radius, expected in cases:
+            with self.subTest(name=name):
+                yaml = f"witness:\n  format: points\n  data: |\n" + "".join(
+                    f"    {line}\n" for line in points.splitlines()
+                )
+                output = to_lean(parse_points(extract_points_data(yaml)), radius, name)
+                self.assertIn(expected, output)
+                self.assertIn(f"checkCirclePacking {name} = true", output)
+
     def test_rejects_radical_coordinate_and_bad_radius(self):
         with self.assertRaises(ValueError):
             parse_points("sqrt(2), 0\n")

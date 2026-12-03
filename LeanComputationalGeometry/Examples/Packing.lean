@@ -79,6 +79,20 @@ private def validCertificate : CirclePackingCertificate where
   radiusNumerator := 3
   centers := ![(-1, 0), (1, 0)]
 
+private def importedLeapsN1Certificate : CirclePackingCertificate where
+  n := 1
+  declaredN := 1
+  denominator := 1
+  radiusNumerator := 1
+  centers := ![(0, 0)]
+
+private def importedLeapsN2Certificate : CirclePackingCertificate where
+  n := 2
+  declaredN := 2
+  denominator := 1
+  radiusNumerator := 2
+  centers := ![(-1, 0), (1, 0)]
+
 private def importedRationalSquareCertificate : CirclePackingCertificate where
   n := 4
   declaredN := 4
@@ -122,6 +136,8 @@ private def outsideContainerCertificate : CirclePackingCertificate where
   centers := ![(3, 0)]
 
 example : checkCirclePacking validCertificate = true := by decide
+example : checkCirclePacking importedLeapsN1Certificate = true := by decide
+example : checkCirclePacking importedLeapsN2Certificate = true := by decide
 example : checkCirclePacking importedRationalSquareCertificate = true := by decide
 example : checkCirclePacking overlappingCertificate = false := by decide
 example : checkCirclePacking wrongCountCertificate = false := by decide
