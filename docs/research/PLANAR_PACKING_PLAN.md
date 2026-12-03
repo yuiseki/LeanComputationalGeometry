@@ -169,6 +169,13 @@ The `N = 1..7` values, classical angular bounds, area bound, and moment bound ar
   the public 2026 computer-assisted prepublication claims for `n = 15,16,17,18,20` separately
   from peer-reviewed results and from Lean verification. The complete P9 literature and methods
   review is still in progress.
+- The P9.3 methods assessment now prioritizes Oler's finite packing inequality. For center
+  separation `2` in a compact convex region `C`, it would give
+  `n ≤ Area(C)/(2√3) + Perimeter(C)/4 + 1`; on the radius-`R−1` center disk this has the right
+  asymptotic density constant and an explicit perimeter correction. Formalizing the planar
+  perimeter inequality is a new prerequisite. Delaunay, clipped Voronoi, contact-graph, Pirl-style
+  radial/angular, interval-certificate, and SDP/SOS routes are assessed with their boundary and
+  certificate costs in `CIRCLE_IN_CIRCLE_TARGETS.md`.
 - P5.1 is implemented in `AngularOrder.lean`: `Point2D.toComplex` bridges coordinates to `ℂ`,
   `Point2D.norm_toComplex` preserves the Euclidean norm, and `Point2D.exists_polar` gives a
   positive-radius polar representation for nonzero points. `Point2D.arg_div_coe_angle` connects
