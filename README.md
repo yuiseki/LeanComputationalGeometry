@@ -357,8 +357,9 @@ number of centers grows. The circle-in-circle threshold is characterized through
 `unitDiskMaxSeparation`.
 `unitDiskContainerScale_eq_circleInCircleOptimalRadius` now identifies the two attained
 thresholds exactly: the reciprocal of the largest equal-ball radius in the unit disk is
-`1 + 2 / Dₙ`, where `Dₙ` is the unit-disk maximum separation. Equivalently, that largest
-radius is `Dₙ / (Dₙ + 2)`.
+`1 + 2 / Dₙ`, where `Dₙ` is the unit-disk maximum separation.
+`unitDiskMaxPackingRadius_eq_maxSeparation_div_add_two` states the equivalent radius formula
+directly: `maxPackingRadius = Dₙ / (Dₙ + 2)`.
 
 `DiskGeometry.lean` proves that a closed ball of radius `r ≥ 0` centered at `x` lies in the
 origin-centered closed ball of radius `R` exactly when `‖x‖ + r ≤ R`. The result applies in every

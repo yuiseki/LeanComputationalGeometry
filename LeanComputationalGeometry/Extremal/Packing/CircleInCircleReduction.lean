@@ -328,6 +328,22 @@ theorem unitDiskContainerScale_eq_circleInCircleOptimalRadius
     have hthreshold := (exists_circleInCirclePacking_iff_unitDiskOptimalRadius hn).mp hcic
     simpa [c] using hthreshold
 
+/-- The maximum equal-ball radius in the unit disk is the maximin separation
+divided by that separation plus two. -/
+theorem unitDiskMaxPackingRadius_eq_maxSeparation_div_add_two
+    {n : ℕ} (hn : 2 ≤ n) :
+    unitDiskMaxPackingRadius n hn =
+      unitDiskMaxSeparation n hn / (unitDiskMaxSeparation n hn + 2) := by
+  have hD : 0 < unitDiskMaxSeparation n hn := unitDiskMaxSeparation_pos hn
+  have hscale := unitDiskContainerScale_eq_circleInCircleOptimalRadius hn
+  dsimp [unitDiskContainerScale] at hscale
+  calc
+    unitDiskMaxPackingRadius n hn =
+        ((unitDiskMaxPackingRadius n hn)⁻¹)⁻¹ := by simp
+    _ = (1 + 2 / unitDiskMaxSeparation n hn)⁻¹ := by rw [hscale]
+    _ = unitDiskMaxSeparation n hn / (unitDiskMaxSeparation n hn + 2) := by
+      field_simp [ne_of_gt hD]
+
 /-- Area bound for unit circles packed in a radius-`R` disk: the total area
 of their open interiors is at most the container's area. -/
 theorem circleInCircle_area_bound {n : ℕ} (hn : 1 ≤ n) {R : ℝ}
