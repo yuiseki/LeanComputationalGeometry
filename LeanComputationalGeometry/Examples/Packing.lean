@@ -15,6 +15,14 @@ example : Real.sqrt 3 / 2 ≤ Real.sin (2 * Real.pi / 3) := by
   exact sin_pi_div_three_le_of_mem_middle_third
     (by linarith [Real.pi_pos]) (by ring_nf; linarith [Real.pi_pos])
 
+/-- Opposite quadrilateral angles summing to `π` fit the same sine estimate. -/
+example :
+    Real.sqrt 3 / 2 ≤ Real.sin (Real.pi / 3) ∧
+      Real.sqrt 3 / 2 ≤ Real.sin (2 * Real.pi / 3) := by
+  exact sin_pi_div_three_le_of_two_angles
+    (by linarith [Real.pi_pos]) (by linarith [Real.pi_pos])
+    (by rw [show Real.pi / 3 + 2 * Real.pi / 3 = Real.pi by ring])
+
 /-- The Oler triangle estimate applies to a concrete nondegenerate 3-4-5 triangle. -/
 example : 4 / Real.sqrt 3 * 6 + 5 ≥ 4 + 3 := by
   exact oler_triangle_inequality_of_heron

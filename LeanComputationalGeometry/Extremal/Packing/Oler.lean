@@ -26,6 +26,18 @@ theorem sin_pi_div_three_le_of_mem_middle_third {θ : ℝ}
       (by linarith [Real.pi_pos])
     linarith [Real.pi_pos, h₂]
 
+/-- Two angles each at least `π/3` and with sum at most `π` both lie in the
+middle third of a half-turn. Consequently either one's sine has the Oler
+quadrilateral lower bound. -/
+theorem sin_pi_div_three_le_of_two_angles {θ φ : ℝ}
+    (hθ : Real.pi / 3 ≤ θ) (hφ : Real.pi / 3 ≤ φ)
+    (hsum : θ + φ ≤ Real.pi) :
+    Real.sqrt 3 / 2 ≤ Real.sin θ ∧ Real.sqrt 3 / 2 ≤ Real.sin φ := by
+  have hθupper : θ ≤ 2 * Real.pi / 3 := by linarith
+  have hφupper : φ ≤ 2 * Real.pi / 3 := by linarith
+  exact ⟨sin_pi_div_three_le_of_mem_middle_third hθ hθupper,
+    sin_pi_div_three_le_of_mem_middle_third hφ hφupper⟩
+
 /-- **Triangle estimate from Heron's identity.** If `a ≥ b ≥ c ≥ 1` are the
 side lengths of a triangle of area `A`, then
 `4 A / √3 + a ≥ b + c`. The hypothesis `hHeron` makes the side-length/area
