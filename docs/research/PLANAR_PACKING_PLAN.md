@@ -210,8 +210,10 @@ The `N = 1..7` values, classical angular bounds, area bound, and moment bound ar
 - P9.1 now has a per-size N=8..36 ledger in `CIRCLE_IN_CIRCLE_TARGETS.md`, with the pinned
   registered lower/upper entries, best-known construction values, review-evidence category,
   strongest formal general lower bound, local Lean status, and a concrete remaining question for
-  every N. This is a registry-and-source-metadata audit; primary-source re-reading of all
-  historical papers remains open and is not represented as complete.
+  every N. This is a registry-and-source-metadata audit; the targeted primary-source audit of
+  classical proof evidence for N=8..14 and N=19 is now recorded with access and attribution limits.
+  A broader primary-source audit, especially for N=15..18,20..36, remains open and is not
+  represented as complete.
 - The lower-bound comparison for the general formal inequalities is now recorded in
   `CIRCLE_IN_CIRCLE_TARGETS.md`: the strongest is the angular expression through `n = 5`, `3`
   for `n = 6..9`, and `√n` for `n ≥ 10`. The fixed CSV's registered lower rows remain stronger
@@ -225,6 +227,13 @@ The `N = 1..7` values, classical angular bounds, area bound, and moment bound ar
   claims at 15..18 and 20; a remaining registered lower/upper gap at 21; and upper constructions
   without a registered lower row at 22..36. This is explicitly a source audit, not a claim that
   absent registry entries prove the mathematical literature has no result.
+- At source-audit commit `43e22275620bf2194a79cc1405e6dc72640212d0`, the full local `lake build`
+  passed (9,203 jobs), the explicit `LeanComputationalGeometry.Axioms` target passed (9,202 jobs),
+  all four rational-witness converter tests passed, and the three pinned Leaps point witnesses
+  were accepted by generated Lean `decide` checks. The four-library joint check at the same source
+  revision passed all 9,401 jobs, including `Joint.Axioms`, `JointWorld.Axioms`, and rejection of
+  its deliberate false-proposition probe. All commands ran under the repository's 8 GiB, no-swap,
+  400% CPU resource scope; the joint check confirmed the shared Lean and Mathlib pins.
 - The P9.3 methods assessment now prioritizes Oler's finite packing inequality. For center
   separation `2` in a compact convex region `C`, it would give
   `n ≤ Area(C)/(2√3) + Perimeter(C)/4 + 1`; on the radius-`R−1` center disk this has the right
