@@ -55,4 +55,23 @@ theorem oler_triangle_inequality_of_heron {a b c A : ℝ}
   dsimp [gap] at hscaled
   linarith
 
+/-- **Quadrilateral estimate after the geometric area step.** For four sides
+at least one, the lower bound `A ≥ √3 (s*t + u*v) / 4` implies the local
+inequality used in the quadrilateral case of the elementary Oler proof.
+Deriving this area lower bound from convexity, diagonal constraints, and angle
+estimates is a separate geometric lemma. -/
+theorem oler_quadrilateral_inequality_of_area_lower_bound
+    {s t u v A : ℝ}
+    (hs : 1 ≤ s) (ht : 1 ≤ t) (hu : 1 ≤ u) (hv : 1 ≤ v)
+    (hArea : s * t + u * v ≤ 4 / Real.sqrt 3 * A) :
+    s + t + u + v ≤ 4 / Real.sqrt 3 * A + 2 := by
+  calc
+    s + t + u + v ≤ s * t + u * v + 2 := by
+      have hst : 0 ≤ (s - 1) * (t - 1) :=
+        mul_nonneg (sub_nonneg.mpr hs) (sub_nonneg.mpr ht)
+      have huv : 0 ≤ (u - 1) * (v - 1) :=
+        mul_nonneg (sub_nonneg.mpr hu) (sub_nonneg.mpr hv)
+      nlinarith
+    _ ≤ 4 / Real.sqrt 3 * A + 2 := by linarith
+
 end ComputationalGeometry

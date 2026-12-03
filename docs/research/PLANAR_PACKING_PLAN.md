@@ -297,7 +297,7 @@ The `N = 1..7` values, classical angular bounds, area bound, and moment bound ar
   generated project under the ignored `.lake/joint-check-post-milli-20261204/` path.
 - Oler proof progress: `Extremal/Packing/Oler.lean` now contains
   `oler_triangle_inequality_of_heron`, the ordered-side local triangle estimate derived from
-  Heron's identity. It is imported by the packing umbrella and is included in `Axioms.lean`.
-  This is one local estimate only; the quadrilateral estimate, finite simplicial-complex/Euler
-  count, perimeter interface, and disk specialization remain open. No global Oler bound is
-  claimed.
+  Heron's identity, and `oler_quadrilateral_inequality_of_area_lower_bound`, the side-length
+  algebra in the quadrilateral case. Both are imported by the packing umbrella and included in
+  `Axioms.lean`. The geometric quadrilateral area bound, finite simplicial-complex/Euler count,
+  perimeter interface, and disk specialization remain open. No global Oler bound is claimed.

@@ -382,7 +382,8 @@ than something implied by the current area bound.
 `LeanComputationalGeometry/Extremal/Packing/Oler.lean` proves the local triangle estimate
 `4 A / √3 + a ≥ b + c` from `a ≥ b ≥ c ≥ 1`, `a ≤ b + c`, `A ≥ 0`, and Heron's identity.
 The geometric connection is explicit as a hypothesis, so future work must prove Heron's identity
-for Euclidean triangles and treat degenerate simplices separately. This lemma alone does not prove
-Oler's packing inequality. The quadrilateral estimate, simplicial-complex counting/Euler argument,
-and a reusable planar perimeter/area API are still missing. Oler therefore remains a research
-target rather than a derived circle-packing bound.
+for Euclidean triangles and treat degenerate simplices separately. It also proves the quadrilateral
+side-length algebra from the area premise `s*t + u*v ≤ 4 A / √3` and sides at least one. The
+geometric step deriving that premise from convexity, diagonals, and angles is not yet formalized.
+The simplicial-complex counting/Euler argument and reusable planar perimeter/area API are also
+missing. Oler therefore remains a research target rather than a derived circle-packing bound.
