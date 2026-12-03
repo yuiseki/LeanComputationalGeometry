@@ -94,6 +94,23 @@ theorem card_eq_two_of_mem_edges {e : Finset (Fin n)} (he : e ∈ K.edges) :
 theorem card_eq_three_of_mem_triangles {t : Finset (Fin n)} (ht : t ∈ K.triangles) :
     t.card = 3 := (Finset.mem_filter.mp ht).2
 
+/-- A triangle containing a two-vertex edge has a unique third vertex. -/
+theorem existsUnique_thirdVertex {e t : Finset (Fin n)}
+    (het : e ⊆ t) (he : e.card = 2) (ht : t.card = 3) :
+    ∃! w, w ∈ t ∧ w ∉ e := by
+  have hdiff : (t \ e).card = 1 := by
+    rw [Finset.card_sdiff_of_subset het, ht, he]
+  obtain ⟨w, hdiff_eq⟩ := Finset.card_eq_one.mp hdiff
+  refine ⟨w, ?_, ?_⟩
+  · have hw : w ∈ t ∧ w ∉ e := by
+      have hw' : w ∈ t\ e := by rw [hdiff_eq]; simp
+      exact Finset.mem_sdiff.mp hw'
+    exact hw
+  · intro v hv
+    have hv' : v ∈ t \ e := Finset.mem_sdiff.mpr hv
+    rw [hdiff_eq] at hv'
+    exact Finset.mem_singleton.mp hv'
+
 theorem mem_incidentTriangles_iff {e t : Finset (Fin n)} :
     t ∈ K.incidentTriangles e ↔ t ∈ K.triangles ∧ e ⊆ t := by
   simp [incidentTriangles]

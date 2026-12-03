@@ -4981,3 +4981,7 @@ builds it.
 /-- info: 'ComputationalGeometry.regularPolygon_minimum_distance_isometry' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.regularPolygon_minimum_distance_isometry
+
+/-- info: 'ComputationalGeometry.PlanarSimplicialComplex.existsUnique_thirdVertex' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.PlanarSimplicialComplex.existsUnique_thirdVertex

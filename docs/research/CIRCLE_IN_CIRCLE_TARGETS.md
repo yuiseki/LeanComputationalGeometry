@@ -446,10 +446,11 @@ most three, closed under nonempty subsets and with exact geometric face intersec
 sets include isolated vertices and edges, so the representation is not tied to a convex polygon
 or a simply connected realization. It exposes vertex, edge, and triangle sets, the realization,
 the sum of triangle areas, and `V - E + F`; face closure proves that triangle edges and vertices
-are present. The combinatorial lemma `card_le_two_of_pairwise_negative_products` also proves that
+are present. `existsUnique_thirdVertex` extracts the unique vertex outside an edge contained in a
+triangle. The combinatorial lemma `card_le_two_of_pairwise_negative_products` also proves that
 at most two nonzero side labels can be pairwise opposite; this isolates the final counting step
 once the geometric sign reversal for incident triangles is established. The module, example, and
-public-theorem axiom audit build successfully. The geometric edge-incidence bound,
+public-theorem axiom audit build successfully (9,205 jobs). The geometric edge-incidence bound,
 area/perimeter change formulas, finite minimum-complex construction, edge flip, induction, and
 convex-hull specialization remain unproved. In particular, the area sum is not yet proved equal
 to the measure of the realization.

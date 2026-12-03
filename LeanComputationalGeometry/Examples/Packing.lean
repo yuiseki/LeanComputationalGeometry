@@ -820,4 +820,9 @@ example {n : ℕ} (hn : 2 ≤ n) {ρ : ℝ} (hρ : 0 ≤ ρ)
         2 * ρ * Real.sin (Real.pi / (n : ℝ)) :=
   regularPolygon_minimum_distance_isometry hn hρ f
 
+example : ∃! w : Fin 3, w ∈ ({0, 1, 2} : Finset (Fin 3)) ∧
+    w ∉ ({0, 1} : Finset (Fin 3)) := by
+  exact PlanarSimplicialComplex.existsUnique_thirdVertex
+    (e := {0, 1}) (t := {0, 1, 2}) (by decide) (by decide) (by decide)
+
 end ComputationalGeometry.Examples.Packing
