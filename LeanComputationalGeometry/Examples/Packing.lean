@@ -13,6 +13,10 @@ namespace ComputationalGeometry.Examples.Packing
 open ComputationalGeometry MeasureTheory
 open Pointwise
 
+example (z : ℂ) : 0 ≤ ComputationalGeometry.normalizedArgument z ∧
+    ComputationalGeometry.normalizedArgument z ≤ 2 * Real.pi :=
+  ComputationalGeometry.normalizedArgument_mem z
+
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 /-- Feasibility at a prescribed separation in a dilated compact region is

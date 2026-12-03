@@ -6,6 +6,26 @@ import Mathlib.Analysis.Complex.Angle
 
 namespace ComputationalGeometry
 
+/-- Choose the representative of a complex argument in the interval
+`(0, 2π]`, keeping zero at the equivalent endpoint `2π`. This normalization
+is convenient for sorting finitely many directions without identifying their
+indices. -/
+noncomputable def normalizedArgument (z : ℂ) : ℝ :=
+  if z.arg ≤ 0 then z.arg + 2 * Real.pi else z.arg
+
+/-- The normalized argument lies in the closed interval `[0, 2π]`. -/
+theorem normalizedArgument_mem (z : ℂ) :
+    0 ≤ normalizedArgument z ∧ normalizedArgument z ≤ 2 * Real.pi := by
+  have hz := z.arg_mem_Ioc
+  unfold normalizedArgument
+  by_cases h : z.arg ≤ 0
+  · rw [ite_eq_left h]
+    constructor <;> nlinarith [hz.1, hz.2, Real.pi_pos]
+  · rw [ite_eq_right (by simpa using h)]
+    constructor
+    · exact le_of_lt (lt_of_not_ge h)
+    · nlinarith [hz.2, Real.pi_pos]
+
 /-- Identify a planar point with the complex number having the same coordinates. -/
 noncomputable def Point2D.toComplex (p : Point2D) : ℂ := p.x + p.y * Complex.I
 

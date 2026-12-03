@@ -138,7 +138,9 @@ The `N = 1..7` values, classical angular bounds, area bound, and moment bound ar
   sorting a `Finset` of argument values would collapse points on the same ray. The planned route
   is to sort `(normalized argument, original index)` entries, prove the telescoping sum for the
   adjacent real gaps together with the wraparound gap, and then transfer the smallest-gap bound
-  to `InnerProductGeometry.angle` using the existing argument/angle bridge.
+  to `InnerProductGeometry.angle` using the existing argument/angle bridge. The first helper,
+  `normalizedArgument_mem`, now moves each complex argument into `[0, 2π]`; indexed sorting and
+  the cyclic-gap sum are still outstanding.
 - P5.3 is complete in `RadialDistance.lean`: `norm_sub_le_radial_angle_bound` proves the stated
   unequal-radius maximum estimate in every real inner-product space, including configurations
   with the origin. `dist_eq_two_mul_radius_sin_half_angle` additionally gives equality for
