@@ -93,10 +93,11 @@ The fixed-snapshot plain `LowerBound` and `UpperBound` adapters are now present 
 `n = 1..7`. For `n = 4,6,7`, the radical-form statements are also proved. The `n = 5`
 optimal value remains exact internally and in the plain external statements; no unsupported
 claim is made that its trigonometric expression has the fixed radical syntax.
-Candidate N=4,6,7 lower-certificate records and the required external proof-port boundary are
-documented in [CIRCLE_IN_CIRCLE_CERTIFICATE_DRAFTS.md](CIRCLE_IN_CIRCLE_CERTIFICATE_DRAFTS.md).
-They are explicitly non-submittable until the proof declarations are ported into the fixed Leaps
-project and pass its independent certificate checker.
+N=4,6,7 lower-certificate records and the external proof-port boundary are documented in
+[CIRCLE_IN_CIRCLE_CERTIFICATE_DRAFTS.md](CIRCLE_IN_CIRCLE_CERTIFICATE_DRAFTS.md). The portable
+proof module has been installed in an isolated worktree at the fixed Leaps snapshot, and the
+official structural checker plus Lean certificate checker both pass for all three. The records
+are ready for review or submission; no external PR or source-checkout edit was made.
 
 ### Formalization status update (2026-12-03)
 

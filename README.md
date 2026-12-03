@@ -391,11 +391,12 @@ cyclic ordering of finite directions and the resulting all-`N` packing bound. Th
 reuses `IsSep` rather than duplicating it. See the
 [planar packing research plan](docs/research/PLANAR_PACKING_PLAN.md) and the
 [fixed circle-in-circle target ledger](docs/research/CIRCLE_IN_CIRCLE_TARGETS.md), plus the
-[external certificate drafts](docs/research/CIRCLE_IN_CIRCLE_CERTIFICATE_DRAFTS.md), for the
-audited foundations, external specification snapshot, and staged proof targets. The certificate
-draft document now includes a standalone angular proof for the exact Leaps `RadicalLowerBound`
-statements at N=4,6,7. It compiles against the fixed external source snapshot; installation and
-certificate-workflow validation in that project remain outstanding.
+[external certificate record](docs/research/CIRCLE_IN_CIRCLE_CERTIFICATE_DRAFTS.md), for the
+audited foundations, external specification snapshot, and staged proof targets. The standalone
+angular proof for the exact Leaps `RadicalLowerBound` statements at N=4,6,7 has passed the
+official certificate ingestion checker on the fixed external snapshot. The document records the
+reproducible installation and verification command. The Oler simplicial-complex induction,
+convex-hull specialization, and resulting circle-packing bound remain unfinished research work.
 
 ### One-dimensional searching and cost bounds
 

@@ -9,6 +9,8 @@ public import Mathlib.Data.List.Sort
 public import Mathlib.Geometry.Euclidean.Triangle
 public import Mathlib.Order.Prod.Lex.Basic
 
+public section
+
 /-! Portable angular lower-bound proof draft for the fixed Leaps snapshot.
 It depends only on the external statement and Mathlib. -/
 

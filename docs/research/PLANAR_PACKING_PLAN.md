@@ -50,7 +50,7 @@ The external trusted statement defines `Plane := EuclideanSpace ℝ (Fin 2)`. `I
 | P5 | Circular order of directions and radial distance inequalities | `Real.Angle`/`Complex.arg` or Mathlib angle APIs | Cyclic-gap theorem, unequal-radius distance bound, and resulting all-`N` circle bound |
 | P6 | Construct regular polygons and prove exact global optimality for `N = 1..7` | P2–P5 | Feasibility and lower bound are both proved for every real container radius |
 | P7 | Rational-coordinate checker, soundness, negative cases, and external witness conversion | Exact rational/integer geometry; P1 and P3 | Soundness theorem, acceptance/rejection examples, and no float-based proof assumptions |
-| P8 | Plain external lower/upper adapters for `N = 1..7`, RadicalBound adapters and certificate drafts for `N = 4,6,7` | Exact internal theorems; fixed external definitions | Fixed-SHA compatibility checks; drafts do not change trusted statements |
+| P8 | Plain external lower/upper adapters for `N = 1..7`, RadicalBound adapters and certificate ingestion for `N = 4,6,7` | Exact internal theorems; fixed external definitions | Fixed-SHA compatibility checks and successful official ingestion; no trusted statements changed |
 | Final | Update README and research ledgers; run module builds, full build, axiom audit, negative/positive checks, and four-library joint check | All milestones; unchanged sibling APIs | All required checks pass; report exact SHA, assumptions, theorem types, and remaining blockers |
 
 P9 (a literature and methods ledger for `N = 8..36`, plus comparison of general bounds and future proof methods) begins only after P0–P8. Large numerical searches are explicitly out of scope for this mission.
@@ -61,14 +61,17 @@ The `N = 1..7` values, classical angular bounds, area bound, and moment bound ar
 
 ## Implementation log
 
-- A portable external proof draft now lives in `research/LeapsCircleInCircleAngularDraft.lean`.
+- A portable external proof now lives in `research/LeapsCircleInCircleAngularDraft.lean`.
   It reuses the fixed Leaps snapshot's `CircleInCircleBasic` containment and disjointness lemmas,
   ports the finite angular-order and unequal-radius distance arguments without importing this
   library, and proves the actual external `RadicalLowerBound` types for N=4,6,7. The complete
   file compiles with `lake env lean` in the fixed external project after building
   `LeapsInBounds.Proofs.CircleInCircleBasic`; the file also requests a kernel axiom report for
-  each certificate theorem. It has not yet been installed into that project's source tree or
-  run through its certificate ingestion workflow.
+  each certificate theorem. Commit `a6ae5665c5c18bafae09da57a4693987a29082e7` was checked out
+  into an isolated worktree; the proof module was installed there and all three certificate YAML
+  records passed the official structural and Lean ingestion checks. The repeatable procedure is
+  `scripts/verify_leaps_circle_in_circle_certificates.sh`; it guards the snapshot SHA and only
+  writes inside the supplied worktree. No external PR was opened.
 - `eb2711a` completes the initial foundation audit, fixed external specification snapshot, and target ledger (P0).
 - `3d4f297` starts P1 with `IsBallPacking`, `erodedRegion`, erosion monotonicity, and
   `isBallPacking_of_isSep` for arbitrary pseudometric spaces.

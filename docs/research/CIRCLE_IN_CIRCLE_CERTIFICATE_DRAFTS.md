@@ -1,21 +1,22 @@
-# Circle-in-circle external certificate drafts
+# Circle-in-circle external certificates
 
 These are candidate lower-bound certificates for the fixed Leaps in Bounds
 snapshot `a6ae5665c5c18bafae09da57a4693987a29082e7`. A portable proof draft now
 compiles directly in that snapshot's Lean environment while remaining in this
 repository. It imports the external statement and its existing basic geometric
-lemmas, then proves the angular argument without importing this library. No
-external file is changed and no pull request is opened. The proof has not yet
-been installed as a module in Leaps' `formal/` project or run through its
-certificate ingestion workflow, so these records remain drafts.
+lemmas, then proves the angular argument without importing this library. The
+proof was installed in an isolated worktree of that snapshot and all three
+certificates passed Leaps' official ingestion checker. No source checkout or
+upstream branch was changed, and no pull request was opened. The records below
+are therefore verified integration artifacts, but remain unsubmitted.
 
 ## Candidate claims
 
-| Constant | Exact value | Local theorem | Construction / lower-bound route |
+| Constant | Exact value | Installed theorem | Construction / lower-bound route |
 |---|---|---|---|
-| `circle-in-circle-4` | `1 + √2` | `LeapsInBounds.Proofs.CircleInCircleAngularDraft.radicalLowerBound_four` | Square construction for the matching upper bound; general angular lower bound, specialized to four centers |
-| `circle-in-circle-6` | `3` | `LeapsInBounds.Proofs.CircleInCircleAngularDraft.radicalLowerBound_six` | Regular hexagon construction; the angular bound gives the matching lower bound |
-| `circle-in-circle-7` | `3` | `LeapsInBounds.Proofs.CircleInCircleAngularDraft.radicalLowerBound_seven` | Center plus radius-2 regular hexagon; the general angular bound specializes to three |
+| `circle-in-circle-4` | `1 + √2` | `LeapsInBounds.Proofs.CircleInCircleLeanCertificate.radicalLowerBound_four` | Square construction for the matching upper bound; general angular lower bound, specialized to four centers |
+| `circle-in-circle-6` | `3` | `LeapsInBounds.Proofs.CircleInCircleLeanCertificate.radicalLowerBound_six` | Regular hexagon construction; the angular bound gives the matching lower bound |
+| `circle-in-circle-7` | `3` | `LeapsInBounds.Proofs.CircleInCircleLeanCertificate.radicalLowerBound_seven` | Center plus radius-2 regular hexagon; the general angular bound specializes to three |
 
 The portable declarations in
 `research/LeapsCircleInCircleAngularDraft.lean` have the exact public types:
@@ -26,11 +27,12 @@ LeapsInBounds.CircleInCircle.RadicalLowerBound 6 [(3, 1)] 1
 LeapsInBounds.CircleInCircle.RadicalLowerBound 7 [(3, 1)] 1
 ```
 
-## Draft certificate records
+## Certificate records
 
-The `module` and `theorem` values below match the portable file's namespace and
-declaration names. The file still must be added to the external project and
-validated by its certificate ingestion workflow before submission.
+The `module` and `theorem` values below match the installed module and passed
+the external certificate ingestion workflow. These records are materialized
+by `scripts/verify_leaps_circle_in_circle_certificates.sh` in a worktree at
+the fixed snapshot.
 
 ```yaml
 constant: circle-in-circle-4
@@ -38,11 +40,11 @@ bound: lower
 value: '1+\sqrt{2}'
 kind: lean
 lean:
-  module: LeapsInBounds.Proofs.CircleInCircleAngularDraft
-  theorem: LeapsInBounds.Proofs.CircleInCircleAngularDraft.radicalLowerBound_four
+  module: LeapsInBounds.Proofs.CircleInCircleLeanCertificate
+  theorem: LeapsInBounds.Proofs.CircleInCircleLeanCertificate.radicalLowerBound_four
 submitted_by: yuiseki
-source: graham-1968
-notes: Draft only. Install the checked proof module and run the external certificate workflow before submission.
+date: 2026-12-04
+notes: The angular lower-bound proof was formalized in Lean by YuiClaw and adapted from the fixed Leaps in Bounds snapshot; it proves the registered RadicalLowerBound statement directly.
 ```
 
 ```yaml
@@ -51,11 +53,11 @@ bound: lower
 value: '3'
 kind: lean
 lean:
-  module: LeapsInBounds.Proofs.CircleInCircleAngularDraft
-  theorem: LeapsInBounds.Proofs.CircleInCircleAngularDraft.radicalLowerBound_six
+  module: LeapsInBounds.Proofs.CircleInCircleLeanCertificate
+  theorem: LeapsInBounds.Proofs.CircleInCircleLeanCertificate.radicalLowerBound_six
 submitted_by: yuiseki
-source: graham-1968
-notes: Draft only. Install the checked proof module and run the external certificate workflow before submission.
+date: 2026-12-04
+notes: The angular lower-bound proof was formalized in Lean by YuiClaw and adapted from the fixed Leaps in Bounds snapshot; it proves the registered RadicalLowerBound statement directly.
 ```
 
 ```yaml
@@ -64,11 +66,11 @@ bound: lower
 value: '3'
 kind: lean
 lean:
-  module: LeapsInBounds.Proofs.CircleInCircleAngularDraft
-  theorem: LeapsInBounds.Proofs.CircleInCircleAngularDraft.radicalLowerBound_seven
+  module: LeapsInBounds.Proofs.CircleInCircleLeanCertificate
+  theorem: LeapsInBounds.Proofs.CircleInCircleLeanCertificate.radicalLowerBound_seven
 submitted_by: yuiseki
-source: graham-1968
-notes: Draft only. Install the checked proof module and run the external certificate workflow before submission.
+date: 2026-12-04
+notes: The angular lower-bound proof was formalized in Lean by YuiClaw and adapted from the fixed Leaps in Bounds snapshot; it proves the registered RadicalLowerBound statement directly.
 ```
 
 The matching upper bounds already have exact geometric witnesses in the fixed
@@ -78,4 +80,19 @@ uses its `n ≥ 6` specialization. The complete proof file was checked with
 `lake env lean` from the fixed external `formal/` project after building
 `LeapsInBounds.Proofs.CircleInCircleBasic`. `RadicalLowerBound` statement
 identity is also checked by `research/LeapsInBoundsCompatCheck.lean`. The
-external certificate ingestion workflow remains unverified.
+reproducible verification command (after installing the snapshot's Python
+requirements) is:
+
+```bash
+LEAPS_PYTHON=/path/to/leaps/.venv/bin/python \
+  systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 \
+  -p CPUQuota=400% -- bash scripts/verify_leaps_circle_in_circle_certificates.sh \
+  /path/to/leaps-in-bounds-at-a6ae5665c5c18bafae09da57a4693987a29082e7
+```
+
+On 2026-12-04, the structural check recognized all three as new lower bounds,
+and `verify_certificates.py ... --dry-run --base HEAD` reported `Lean: 3 of 3
+ok` and `3 of 3 certificates passed`. That official check builds the proof
+module, compares each theorem with the trusted generated statement, replays
+proof declarations through the kernel, and checks the allowed axiom set. The
+fixed snapshot's full `lake build` result is recorded below once it completes.
