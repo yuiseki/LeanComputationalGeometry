@@ -4514,6 +4514,22 @@ builds it.
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.exists_circleInCirclePacking_angular_lower_bound
 
+/-- info: 'ComputationalGeometry.one_le_two_sin_pi_div_n' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.one_le_two_sin_pi_div_n
+
+/-- info: 'ComputationalGeometry.two_sin_pi_div_n_le_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.two_sin_pi_div_n_le_one
+
+/-- info: 'ComputationalGeometry.circleInCircle_chord_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.circleInCircle_chord_lower_bound
+
+/-- info: 'ComputationalGeometry.circleInCircle_three_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.circleInCircle_three_lower_bound
+
 /-- info: 'ComputationalGeometry.maxPackingRadius' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.maxPackingRadius

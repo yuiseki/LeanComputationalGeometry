@@ -355,6 +355,24 @@ example {n : ℕ} (hn : 2 ≤ n) {R : ℝ}
     1 + 2 / max 1 (2 * Real.sin (Real.pi / (n : ℝ))) ≤ R :=
   exists_circleInCirclePacking_angular_lower_bound hn h
 
+example {n : ℕ} (hn2 : 2 ≤ n) (hn6 : n ≤ 6) :
+    1 ≤ 2 * Real.sin (Real.pi / (n : ℝ)) :=
+  one_le_two_sin_pi_div_n hn2 hn6
+
+example {n : ℕ} (hn : 6 ≤ n) :
+    2 * Real.sin (Real.pi / (n : ℝ)) ≤ 1 :=
+  two_sin_pi_div_n_le_one hn
+
+example {n : ℕ} (hn2 : 2 ≤ n) (hn6 : n ≤ 6) {R : ℝ}
+    {x : Fin n → Point2D} (h : IsCircleInCirclePacking R x) :
+    1 + 1 / Real.sin (Real.pi / (n : ℝ)) ≤ R :=
+  circleInCircle_chord_lower_bound hn2 hn6 h
+
+example {n : ℕ} (hn : 6 ≤ n) {R : ℝ}
+    {x : Fin n → Point2D} (h : IsCircleInCirclePacking R x) :
+    3 ≤ R :=
+  circleInCircle_three_lower_bound hn h
+
 example {p q : Point2D} (h : ‖p‖ = ‖q‖) :
     dist p q = 2 * ‖p‖ * Real.sin (InnerProductGeometry.angle p q / 2) :=
   dist_eq_two_mul_radius_sin_half_angle p q h
