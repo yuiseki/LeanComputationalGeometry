@@ -91,11 +91,11 @@ The CSV may contain multiple historical rows of different strength; the table pr
 
 ### Formalization status update (2026-12-03)
 
-Commit `1d18872` proves the cyclic-direction angle bound for every finite family of nonzero planar
-vectors and the corresponding pair-distance bound for arbitrary points in a disk. The latter
-handles configurations containing the origin separately. This establishes the geometric estimate
-needed for the all-`n` circle lower bound, but the connection from that estimate to
-`unitDiskMaxSeparation` and `R(n)` has not yet been proved. These are formalization milestones for
+Commit `8bee454` connects the cyclic-direction angle bound and the disk pair-distance bound to the
+attained `unitDiskMaxSeparation`, proving the general feasibility lower bound
+`1 + 2 / max 1 (2 * sin (π/n)) ≤ R` for every `n ≥ 2`. The pair-distance argument handles
+configurations containing the origin separately. Reducing this expression in the listed ranges
+and proving the exact optima for `n = 1..7` remain open. These are formalization milestones for
 classical bounds, not new packing records.
 
 The all-`n` tasks formalize known bounds. They do not claim a new numerical record. In particular, `n = 15` has a nested-radical expression not directly represented by the external `radical` syntax (a sum of rational multiples of square roots); `n = 5`'s trigonometric expression also needs a proved algebraic conversion or a conservative rational bound before it can be emitted through that interface.

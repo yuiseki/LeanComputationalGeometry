@@ -144,6 +144,9 @@ The `N = 1..7` values, classical angular bounds, area bound, and moment bound ar
   equal-norm vectors.
 - P5.4 is implemented as `exists_pair_dist_le_of_ball`: for any `n ≥ 2` points in a radius-`ρ`
   disk, some distinct pair has distance at most `ρ * max 1 (2 * sin (π/n))`. The proof handles
-  the origin directly and otherwise combines P5.2 with P5.3. The remaining P5.5 work is to connect
-  this unit-disk pair bound through `unitDiskMaxSeparation` to the corresponding circle-in-circle
-  radius lower bound, then verify the stated special cases.
+  the origin directly and otherwise combines P5.2 with P5.3.
+- Commit `8bee454` completes that connection in `CircleInCircleAngularBound.lean`:
+  `unitDiskMaxSeparation_le_angularBound` bounds the attained maximin separation and
+  `exists_circleInCirclePacking_angular_lower_bound` proves, for every `n ≥ 2`,
+  `1 + 2 / max 1 (2 * sin (π/n)) ≤ R` whenever such a packing exists. The special-case
+  simplifications for `n = 2..6` and `n ≥ 6` and the optimality proofs remain to be connected.
