@@ -274,3 +274,11 @@ The `N = 1..7` values, classical angular bounds, area bound, and moment bound ar
   `lake build LeanComputationalGeometry.Examples.Packing LeanComputationalGeometry.Axioms` also
   passed (9,202 jobs). The pinned Leaps witness converter suite passes four tests, and its three
   real-witness Lean integration examples are accepted by `decide`.
+- After the exact small-`n` threshold aggregator and rational thousandth-bound additions, the
+  four-library joint check was rerun from `LeanComputationalGeometry.codex` at
+  `5c9f2eb65e1971695b6bc9425e65888d1c698abd`. `LeanGeodesy.codex`, `LeanGeospatial.codex`,
+  `LeanSpatialStatistics`, and this checkout all matched Lean `v4.35.0` and Mathlib
+  `56a005855ea17e0b0958f73ec801ae140b0a1679`. `Joint`, `Joint.Axioms`, `JointWorld`, and
+  `JointWorld.Axioms` built successfully (9,401 jobs), and the deliberately false proposition
+  was rejected. The run used the required 8 GiB memory, no-swap, 400% CPU scope and retained its
+  generated project under the ignored `.lake/joint-check-post-milli-20261204/` path.
