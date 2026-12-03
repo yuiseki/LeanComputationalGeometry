@@ -61,6 +61,14 @@ theorem angularOrder_nodup {n : ℕ} (x : Fin n → Point2D) :
   have hindex := congrArg (fun e : ℝ ×ₗ Fin n => (ofLex e).2) hij
   simpa using hindex
 
+/-- Every sorted entry records one original point index. -/
+theorem angularOrder_entry_exists_index {n : ℕ} (x : Fin n → Point2D)
+    {e : ℝ ×ₗ Fin n} (he : e ∈ angularOrder x) :
+    ∃ i, e = toLex (normalizedArgument (x i).toComplex, i) := by
+  have hsource := (angularOrder_perm x).mem_iff.mp he
+  rcases List.mem_ofFn.mp hsource with ⟨i, hi⟩
+  exact ⟨i, hi.symm⟩
+
 /-- The angular entries are in nondecreasing lexicographic order. -/
 theorem angularOrder_pairwise {n : ℕ} (x : Fin n → Point2D) :
     List.Pairwise (· ≤ ·) (angularOrder x) := by
@@ -159,6 +167,54 @@ def linearGapPairs {α : Type*} : List α → List (α × α)
   | [_] => []
   | a :: b :: rest => (a, b) :: linearGapPairs (b :: rest)
 
+/-- Each endpoint of an adjacent pair occurs in the underlying list. -/
+theorem mem_endpoints_of_mem_linearGapPairs {α : Type*} {l : List α}
+    {a b : α} (h : (a, b) ∈ linearGapPairs l) : a ∈ l ∧ b ∈ l := by
+  induction l with
+  | nil => simp [linearGapPairs] at h
+  | cons c rest ih =>
+    cases rest with
+    | nil => simp [linearGapPairs] at h
+    | cons d tail =>
+      simp only [linearGapPairs, List.mem_cons] at h
+      rcases h with heq | htail
+      · cases heq
+        simp
+      · obtain ⟨ha, hb⟩ := ih htail
+        exact ⟨List.mem_cons_of_mem c ha, List.mem_cons_of_mem c hb⟩
+
+/-- An adjacent pair in a nodup list has distinct entries. -/
+theorem ne_of_mem_linearGapPairs {α : Type*} {l : List α} (hl : l.Nodup)
+    {a b : α} (h : (a, b) ∈ linearGapPairs l) : a ≠ b := by
+  induction l with
+  | nil => simp [linearGapPairs] at h
+  | cons c rest ih =>
+    cases rest with
+    | nil => simp [linearGapPairs] at h
+    | cons d tail =>
+      simp only [linearGapPairs, List.mem_cons] at h
+      have hnod := List.nodup_cons.mp hl
+      rcases h with heq | htail
+      · cases heq
+        intro hcd
+        apply hnod.1
+        simp [hcd]
+      · exact ih hnod.2 htail
+
+/-- The endpoints of an adjacent pair of sorted angular entries have distinct
+original indices. -/
+theorem angularGapPair_indices_ne {n : ℕ} (x : Fin n → Point2D)
+    {e₁ e₂ : ℝ ×ₗ Fin n}
+    (hp : (e₁, e₂) ∈ linearGapPairs (angularOrder x)) :
+    (ofLex e₁).2 ≠ (ofLex e₂).2 := by
+  have hentries := ne_of_mem_linearGapPairs (angularOrder_nodup x) hp
+  have hmem := mem_endpoints_of_mem_linearGapPairs hp
+  obtain ⟨i, hi⟩ := angularOrder_entry_exists_index x hmem.1
+  obtain ⟨j, hj⟩ := angularOrder_entry_exists_index x hmem.2
+  intro hsame
+  have hij : i = j := by simpa [hi, hj] using hsame
+  exact hentries (by rw [hi, hj, hij])
+
 /-- The list of forward differences between adjacent entries. -/
 def linearGaps : List ℝ → List ℝ
   | [] => []
@@ -212,6 +268,21 @@ theorem exists_adjacentAngularEntries_of_linearGap_mem {n : ℕ}
   have hpair' := Prod.mk.inj hpair
   rcases hpair' with ⟨rfl, rfl⟩
   exact ⟨e₁, e₂, he, hvalue⟩
+
+/-- A linear angular gap is the difference of normalized arguments of two
+distinct original points. -/
+theorem exists_distinctIndices_of_linearAngularGap {n : ℕ}
+    (x : Fin n → Point2D) {gap : ℝ}
+    (hgap : gap ∈ linearGaps (angularArguments x)) :
+    ∃ i j, i ≠ j ∧ gap = normalizedArgument (x j).toComplex -
+      normalizedArgument (x i).toComplex := by
+  obtain ⟨e₁, e₂, hp, hval⟩ := exists_adjacentAngularEntries_of_linearGap_mem x hgap
+  have hm := mem_endpoints_of_mem_linearGapPairs hp
+  obtain ⟨i, hi⟩ := angularOrder_entry_exists_index x hm.1
+  obtain ⟨j, hj⟩ := angularOrder_entry_exists_index x hm.2
+  refine ⟨i, j, ?_, ?_⟩
+  · simpa [hi, hj] using angularGapPair_indices_ne x hp
+  · simpa [hi, hj] using hval
 
 /-- A nonempty list of `n` values has `n - 1` linear gaps. -/
 theorem linearGaps_length : ∀ {l : List ℝ}, l ≠ [] →

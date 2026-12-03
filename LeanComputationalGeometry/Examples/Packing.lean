@@ -29,6 +29,12 @@ example {n : ℕ} (x : Fin n → Point2D) :
     List.Nodup (ComputationalGeometry.angularOrder x) :=
   ComputationalGeometry.angularOrder_nodup x
 
+example {n : ℕ} (x : Fin n → Point2D) {e₁ e₂ : ℝ ×ₗ Fin n}
+    (h : (e₁, e₂) ∈ ComputationalGeometry.linearGapPairs
+      (ComputationalGeometry.angularOrder x)) :
+    (ofLex e₁).2 ≠ (ofLex e₂).2 :=
+  ComputationalGeometry.angularGapPair_indices_ne x h
+
 example {n : ℕ} (x : Fin n → Point2D) :
     (ComputationalGeometry.angularArguments x).length = n :=
   ComputationalGeometry.angularArguments_length x
@@ -78,6 +84,10 @@ example {l : List ℝ} {gap : ℝ} (hgap : gap ∈ ComputationalGeometry.linearG
     ∃ a b, (a, b) ∈ ComputationalGeometry.linearGapPairs l ∧ gap = b - a :=
   ComputationalGeometry.exists_linearGapPair_of_mem hgap
 
+example {α : Type*} {l : List α} (hl : l.Nodup) {a b : α}
+    (h : (a, b) ∈ ComputationalGeometry.linearGapPairs l) : a ≠ b :=
+  ComputationalGeometry.ne_of_mem_linearGapPairs hl h
+
 example {n : ℕ} (x : Fin n → Point2D) {gap : ℝ}
     (hgap : gap ∈ ComputationalGeometry.linearGaps
       (ComputationalGeometry.angularArguments x)) :
@@ -85,6 +95,13 @@ example {n : ℕ} (x : Fin n → Point2D) {gap : ℝ}
       (ComputationalGeometry.angularOrder x) ∧
       gap = (ofLex e₂).1 - (ofLex e₁).1 :=
   ComputationalGeometry.exists_adjacentAngularEntries_of_linearGap_mem x hgap
+
+example {n : ℕ} (x : Fin n → Point2D) {gap : ℝ}
+    (hgap : gap ∈ ComputationalGeometry.linearGaps
+      (ComputationalGeometry.angularArguments x)) :
+    ∃ i j, i ≠ j ∧ gap = ComputationalGeometry.normalizedArgument
+        (x j).toComplex - ComputationalGeometry.normalizedArgument (x i).toComplex :=
+  ComputationalGeometry.exists_distinctIndices_of_linearAngularGap x hgap
 
 example {n : ℕ} (hn : 0 < n) (x : Fin n → Point2D) :
     ∃ gap ∈ ComputationalGeometry.angularGaps x,

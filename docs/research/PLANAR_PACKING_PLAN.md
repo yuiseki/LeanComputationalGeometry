@@ -148,7 +148,9 @@ The `N = 1..7` values, classical angular bounds, area bound, and moment bound ar
   two distinct points remain outstanding. `linearGapPairs` now records the adjacent indexed
   entries behind each linear gap, with membership recovery through `exists_linearGapPair_of_mem`
   and `exists_adjacentAngularEntries_of_linearGap_mem`; `angularOrder_nodup` records that sorting
-  retains each source index exactly once.
+  retains each source index exactly once. `exists_distinctIndices_of_linearAngularGap` now recovers
+  distinct original point indices and their normalized-argument difference in the linear-gap case;
+  the cyclic wraparound case and transfer to `InnerProductGeometry.angle` remain open.
   `linearGapSum_eq_last_sub_head` and `cyclicGapSum_eq_two_pi` now prove the telescoping identity
   for an arbitrary nonempty real list. `linearGapSum_nonneg` and `cyclicGapSum_nonneg` establish
   nonnegativity from sortedness and endpoint bounds. Applying these results to `angularOrder` and
