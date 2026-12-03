@@ -128,34 +128,22 @@ The `N = 1..7` values, classical angular bounds, area bound, and moment bound ar
   `exists_circleInCirclePacking_two_iff` proves `2`, and
   `exists_circleInCirclePacking_three_iff` proves `1 + 2/√3`. Each includes an attaining
   configuration and a lower bound. The cases `N = 4,…,7` remain open.
-- P5.1 has begun in `AngularOrder.lean`: `Point2D.toComplex` bridges coordinates to `ℂ`,
+- P5.1 is implemented in `AngularOrder.lean`: `Point2D.toComplex` bridges coordinates to `ℂ`,
   `Point2D.norm_toComplex` preserves the Euclidean norm, and `Point2D.exists_polar` gives a
   positive-radius polar representation for nonzero points. `Point2D.arg_div_coe_angle` connects
   the oriented difference to Mathlib's circle-valued angle. `Point2D.angle_eq_abs_arg_div` proves
-  that the usual non-oriented angle is the absolute value of that argument difference, using a
-  norm-preserving complex bridge and Mathlib's complex angle theorem. Finite circular ordering
-  and angle bounds remain open. For P5.2, the ordering must retain indices when arguments repeat;
-  sorting a `Finset` of argument values would collapse points on the same ray. The planned route
-  is to sort `(normalized argument, original index)` entries, prove the telescoping sum for the
-  adjacent real gaps together with the wraparound gap, and then transfer the smallest-gap bound
-  to `InnerProductGeometry.angle` using the existing argument/angle bridge. `normalizedArgument_mem`
-  moves each complex argument into `[0, 2π]`; `angularOrder` now sorts all `Fin n` entries by
-  normalized argument and original index, with proved permutation, length preservation, and
-  pairwise ordering. Its `angularArguments` projection preserves length and sortedness, and each
-  projected value remains in `[0, 2π]`. For each nonempty configuration, `angularGaps` gives one
-  nonnegative gap per point and sums to `2π`; `exists_mem_le_average` then yields a cyclic gap at
-  most `2π/n`. Extracting the endpoints of that gap and transferring it to the usual angle between
-  two distinct points remain outstanding. `linearGapPairs` now records the adjacent indexed
-  entries behind each linear gap, with membership recovery through `exists_linearGapPair_of_mem`
-  and `exists_adjacentAngularEntries_of_linearGap_mem`; `angularOrder_nodup` records that sorting
-  retains each source index exactly once. `exists_distinctIndices_of_linearAngularGap` now recovers
-  distinct original point indices and their normalized-argument difference in the linear-gap case;
-  the cyclic wraparound case and transfer to `InnerProductGeometry.angle` remain open.
-  `linearGapSum_eq_last_sub_head` and `cyclicGapSum_eq_two_pi` now prove the telescoping identity
-  for an arbitrary nonempty real list. `linearGapSum_nonneg` and `cyclicGapSum_nonneg` establish
-  nonnegativity from sortedness and endpoint bounds. Applying these results to `angularOrder` and
-  deriving the resulting angle bound are still outstanding.
+  that the usual non-oriented angle is the absolute value of that argument difference.
+- P5.2 is complete for nonzero directions. `angularOrder` sorts `(normalized argument, original
+  index)`, preserving repeated directions and every source index. The list of cyclic gaps sums to
+  `2π`, and `exists_distinctIndices_angle_le_average` gives distinct nonzero points with usual
+  angle at most `2π/n`. The proof covers both linear gaps and the cut-crossing gap; endpoint
+  distinctness follows from nodup rather than an assumption that all arguments differ.
 - P5.3 is complete in `RadialDistance.lean`: `norm_sub_le_radial_angle_bound` proves the stated
   unequal-radius maximum estimate in every real inner-product space, including configurations
   with the origin. `dist_eq_two_mul_radius_sin_half_angle` additionally gives equality for
   equal-norm vectors.
+- P5.4 is implemented as `exists_pair_dist_le_of_ball`: for any `n ≥ 2` points in a radius-`ρ`
+  disk, some distinct pair has distance at most `ρ * max 1 (2 * sin (π/n))`. The proof handles
+  the origin directly and otherwise combines P5.2 with P5.3. The remaining P5.5 work is to connect
+  this unit-disk pair bound through `unitDiskMaxSeparation` to the corresponding circle-in-circle
+  radius lower bound, then verify the stated special cases.

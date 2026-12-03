@@ -89,4 +89,13 @@ The CSV may contain multiple historical rows of different strength; the table pr
 | all `n ≥ 2` | angular registered bounds | Unit-disk maximin reduction and angular-distance estimate | General theorem; state `sin`/angle hypotheses explicitly |
 | all `n ≥ 1` | area and moment registered bounds | Arbitrary-domain area bound and inner-product moment identity | Measurability/finite-volume hypotheses and separate equality cases |
 
+### Formalization status update (2026-12-03)
+
+Commit `1d18872` proves the cyclic-direction angle bound for every finite family of nonzero planar
+vectors and the corresponding pair-distance bound for arbitrary points in a disk. The latter
+handles configurations containing the origin separately. This establishes the geometric estimate
+needed for the all-`n` circle lower bound, but the connection from that estimate to
+`unitDiskMaxSeparation` and `R(n)` has not yet been proved. These are formalization milestones for
+classical bounds, not new packing records.
+
 The all-`n` tasks formalize known bounds. They do not claim a new numerical record. In particular, `n = 15` has a nested-radical expression not directly represented by the external `radical` syntax (a sum of rational multiples of square roots); `n = 5`'s trigonometric expression also needs a proved algebraic conversion or a conservative rational bound before it can be emitted through that interface.
