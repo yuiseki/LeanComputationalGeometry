@@ -317,3 +317,10 @@ The `N = 1..7` values, classical angular bounds, area bound, and moment bound ar
   and longest-diagonal hypotheses from a convex quadrilateral remains open. The finite
   simplicial-complex/Euler count, perimeter interface, and disk specialization remain open. No
   global Oler bound is claimed.
+- At `787f7f510052c5e8f2da96bb73af3d85736c4db9`, the full root build passed (9,204 jobs).
+  The four-library joint check was rerun with `LeanGeodesy.codex`, `LeanGeospatial.codex`,
+  `LeanSpatialStatistics`, and this checkout; all pinned Lean/Mathlib versions matched, the
+  `Joint`, `Joint.Axioms`, `JointWorld`, and `JointWorld.Axioms` targets passed (9,402 jobs), and
+  the script rejected its deliberately false proposition. The bounded run used the prescribed
+  8 GiB/no-swap/400% CPU scope and the generated project is under the ignored
+  `.lake/joint-check-followup-787f7f5/` directory.
