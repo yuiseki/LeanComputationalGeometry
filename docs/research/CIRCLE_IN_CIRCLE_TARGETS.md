@@ -459,9 +459,11 @@ orientation lemma `orient_lt_zero_of_shared_edge_faces` now proves opposite sign
 third vertices. `orient_ne_zero_of_triangle_face` obtains nonzero orientation directly from the
 face's stored affine independence, by restricting that independent family to `Fin 3`.
 `orient_mul_neg_of_shared_edge_faces` packages the result for either ordering of the two faces.
-The separating-functional step uses an explicit determinant identity. What remains at this local
-stage is to encode the third vertex as a function of each incident triangle and derive the
-all-triangles incidence count. The geometric edge-incidence bound,
-area/perimeter change formulas, finite minimum-complex construction, edge flip, induction, and
+The separating-functional step uses an explicit determinant identity. The new theorem
+`PlanarSimplicialComplex.incidentTriangles_card_le_two` selects the unique third vertex of each
+incident face, labels that face by orientation, and derives the global edge-incidence count from
+the pairwise negative-product lemma. This proves the 0/1/2 upper bound for incident triangles;
+the stronger boundary/interior classification and its use in the deletion induction remain open.
+Area/perimeter change formulas, finite minimum-complex construction, edge flip, induction, and
 convex-hull specialization remain unproved. In particular, the area sum is not yet proved equal
 to the measure of the realization.

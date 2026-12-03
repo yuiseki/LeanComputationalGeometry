@@ -96,6 +96,33 @@ theorem disjoint_triangle_interiors_of_inter_eq_edge
       (T := ⟨a, b, c⟩) (by simpa [Triangle.IsCCW, Triangle.signedArea2] using habc) p).mp hi).1
   linarith
 
+/-- A finite set of nonzero real side labels with pairwise negative products
+has at most two elements. This is the combinatorial step used for planar edge
+incidence once opposite-side geometry has been established. -/
+theorem card_le_two_of_pairwise_negative_products
+    {α : Type*} [DecidableEq α] (s : Finset α) (side : α → ℝ)
+    (hnz : ∀ a ∈ s, side a ≠ 0)
+    (hopp : ∀ a ∈ s, ∀ b ∈ s, a ≠ b → side a * side b < 0) :
+    s.card ≤ 2 := by
+  by_contra hcard
+  have hthree : 2 < s.card := by omega
+  obtain ⟨a, ha, b, hb, c, hc, hab, hac, hbc⟩ :=
+    (Finset.two_lt_card (s := s)).mp hthree
+  rcases lt_trichotomy 0 (side a) with hapos | hzero | haneg
+  · have hba := hopp a ha b hb hab
+    have hca := hopp a ha c hc hac
+    have hbneg : side b < 0 := by nlinarith [hnz b hb]
+    have hcneg : side c < 0 := by nlinarith [hnz c hc]
+    have hbc' := hopp b hb c hc hbc
+    nlinarith
+  · exact (hnz a ha) hzero.symm
+  · have hba := hopp a ha b hb hab
+    have hca := hopp a ha c hc hac
+    have hbpos : 0 < side b := by nlinarith [hnz b hb]
+    have hcpos : 0 < side c := by nlinarith [hnz c hc]
+    have hbc' := hopp b hb c hc hbc
+    nlinarith
+
 namespace PlanarSimplicialComplex
 
 variable {n : ℕ} {x : Fin n → Point2D} (K : PlanarSimplicialComplex x)
@@ -193,6 +220,22 @@ theorem existsUnique_thirdVertex {e t : Finset (Fin n)}
     have hv' : v ∈ t \ e := Finset.mem_sdiff.mpr hv
     rw [hdiff_eq] at hv'
     exact Finset.mem_singleton.mp hv'
+
+/-- Select the third vertex of a triangle containing a fixed edge. The
+default value is used outside that incidence condition, so the selection is
+total and can be used to define an orientation label on a finite family. -/
+noncomputable def thirdVertex (e t : Finset (Fin n)) (he : e.card = 2) : Fin n := by
+  classical
+  exact if h : e ⊆ t ∧ t.card = 3 then
+    Classical.choose (existsUnique_thirdVertex h.1 he h.2)
+  else Classical.choose (Finset.card_pos.mp (by omega : 0 < e.card))
+
+theorem thirdVertex_spec {e t : Finset (Fin n)} (he : e.card = 2)
+    (h : e ⊆ t ∧ t.card = 3) :
+    thirdVertex e t he ∈ t ∧ thirdVertex e t he ∉ e := by
+  classical
+  simp only [thirdVertex, dite_eq_left h]
+  exact (Classical.choose_spec (existsUnique_thirdVertex h.1 he h.2)).1
 
 /-- The exact face-intersection axiom of a planar complex implies that two
 triangular faces sharing exactly the edge `{a,b}` have disjoint interiors,
@@ -300,6 +343,107 @@ theorem mem_incidentTriangles_iff {e t : Finset (Fin n)} :
     t ∈ K.incidentTriangles e ↔ t ∈ K.triangles ∧ e ⊆ t := by
   simp [incidentTriangles]
 
+/-- At most two triangular faces of a planar simplicial complex can contain
+one edge. The proof labels each incident face by the orientation of its
+unique third vertex; face intersection forces every pair of labels to have
+negative product, and three pairwise opposite nonzero signs are impossible. -/
+theorem incidentTriangles_card_le_two {e : Finset (Fin n)} (he : e.card = 2) :
+    (K.incidentTriangles e).card ≤ 2 := by
+  classical
+  obtain ⟨a, b, hab, heq⟩ := Finset.card_eq_two.mp he
+  subst e
+  let side : Finset (Fin n) → ℝ := fun t =>
+    orient (x a) (x b) (x (thirdVertex {a, b} t (by simp [hab])))
+  apply card_le_two_of_pairwise_negative_products
+    (s := K.incidentTriangles {a, b}) side
+  · intro t ht
+    rw [K.mem_incidentTriangles_iff] at ht
+    rcases ht with ⟨htri, hsub⟩
+    have htcard := K.card_eq_three_of_mem_triangles htri
+    have hs := thirdVertex_spec (e := {a, b}) (t := t) (by simp [hab])
+      ⟨hsub, htcard⟩
+    let c := thirdVertex {a, b} t (by simp [hab])
+    change c ∈ t ∧ c ∉ ({a, b} : Finset (Fin n)) at hs
+    have hca : c ≠ a := by intro h; exact hs.2 (by simp [h])
+    have hcb : c ≠ b := by intro h; exact hs.2 (by simp [h])
+    have hsubset : ({a, b, c} : Finset (Fin n)) ⊆ t := by
+      intro z hz
+      simp only [Finset.mem_insert, Finset.mem_singleton] at hz
+      rcases hz with hza | hzb | hzc
+      · subst z; exact hsub (by simp)
+      · subst z; exact hsub (by simp)
+      · subst z; exact hs.1
+    have hset : ({a, b, c} : Finset (Fin n)) = t := by
+      apply Finset.eq_of_subset_of_card_le hsubset
+      have hcard : ({a, b, c} : Finset (Fin n)).card = 3 := by
+        simp [hab, hca.symm, hcb.symm]
+      rw [hcard, htcard]
+    have htri' : ({a, b, c} : Finset (Fin n)) ∈ K.triangles := by
+      rw [hset]
+      exact htri
+    have hnonzero := K.orient_ne_zero_of_triangle_face htri' ⟨hab, hca.symm, hcb.symm⟩
+    simpa [side, c] using hnonzero
+  · intro t ht u hu htu
+    rw [K.mem_incidentTriangles_iff] at ht hu
+    rcases ht with ⟨htt, htsub⟩
+    rcases hu with ⟨hut, husub⟩
+    have httcard := K.card_eq_three_of_mem_triangles htt
+    have hutcard := K.card_eq_three_of_mem_triangles hut
+    let c := thirdVertex {a, b} t (by simp [hab])
+    let d := thirdVertex {a, b} u (by simp [hab])
+    have hcs := thirdVertex_spec (e := {a, b}) (t := t) (by simp [hab])
+      ⟨htsub, httcard⟩
+    have hds := thirdVertex_spec (e := {a, b}) (t := u) (by simp [hab])
+      ⟨husub, hutcard⟩
+    change c ∈ t ∧ c ∉ ({a, b} : Finset (Fin n)) at hcs
+    change d ∈ u ∧ d ∉ ({a, b} : Finset (Fin n)) at hds
+    have hca : c ≠ a := by intro h; exact hcs.2 (by simp [h])
+    have hcb : c ≠ b := by intro h; exact hcs.2 (by simp [h])
+    have hda : d ≠ a := by intro h; exact hds.2 (by simp [h])
+    have hdb : d ≠ b := by intro h; exact hds.2 (by simp [h])
+    have hsubset_t : ({a, b, c} : Finset (Fin n)) ⊆ t := by
+      intro z hz
+      simp only [Finset.mem_insert, Finset.mem_singleton] at hz
+      rcases hz with hza | hzb | hzc
+      · subst z; exact htsub (by simp)
+      · subst z; exact htsub (by simp)
+      · subst z; exact hcs.1
+    have hsubset_u : ({a, b, d} : Finset (Fin n)) ⊆ u := by
+      intro z hz
+      simp only [Finset.mem_insert, Finset.mem_singleton] at hz
+      rcases hz with hza | hzb | hzd
+      · subst z; exact husub (by simp)
+      · subst z; exact husub (by simp)
+      · subst z; exact hds.1
+    have htset : ({a, b, c} : Finset (Fin n)) = t := by
+      apply Finset.eq_of_subset_of_card_le hsubset_t
+      have hcard : ({a, b, c} : Finset (Fin n)).card = 3 := by
+        simp [hab, hca.symm, hcb.symm]
+      rw [hcard, httcard]
+    have huset : ({a, b, d} : Finset (Fin n)) = u := by
+      apply Finset.eq_of_subset_of_card_le hsubset_u
+      have hcard : ({a, b, d} : Finset (Fin n)).card = 3 := by
+        simp [hab, hda.symm, hdb.symm]
+      rw [hcard, hutcard]
+    have hcd : c ≠ d := by
+      intro h
+      apply htu
+      rw [← htset, ← huset, h]
+    have hdistinct : a ≠ b ∧ a ≠ c ∧ b ≠ c ∧ a ≠ d ∧ b ≠ d ∧ c ≠ d :=
+      ⟨hab, hca.symm, hcb.symm, hda.symm, hdb.symm, hcd⟩
+    have htt' : ({a, b, c} : Finset (Fin n)) ∈ K.triangles := by
+      rw [htset]
+      exact htt
+    have hut' : ({a, b, d} : Finset (Fin n)) ∈ K.triangles := by
+      rw [huset]
+      exact hut
+    have hprod := K.orient_mul_neg_of_shared_edge_faces htt' hut' hdistinct
+    have hside_t : side t = orient (x a) (x b) (x c) := by simp [side, c]
+    have hside_u : side u = orient (x a) (x b) (x d) := by simp [side, d]
+    rw [hside_t, hside_u]
+    exact hprod
+
+
 /-- Every two-element subset of a triangle is an edge of the complex. -/
 theorem edge_face_of_triangle {t e : Finset (Fin n)} (ht : t ∈ K.triangles)
     (he : e ⊆ t) (he2 : e.card = 2) : e ∈ K.edges := by
@@ -315,32 +459,5 @@ theorem vertex_face_of_triangle {t v : Finset (Fin n)} (ht : t ∈ K.triangles)
   exact Finset.mem_filter.mpr ⟨hv_faces, hv1⟩
 
 end PlanarSimplicialComplex
-
-/-- A finite set of nonzero real side labels with pairwise negative products
-has at most two elements. This is the combinatorial step used for planar edge
-incidence once opposite-side geometry has been established. -/
-theorem card_le_two_of_pairwise_negative_products
-    {α : Type*} [DecidableEq α] (s : Finset α) (side : α → ℝ)
-    (hnz : ∀ a ∈ s, side a ≠ 0)
-    (hopp : ∀ a ∈ s, ∀ b ∈ s, a ≠ b → side a * side b < 0) :
-    s.card ≤ 2 := by
-  by_contra hcard
-  have hthree : 2 < s.card := by omega
-  obtain ⟨a, ha, b, hb, c, hc, hab, hac, hbc⟩ :=
-    (Finset.two_lt_card (s := s)).mp hthree
-  rcases lt_trichotomy 0 (side a) with hapos | hzero | haneg
-  · have hba := hopp a ha b hb hab
-    have hca := hopp a ha c hc hac
-    have hbneg : side b < 0 := by nlinarith [hnz b hb]
-    have hcneg : side c < 0 := by nlinarith [hnz c hc]
-    have hbc' := hopp b hb c hc hbc
-    nlinarith
-  · exact (hnz a ha) hzero.symm
-  · have hba := hopp a ha b hb hab
-    have hca := hopp a ha c hc hac
-    have hbpos : 0 < side b := by nlinarith [hnz b hb]
-    have hcpos : 0 < side c := by nlinarith [hnz c hc]
-    have hbc' := hopp b hb c hc hbc
-    nlinarith
 
 end ComputationalGeometry
