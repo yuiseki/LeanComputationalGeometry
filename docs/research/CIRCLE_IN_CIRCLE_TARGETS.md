@@ -50,7 +50,7 @@ The table below transcribes all lower- and upper-bound rows in `literature/bound
 | 18 | $1+\sqrt2+\sqrt6$ (Nor 2026); ≈4.4722 (Pirl 1969) | $1+\sqrt2+\sqrt6$ (Kravitz 1967) |
 | 19 | $1+\sqrt2+\sqrt6$ (Fodor 1999); $1+1/\sin(\pi/11)$ (Pirl 1969) | $1+\sqrt2+\sqrt6$ (Bateman–Erdős 1951) |
 | 20 | ≈5.122320736 (Nor 2026); ≈4.69 (Pirl 1969) | ≈5.122320737 (Goldberg 1971, via Packomania); ≈5.1786 (Kravitz 1967) |
-| 21 | ≈4.8535 (Pirl 1969) | ≈5.252317476 (Reis 1975) |
+| 21 | ≈4.8535 (Pirl 1969; the public N=20 2026 exact lower claim gives a stronger inherited bound (numerically ≈5.1223)) | ≈5.252317476 (Reis 1975) |
 | 22 | — | ≈5.439718960 (Reis 1975) |
 | 23 | — | ≈5.545204223 (Reis 1975) |
 | 24 | — | ≈5.651661092 (Reis 1975) |
@@ -183,13 +183,13 @@ decimal is only for visual comparison; the exact theorem is `3` or `√n` as spe
 | 35 | 6.6971710918 | √35 ≈ 5.916 |
 | 36 | 6.7467537934 | 6 |
 
-The strongest lower bounds currently registered in the fixed CSV for `n = 8..21` are the Pirl,
-Melissen, Fodor, and 2026 entries shown in the snapshot table above. They substantially exceed
-the general bounds for most of that range, so the formal general theory is a baseline rather than
-a competitive record bound there. For `n = 22..36`, the gap between the formal `√n` lower bound
-and the known construction upper bounds remains open; the three integer consequences `R ≥ 4`
-(`n ≥ 22`), `R ≥ 5` (`n ≥ 25`), and `R ≥ 6` (`n ≥ 36`) are exact corollaries, not rounded
-numerical claims.
+The strongest lower bounds registered in the fixed CSV for `n = 8..21` are the Pirl, Melissen,
+Fodor, and 2026 entries shown above. They substantially exceed the general bounds for most of
+that range, so the formal general theory is a baseline rather than a competitive record bound
+there. The public N=20 exact lower claim also transfers by monotonicity through N=26; for N=27..36,
+the formal `√n` area bound is stronger. These lower bounds still leave gaps to the registered
+construction upper bounds. The integer consequences `R ≥ 4` (`n ≥ 22`), `R ≥ 5` (`n ≥ 25`), and
+`R ≥ 6` (`n ≥ 36`) are exact corollaries, not rounded numerical claims.
 
 ## 2026 computer-assisted results and evidence status
 
@@ -220,53 +220,14 @@ be mistaken for independent validation of all five cases.
 | 11–14 | Matching bounds are registered to Melissen/Fodor and earlier construction sources. | Classical matching bounds are registered. | The generic lower bound is formalized; exact optimum is not re-proved here. |
 | 15–18, 20 | The fixed CSV has matching 2026 lower entries and classical construction upper entries; the separate 2026 paper provides exact-rational computer-assisted claims and runnable verification materials. | Public computer-assisted prepublication claims; review status not established by the inspected materials. | No case-specific lower-bound proof or import of those certificates. |
 | 19 | Fodor's lower result and Bateman–Erdős upper configuration are registered with the same exact radius. | Classical matching bounds are registered. | The generic lower bound is formalized; exact optimum is not re-proved here. |
-| 21 | Pirl lower entry is about `4.8535`, while the current listed construction upper is about `5.2523`. | The audited sources do not establish matching bounds. | Only the generic lower-bound theorems apply. |
-| 22–36 | The fixed Leaps CSV has no lower-bound rows; current Packomania supplies construction upper values. | Best-known constructions only in the sources inspected here; absence of a CSV row is not evidence of novelty or nonexistence of another proof. | Generic area, moment, and angular lower bounds apply; no individual optimality theorem. |
+| 21 | Pirl's registered lower row is about `4.8535`; monotonicity also transfers the public N=20 claimed exact lower bound (numerically ≈`5.1223`). The listed construction upper is about `5.2523`. | The inherited stronger lower bound is computer-assisted and not peer-reviewed in the inspected material; matching bounds are not established. | Only the generic lower-bound theorems are formalized here. |
+| 22–26 | No direct Leaps lower rows; the public N=20 claimed exact lower bound transfers by monotonicity (numerically ≈`5.1223`). | Upper constructions are registered. The inherited lower evidence is computer-assisted and not peer-reviewed in the inspected material. | General bounds apply; no individual optimality theorem. |
+| 27–36 | No direct Leaps lower rows; the formal area bound `R(n) ≥ √n` is stronger than the inherited N=20 claim. | Registered upper constructions; no exact optimum established in the sources inspected here. | General bounds apply; no individual optimality theorem. |
 
 “Registered” means recorded in the pinned Leaps source snapshot, not independently re-proved in this
 repository. “Classical matching bounds” records the cited literature attribution and registry
 agreement; a full primary-source audit of every historical proof is still outstanding. Exact
 optimality is formalized in Lean here only for `n = 1..7`.
-
-The following per-size ledger makes the requested N=8..36 status explicit. `CSV` refers to the
-fixed external snapshot above; Packomania upper values are the best-known construction radii
-recorded in the preceding comparison table. The “review evidence” column distinguishes published
-classical results from public 2026 computer-assisted claims; it does not imply that every historic
-proof has been rechecked line by line in this audit.
-
-### Per-size ledger update (2026-12-04)
-
-| N | Best lower evidence / CSV | Best upper construction / CSV | Review evidence | Strongest general Lean lower bound here | Lean status and concrete gap |
-|---:|---|---|---|---|---|
-| 8 | `1 + 1/sin(π/7)` / registered | 3.3047648710 / registered | Pirl 1969, published | 3 | Only generic bound formalized; port matching lower/upper proof |
-| 9 | `1 + 1/sin(π/8)` / registered | 3.6131259298 / registered | Pirl 1969, published | 3 | Only generic bound formalized; port matching proof |
-| 10 | ≈3.813025631 / registered | 3.813025632 / registered | Pirl 1969, published | `√10` | Only generic bound formalized; formalize exact optimum |
-| 11 | `1 + 1/sin(π/9)` / registered | 3.9238044002 / registered | Melissen 1994b / Kravitz construction, published | `√11` | Only generic bound formalized; formalize matching proof |
-| 12 | ≈4.029601930 / registered | 4.029601931 / registered | Fodor 2000 / Kravitz construction, published | `√12` | Only generic bound formalized; formalize matching proof |
-| 13 | `2 + √5` / registered | 4.2360679775 / registered | Fodor 2003 / Kravitz construction, published | `√13` | Only generic bound formalized; formalize matching proof |
-| 14 | ≈4.328428554 / registered | 4.3284285549 / registered | Fodor 2003 / Goldberg construction, published | `√14` | Only generic bound formalized; formalize matching proof |
-| 15 | ≈4.521356964 / registered | 4.5213569647 / registered | Public 2026 computer-assisted claim; peer review not established in inspected material | `√15` | No case-specific formal proof; independently replay/port exact certificate |
-| 16 | ≈4.615425594873 / registered | 4.615425595 / registered | Public 2026 computer-assisted claim; peer review not established in inspected material | 4 | No case-specific formal proof; independently replay/port exact certificate |
-| 17 | ≈4.792033748 / registered | 4.792033749 / registered | Public 2026 computer-assisted claim; peer review not established in inspected material | `√17` | No case-specific formal proof; independently replay/port exact certificate |
-| 18 | `1 + √2 + √6` / registered | same / registered | Public 2026 computer-assisted claim; peer review not established in inspected material | `√18` | No case-specific formal proof; independently replay/port exact certificate |
-| 19 | `1 + √2 + √6` / registered | same / registered | Fodor 1999 / Bateman–Erdős 1951, published | `√19` | Only generic bound formalized; formalize matching proof |
-| 20 | ≈5.122320736 / registered | 5.1223207370 / registered | Public 2026 computer-assisted claim; peer review not established in inspected material | `√20` | No case-specific formal proof; independently replay/port exact certificate |
-| 21 | ≈5.122320736 inherited from N=20's public 2026 claim (CSV's own row: ≈4.8535) | 5.2523174750 / registered | Pirl 1969 lower and Reis 1975 construction are published; stronger inherited value depends on the unreviewed 2026 claim | `√21` | Gap is at most ≈5.1223–5.2523 if the N=20 certificate replays; replay it and improve the lower bound |
-| 22 | ≈5.122320736 inherited by monotonicity from N=20's public 2026 claim; no CSV lower row | 5.4397189591 / registered | Reis 1975 construction; inherited lower is public computer-assisted evidence, not peer-reviewed in inspected sources | `√22` | Recheck inherited claim; absence of registry row is not a literature nonexistence claim |
-| 23 | ≈5.122320736 inherited by monotonicity from N=20's public 2026 claim; no CSV lower row | 5.5452042226 / registered | Reis 1975 construction; inherited lower is public computer-assisted evidence, not peer-reviewed in inspected sources | `√23` | Same evidence gap; recheck inherited claim and audit sources |
-| 24 | ≈5.122320736 inherited by monotonicity from N=20's public 2026 claim; no CSV lower row | 5.6516610918 / registered | Reis 1975 construction; inherited lower is public computer-assisted evidence, not peer-reviewed in inspected sources | `√24` | Same evidence gap; recheck inherited claim and audit sources |
-| 25 | ≈5.122320736 inherited by monotonicity from N=20's public 2026 claim; no CSV lower row | 5.7528243309 / registered (stronger row than 5.76084478) | Graham et al. 1998 construction; inherited lower remains a public computer-assisted claim | 5 | Same evidence gap; recheck inherited claim and audit sources |
-| 26 | ≈5.122320736 inherited by monotonicity from N=20's public 2026 claim; no CSV lower row | 5.8281765369 / registered | Graham et al. 1998 construction; inherited lower remains a public computer-assisted claim | `√26` | Same evidence gap; recheck inherited claim and audit sources |
-| 27 | `√27` from the formal area theorem; no CSV lower row | 5.9063978474 / registered | Graham et al. 1998 construction; formal area result is the strongest lower bound recorded here | `√27` | No case-specific optimum proof; improve the general bound or establish optimality |
-| 28 | `√28` from the formal area theorem; no CSV lower row | 6.0149380974 / registered | Graham et al. 1998 construction; formal area result is the strongest lower bound recorded here | `√28` | No case-specific optimum proof; improve the general bound or establish optimality |
-| 29 | `√29` from the formal area theorem; no CSV lower row | 6.1385979040 / registered | Graham et al. 1998 construction; formal area result is the strongest lower bound recorded here | `√29` | No case-specific optimum proof; improve the general bound or establish optimality |
-| 30 | `√30` from the formal area theorem; no CSV lower row | 6.1977410709 / registered | Graham et al. 1998 construction; formal area result is the strongest lower bound recorded here | `√30` | No case-specific optimum proof; improve the general bound or establish optimality |
-| 31 | `√31` from the formal area theorem; no CSV lower row | `1 + 2√7` / registered | Graham et al. 1998 construction; formal area result is the strongest lower bound recorded here | `√31` | No case-specific optimum proof; improve the general bound or establish optimality |
-| 32 | `√32` from the formal area theorem; no CSV lower row | 6.4294629709 / registered | Graham et al. 1998 construction; formal area result is the strongest lower bound recorded here | `√32` | No case-specific optimum proof; improve the general bound or establish optimality |
-| 33 | `√33` from the formal area theorem; no CSV lower row | 6.4867031236 / registered | Graham et al. 1998 construction; formal area result is the strongest lower bound recorded here | `√33` | No case-specific optimum proof; improve the general bound or establish optimality |
-| 34 | `√34` from the formal area theorem; no CSV lower row | 6.6109570900 / registered | Graham et al. 1998 construction; formal area result is the strongest lower bound recorded here | `√34` | No case-specific optimum proof; improve the general bound or establish optimality |
-| 35 | `√35` from the formal area theorem; no CSV lower row | 6.6971710918 / registered | Graham et al. 1998 construction; formal area result is the strongest lower bound recorded here | `√35` | No case-specific optimum proof; improve the general bound or establish optimality |
-| 36 | 6 from the formal area theorem; no CSV lower row | 6.7467537934 / registered | Lubachevsky–Graham 1997 construction; formal area result is the strongest lower bound recorded here | 6 | No case-specific optimum proof; improve the general bound or establish optimality |
 
 `moment_separation_bound_eq_iff_boundary_centroid_equidistant` now characterizes equality in the
 general moment inequality: given the stated separation and radius bounds, equality is equivalent
@@ -308,12 +269,12 @@ as not peer reviewed at that snapshot.
 | 18 | Nor 2026, `1 + √2 + √6`; Pirl 1969 also listed | Kravitz 1967, same expression | Public exact-rational proof by nor and a separate external Lean proof by Michael; the 2026 results are not peer reviewed | General bounds only; external proof/certificate not imported | Formalize an independent proof here or replay the exact-rational certificate |
 | 19 | Fodor 1999, `1 + √2 + √6`; Pirl 1969 also listed | Bateman–Erdős 1951, same expression | Fodor's journal result proves the matching exact optimum | General bounds only | Formalize the exact case |
 | 20 | Nor 2026, approximately `5.122320736`; Pirl 1969 also listed | Goldberg 1971 via Packomania, approximately `5.122320737` | Public exact-rational computer-assisted proof by nor; not peer reviewed as of the fixed audit | General bounds only; certificate not imported | Independently replay or formalize its checker |
-| 21 | Pirl 1969, approximately `4.8535` | Reis 1975, approximately `5.252317476` | Pinned registry shows a visible lower/upper gap; primary source status not audited | General bounds only | Find or prove a stronger lower bound and determine optimality |
-| 22 | No direct CSV row; `R(22) ≥ R(21) ≳ 4.8535` by monotonicity from Pirl's `n=21` bound | Reis 1975, approximately `5.439718960` | No exact optimum established in audited sources; lower bound follows from the published `n=21` result and monotonicity | General bounds only | Formalize monotonicity transfer; investigate whether a stronger specific lower bound is known |
-| 23 | No direct CSV row; `R(23) ≥ R(21) ≳ 4.8535` by monotonicity | Reis 1975, approximately `5.545204223` | No exact optimum established in audited sources; lower bound follows from the published `n=21` result and monotonicity | General bounds only | Formalize monotonicity transfer; investigate stronger specific bounds |
-| 24 | No direct CSV row; area bound `R ≥ √24` is stronger than inherited `R(21) ≳ 4.8535` | Reis 1975, approximately `5.651661092` | No exact optimum or case-specific lower proof located; general area bound is formalized here | General bounds only | Investigate whether sharper lower bounds are known |
-| 25 | No direct CSV row; area bound `R ≥ 5` | Graham et al. 1998, approximately `5.752824331` (also a Reis 1975 construction listed) | No exact optimum or case-specific lower proof located; general area bound is formalized here | General bounds only | Investigate whether sharper lower bounds are known |
-| 26 | No direct CSV row; area bound `R ≥ √26` | Graham et al. 1998, approximately `5.828176537` | No exact optimum or case-specific lower proof located; general area bound is formalized here | General bounds only | Investigate whether sharper lower bounds are known |
+| 21 | Public N=20 exact lower-bound claim inherited by monotonicity (numerically ≈`5.1223`; the CSV row itself is Pirl 1969, approximately `4.8535`) | Reis 1975, approximately `5.252317476` | The inherited stronger bound depends on an exact-rational computer-assisted claim whose peer-review status is not established in inspected material | General bounds only | Replay the N=20 certificate and improve the lower bound or establish optimality |
+| 22 | Public N=20 exact lower-bound claim inherited by monotonicity (numerically ≈`5.1223`); no CSV lower row | Reis 1975, approximately `5.439718960` | No exact optimum established; inherited value relies on public computer-assisted evidence, not peer-reviewed in inspected material | General bounds only | Replay the N=20 certificate; investigate stronger bounds |
+| 23 | Public N=20 exact lower-bound claim inherited by monotonicity (numerically ≈`5.1223`); no CSV lower row | Reis 1975, approximately `5.545204223` | No exact optimum established; inherited value relies on public computer-assisted evidence, not peer-reviewed in inspected material | General bounds only | Replay the N=20 certificate; investigate stronger bounds |
+| 24 | Public N=20 exact lower-bound claim inherited by monotonicity (numerically ≈`5.1223`); no CSV lower row (stronger than `√24`) | Reis 1975, approximately `5.651661092` | No exact optimum established; inherited value relies on public computer-assisted evidence, not peer-reviewed in inspected material | General bounds only | Replay the N=20 certificate; investigate stronger bounds |
+| 25 | Public N=20 exact lower-bound claim inherited by monotonicity (numerically ≈`5.1223`); no CSV lower row (stronger than area bound `5`) | Graham et al. 1998, approximately `5.752824331` (also a Reis 1975 construction listed) | No exact optimum established; inherited value relies on public computer-assisted evidence, not peer-reviewed in inspected material | General bounds only | Replay the N=20 certificate; investigate stronger bounds |
+| 26 | Public N=20 exact lower-bound claim inherited by monotonicity (numerically ≈`5.1223`); no CSV lower row (stronger than `√26`) | Graham et al. 1998, approximately `5.828176537` | No exact optimum established; inherited value relies on public computer-assisted evidence, not peer-reviewed in inspected material | General bounds only | Replay the N=20 certificate; investigate stronger bounds |
 | 27 | No direct CSV row; area bound `R ≥ √27` | Graham et al. 1998, approximately `5.906397848` | No exact optimum or case-specific lower proof located; general area bound is formalized here | General bounds only | Investigate whether sharper lower bounds are known |
 | 28 | No direct CSV row; area bound `R ≥ √28` | Graham et al. 1998, approximately `6.014938098` | No exact optimum or case-specific lower proof located; general area bound is formalized here | General bounds only | Investigate whether sharper lower bounds are known |
 | 29 | No direct CSV row; area bound `R ≥ √29` | Graham et al. 1998, approximately `6.138597905` | No exact optimum or case-specific lower proof located; general area bound is formalized here | General bounds only | Investigate whether sharper lower bounds are known |
@@ -326,9 +287,9 @@ as not peer reviewed at that snapshot.
 | 36 | No direct CSV row; area bound `R ≥ 6` | Lubachevsky–Graham 1997 via Graham et al. 1998, approximately `6.746753794` | No exact optimum or case-specific lower proof located; general area bound is formalized here | General bounds only | Investigate whether sharper lower bounds are known |
 
 For every row, the strongest formal general lower bound in this library is `3` for `N = 8,9`
-and `√N` for `N = 10..36`, as shown in the comparison table. For `N = 22,23`, the registered
-Pirl `N=21` lower bound transfers by monotonicity and is stronger than `√N`; for `N ≥ 24`, `√N`
-is stronger. The pinned CSV has no direct lower row for `N = 22..36`. No case-specific theorem
+and `√N` for `N = 10..36`, as shown in the comparison table. Monotonicity transfers the public
+N=20 lower-bound claim to N=21..26, where it is stronger than `√N`; for `N ≥ 27`, `√N` is
+stronger. The pinned CSV has no direct lower row for `N = 22..36`. No case-specific theorem
 for `N = 8..36` is present in this library. These are limits of this formalization and source
 snapshot, not claims that no stronger proof or source exists.
 
