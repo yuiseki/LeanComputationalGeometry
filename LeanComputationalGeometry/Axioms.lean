@@ -4398,6 +4398,10 @@ builds it.
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.volume_planarSphere
 
+/-- info: 'ComputationalGeometry.sum_volume_planarBall_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.sum_volume_planarBall_le
+
 /-- info: 'ComputationalGeometry.maxPackingRadius' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.maxPackingRadius

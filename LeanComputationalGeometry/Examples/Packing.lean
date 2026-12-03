@@ -34,4 +34,12 @@ example (x : Point2D) (r : ℝ) :
     volume (Metric.ball x r) = ENNReal.ofReal r ^ 2 * ENNReal.ofReal Real.pi :=
   volume_planarBall x r
 
+example {n : ℕ} {r : ℝ} {x : Fin n → Point2D} {K : Set Point2D}
+    (hsub : ∀ i, Metric.ball (x i) r ⊆ K)
+    (hdisj : (Set.univ : Set (Fin n)).PairwiseDisjoint
+      (fun i => Metric.ball (x i) r)) :
+    (Fintype.card (Fin n) : ENNReal) *
+        (ENNReal.ofReal r ^ 2 * ENNReal.ofReal Real.pi) ≤ volume K :=
+  sum_volume_planarBall_le hsub hdisj
+
 end ComputationalGeometry.Examples.Packing

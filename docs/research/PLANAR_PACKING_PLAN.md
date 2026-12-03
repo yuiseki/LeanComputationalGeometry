@@ -106,3 +106,6 @@ The `N = 1..7` values, classical angular bounds, area bound, and moment bound ar
   configuration, so the degenerate container case is covered as well.
 - P4.1 reuses Mathlib's `EuclideanSpace.volume_ball_fin_two` and closed-ball counterpart for
   `Point2D`, proves disk measurability, and derives zero area for every boundary circle.
+- P4.2 has a finite area inequality for pairwise disjoint open disks contained in an arbitrary
+  set. It is stated directly in `ℝ≥0∞`, so outer measure monotonicity makes container
+  measurability and finite-measure assumptions unnecessary at this level.

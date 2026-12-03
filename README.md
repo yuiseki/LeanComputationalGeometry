@@ -327,7 +327,9 @@ The theorem `exists_circleInCirclePacking_iff_unitDiskOptimalRadius` proves the 
 arbitrarily many distinct points in the disk.
 
 `Extremal/Packing/AreaBound.lean` reuses Mathlib's two-dimensional Lebesgue volume formulas for
-open and closed disks and proves that a boundary circle has area zero.
+open and closed disks and proves that a boundary circle has area zero. Its finite additivity bound
+shows that disjoint open disks contained in any set have total ENNReal area at most that set's
+measure; no measurability assumption on the container is needed for this measure inequality.
 
 For compact closed regions with nonempty complement in a real normed space, `packingClearance`
 is the minimum of boundary clearance and half the minimum center separation. For `n ≥ 2`,
