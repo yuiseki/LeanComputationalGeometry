@@ -103,3 +103,10 @@ The `n = 1..3` exact theorems predate this update. These are formalization miles
 bounds, not new packing records.
 
 The all-`n` tasks formalize known bounds. They do not claim a new numerical record. In particular, `n = 15` has a nested-radical expression not directly represented by the external `radical` syntax (a sum of rational multiples of square roots); `n = 5`'s trigonometric expression also needs a proved algebraic conversion or a conservative rational bound before it can be emitted through that interface.
+
+The fixed formal snapshot at `a6ae5665c5c18bafae09da57a4693987a29082e7` pins Lean and Mathlib
+`v4.36.0`; this repository pins `v4.35.0` to remain compatible with its sibling libraries.
+`LeapsInBounds.lean` therefore mirrors the statement expressions locally and verifies the
+internal bridges, but it cannot import or kernel-compare constants from that external build in
+the current Lake environment. Treat those results as adapter drafts pending a v4.36.0 side build,
+not as a completed external-project compatibility check.
