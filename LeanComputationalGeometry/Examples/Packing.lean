@@ -147,4 +147,9 @@ example (R : ℝ) :
     (∃ x : Fin 1 → Point2D, IsCircleInCirclePacking R x) ↔ 1 ≤ R :=
   exists_circleInCirclePacking_one_iff R
 
+example (p : Point2D) (hp : p ≠ 0) :
+    ∃ θ : ℝ, 0 < ‖p‖ ∧
+      p = ‖p‖ • Point2D.mk (Real.cos θ) (Real.sin θ) :=
+  Point2D.exists_polar p hp
+
 end ComputationalGeometry.Examples.Packing

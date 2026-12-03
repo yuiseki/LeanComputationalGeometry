@@ -375,6 +375,8 @@ its square-witness regression is accepted by the Lean checker. Angular estimates
 exact small-`N` optimality beyond `N = 1,2,3` also remain future work. The theorems
 `exists_circleInCirclePacking_one_iff`, `exists_circleInCirclePacking_two_iff`, and
 `exists_circleInCirclePacking_three_iff` prove the exact optima for one, two, and three disks.
+`AngularOrder.lean` now bridges nonzero plane points to a positive-radius polar form through
+Mathlib's complex argument. Circular ordering and general angle-based bounds remain future work.
 The implementation reuses `IsSep` rather than
 duplicating it. See the
 [planar packing research plan](docs/research/PLANAR_PACKING_PLAN.md) and the
@@ -1047,6 +1049,7 @@ import its examples, and runs the joint check against the sibling libraries.
 | `LeanComputationalGeometry/Extremal/Packing/Basic.lean` | equal-radius ball packing and erosion definitions |
 | `LeanComputationalGeometry/Extremal/Packing/Compactness.lean` | maximum separation for compact regions |
 | `LeanComputationalGeometry/Extremal/Packing/Certificate.lean` | exact rational circle-packing checker and soundness |
+| `LeanComputationalGeometry/Extremal/Packing/AngularOrder.lean` | norm-preserving complex bridge and nonzero polar form |
 | `scripts/convert_circle_packing_witness.py` | rational external point-list to Lean certificate conversion |
 | `docs/research/PLANAR_PACKING_PLAN.md` | audit and dependency-ordered plan for general planar packing foundations |
 | `docs/research/CIRCLE_IN_CIRCLE_TARGETS.md` | fixed Leaps in Bounds specification and circle-in-circle literature ledger |

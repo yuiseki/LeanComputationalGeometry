@@ -126,3 +126,7 @@ The `N = 1..7` values, classical angular bounds, area bound, and moment bound ar
   `exists_circleInCirclePacking_two_iff` proves `2`, and
   `exists_circleInCirclePacking_three_iff` proves `1 + 2/√3`. Each includes an attaining
   configuration and a lower bound. The cases `N = 4,…,7` remain open.
+- P5.1 has begun in `AngularOrder.lean`: `Point2D.toComplex` bridges coordinates to `ℂ`,
+  `Point2D.norm_toComplex` preserves the Euclidean norm, and `Point2D.exists_polar` gives a
+  positive-radius polar representation for nonzero points. Circular ordering and angle bounds
+  remain open.
