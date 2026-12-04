@@ -453,6 +453,111 @@ def deleteInteriorEdgePair (e t u : Finset (Fin n))
       ((Finset.mem_erase.mp (Finset.mem_erase.mp (Finset.mem_erase.mp hs).2).2).2)
       ((Finset.mem_erase.mp (Finset.mem_erase.mp (Finset.mem_erase.mp hv).2).2).2)
 
+/-- The two-face deletion preserves all vertices and removes just the central
+edge and the two incident triangular faces. -/
+theorem faces_deleteInteriorEdgePair
+    (e t u : Finset (Fin n)) (he : e ∈ K.edges)
+    (ht : t ∈ K.triangles) (hu : u ∈ K.triangles)
+    (hinc : K.incidentTriangles e = {t, u}) :
+    (K.deleteInteriorEdgePair e t u he ht hu hinc).vertices = K.vertices ∧
+    (K.deleteInteriorEdgePair e t u he ht hu hinc).edges = K.edges.erase e ∧
+    (K.deleteInteriorEdgePair e t u he ht hu hinc).triangles =
+      (K.triangles.erase t).erase u := by
+  classical
+  have hecard : e.card = 2 := (Finset.mem_filter.mp he).2
+  have htcard : t.card = 3 := (Finset.mem_filter.mp ht).2
+  have hucard : u.card = 3 := (Finset.mem_filter.mp hu).2
+  have hnotVertex (v : Finset (Fin n)) (hv : v.card = 1) :
+      v ≠ e ∧ v ≠ t ∧ v ≠ u := by
+    have hve : v ≠ e := by
+      intro h
+      have := congrArg Finset.card h
+      omega
+    have hvt : v ≠ t := by
+      intro h
+      have := congrArg Finset.card h
+      omega
+    have hvu : v ≠ u := by
+      intro h
+      have := congrArg Finset.card h
+      omega
+    exact ⟨hve, hvt, hvu⟩
+  have hnotEdgeTriangle (f : Finset (Fin n)) (hf : f.card = 2) :
+      f ≠ t ∧ f ≠ u := by
+    constructor <;> intro h <;> have := congrArg Finset.card h <;> omega
+  have hnotTriangleEdge (f : Finset (Fin n)) (hf : f.card = 3) : f ≠ e := by
+    intro h
+    have := congrArg Finset.card h
+    omega
+  have hvertices :
+      (K.deleteInteriorEdgePair e t u he ht hu hinc).vertices = K.vertices := by
+    ext v
+    simp only [vertices, deleteInteriorEdgePair, Finset.mem_filter, Finset.mem_erase]
+    constructor
+    · rintro ⟨⟨hneU, hneT, hneE, hmem⟩, hcard⟩
+      exact ⟨hmem, hcard⟩
+    · rintro ⟨hmem, hcard⟩
+      rcases hnotVertex v hcard with ⟨hneE, hneT, hneU⟩
+      exact ⟨⟨hneU, hneT, hneE, hmem⟩, hcard⟩
+  have hedges :
+      (K.deleteInteriorEdgePair e t u he ht hu hinc).edges = K.edges.erase e := by
+    ext f
+    simp only [edges, deleteInteriorEdgePair, Finset.mem_filter, Finset.mem_erase]
+    simp only [and_assoc]
+    constructor
+    · rintro ⟨hneU, hneT, hneE, hmem, hcard⟩
+      exact ⟨hneE, hmem, hcard⟩
+    · rintro ⟨hneE, hmem, hcard⟩
+      rcases hnotEdgeTriangle f hcard with ⟨hneT, hneU⟩
+      exact ⟨hneU, hneT, hneE, hmem, hcard⟩
+  have htriangles :
+      (K.deleteInteriorEdgePair e t u he ht hu hinc).triangles =
+        (K.triangles.erase t).erase u := by
+    ext f
+    simp only [triangles, deleteInteriorEdgePair, Finset.mem_filter, Finset.mem_erase]
+    simp only [and_assoc]
+    constructor
+    · rintro ⟨hneU, hneT, hneE, hmem, hcard⟩
+      exact ⟨hneU, hneT, hmem, hcard⟩
+    · rintro ⟨hneU, hneT, hmem, hcard⟩
+      exact ⟨hneU, hneT, hnotTriangleEdge f hcard, hmem, hcard⟩
+  exact ⟨hvertices, hedges, htriangles⟩
+
+/-- Removing an interior edge and its two incident triangles lowers Euler
+characteristic by one. -/
+theorem eulerCharacteristic_deleteInteriorEdgePair
+    (e t u : Finset (Fin n)) (he : e ∈ K.edges)
+    (ht : t ∈ K.triangles) (hu : u ∈ K.triangles) (htu : t ≠ u)
+    (hinc : K.incidentTriangles e = {t, u}) :
+    (K.deleteInteriorEdgePair e t u he ht hu hinc).eulerCharacteristic =
+      K.eulerCharacteristic - 1 := by
+  classical
+  obtain ⟨hvertices, hedges, htriangles⟩ :=
+    K.faces_deleteInteriorEdgePair e t u he ht hu hinc
+  have hurest : u ∈ K.triangles.erase t :=
+    Finset.mem_erase.mpr ⟨Ne.symm htu, hu⟩
+  have hEdgesNat : (K.edges.erase e).card = K.edges.card - 1 :=
+    Finset.card_erase_of_mem he
+  have hTrianglesNat : ((K.triangles.erase t).erase u).card =
+      K.triangles.card - 2 := by
+    rw [Finset.card_erase_of_mem hurest, Finset.card_erase_of_mem ht]
+    omega
+  have htriNontrivial : (K.triangles).Nontrivial := ⟨t, ht, u, hu, htu⟩
+  have htwoTriangles : 2 ≤ K.triangles.card := htriNontrivial.two_le_card
+  have hEdgesInt : ((K.edges.erase e).card : ℤ) =
+      (K.edges.card : ℤ) - 1 := by
+    rw [hEdgesNat, Nat.cast_sub (by
+      have hpos : 0 < K.edges.card := Finset.card_pos.mpr ⟨e, he⟩
+      omega)]
+    norm_num
+  have hTrianglesInt : (((K.triangles.erase t).erase u).card : ℤ) =
+      (K.triangles.card : ℤ) - 2 := by
+    rw [hTrianglesNat, Nat.cast_sub htwoTriangles]
+    norm_num
+  rw [eulerCharacteristic, eulerCharacteristic, hvertices, hedges, htriangles,
+    hEdgesInt, hTrianglesInt]
+  ring_nf
+
 /-- Deleting an isolated edge increases the Euler characteristic by one. -/
 theorem eulerCharacteristic_deleteIsolatedEdge
     (e : Finset (Fin n)) (he : e ∈ K.edges)
