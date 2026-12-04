@@ -558,6 +558,29 @@ theorem eulerCharacteristic_deleteInteriorEdgePair
     hEdgesInt, hTrianglesInt]
   ring_nf
 
+/-- The two-face deletion removes exactly the area of its two triangular
+faces from the finite area sum. -/
+theorem area_deleteInteriorEdgePair
+    (e t u : Finset (Fin n)) (he : e ∈ K.edges)
+    (ht : t ∈ K.triangles) (hu : u ∈ K.triangles) (htu : t ≠ u)
+    (hinc : K.incidentTriangles e = {t, u}) :
+    (K.deleteInteriorEdgePair e t u he ht hu hinc).area +
+        volume (simplexHull x t) + volume (simplexHull x u) = K.area := by
+  classical
+  have ⟨_, _, htriangles⟩ := K.faces_deleteInteriorEdgePair e t u he ht hu hinc
+  have hurest : u ∈ K.triangles.erase t :=
+    Finset.mem_erase.mpr ⟨Ne.symm htu, hu⟩
+  rw [area, area, htriangles]
+  calc
+    (∑ f ∈ (K.triangles.erase t).erase u, volume (simplexHull x f)) +
+        volume (simplexHull x t) + volume (simplexHull x u) =
+      (∑ f ∈ K.triangles.erase t, volume (simplexHull x f)) +
+        volume (simplexHull x t) := by
+          rw [← Finset.sum_erase_add _ _ hurest]
+          ring
+    _ = ∑ f ∈ K.triangles, volume (simplexHull x f) :=
+      Finset.sum_erase_add _ _ ht
+
 /-- Deleting an isolated edge increases the Euler characteristic by one. -/
 theorem eulerCharacteristic_deleteIsolatedEdge
     (e : Finset (Fin n)) (he : e ∈ K.edges)
