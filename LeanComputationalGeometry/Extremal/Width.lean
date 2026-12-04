@@ -239,7 +239,7 @@ theorem rotated_widthFn_le_two_mul_radius {V : Fin n → Point2D} {ρ : ℝ}
       apply Point2D.ext <;> simp
     rw [heq, norm_neg, hn2]
   have h1 : supportFn V (Real.cos θ) (-Real.sin θ) ≤ ρ :=
-    supportFn_le_iff.mpr fun i => le_trans (le_trans (le_abs_self _) 
+    supportFn_le_iff.mpr fun i => le_trans (le_trans (le_abs_self _)
       (abs_lf_le_norm_of_norm_eq_one (V i) hn1)) (hV i)
   have h1neg : supportFn V (-(Real.cos θ)) (Real.sin θ) ≤ ρ :=
     supportFn_le_iff.mpr fun i => le_trans (le_trans (le_abs_self _)
