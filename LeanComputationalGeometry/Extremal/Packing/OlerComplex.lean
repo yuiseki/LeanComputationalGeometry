@@ -5274,7 +5274,7 @@ theorem generalPosition_oler_area_bound_in_disk
 The no-three-collinear hypothesis is removed by first expanding the
 configuration slightly, perturbing it into general position, and then taking
 the limit as the expansion tends to zero. -/
-theorem oler_bound_in_disk
+theorem oler_bound_in_disk_of_three_le
     {n : ℕ} (x : Fin n → Point2D) (hn : 3 ≤ n)
     (hsep : ∀ i j, i ≠ j → 1 ≤ dist (x i) (x j))
     {ρ : ℝ} (hpoints : ∀ i, ‖x i‖ ≤ ρ) :
@@ -5355,13 +5355,47 @@ theorem oler_bound_in_disk
     exact hcont.tendsto.comp hrlim
   exact le_of_tendsto_of_tendsto' tendsto_const_nhds hboundlim hbound
 
+/-- Oler's disk estimate holds for every finite cardinality, including the
+empty, singleton, and two-point cases. -/
+theorem oler_bound_in_disk
+    {n : ℕ} (x : Fin n → Point2D)
+    (hsep : ∀ i j, i ≠ j → 1 ≤ dist (x i) (x j))
+    {ρ : ℝ} (hρ : 0 ≤ ρ) (hpoints : ∀ i, ‖x i‖ ≤ ρ) :
+    (n : ℝ) ≤ (2 / Real.sqrt 3) * (Real.pi * ρ ^ 2) + Real.pi * ρ + 1 := by
+  by_cases hn : 3 ≤ n
+  · exact oler_bound_in_disk_of_three_le x hn hsep hpoints
+  · have hsmall : n = 0 ∨ n = 1 ∨ n = 2 := by omega
+    rcases hsmall with rfl | rfl | rfl
+    · norm_num
+      positivity
+    · have hquad : 0 ≤ (2 / Real.sqrt 3) * (Real.pi * ρ ^ 2) := by positivity
+      have hlin : 0 ≤ Real.pi * ρ := mul_nonneg Real.pi_pos.le hρ
+      norm_num
+      linarith
+    · let i₀ : Fin 2 := ⟨0, by omega⟩
+      let i₁ : Fin 2 := ⟨1, by omega⟩
+      have hdist : 1 ≤ dist (x i₀) (x i₁) := hsep i₀ i₁ (by decide)
+      have hupper : dist (x i₀) (x i₁) ≤ ‖x i₀‖ + ‖x i₁‖ := by
+        simpa using dist_triangle (x i₀) (0 : Point2D) (x i₁)
+      have hρhalf : (1 : ℝ) / 2 ≤ ρ := by
+        rw [show (1 : ℝ) = (1 / 2) * 2 by norm_num]
+        nlinarith [hpoints i₀, hpoints i₁]
+      have hlinear : (3 : ℝ) / 2 < Real.pi * ρ := by
+        have hmul := mul_le_mul_of_nonneg_left hρhalf Real.pi_pos.le
+        nlinarith [Real.pi_gt_three]
+      have hquad : 0 ≤ (2 / Real.sqrt 3) * (Real.pi * ρ ^ 2) := by positivity
+      have htotal : 2 < (2 / Real.sqrt 3) * (Real.pi * ρ ^ 2) +
+          Real.pi * ρ + 1 := by linarith
+      norm_num
+      linarith
+
 /-- Oler's inequality for centers of unit disks in an arbitrary disk
 container. The centers need only be pairwise separated by at least two; no
 general-position assumption is required. -/
 theorem oler_unit_circle_packing_bound
-    {n : ℕ} (x : Fin n → Point2D) (hn : 3 ≤ n)
+    {n : ℕ} (x : Fin n → Point2D)
     (hsep : ∀ i j, i ≠ j → 2 ≤ dist (x i) (x j))
-    {R : ℝ} (hcenters : ∀ i, ‖x i‖ ≤ R - 1) :
+    {R : ℝ} (hR : 1 ≤ R) (hcenters : ∀ i, ‖x i‖ ≤ R - 1) :
     (n : ℝ) ≤ Real.pi * (R - 1) ^ 2 / (2 * Real.sqrt 3) +
       Real.pi * (R - 1) / 2 + 1 := by
   let y : Fin n → Point2D := fun i => (1 / 2 : ℝ) • x i
@@ -5377,7 +5411,8 @@ theorem oler_unit_circle_packing_bound
       simp [y, norm_smul]
     rw [hnorm]
     nlinarith [hcenters i]
-  have hbound := oler_bound_in_disk y hn hysep hypts
+  have hρ : 0 ≤ (R - 1) / 2 := by linarith
+  have hbound := oler_bound_in_disk y hysep hρ hypts
   have hquad : (2 / Real.sqrt 3) *
       (Real.pi * ((R - 1) / 2) ^ 2) =
         Real.pi * (R - 1) ^ 2 / (2 * Real.sqrt 3) := by ring
@@ -5394,7 +5429,7 @@ theorem oler_unit_circle_packing_radius_gt_rational_threshold
     (hsep : ∀ i j, i ≠ j → 2 ≤ dist (x i) (x j))
     (hcenters : ∀ i, ‖x i‖ ≤ R - 1) :
     1 + (olerRationalCenterThreshold n : ℝ) < R := by
-  have hbound := oler_unit_circle_packing_bound x (by omega) hsep hcenters
+  have hbound := oler_unit_circle_packing_bound x hsep hR hcenters
   exact oler_unit_disk_container_radius_gt_rational_threshold hn₁ hn₂ hR hbound
 
 

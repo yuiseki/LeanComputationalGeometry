@@ -5508,6 +5508,10 @@ builds it.
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.PlanarSimplicialComplex.generalPosition_oler_area_bound_in_disk
 
+/-- info: 'ComputationalGeometry.PlanarSimplicialComplex.oler_bound_in_disk_of_three_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.PlanarSimplicialComplex.oler_bound_in_disk_of_three_le
+
 /-- info: 'ComputationalGeometry.PlanarSimplicialComplex.oler_bound_in_disk' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.PlanarSimplicialComplex.oler_bound_in_disk

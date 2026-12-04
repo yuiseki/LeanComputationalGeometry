@@ -398,7 +398,8 @@ official certificate ingestion checker on the fixed external snapshot. The docum
 reproducible installation and verification command. The Folkman–Graham induction proves the Oler
 functional inequality for finite planar simplicial complexes, including disconnected complexes,
 holes, and isolated faces. A general-position triangulation bridge identifies its area term with the
-convex-hull measure. `oler_bound_in_disk` removes general position by perturbation and a limit;
+convex-hull measure. `oler_bound_in_disk` removes general position by perturbation and a limit,
+including the empty, singleton, and two-point cases;
 `oler_unit_circle_packing_bound` gives the Oler inequality for unit-circle centers.
 `oler_unit_circle_packing_radius_gt_rational_threshold` proves strict rational container-radius
 bounds for `n = 22,…,36`. Direct convex-hull perimeter and Euler identification for arbitrary
