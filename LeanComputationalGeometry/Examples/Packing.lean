@@ -39,6 +39,13 @@ example :
       (by intro ab hab; simp_all [Point2D.mk])
   exact ⟨q, hq, by simpa using havoid (Point2D.mk 0 0, Point2D.mk 1 0) (by simp)⟩
 
+/-- A finite input can be replaced arbitrarily closely by a distinct
+configuration with no collinear triple. -/
+example {n : ℕ} (x : Fin n → Point2D) {ε : ℝ} (hε : 0 < ε) :
+    ∃ y : Fin n → Point2D, Function.Injective y ∧ NoThreeCollinear y ∧
+      ∀ i, dist (x i) (y i) < ε :=
+  PlanarSimplicialComplex.exists_close_generalPosition_configuration x hε
+
 /-- Heron's identity and the geometric triangle form of Oler's local bound
 apply to a rationally scaled `3-4-5` triangle. -/
 example :

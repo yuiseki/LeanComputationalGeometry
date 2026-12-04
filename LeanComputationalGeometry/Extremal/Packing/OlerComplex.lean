@@ -227,6 +227,158 @@ theorem exists_point_in_ball_off_finite_lines {p : Point2D} {r : ℝ} (hr : 0 < 
   change q ∈ ⋃ ab ∈ L, {q | orient ab.1 ab.2 q = 0}
   exact Set.mem_iUnion.mpr ⟨ab, Set.mem_iUnion.mpr ⟨hab, hzero⟩⟩
 
+private theorem fin_succ_decompose {n : ℕ} (i : Fin (n + 1)) :
+    (∃ j : Fin n, i = j.castSucc) ∨ i = Fin.last n := by
+  by_cases hi : i.val < n
+  · left
+    refine ⟨⟨i.val, hi⟩, ?_⟩
+    apply Fin.ext
+    rfl
+  · right
+    apply Fin.ext
+    simp only [Fin.val_last]
+    omega
+
+/-- Appending one point preserves general position when it avoids the lines
+through every pair of previous points. -/
+private theorem noThreeCollinear_snoc_of_avoids {n : ℕ} {y : Fin n → Point2D}
+    (hy : NoThreeCollinear y) {q : Point2D}
+    (havoid : ∀ i j, i ≠ j → orient (y i) (y j) q ≠ 0) :
+    NoThreeCollinear (Fin.snoc y q) := by
+  intro i j k hij hik hjk
+  rcases fin_succ_decompose i with ⟨i', hi⟩ | hi
+  · subst i
+    rcases fin_succ_decompose j with ⟨j', hj⟩ | hj
+    · subst j
+      rcases fin_succ_decompose k with ⟨k', hk⟩ | hk
+      · subst k
+        have hij' : i' ≠ j' := by
+          intro heq
+          apply hij
+          simp [heq]
+        have hik' : i' ≠ k' := by
+          intro heq
+          apply hik
+          simp [heq]
+        have hjk' : j' ≠ k' := by
+          intro heq
+          apply hjk
+          simp [heq]
+        simp only [Fin.snoc_castSucc] at *
+        change orient (y i') (y j') (y k') ≠ 0
+        exact hy i' j' k' hij' hik' hjk'
+      · subst k
+        have hij' : i' ≠ j' := by
+          intro heq
+          apply hij
+          simp [heq]
+        simp only [Fin.snoc_castSucc, Fin.snoc_last] at *
+        change orient (y i') (y j') q ≠ 0
+        exact havoid i' j' hij'
+    · subst j
+      rcases fin_succ_decompose k with ⟨k', hk⟩ | hk
+      · subst k
+        have hki : k' ≠ i' := by
+          intro heq
+          apply hik
+          simp [heq]
+        simp only [Fin.snoc_castSucc, Fin.snoc_last] at *
+        change orient (y i') q (y k') ≠ 0
+        rw [orient_rotate]
+        exact havoid k' i' hki
+      · subst k
+        exact False.elim (hjk rfl)
+  · subst i
+    rcases fin_succ_decompose j with ⟨j', hj⟩ | hj
+    · subst j
+      rcases fin_succ_decompose k with ⟨k', hk⟩ | hk
+      · subst k
+        have hjk' : j' ≠ k' := by
+          intro heq
+          apply hjk
+          simp [heq]
+        simp only [Fin.snoc_castSucc, Fin.snoc_last] at *
+        change orient q (y j') (y k') ≠ 0
+        rw [← orient_rotate]
+        exact havoid j' k' hjk'
+      · subst k
+        exact False.elim (hik rfl)
+    · subst j
+      exact False.elim (hij rfl)
+
+/-- Every finite planar configuration can be approximated arbitrarily closely
+by an injective configuration with no three collinear points. The construction
+chooses each new point in its prescribed ball while avoiding the finitely many
+lines determined by earlier points. -/
+theorem exists_close_generalPosition_configuration {n : ℕ}
+    (x : Fin n → Point2D) {ε : ℝ} (hε : 0 < ε) :
+    ∃ y : Fin n → Point2D, Function.Injective y ∧ NoThreeCollinear y ∧
+      ∀ i, dist (x i) (y i) < ε := by
+  induction n with
+  | zero =>
+      refine ⟨Fin.elim0, ?_, ?_, ?_⟩
+      · intro i j hij
+        exact Fin.elim0 i
+      · intro i j k hij hik hjk
+        exact Fin.elim0 i
+      · intro i
+        exact Fin.elim0 i
+  | succ n ih =>
+      let xPrev : Fin n → Point2D := fun i => x i.castSucc
+      obtain ⟨y, hyinj, hy, hyclose⟩ := ih xPrev
+      let e : Point2D := Point2D.mk 1 0
+      have he : e ≠ 0 := by
+        intro h
+        have hx := congrArg Point2D.x h
+        norm_num [e] at hx
+      let pairIdx : Finset (Fin n × Fin n) :=
+        Finset.univ.filter fun ij => ij.1 ≠ ij.2
+      let pairLines : Finset (Point2D × Point2D) :=
+        pairIdx.image fun ij => (y ij.1, y ij.2)
+      let pointLines : Finset (Point2D × Point2D) :=
+        Finset.univ.image fun i => (y i, y i + e)
+      let lines := pairLines ∪ pointLines
+      have hlines : ∀ ab ∈ lines, ab.1 ≠ ab.2 := by
+        intro ab hab
+        rcases Finset.mem_union.mp hab with hab | hab
+        · obtain ⟨ij, hij, rfl⟩ := Finset.mem_image.mp hab
+          exact hyinj.ne (Finset.mem_filter.mp hij).2
+        · obtain ⟨i, hi, rfl⟩ := Finset.mem_image.mp hab
+          intro heq
+          apply he
+          have heq' : y i = y i + e := by simpa using heq
+          calc
+            e = y i + e - y i := by abel
+            _ = 0 := by rw [← heq']; simp
+      obtain ⟨q, hqball, hqavoid⟩ :=
+        exists_point_in_ball_off_finite_lines (p := x (Fin.last n)) (r := ε)
+          hε lines hlines
+      have havoid : ∀ i j, i ≠ j → orient (y i) (y j) q ≠ 0 := by
+        intro i j hij
+        apply hqavoid (y i, y j)
+        apply Finset.mem_union_left
+        apply Finset.mem_image.mpr
+        exact ⟨(i, j), Finset.mem_filter.mpr ⟨Finset.mem_univ _, hij⟩, rfl⟩
+      have hqnot : q ∉ Set.range y := by
+        rintro ⟨i, hi⟩
+        have hnot := hqavoid (y i, y i + e) (by
+          apply Finset.mem_union_right
+          apply Finset.mem_image.mpr
+          exact ⟨i, Finset.mem_univ _, rfl⟩)
+        apply hnot
+        rw [hi]
+        simp
+      refine ⟨Fin.snoc y q, Fin.snoc_injective_of_injective hyinj hqnot,
+        noThreeCollinear_snoc_of_avoids hy havoid, ?_⟩
+      intro i
+      induction i using Fin.lastCases with
+      | cast i =>
+          simpa only [Fin.snoc_castSucc] using hyclose i
+      | last =>
+          rw [Fin.snoc_last]
+          rw [Metric.mem_ball, dist_comm] at hqball
+          exact hqball
+
 /-- The linear functional measuring signed displacement from a line direction. -/
 noncomputable def olerFlipCrossLinear (v : Point2D) : Point2D →L[ℝ] ℝ :=
   v.x • EuclideanSpace.proj (1 : Fin 2) - v.y • EuclideanSpace.proj (0 : Fin 2)
