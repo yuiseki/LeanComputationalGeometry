@@ -246,6 +246,25 @@ theorem exists_min_edgeLengthSum (K : PlanarSimplicialComplex x) :
 diagonal whenever a valid replacement complex has exactly the same other
 edges, vertices, and realization. The construction and validity of that
 replacement are supplied by the geometric edge-flip argument. -/
+theorem edgeLength_le_of_edgeLengthSum_le_edgeFlip
+    (L : PlanarSimplicialComplex x)
+    (hsum : K.edgeLengthSum ≤ L.edgeLengthSum)
+    (e f : Finset (Fin n)) (he : e ∈ K.edges) (hf : f ∉ K.edges)
+    (hEdges : L.edges = insert f (K.edges.erase e)) :
+    edgeLength (x := x) e ≤ edgeLength (x := x) f := by
+  have hL : L.edgeLengthSum =
+      (∑ g ∈ K.edges.erase e, edgeLength (x := x) g) + edgeLength (x := x) f := by
+    simp [edgeLengthSum, hEdges, hf, add_comm]
+  have hK : K.edgeLengthSum =
+      (∑ g ∈ K.edges.erase e, edgeLength (x := x) g) + edgeLength (x := x) e := by
+    rw [edgeLengthSum, ← Finset.sum_erase_add _ _ he]
+  rw [hL, hK] at hsum
+  linarith
+
+/-- Minimal total edge length compares the removed diagonal with a replacement
+diagonal whenever a valid replacement complex has exactly the same other
+edges, vertices, and realization. The construction and validity of that
+replacement are supplied by the geometric edge-flip argument. -/
 theorem edgeLength_le_of_minimal_edgeFlip
     (L : PlanarSimplicialComplex x)
     (hmin : ∀ M : PlanarSimplicialComplex x,
@@ -256,15 +275,8 @@ theorem edgeLength_le_of_minimal_edgeFlip
     (e f : Finset (Fin n)) (he : e ∈ K.edges) (hf : f ∉ K.edges)
     (hEdges : L.edges = insert f (K.edges.erase e)) :
     edgeLength (x := x) e ≤ edgeLength (x := x) f := by
-  have hsum := hmin L hvertices hrealization
-  have hL : L.edgeLengthSum =
-      (∑ g ∈ K.edges.erase e, edgeLength (x := x) g) + edgeLength (x := x) f := by
-    simp [edgeLengthSum, hEdges, hf, add_comm]
-  have hK : K.edgeLengthSum =
-      (∑ g ∈ K.edges.erase e, edgeLength (x := x) g) + edgeLength (x := x) e := by
-    rw [edgeLengthSum, ← Finset.sum_erase_add _ _ he]
-  rw [hL, hK] at hsum
-  linarith
+  exact K.edgeLength_le_of_edgeLengthSum_le_edgeFlip L
+    (hmin L hvertices hrealization) e f he hf hEdges
 
 /-- The sum of the Euclidean areas of the two-dimensional faces. Its equality
 with the measure of the realization is a finite additivity theorem to be

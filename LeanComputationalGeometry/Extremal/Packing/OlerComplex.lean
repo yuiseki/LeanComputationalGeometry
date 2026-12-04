@@ -2662,6 +2662,58 @@ theorem olerFunctional_deleteBoundaryTriangle_of_longestEdge
   K.olerFunctional_deleteBoundaryTriangle_of_local e t he ht hinc
     (K.boundaryTriangle_localEstimate_of_longestEdge e t he ht hinc hlen hmax)
 
+/-- The same diagonal comparison follows from the finite constrained
+minimization that preserves vertex set, realization, edge count, area,
+perimeter, and Euler characteristic. Each invariant is preserved by the
+quadrilateral flip, so the flipped complex is an admissible competitor. -/
+theorem flipDiagonal_length_ge_of_minimalComplex_with_invariants
+    (a b c d : Fin n)
+    (hab : a ≠ b) (hac : a ≠ c) (had : a ≠ d)
+    (hbc : b ≠ c) (hbd : b ≠ d) (hcd : c ≠ d)
+    (he : ({a, b} : Finset (Fin n)) ∈ K.edges)
+    (ht : ({a, b, c} : Finset (Fin n)) ∈ K.triangles)
+    (hu : ({a, b, d} : Finset (Fin n)) ∈ K.triangles)
+    (hinc : K.incidentTriangles {a, b} =
+      {({a, b, c} : Finset (Fin n)), {a, b, d}})
+    (hnotcd : ({c, d} : Finset (Fin n)) ∉ K.edges)
+    (hSC : (olerQuadrilateralRing (x a) (x d) (x b) (x c)).StrictlyConvex)
+    (hmin : ∀ M : PlanarSimplicialComplex x,
+      M.vertexIndices = K.vertexIndices → M.realization = K.realization →
+      M.edges.card = K.edges.card → M.area = K.area →
+      M.perimeter = K.perimeter → M.eulerCharacteristic = K.eulerCharacteristic →
+      K.edgeLengthSum ≤ M.edgeLengthSum) :
+    edgeLength (x := x) {a, b} ≤ edgeLength (x := x) {c, d} := by
+  let M := K.flipInteriorEdgePairComplex a b c d hab hac had hbc hbd hcd
+    he ht hu hinc hnotcd hSC
+  have hvertices := K.vertexIndices_flipInteriorEdgePairComplex a b c d
+    hab hac had hbc hbd hcd he ht hu hinc hnotcd hSC
+  have hrealization := K.realization_flipInteriorEdgePairComplex a b c d
+    hab hac had hbc hbd hcd he ht hu hinc hnotcd hSC
+  have hedges := K.card_edges_flipInteriorEdgePairComplex a b c d
+    hab hac had hbc hbd hcd he ht hu hinc hnotcd hSC
+  have harea := K.area_flipInteriorEdgePairComplex a b c d
+    hab hac had hbc hbd hcd he ht hu hinc hnotcd hSC
+  have hperimeter := K.perimeter_flipInteriorEdgePairComplex a b c d
+    hab hac had hbc hbd hcd he ht hu hinc hnotcd hSC
+  have heuler := K.eulerCharacteristic_flipInteriorEdgePairComplex a b c d
+    hab hac had hbc hbd hcd he ht hu hinc hnotcd hSC
+  have hsum := hmin M hvertices hrealization hedges harea hperimeter heuler
+  have hLedges := K.faces_deleteInteriorEdgePair {a, b} {a, b, c} {a, b, d}
+    he ht hu hinc
+  have hEdges : M.edges = insert ({c, d} : Finset (Fin n))
+      (K.edges.erase {a, b}) := by
+    calc
+      M.edges = insert ({c, d} : Finset (Fin n))
+          (K.deleteInteriorEdgePair {a, b} {a, b, c} {a, b, d}
+            he ht hu hinc).edges :=
+        K.edges_flipInteriorEdgePairComplex a b c d
+          hab hac had hbc hbd hcd he ht hu hinc hnotcd hSC
+      _ = insert ({c, d} : Finset (Fin n)) (K.edges.erase {a, b}) := by
+        rw [hLedges.2.1]
+  exact K.edgeLength_le_of_edgeLengthSum_le_edgeFlip M hsum
+    {a, b} {c, d} he hnotcd hEdges
+
+
 end PlanarSimplicialComplex
 
 end ComputationalGeometry
