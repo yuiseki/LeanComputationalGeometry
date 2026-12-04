@@ -1543,6 +1543,56 @@ theorem olerFunctional_deleteBoundaryTriangle_of_local
   have hperimHalf := congrArg (fun z : ℝ => z / 2) hperim
   linarith [hareaScaled, hperimHalf, hlocalHalf]
 
+/-- Removing an interior edge and its two incident triangles does not increase
+the Oler functional whenever the local Oler estimate pays for the perimeter
+increase. -/
+theorem olerFunctional_deleteInteriorEdgePair_of_local
+    (e t u : Finset (Fin n)) (he : e ∈ K.edges)
+    (ht : t ∈ K.triangles) (hu : u ∈ K.triangles) (htu : t ≠ u)
+    (hinc : K.incidentTriangles e = {t, u})
+    (hlocal :
+      4 / Real.sqrt 3 *
+          ((volume (simplexHull x t)).toReal +
+            (volume (simplexHull x u)).toReal) + 2 ≥
+        ∑ f ∈ K.edges.erase e,
+          ((if f ⊆ t then edgeLength (x := x) f else 0) +
+            (if f ⊆ u then edgeLength (x := x) f else 0))) :
+    (K.deleteInteriorEdgePair e t u he ht hu hinc).olerFunctional ≤ K.olerFunctional := by
+  let L := K.deleteInteriorEdgePair e t u he ht hu hinc
+  have harea := K.area_deleteInteriorEdgePair e t u he ht hu htu hinc
+  have hvoltfin := simplexHull_volume_ne_top (x := x) t
+  have hvolufin := simplexHull_volume_ne_top (x := x) u
+  have hLfin : L.area ≠ ⊤ := by
+    intro htop
+    rw [htop] at harea
+    exact K.area_ne_top harea.symm
+  have hLplusTfin : L.area + volume (simplexHull x t) ≠ ⊤ :=
+    ENNReal.add_ne_top.mpr ⟨hLfin, hvoltfin⟩
+  have hareaR : L.area.toReal + (volume (simplexHull x t)).toReal +
+      (volume (simplexHull x u)).toReal = K.area.toReal := by
+    have h := congrArg ENNReal.toReal harea
+    rw [ENNReal.toReal_add hLplusTfin hvolufin,
+      ENNReal.toReal_add hLfin hvoltfin] at h
+    exact h
+  have heuler := K.eulerCharacteristic_deleteInteriorEdgePair e t u he ht hu htu hinc
+  have hperim := K.perimeter_deleteInteriorEdgePair e t u he ht hu htu hinc
+  have hcoeff : (4 / Real.sqrt 3 : ℝ) = 2 * (2 / Real.sqrt 3) := by ring
+  rw [hcoeff] at hlocal
+  have hlocalHalf :
+      2 / Real.sqrt 3 *
+          ((volume (simplexHull x t)).toReal +
+            (volume (simplexHull x u)).toReal) + 1 ≥
+        (∑ f ∈ K.edges.erase e,
+          ((if f ⊆ t then edgeLength (x := x) f else 0) +
+            (if f ⊆ u then edgeLength (x := x) f else 0))) / 2 := by
+    nlinarith [hlocal]
+  unfold olerFunctional
+  rw [heuler]
+  have hareaScaled := congrArg (fun z : ℝ => (2 / Real.sqrt 3) * z) hareaR
+  have hperimHalf := congrArg (fun z : ℝ => z / 2) hperim
+  simp only [Int.cast_sub, Int.cast_one]
+  linarith [hareaScaled, hperimHalf, hlocalHalf]
+
 /-- Every two-element subset of a triangle is an edge of the complex. -/
 theorem edge_face_of_triangle {t e : Finset (Fin n)} (ht : t ∈ K.triangles)
     (he : e ⊆ t) (he2 : e.card = 2) : e ∈ K.edges := by
