@@ -4190,6 +4190,12 @@ builds it.
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.StrictlyConvexSeq.left_of_consecutive_edge
 
+/-- info: 'ComputationalGeometry.StrictlyConvexSeq.left_of_closing_edge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms ComputationalGeometry.StrictlyConvexSeq.left_of_closing_edge
+
 /-- info: 'ComputationalGeometry.PlanarSimplicialComplex.hullChain_internal_edge_supports_configuration' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.PlanarSimplicialComplex.hullChain_internal_edge_supports_configuration

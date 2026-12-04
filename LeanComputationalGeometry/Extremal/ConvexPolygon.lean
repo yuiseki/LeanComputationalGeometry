@@ -180,6 +180,21 @@ theorem StrictlyConvexSeq.left_of_consecutive_edge
       omega
     exact hV i ⟨i.val + 1, hi⟩ k (Fin.mk_lt_mk.mpr (by omega)) hnext
 
+/-- The closing edge of a strictly convex sequence also has every other
+vertex strictly to its left. -/
+theorem StrictlyConvexSeq.left_of_closing_edge
+    {n : ℕ} (V : Fin n → Point2D) (hV : StrictlyConvexSeq V)
+    (hn : 3 ≤ n) {k : Fin n}
+    (hkle : k.val < n - 1) (hkne : k.val ≠ 0) :
+    0 < orient (V ⟨n - 1, by omega⟩) (V ⟨0, by omega⟩) (V k) := by
+  have hsorted : (⟨0, by omega⟩ : Fin n) < k ∧ k < ⟨n - 1, by omega⟩ := by
+    constructor
+    · exact Fin.mk_lt_mk.mpr (by simpa using Nat.pos_of_ne_zero hkne)
+    · exact Fin.mk_lt_mk.mpr hkle
+  have h := hV ⟨0, by omega⟩ k ⟨n - 1, by omega⟩ hsorted.1 hsorted.2
+  rw [orient_rotate] at h
+  exact h
+
 /-- The sequence started at index `s`, read cyclically, as a function on `ℕ`. -/
 def rotSeq {n : ℕ} (V : Fin n → Point2D) (s : Fin n) (i : ℕ) : Point2D :=
   V ⟨(i + s) % n, Nat.mod_lt _ (Nat.pos_of_ne_zero (fun h => by subst h; exact s.elim0))⟩
