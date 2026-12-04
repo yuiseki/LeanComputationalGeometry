@@ -664,6 +664,34 @@ theorem eulerCharacteristic_eq_one_of_triangulation_counts
   rw [eulerCharacteristic, hvertices]
   omega
 
+/-- Conversely, for a triangulation with the standard triangle and edge
+incidence counts, Euler characteristic one forces the one-triangle edge count
+to equal the hull-vertex count. This separates the topological Euler step
+from the geometric identification of the boundary edges. -/
+theorem boundaryEdge_count_eq_of_eulerCharacteristic_eq_one
+    (K : PlanarSimplicialComplex x) {n h : ℕ}
+    (hvertices : K.vertices.card = n)
+    (htriangles : K.triangles.card + h + 2 = 2 * n)
+    (hincidence : 2 * K.edges.card =
+      3 * K.triangles.card +
+        (K.edges.filter (fun e => (K.incidentTriangles e).card = 1)).card)
+    (heuler : K.eulerCharacteristic = 1) :
+    (K.edges.filter (fun e => (K.incidentTriangles e).card = 1)).card = h := by
+  have htrianglesZ : (K.triangles.card : ℤ) + h + 2 = 2 * n := by
+    exact_mod_cast htriangles
+  have hincidenceZ : 2 * (K.edges.card : ℤ) =
+      3 * (K.triangles.card : ℤ) +
+        ((K.edges.filter (fun e => (K.incidentTriangles e).card = 1)).card : ℤ) := by
+    exact_mod_cast hincidence
+  have heulerZ : (K.vertices.card : ℤ) - (K.edges.card : ℤ) +
+      (K.triangles.card : ℤ) = 1 := by
+    simpa only [eulerCharacteristic] using heuler
+  have hverticesZ : (K.vertices.card : ℤ) = n := by exact_mod_cast hvertices
+  have hboundaryZ :
+      ((K.edges.filter (fun e => (K.incidentTriangles e).card = 1)).card : ℤ) = h := by
+    omega
+  exact_mod_cast hboundaryZ
+
 /-- A triangle-family complex has perimeter equal to the length sum of its
 edges incident to exactly one carrier triangle. -/
 theorem perimeter_ofTriangleFamily_eq_boundaryEdgeSum

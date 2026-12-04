@@ -5362,6 +5362,10 @@ builds it.
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.PlanarSimplicialComplex.eulerCharacteristic_eq_one_of_triangulation_counts
 
+/-- info: 'ComputationalGeometry.PlanarSimplicialComplex.boundaryEdge_count_eq_of_eulerCharacteristic_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.PlanarSimplicialComplex.boundaryEdge_count_eq_of_eulerCharacteristic_eq_one
+
 /-- info: 'ComputationalGeometry.PlanarSimplicialComplex.exists_planarComplex_of_generalPositionTriangulation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.PlanarSimplicialComplex.exists_planarComplex_of_generalPositionTriangulation
