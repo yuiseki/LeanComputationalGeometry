@@ -581,6 +581,20 @@ theorem area_deleteInteriorEdgePair
     _ = ∑ f ∈ K.triangles, volume (simplexHull x f) :=
       Finset.sum_erase_add _ _ ht
 
+/-- Every edge loses exactly the two specified incident faces, if present,
+under the two-face deletion. -/
+theorem incidentTriangles_deleteInteriorEdgePair
+    (e t u f : Finset (Fin n)) (he : e ∈ K.edges)
+    (ht : t ∈ K.triangles) (hu : u ∈ K.triangles)
+    (hinc : K.incidentTriangles e = {t, u}) :
+    (K.deleteInteriorEdgePair e t u he ht hu hinc).incidentTriangles f =
+      ((K.incidentTriangles f).erase t).erase u := by
+  classical
+  obtain ⟨_, _, htriangles⟩ := K.faces_deleteInteriorEdgePair e t u he ht hu hinc
+  ext v
+  simp only [incidentTriangles, htriangles, Finset.mem_filter, Finset.mem_erase]
+  simp only [and_assoc]
+
 /-- Deleting an isolated edge increases the Euler characteristic by one. -/
 theorem eulerCharacteristic_deleteIsolatedEdge
     (e : Finset (Fin n)) (he : e ∈ K.edges)

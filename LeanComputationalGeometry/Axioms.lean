@@ -5050,6 +5050,10 @@ builds it.
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.PlanarSimplicialComplex.area_deleteInteriorEdgePair
 
+/-- info: 'ComputationalGeometry.PlanarSimplicialComplex.incidentTriangles_deleteInteriorEdgePair' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.PlanarSimplicialComplex.incidentTriangles_deleteInteriorEdgePair
+
 /-- info: 'ComputationalGeometry.PlanarSimplicialComplex.incidentTriangles_deleteBoundaryTriangle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.PlanarSimplicialComplex.incidentTriangles_deleteBoundaryTriangle
