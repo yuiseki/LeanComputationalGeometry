@@ -1,5 +1,8 @@
 import LeanComputationalGeometry.Extremal.ConvexPolygon
 import LeanComputationalGeometry.Extremal.OrderType
+import Mathlib.Analysis.SpecialFunctions.Complex.Arg
+import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 
 /-!
 # Support function and width of a convex polygon
@@ -31,6 +34,122 @@ namespace ComputationalGeometry
 open Point2D Finset
 
 variable {n : ℕ} [NeZero n]
+
+private noncomputable def quarterTurnAbsSum (θ : ℝ) : ℝ := |Real.cos θ| + |Real.sin θ|
+
+/-- The absolute sine-cosine sum has period `π/2` and integral `2` over a
+quarter turn, independent of the starting phase. -/
+private theorem integral_quarterTurnAbsSum_shift (φ : ℝ) :
+    (∫ θ in (0 : ℝ)..(Real.pi / 2), quarterTurnAbsSum (θ + φ)) = 2 := by
+  let f := quarterTurnAbsSum
+  have hperiod : Function.Periodic f (Real.pi / 2) := by
+    intro θ
+    simp [f, quarterTurnAbsSum, Real.cos_add_pi_div_two,
+      Real.sin_add_pi_div_two, abs_neg, add_comm]
+  have hbase : (∫ θ in (0 : ℝ)..(Real.pi / 2), f θ) = 2 := by
+    have hnonneg : 0 ≤ Real.pi / 2 := by positivity
+    have hfun : Set.EqOn f (fun θ => Real.cos θ + Real.sin θ)
+        (Set.uIcc 0 (Real.pi / 2)) := by
+      intro θ hθ
+      have hθ' : θ ∈ Set.Icc 0 (Real.pi / 2) := by
+        rw [Set.uIcc_of_le hnonneg] at hθ
+        exact hθ
+      have hcos : 0 ≤ Real.cos θ := by
+        apply Real.cos_nonneg_of_mem_Icc
+        constructor
+        · nlinarith [hθ'.1, hθ'.2, Real.pi_pos]
+        · nlinarith [hθ'.1, hθ'.2, Real.pi_pos]
+      have hsin : 0 ≤ Real.sin θ := by
+        apply Real.sin_nonneg_of_mem_Icc
+        constructor
+        · nlinarith [hθ'.1, hθ'.2, Real.pi_pos]
+        · nlinarith [hθ'.1, hθ'.2, Real.pi_pos]
+      simp [f, quarterTurnAbsSum, abs_of_nonneg hcos, abs_of_nonneg hsin]
+    rw [intervalIntegral.integral_congr hfun, intervalIntegral.integral_add
+      (Real.continuous_cos.intervalIntegrable 0 (Real.pi / 2))
+      (Real.continuous_sin.intervalIntegrable 0 (Real.pi / 2)), integral_cos, integral_sin]
+    norm_num
+  calc
+    (∫ θ in (0 : ℝ)..(Real.pi / 2), f (θ + φ)) =
+        ∫ θ in (0 : ℝ) + φ..(Real.pi / 2) + φ, f θ := by
+          rw [intervalIntegral.integral_comp_add_right]
+    _ = ∫ θ in φ..φ + Real.pi / 2, f θ := by
+      congr 1
+      · ring
+      · ring
+    _ = ∫ θ in (0 : ℝ)..(0 + Real.pi / 2), f θ := hperiod.intervalIntegral_add_eq φ 0
+    _ = 2 := by simpa using hbase
+
+/-- Averaging the L1 length of a vector over all rotations through a quarter
+turn gives twice its Euclidean length. This converts the rotated rectangle
+perimeter estimate into the exact circular perimeter constant. -/
+theorem integral_rotated_l1_vector (v : Point2D) :
+    (∫ θ in (0 : ℝ)..(Real.pi / 2),
+      |lf (Real.cos θ) (-Real.sin θ) v| +
+        |lf (Real.sin θ) (Real.cos θ) v|) = 2 * ‖v‖ := by
+  by_cases hv : v = 0
+  · subst v
+    simp [lf]
+  let z : ℂ := (v.x : ℂ) + v.y * Complex.I
+  have hz : z ≠ 0 := by
+    intro hz0
+    apply hv
+    apply Point2D.ext
+    · have h := congrArg Complex.re hz0
+      simpa [z] using h
+    · have h := congrArg Complex.im hz0
+      simpa [z] using h
+  have hnormSq : ‖z‖ ^ 2 = ‖v‖ ^ 2 := by
+    rw [Complex.sq_norm, Complex.normSq_apply]
+    simp only [z, Complex.add_re, Complex.add_im, Complex.ofReal_re,
+      Complex.ofReal_im, Complex.mul_re, Complex.mul_im, Complex.I_re,
+      Complex.I_im, mul_zero, sub_zero, add_zero, zero_add,
+      mul_one]
+    rw [EuclideanSpace.real_norm_sq_eq, Fin.sum_univ_two]
+    simp [Point2D.x, Point2D.y]
+    ring
+  have hnorm : ‖z‖ = ‖v‖ := by
+    have hzpos : 0 ≤ ‖z‖ := norm_nonneg _
+    have hvpos : 0 ≤ ‖v‖ := norm_nonneg _
+    nlinarith
+  have hx : v.x = ‖v‖ * Real.cos z.arg := by
+    calc
+      v.x = z.re := by simp [z]
+      _ = ‖z‖ * Real.cos z.arg := (Complex.norm_mul_cos_arg z).symm
+      _ = ‖v‖ * Real.cos z.arg := by rw [hnorm]
+  have hy : v.y = ‖v‖ * Real.sin z.arg := by
+    calc
+      v.y = z.im := by simp [z]
+      _ = ‖z‖ * Real.sin z.arg := (Complex.norm_mul_sin_arg z).symm
+      _ = ‖v‖ * Real.sin z.arg := by rw [hnorm]
+  have hfirst (θ : ℝ) :
+      lf (Real.cos θ) (-Real.sin θ) v =
+        ‖v‖ * Real.cos (θ + z.arg) := by
+    rw [lf, hx, hy, Real.cos_add]
+    ring
+  have hsecond (θ : ℝ) :
+      lf (Real.sin θ) (Real.cos θ) v =
+        ‖v‖ * Real.sin (θ + z.arg) := by
+    rw [lf, hx, hy, Real.sin_add]
+    ring
+  have hnormNonneg : 0 ≤ ‖v‖ := norm_nonneg _
+  calc
+    (∫ θ in (0 : ℝ)..(Real.pi / 2),
+      |lf (Real.cos θ) (-Real.sin θ) v| +
+        |lf (Real.sin θ) (Real.cos θ) v|) =
+      ∫ θ in (0 : ℝ)..(Real.pi / 2),
+        ‖v‖ * quarterTurnAbsSum (θ + z.arg) := by
+          apply intervalIntegral.integral_congr
+          intro θ hθ
+          change |lf (Real.cos θ) (-Real.sin θ) v| +
+            |lf (Real.sin θ) (Real.cos θ) v| =
+            ‖v‖ * quarterTurnAbsSum (θ + z.arg)
+          rw [hfirst θ, hsecond θ]
+          simp [quarterTurnAbsSum, abs_of_nonneg hnormNonneg]
+          ring
+    _ = ‖v‖ * ∫ θ in (0 : ℝ)..(Real.pi / 2),
+        quarterTurnAbsSum (θ + z.arg) := intervalIntegral.integral_const_mul ‖v‖ _
+    _ = 2 * ‖v‖ := by rw [integral_quarterTurnAbsSum_shift]; ring
 
 /-- The support function of the vertex set in the direction `(α, β)`. -/
 noncomputable def supportFn (V : Fin n → Point2D) (α β : ℝ) : ℝ :=
