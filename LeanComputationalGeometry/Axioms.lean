@@ -5046,6 +5046,18 @@ builds it.
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.PlanarSimplicialComplex.perimeterCorrection_eq_outerSideLengths
 
+/-- info: 'ComputationalGeometry.PlanarSimplicialComplex.simplexHull_volume_ne_top' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.PlanarSimplicialComplex.simplexHull_volume_ne_top
+
+/-- info: 'ComputationalGeometry.PlanarSimplicialComplex.area_ne_top' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.PlanarSimplicialComplex.area_ne_top
+
+/-- info: 'ComputationalGeometry.PlanarSimplicialComplex.olerFunctional_deleteBoundaryTriangle_of_local' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.PlanarSimplicialComplex.olerFunctional_deleteBoundaryTriangle_of_local
+
 /-- info: 'ComputationalGeometry.PlanarSimplicialComplex.perimeter_deleteIsolatedEdge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.PlanarSimplicialComplex.perimeter_deleteIsolatedEdge

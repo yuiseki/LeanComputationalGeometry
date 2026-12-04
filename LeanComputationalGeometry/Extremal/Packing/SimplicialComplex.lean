@@ -237,6 +237,19 @@ complex. The area is finite because it is a finite sum of triangle volumes. -/
 noncomputable def olerFunctional : ℝ :=
   (2 / Real.sqrt 3) * K.area.toReal + K.perimeter / 2 + K.eulerCharacteristic
 
+/-- The realization of a finite face has finite planar measure, since it is
+the convex hull of finitely many points. -/
+theorem simplexHull_volume_ne_top (s : Finset (Fin n)) :
+    volume (simplexHull x s) ≠ ⊤ := by
+  unfold simplexHull
+  exact ((Set.toFinite _).isCompact_convexHull (𝕜 := ℝ)).measure_lt_top.ne
+
+/-- Every finite complex has finite total face area. -/
+theorem area_ne_top : K.area ≠ ⊤ := by
+  rw [area, ENNReal.sum_ne_top]
+  intro t ht
+  exact simplexHull_volume_ne_top (x := x) t
+
 /-- Removing an isolated one-dimensional face preserves the simplicial
 complex structure. The edge's endpoints remain as zero-dimensional faces by
 face closure. -/
@@ -1139,6 +1152,44 @@ theorem perimeterCorrection_eq_outerSideLengths
     · exact hab hab'
     · exact hac hac'
   simp [hsets, edgeLength_pair_eq_dist, hac, hbc]
+
+/-- The Oler functional does not increase when deleting a boundary triangle,
+provided the local triangle inequality pays for the removed area and perimeter
+correction. -/
+theorem olerFunctional_deleteBoundaryTriangle_of_local
+    (e t : Finset (Fin n)) (he : e ∈ K.edges) (ht : t ∈ K.triangles)
+    (hinc : K.incidentTriangles e = {t})
+    (hlocal :
+      4 / Real.sqrt 3 * (volume (simplexHull x t)).toReal + edgeLength (x := x) e ≥
+        ∑ f ∈ K.edges.erase e,
+          (if f ⊆ t then edgeLength (x := x) f else 0)) :
+    (K.deleteBoundaryTriangle e t he ht hinc).olerFunctional ≤ K.olerFunctional := by
+  let L := K.deleteBoundaryTriangle e t he ht hinc
+  have harea := K.area_deleteBoundaryTriangle e t he ht hinc
+  have hvolfin := simplexHull_volume_ne_top (x := x) t
+  have hLfin : L.area ≠ ⊤ := by
+    intro htop
+    rw [htop] at harea
+    exact K.area_ne_top harea.symm
+  have hareaR : L.area.toReal + (volume (simplexHull x t)).toReal = K.area.toReal := by
+    have h := congrArg ENNReal.toReal harea
+    rw [ENNReal.toReal_add hLfin hvolfin] at h
+    exact h
+  have heuler := K.eulerCharacteristic_deleteBoundaryTriangle e t he ht hinc
+  have hperim := K.perimeter_deleteBoundaryTriangle e t he ht hinc
+  have hcoeff : (4 / Real.sqrt 3 : ℝ) = 2 * (2 / Real.sqrt 3) := by ring
+  rw [hcoeff] at hlocal
+  have hlocalHalf :
+      2 / Real.sqrt 3 * (volume (simplexHull x t)).toReal +
+          edgeLength (x := x) e / 2 ≥
+        (∑ f ∈ K.edges.erase e,
+          (if f ⊆ t then edgeLength (x := x) f else 0)) / 2 := by
+    nlinarith [hlocal]
+  unfold olerFunctional
+  rw [heuler]
+  have hareaScaled := congrArg (fun z : ℝ => (2 / Real.sqrt 3) * z) hareaR
+  have hperimHalf := congrArg (fun z : ℝ => z / 2) hperim
+  linarith [hareaScaled, hperimHalf, hlocalHalf]
 
 /-- Every two-element subset of a triangle is an edge of the complex. -/
 theorem edge_face_of_triangle {t e : Finset (Fin n)} (ht : t ∈ K.triangles)
