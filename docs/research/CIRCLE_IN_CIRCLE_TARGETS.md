@@ -439,7 +439,11 @@ existing triangulation area sum proves that the complex area equals the convex-h
 `n ≤ (2/√3) * Area(conv hull) + K.perimeter/2 + K.eulerCharacteristic` for separated
 general-position input points. These declarations use only the standard three axioms. The perimeter
 and Euler terms have not yet been identified with the convex-hull boundary, and no disk lower bound
-is claimed.
+is claimed. At `e52961b`, `perimeter_eq_sum_singleIncidentEdges` proves that the weighted perimeter
+is the length sum of one-triangle edges when all edges belong to a triangle. Triangle-family
+complexes satisfy this incidence premise, so the general-position hull bridge now returns that edge
+sum explicitly (`899f382`). Proving those edges are exactly the convex-hull boundary edges and
+handling collinear configurations are still open.
 
 ### Folkman–Graham proof review and complex foundation
 

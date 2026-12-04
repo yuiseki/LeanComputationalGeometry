@@ -503,8 +503,14 @@ including `Axioms.lean` passes all 9,204 jobs. No global Oler bound is claimed.
   `exists_generalPosition_oler_complex_bound` derives
   `n ≤ (2/√3) * Area(conv hull) + K.perimeter/2 + K.eulerCharacteristic` for separated
   general-position points. The perimeter/Euler boundary identities, degenerate configurations, and
-  disk specialization remain open; this is not yet a numeric circle-packing bound.
-- After the area bridge, `lake build` succeeded (9,207 jobs) and the four-library joint check passed
+  disk specialization remain open; this is not yet a numeric circle-packing bound. At `e52961b`,
+  `perimeter_eq_sum_singleIncidentEdges` reduces the weighted complex perimeter, when every edge is
+  incident to a triangle, to the sum of lengths of edges incident to exactly one triangle.
+  `incidentTriangles_nonempty_ofTriangleFamily` proves the premise for the complexes built from
+  triangle carriers, and `perimeter_ofTriangleFamily_eq_boundaryEdgeSum` exposes this finite edge
+  sum as part of the convex-hull triangulation result at `899f382`. Matching those edges and their
+  length sum with the convex-hull boundary remains the next geometric step.
+- After the edge-sum bridge, `lake build` succeeded (9,207 jobs) and the four-library joint check passed
   all 9,405 jobs, including both joint axiom audits and the deliberate false-proposition rejection.
   The fixed external Leaps snapshot `a6ae5665c5c18bafae09da57a4693987a29082e7` was also rechecked:
   official ingestion reported `Lean: 3 of 3 ok` and `3 of 3 certificates passed` for N=4,6,7.
