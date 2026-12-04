@@ -5293,3 +5293,7 @@ builds it.
 /-- info: 'ComputationalGeometry.PlanarSimplicialComplex.newFlipTriangles_inter_eq_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.PlanarSimplicialComplex.newFlipTriangles_inter_eq_diagonal
+
+/-- info: 'ComputationalGeometry.PlanarSimplicialComplex.affineIndependent_finset_triple' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.PlanarSimplicialComplex.affineIndependent_finset_triple

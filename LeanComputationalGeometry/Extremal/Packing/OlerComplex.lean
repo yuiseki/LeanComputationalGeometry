@@ -264,6 +264,43 @@ theorem simplexHull_inter_triangle_of_subset
   · intro hp
     exact ⟨hp, hmono hp⟩
 
+/-- Affine independence of an ordered triple transfers to the indexed
+subtype of its three-element face. -/
+theorem affineIndependent_finset_triple
+    (a b c : Fin n) (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c)
+    (hAI : AffineIndependent ℝ ![x a, x b, x c]) :
+    AffineIndependent ℝ (fun i : {i // i ∈ ({a, b, c} : Finset (Fin n))} => x i.1) := by
+  let f : {i // i ∈ ({a, b, c} : Finset (Fin n))} → Fin 3 :=
+    fun i => if i.1 = a then 0 else if i.1 = b then 1 else 2
+  let e : {i // i ∈ ({a, b, c} : Finset (Fin n))} ↪ Fin 3 := {
+    toFun := f
+    inj' := by
+      intro i j hij
+      change f i = f j at hij
+      have hi : i.1 = a ∨ i.1 = b ∨ i.1 = c := by
+        simpa only [Finset.mem_insert, Finset.mem_singleton] using i.2
+      have hj : j.1 = a ∨ j.1 = b ∨ j.1 = c := by
+        simpa only [Finset.mem_insert, Finset.mem_singleton] using j.2
+      apply Subtype.ext
+      rcases hi with hi | hi | hi <;> rcases hj with hj | hj | hj
+      all_goals
+        first
+        | exact hi.trans hj.symm
+        | simp [f, hi, hj, hab.symm, hac.symm, hbc.symm] at hij
+  }
+  have hcomp : (fun i : {i // i ∈ ({a, b, c} : Finset (Fin n))} =>
+      ![x a, x b, x c] (e i)) = (fun i => x i.1) := by
+    funext i
+    change ![x a, x b, x c] (f i) = x i.1
+    have hi : i.1 = a ∨ i.1 = b ∨ i.1 = c := by
+      simpa only [Finset.mem_insert, Finset.mem_singleton] using i.2
+    rcases hi with hi | hi | hi
+    · simp [f, hi]
+    · simp [f, hi, hab.symm]
+    · simp [f, hi, hac.symm, hbc.symm]
+  rw [← hcomp]
+  exact hAI.comp_embedding e
+
 /-- A segment point lying on a different line through one endpoint must be
 that endpoint. This elementary fact handles the outer sides at the boundary
 of the first replacement triangle. -/
