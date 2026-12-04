@@ -4998,6 +4998,10 @@ builds it.
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.PlanarSimplicialComplex.exists_min_edgeLengthSum
 
+/-- info: 'ComputationalGeometry.PlanarSimplicialComplex.edgeLength_le_of_minimal_edgeFlip' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.PlanarSimplicialComplex.edgeLength_le_of_minimal_edgeFlip
+
 /-- info: 'ComputationalGeometry.PlanarSimplicialComplex.deleteIsolatedEdge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.PlanarSimplicialComplex.deleteIsolatedEdge
