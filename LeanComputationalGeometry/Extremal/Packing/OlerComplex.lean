@@ -380,6 +380,41 @@ theorem incidentTriangles_card_eq_two_of_interior_midpoint
   have hge := K.incidentTriangles_card_le_two (K.card_eq_two_of_mem_edges he)
   omega
 
+/-- A one-triangle edge of a complex realizing a finite convex hull has its
+midpoint on the hull boundary. If the midpoint were interior, the two-sided
+incidence result would force two incident triangles. -/
+theorem midpoint_mem_frontier_of_singleIncidentEdge
+    {a b : Fin n} (hab : a ≠ b)
+    (he : ({a, b} : Finset (Fin n)) ∈ K.edges)
+    (hreal : K.realization = convexHull ℝ (Set.range x))
+    (hcard : (K.incidentTriangles {a, b}).card = 1) :
+    ((1 / 2 : ℝ) • (x a + x b)) ∈ frontier (convexHull ℝ (Set.range x)) := by
+  let p : Point2D := (1 / 2 : ℝ) • (x a + x b)
+  have hpair : simplexHull x ({a, b} : Finset (Fin n)) = segment ℝ (x a) (x b) := by
+    simp [simplexHull, Set.image_insert_eq, convexHull_pair]
+  have hpseg : p ∈ segment ℝ (x a) (x b) := by
+    apply (Segment.mem_toSet_iff_exists ⟨x a, x b⟩).2
+    refine ⟨1 / 2, by norm_num, ?_⟩
+    dsimp [p]
+    module
+  have hfaces : ({a, b} : Finset (Fin n)) ∈ K.faces := (Finset.mem_filter.mp he).1
+  have hpHull : p ∈ convexHull ℝ (Set.range x) := by
+    rw [← hreal]
+    apply Set.mem_iUnion.mpr
+    refine ⟨{a, b}, Set.mem_iUnion.mpr ⟨hfaces, ?_⟩⟩
+    rw [hpair]
+    exact hpseg
+  have hpnotInterior : p ∉ interior (convexHull ℝ (Set.range x)) := by
+    intro hpInterior
+    have htwo := K.incidentTriangles_card_eq_two_of_interior_midpoint hab he (by
+      rw [hreal]
+      exact hpInterior)
+    omega
+  have hclosed : IsClosed (convexHull ℝ (Set.range x)) :=
+    (Set.finite_range x).isClosed_convexHull ℝ
+  rw [frontier, hclosed.closure_eq]
+  exact ⟨hpHull, hpnotInterior⟩
+
 /-- A triangle and an edge on the opposite side of one of its supporting
 diagonals meet only at their shared endpoint. The separating linear
 functional is the signed distance coordinate induced by the diagonal. -/

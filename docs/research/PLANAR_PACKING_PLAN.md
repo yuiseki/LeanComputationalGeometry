@@ -543,6 +543,10 @@ midpoint lies in the interior of a complex realization, there are incident
 triangles on both strict sides. The focused module build and axiom audit pass.
 `incidentTriangles_card_eq_two_of_interior_midpoint` now turns this into an exact
 incidence count, using the existing upper bound of two incident triangles.
+`midpoint_mem_frontier_of_singleIncidentEdge` gives the complementary boundary
+test: for a complex realizing the convex hull, every edge with incidence one has
+its midpoint on the topological frontier. The converse and the edge-length sum
+identity with the hull polygon perimeter are still open.
 This is a local incidence lemma only; it does not yet establish that a proposed
 edge flip intersects every retained simplex in the required shared face, so the
 convex-hull perimeter/Euler specialization and numeric Oler bound remain open.
