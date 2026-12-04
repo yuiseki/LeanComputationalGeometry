@@ -283,6 +283,125 @@ theorem retainedFace_intersects_flipQuadrilateral_in_at_most_two_vertices
   exact card_inter_four_le_two_of_not_opposite_pairs s a b c d
     hab hac had hbc hbd hcd hnotab hnotcd'
 
+/-- If a finite face vertex set lies in one of the two triangles of a fan,
+its simplex is the union of its intersections with the two fan triangles.
+The proof uses monotonicity of convex hulls and does not require any position
+assumptions on vertices outside the quadrilateral. -/
+theorem simplexHull_intersections_of_contained_in_fan_triangle
+    (a b c d : Fin n) (u : Finset (Fin n))
+    (huOld : u ⊆ {a, b, c} ∨ u ⊆ {a, b, d}) :
+    simplexHull x u =
+      simplexHull x (u ∩ {a, b, c}) ∪ simplexHull x (u ∩ {a, b, d}) := by
+  have hmono {s t : Finset (Fin n)} (hst : s ⊆ t) :
+      simplexHull x s ⊆ simplexHull x t := by
+    unfold simplexHull
+    apply convexHull_mono
+    rintro _ ⟨i, hi, rfl⟩
+    exact ⟨i, hst hi, rfl⟩
+  rcases huOld with huABC | huABD
+  · have hinter : u ∩ {a, b, c} = u := Finset.inter_eq_left.mpr huABC
+    rw [hinter]
+    exact (Set.union_eq_left.mpr (hmono (Finset.inter_subset_left))).symm
+  · have hinter : u ∩ {a, b, d} = u := Finset.inter_eq_left.mpr huABD
+    rw [hinter]
+    exact (Set.union_eq_right.mpr (hmono (Finset.inter_subset_left))).symm
+
+/-- Every subset of the four quadrilateral vertices that avoids the new
+diagonal is contained in one of the old fan triangles. This conclusion uses
+the face restriction on the diagonal, not a general-position assumption. -/
+theorem subset_one_old_fan_triangle
+    (a b c d : Fin n) (u : Finset (Fin n))
+    (hu : u ⊆ {a, b, c, d})
+    (hnotcd : ¬ ({c, d} : Finset (Fin n)) ⊆ u) :
+    u ⊆ {a, b, c} ∨ u ⊆ {a, b, d} := by
+  by_contra h
+  have hnotABC : ¬ u ⊆ ({a, b, c} : Finset (Fin n)) := by
+    intro hsub
+    exact h (Or.inl hsub)
+  have hnotABD : ¬ u ⊆ ({a, b, d} : Finset (Fin n)) := by
+    intro hsub
+    exact h (Or.inr hsub)
+  obtain ⟨i, hi, hni⟩ := Finset.not_subset.mp hnotABC
+  obtain ⟨j, hj, hnj⟩ := Finset.not_subset.mp hnotABD
+  have hicorner : i = a ∨ i = b ∨ i = c ∨ i = d := by
+    simpa only [Finset.mem_insert, Finset.mem_singleton] using hu hi
+  have hieq : i = d := by
+    rcases hicorner with hia | hib | hic | hid
+    · subst i; exact (hni (by simp)).elim
+    · subst i; exact (hni (by simp)).elim
+    · subst i; exact (hni (by simp)).elim
+    · exact hid
+  have hjcorner : j = a ∨ j = b ∨ j = c ∨ j = d := by
+    simpa only [Finset.mem_insert, Finset.mem_singleton] using hu hj
+  have hjeq : j = c := by
+    rcases hjcorner with hja | hjb | hjc | hjd
+    · subst j; exact (hnj (by simp)).elim
+    · subst j; exact (hnj (by simp)).elim
+    · exact hjc
+    · subst j; exact (hnj (by simp)).elim
+  apply hnotcd
+  intro k hk
+  simp only [Finset.mem_insert, Finset.mem_singleton] at hk
+  rcases hk with rfl | rfl
+  · rw [← hjeq]
+    exact hj
+  · rw [← hieq]
+    exact hi
+
+/-- For a retained face, its intersection with the old quadrilateral region
+is the simplex on its common vertices. The proof applies the original
+complex's exact intersection axiom to each old triangle, then uses the
+at-most-two-vertices condition and the absent replacement diagonal to
+identify their union. -/
+theorem retainedFace_intersects_flipQuadrilateral_eq_commonSimplex
+    (a b c d : Fin n) (hcd : c ≠ d)
+    (he : ({a, b} : Finset (Fin n)) ∈ K.edges)
+    (ht : ({a, b, c} : Finset (Fin n)) ∈ K.triangles)
+    (hu : ({a, b, d} : Finset (Fin n)) ∈ K.triangles)
+    (hinc : K.incidentTriangles {a, b} =
+      {({a, b, c} : Finset (Fin n)), {a, b, d}})
+    (hnotcd : ({c, d} : Finset (Fin n)) ∉ K.edges)
+    (s : Finset (Fin n))
+    (hs : s ∈ (K.deleteInteriorEdgePair {a, b} {a, b, c} {a, b, d}
+      he ht hu hinc).faces) :
+    simplexHull x s ∩
+        (simplexHull x ({a, b, c} : Finset (Fin n)) ∪
+          simplexHull x ({a, b, d} : Finset (Fin n))) =
+      simplexHull x (s ∩ {a, b, c, d}) := by
+  have hsK : s ∈ K.faces := by
+    have hs' : s ∈ (((K.faces.erase {a, b}).erase {a, b, c}).erase {a, b, d}) := by
+      simpa [deleteInteriorEdgePair] using hs
+    exact (Finset.mem_erase.mp (Finset.mem_erase.mp (Finset.mem_erase.mp hs').2).2).2
+  have hnotcd' : ¬ ({c, d} : Finset (Fin n)) ⊆ s :=
+    K.not_subset_face_of_not_edge (by simp [hcd]) hnotcd s hsK
+  have huQuad : s ∩ {a, b, c, d} ⊆ {a, b, c, d} := Finset.inter_subset_right
+  have huFan := subset_one_old_fan_triangle a b c d (s ∩ {a, b, c, d})
+    huQuad (by
+      intro hsub
+      apply hnotcd'
+      intro i hi
+      have hi' : i ∈ s ∩ {a, b, c, d} := hsub hi
+      exact (Finset.mem_inter.mp hi').1)
+  have htriFace : ({a, b, c} : Finset (Fin n)) ∈ K.faces :=
+    K.triangle_mem_faces ht
+  have huFace : ({a, b, d} : Finset (Fin n)) ∈ K.faces :=
+    K.triangle_mem_faces hu
+  rw [Set.inter_union_distrib_left,
+    K.geometric_intersection hsK htriFace,
+    K.geometric_intersection hsK huFace]
+  have hT1 : (s ∩ {a, b, c, d}) ∩ {a, b, c} = s ∩ {a, b, c} := by
+    ext i
+    simp only [Finset.mem_inter, Finset.mem_insert, Finset.mem_singleton]
+    tauto
+  have hT2 : (s ∩ {a, b, c, d}) ∩ {a, b, d} = s ∩ {a, b, d} := by
+    ext i
+    simp only [Finset.mem_inter, Finset.mem_insert, Finset.mem_singleton]
+    tauto
+  have hfan := (simplexHull_intersections_of_contained_in_fan_triangle
+    (x := x) a b c d (s ∩ {a, b, c, d}) huFan).symm
+  rw [hT1, hT2] at hfan
+  exact hfan
+
 /-- A triangle incident to a longest edge satisfies the local Oler estimate
 when all edges have length at least one. The perimeter correction is the sum
 of the other two side lengths, and the face measure is its Euclidean area. -/
