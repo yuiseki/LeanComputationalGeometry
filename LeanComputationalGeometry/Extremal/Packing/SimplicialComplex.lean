@@ -232,6 +232,11 @@ noncomputable def perimeter : ℝ :=
   ∑ e ∈ K.edges,
     ((2 - (K.incidentTriangles e).card : ℕ) : ℝ) * edgeLength (x := x) e
 
+/-- The right-hand side of the planar Oler bound, evaluated on a finite
+complex. The area is finite because it is a finite sum of triangle volumes. -/
+noncomputable def olerFunctional : ℝ :=
+  (2 / Real.sqrt 3) * K.area.toReal + K.perimeter / 2 + K.eulerCharacteristic
+
 /-- Removing an isolated one-dimensional face preserves the simplicial
 complex structure. The edge's endpoints remain as zero-dimensional faces by
 face closure. -/
@@ -383,6 +388,18 @@ theorem perimeter_deleteIsolatedEdge
     simp [weight, hincident]
   rw [← hsum, hweight]
   ring
+
+/-- In the incidence-zero case, deleting an edge of length at least one does
+not increase the Oler right-hand side. -/
+theorem olerFunctional_deleteIsolatedEdge
+    (e : Finset (Fin n)) (he : e ∈ K.edges)
+    (hfree : ∀ t ∈ K.triangles, ¬ e ⊆ t)
+    (hlen : 1 ≤ edgeLength (x := x) e) :
+    (K.deleteIsolatedEdge e he hfree).olerFunctional ≤ K.olerFunctional := by
+  rw [olerFunctional, olerFunctional, area_deleteIsolatedEdge,
+    perimeter_deleteIsolatedEdge, eulerCharacteristic_deleteIsolatedEdge]
+  simp only [Int.cast_add, Int.cast_one]
+  nlinarith
 
 theorem mem_vertexIndices_of_mem_face {i : Fin n} {s : Finset (Fin n)}
     (hs : s ∈ K.faces) (hi : i ∈ s) : i ∈ K.vertexIndices := by
