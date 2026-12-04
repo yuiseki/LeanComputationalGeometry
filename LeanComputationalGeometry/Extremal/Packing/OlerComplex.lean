@@ -244,6 +244,26 @@ theorem simplexHull_subset_edge_inter_triangle
     subst p
     exact hCnotT hpT
 
+/-- If every vertex of a face belongs to a triangle, their convex hulls
+intersect in exactly the hull of their common vertices. -/
+theorem simplexHull_inter_triangle_of_subset
+    (u t : Finset (Fin n)) (hu : u ⊆ t) :
+    simplexHull x u ∩ simplexHull x t = simplexHull x (u ∩ t) := by
+  have hmono : simplexHull x u ⊆ simplexHull x t := by
+    unfold simplexHull
+    apply convexHull_mono
+    rintro p ⟨i, hi, rfl⟩
+    exact ⟨i, hu hi, rfl⟩
+  have hfin : u ∩ t = u := Finset.inter_eq_left.mpr hu
+  rw [hfin]
+  ext p
+  simp only [Set.mem_inter_iff]
+  constructor
+  · rintro ⟨hp, _⟩
+    exact hp
+  · intro hp
+    exact ⟨hp, hmono hp⟩
+
 /-- For a strictly convex flip quadrilateral, each outer side omitted from a
 new triangle meets that triangle exactly at the shared endpoint. The four
 cases are stated together so the flip constructor can discharge every new
@@ -745,6 +765,160 @@ theorem retainedFace_commonVertices_subset_outerSide
       apply hnotcd'
       intro i hi
       exact (Finset.mem_inter.mp (hsub hi)).1)
+
+/-- A retained face meets the first replacement triangle in the simplex
+spanned by their common vertices. The proof reduces through the common old
+quadrilateral and splits only by the four outer sides. -/
+theorem retainedFace_intersects_firstFlipTriangle
+    (a b c d : Fin n)
+    (hab : a ≠ b) (hac : a ≠ c) (had : a ≠ d)
+    (hbc : b ≠ c) (hbd : b ≠ d) (hcd : c ≠ d)
+    (he : ({a, b} : Finset (Fin n)) ∈ K.edges)
+    (ht : ({a, b, c} : Finset (Fin n)) ∈ K.triangles)
+    (hu : ({a, b, d} : Finset (Fin n)) ∈ K.triangles)
+    (hinc : K.incidentTriangles {a, b} =
+      {({a, b, c} : Finset (Fin n)), {a, b, d}})
+    (hnotcd : ({c, d} : Finset (Fin n)) ∉ K.edges)
+    (hSC : (olerQuadrilateralRing (x a) (x d) (x b) (x c)).StrictlyConvex)
+    (s : Finset (Fin n))
+    (hs : s ∈ (K.deleteInteriorEdgePair {a, b} {a, b, c} {a, b, d}
+      he ht hu hinc).faces) :
+    simplexHull x s ∩ simplexHull x ({a, c, d} : Finset (Fin n)) =
+      simplexHull x (s ∩ {a, c, d}) := by
+  let U := s ∩ ({a, b, c, d} : Finset (Fin n))
+  have hOld := K.retainedFace_intersects_flipQuadrilateral_eq_commonSimplex
+    a b c d hcd he ht hu hinc hnotcd s hs
+  have hfans := simplexHull_twoTriangles_eq_of_strictlyConvex x a b c d hSC
+  have htriangleInOld : simplexHull x ({a, c, d} : Finset (Fin n)) ⊆
+      simplexHull x ({a, b, c} : Finset (Fin n)) ∪
+        simplexHull x ({a, b, d} : Finset (Fin n)) := by
+    calc
+      _ ⊆ simplexHull x ({a, c, d} : Finset (Fin n)) ∪
+          simplexHull x ({b, c, d} : Finset (Fin n)) := Set.subset_union_left
+      _ = _ := hfans.symm
+  have hreduce : simplexHull x s ∩ simplexHull x ({a, c, d} : Finset (Fin n)) =
+      (simplexHull x s ∩
+        (simplexHull x ({a, b, c} : Finset (Fin n)) ∪
+          simplexHull x ({a, b, d} : Finset (Fin n)))) ∩
+        simplexHull x ({a, c, d} : Finset (Fin n)) := by
+    ext p
+    simp only [Set.mem_inter_iff]
+    constructor
+    · rintro ⟨hps, hpt⟩
+      exact ⟨⟨hps, htriangleInOld hpt⟩, hpt⟩
+    · rintro ⟨⟨hps, _⟩, hpt⟩
+      exact ⟨hps, hpt⟩
+  have hside := K.retainedFace_commonVertices_subset_outerSide
+    a b c d hab hac had hbc hbd hcd he ht hu hinc hnotcd s hs
+  obtain ⟨hBD, hBC, hAC, hAD⟩ := newFlipTriangle_outerSide_intersections
+    (x := x) a b c d hSC
+  have hUtriangle : simplexHull x U ∩
+      simplexHull x ({a, c, d} : Finset (Fin n)) =
+      simplexHull x (U ∩ {a, c, d}) := by
+    rcases hside with hACside | hBCside | hBDside | hADside
+    · have hsub : U ⊆ ({a, c, d} : Finset (Fin n)) := by
+        intro i hi
+        have hi' := hACside hi
+        simp only [Finset.mem_insert, Finset.mem_singleton] at hi' ⊢
+        tauto
+      exact simplexHull_inter_triangle_of_subset (x := x) U
+        ({a, c, d} : Finset (Fin n)) hsub
+    · exact simplexHull_subset_edge_inter_triangle (x := x) (b := c) (c := b) (t := {a, c, d}) (u := U)
+        (by exact hbc.symm) K.vertices_injective hBCside (by simp)
+        (by simpa [Finset.pair_comm] using hBC)
+    · exact simplexHull_subset_edge_inter_triangle (x := x) (b := d) (c := b) (t := {a, c, d}) (u := U)
+        (by exact hbd.symm) K.vertices_injective
+        (by simpa [U, Finset.pair_comm] using hBDside) (by simp)
+        (by simpa [Finset.pair_comm] using hBD)
+    · have hsub : U ⊆ ({a, c, d} : Finset (Fin n)) := by
+        intro i hi
+        have hi' := hADside hi
+        simp only [Finset.mem_insert, Finset.mem_singleton] at hi' ⊢
+        tauto
+      exact simplexHull_inter_triangle_of_subset (x := x) U
+        ({a, c, d} : Finset (Fin n)) hsub
+  have hUeq : U ∩ {a, c, d} = s ∩ {a, c, d} := by
+    ext i
+    simp only [U, Finset.mem_inter, Finset.mem_insert, Finset.mem_singleton]
+    tauto
+  rw [hreduce, hOld, hUtriangle, hUeq]
+
+/-- The retained-face intersection statement for the second replacement
+triangle, with the same reduction to the retained outer side. -/
+theorem retainedFace_intersects_secondFlipTriangle
+    (a b c d : Fin n)
+    (hab : a ≠ b) (hac : a ≠ c) (had : a ≠ d)
+    (hbc : b ≠ c) (hbd : b ≠ d) (hcd : c ≠ d)
+    (he : ({a, b} : Finset (Fin n)) ∈ K.edges)
+    (ht : ({a, b, c} : Finset (Fin n)) ∈ K.triangles)
+    (hu : ({a, b, d} : Finset (Fin n)) ∈ K.triangles)
+    (hinc : K.incidentTriangles {a, b} =
+      {({a, b, c} : Finset (Fin n)), {a, b, d}})
+    (hnotcd : ({c, d} : Finset (Fin n)) ∉ K.edges)
+    (hSC : (olerQuadrilateralRing (x a) (x d) (x b) (x c)).StrictlyConvex)
+    (s : Finset (Fin n))
+    (hs : s ∈ (K.deleteInteriorEdgePair {a, b} {a, b, c} {a, b, d}
+      he ht hu hinc).faces) :
+    simplexHull x s ∩ simplexHull x ({b, c, d} : Finset (Fin n)) =
+      simplexHull x (s ∩ {b, c, d}) := by
+  let U := s ∩ ({a, b, c, d} : Finset (Fin n))
+  have hOld := K.retainedFace_intersects_flipQuadrilateral_eq_commonSimplex
+    a b c d hcd he ht hu hinc hnotcd s hs
+  have hfans := simplexHull_twoTriangles_eq_of_strictlyConvex x a b c d hSC
+  have htriangleInOld : simplexHull x ({b, c, d} : Finset (Fin n)) ⊆
+      simplexHull x ({a, b, c} : Finset (Fin n)) ∪
+        simplexHull x ({a, b, d} : Finset (Fin n)) := by
+    calc
+      _ ⊆ simplexHull x ({a, c, d} : Finset (Fin n)) ∪
+          simplexHull x ({b, c, d} : Finset (Fin n)) := Set.subset_union_right
+      _ = _ := hfans.symm
+  have hreduce : simplexHull x s ∩ simplexHull x ({b, c, d} : Finset (Fin n)) =
+      (simplexHull x s ∩
+        (simplexHull x ({a, b, c} : Finset (Fin n)) ∪
+          simplexHull x ({a, b, d} : Finset (Fin n)))) ∩
+        simplexHull x ({b, c, d} : Finset (Fin n)) := by
+    ext p
+    simp only [Set.mem_inter_iff]
+    constructor
+    · rintro ⟨hps, hpt⟩
+      exact ⟨⟨hps, htriangleInOld hpt⟩, hpt⟩
+    · rintro ⟨⟨hps, _⟩, hpt⟩
+      exact ⟨hps, hpt⟩
+  have hside := K.retainedFace_commonVertices_subset_outerSide
+    a b c d hab hac had hbc hbd hcd he ht hu hinc hnotcd s hs
+  obtain ⟨hBD, hBC, hAC, hAD⟩ := newFlipTriangle_outerSide_intersections
+    (x := x) a b c d hSC
+  have hUtriangle : simplexHull x U ∩
+      simplexHull x ({b, c, d} : Finset (Fin n)) =
+      simplexHull x (U ∩ {b, c, d}) := by
+    rcases hside with hACside | hBCside | hBDside | hADside
+    · exact simplexHull_subset_edge_inter_triangle (x := x) (b := c) (c := a)
+        (t := {b, c, d}) (u := U) hac.symm K.vertices_injective
+        (by simpa [U, Finset.pair_comm] using hACside) (by simp)
+        (by simpa [Finset.pair_comm] using hAC)
+    · have hsub : U ⊆ ({b, c, d} : Finset (Fin n)) := by
+        intro i hi
+        have hi' := hBCside hi
+        simp only [Finset.mem_insert, Finset.mem_singleton] at hi' ⊢
+        tauto
+      exact simplexHull_inter_triangle_of_subset (x := x) U
+        ({b, c, d} : Finset (Fin n)) hsub
+    · have hsub : U ⊆ ({b, c, d} : Finset (Fin n)) := by
+        intro i hi
+        have hi' := hBDside hi
+        simp only [Finset.mem_insert, Finset.mem_singleton] at hi' ⊢
+        tauto
+      exact simplexHull_inter_triangle_of_subset (x := x) U
+        ({b, c, d} : Finset (Fin n)) hsub
+    · exact simplexHull_subset_edge_inter_triangle (x := x) (b := d) (c := a)
+        (t := {b, c, d}) (u := U) (by exact had.symm) K.vertices_injective
+        (by simpa [U, Finset.pair_comm] using hADside) (by simp)
+        (by simpa [Finset.pair_comm] using hAD)
+  have hUeq : U ∩ {b, c, d} = s ∩ {b, c, d} := by
+    ext i
+    simp only [U, Finset.mem_inter, Finset.mem_insert, Finset.mem_singleton]
+    tauto
+  rw [hreduce, hOld, hUtriangle, hUeq]
 
 /-- A triangle incident to a longest edge satisfies the local Oler estimate
 when all edges have length at least one. The perimeter correction is the sum
