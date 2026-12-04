@@ -5154,6 +5154,14 @@ builds it.
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.PlanarSimplicialComplex.olerFunctional_deleteLongestEdge_of_two_incident_of_flipLength
 
+/-- info: 'ComputationalGeometry.PlanarSimplicialComplex.not_subset_face_deleteInteriorEdgePair' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.PlanarSimplicialComplex.not_subset_face_deleteInteriorEdgePair
+
+/-- info: 'ComputationalGeometry.PlanarSimplicialComplex.retainedFace_intersects_flipQuadrilateral_in_at_most_two_vertices' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.PlanarSimplicialComplex.retainedFace_intersects_flipQuadrilateral_in_at_most_two_vertices
+
 /-- info: 'ComputationalGeometry.PlanarSimplicialComplex.perimeter_deleteIsolatedEdge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.PlanarSimplicialComplex.perimeter_deleteIsolatedEdge
@@ -5185,6 +5193,10 @@ builds it.
 /-- info: 'ComputationalGeometry.card_le_two_of_pairwise_negative_products' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.card_le_two_of_pairwise_negative_products
+
+/-- info: 'ComputationalGeometry.card_inter_four_le_two_of_not_opposite_pairs' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.card_inter_four_le_two_of_not_opposite_pairs
 
 /-- info: 'ComputationalGeometry.circleInCircle_natSqrt_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in

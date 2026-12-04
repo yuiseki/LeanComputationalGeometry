@@ -136,6 +136,33 @@ theorem card_le_two_of_pairwise_negative_products
     have hbc' := hopp b hb c hc hbc
     nlinarith
 
+/-- A subset of four distinct vertices which contains neither of two
+opposite pairs has at most two of those vertices. This is the combinatorial
+restriction on a retained face after deleting one diagonal and ruling out the
+other. -/
+theorem card_inter_four_le_two_of_not_opposite_pairs
+    {α : Type*} [DecidableEq α] (s : Finset α) (a b c d : α)
+    (hab : a ≠ b) (hac : a ≠ c) (had : a ≠ d)
+    (hbc : b ≠ c) (hbd : b ≠ d) (hcd : c ≠ d)
+    (hnotab : ¬ ({a, b} : Finset α) ⊆ s)
+    (hnotcd : ¬ ({c, d} : Finset α) ⊆ s) :
+    (s ∩ {a, b, c, d}).card ≤ 2 := by
+  classical
+  by_contra h
+  have hthree : 2 < (s ∩ {a, b, c, d}).card := by omega
+  obtain ⟨i, hi, j, hj, k, hk, hij, hik, hjk⟩ :=
+    Finset.two_lt_card.mp hthree
+  have hi' := Finset.mem_inter.mp hi
+  have hj' := Finset.mem_inter.mp hj
+  have hk' := Finset.mem_inter.mp hk
+  have hqi : i = a ∨ i = b ∨ i = c ∨ i = d := by simpa using hi'.2
+  have hqj : j = a ∨ j = b ∨ j = c ∨ j = d := by simpa using hj'.2
+  have hqk : k = a ∨ k = b ∨ k = c ∨ k = d := by simpa using hk'.2
+  rcases hqi with rfl | rfl | rfl | rfl <;>
+    rcases hqj with rfl | rfl | rfl | rfl <;>
+    rcases hqk with rfl | rfl | rfl | rfl <;>
+    simp_all [Finset.subset_iff]
+
 namespace PlanarSimplicialComplex
 
 variable {n : ℕ} {x : Fin n → Point2D} (K : PlanarSimplicialComplex x)
@@ -476,6 +503,34 @@ def deleteInteriorEdgePair (e t u : Finset (Fin n))
     exact K.geometric_intersection
       ((Finset.mem_erase.mp (Finset.mem_erase.mp (Finset.mem_erase.mp hs).2).2).2)
       ((Finset.mem_erase.mp (Finset.mem_erase.mp (Finset.mem_erase.mp hv).2).2).2)
+
+/-- After deleting an edge and both triangles incident to it, no retained face
+can still contain the deleted edge as a subset. -/
+theorem not_subset_face_deleteInteriorEdgePair
+    (e t u : Finset (Fin n)) (he : e ∈ K.edges)
+    (ht : t ∈ K.triangles) (hu : u ∈ K.triangles)
+    (hinc : K.incidentTriangles e = {t, u}) :
+    ∀ s ∈ (K.deleteInteriorEdgePair e t u he ht hu hinc).faces,
+      ¬ e ⊆ s := by
+  intro s hs hsub
+  have hs' : s ∈ ((K.faces.erase e).erase t).erase u := by
+    simpa [deleteInteriorEdgePair] using hs
+  rcases Finset.mem_erase.mp hs' with ⟨hsu, hsT⟩
+  rcases Finset.mem_erase.mp hsT with ⟨hst, hsE⟩
+  rcases Finset.mem_erase.mp hsE with ⟨hse, hsK⟩
+  have hecard : e.card = 2 := (Finset.mem_filter.mp he).2
+  have hscard := K.face_card_le_three hsK
+  by_cases hsmall : s.card ≤ 2
+  · have heq : e = s := Finset.eq_of_subset_of_card_le hsub (by omega)
+    exact hse heq.symm
+  · have hscard3 : s.card = 3 := by omega
+    have htri : s ∈ K.triangles := Finset.mem_filter.mpr ⟨hsK, hscard3⟩
+    have hinc' : s ∈ K.incidentTriangles e := Finset.mem_filter.mpr ⟨htri, hsub⟩
+    rw [hinc] at hinc'
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hinc'
+    rcases hinc' with hst' | hsu'
+    · exact hst hst'
+    · exact hsu hsu'
 
 /-- The two-face deletion preserves all vertices and removes just the central
 edge and the two incident triangular faces. -/

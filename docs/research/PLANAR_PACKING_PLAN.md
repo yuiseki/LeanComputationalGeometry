@@ -476,3 +476,10 @@ including `Axioms.lean` passes all 9,204 jobs. No global Oler bound is claimed.
   This supplies the face-closure side condition for inserting the flipped diagonal, while the
   geometric intersection conditions with retained faces and the resulting global induction remain
   open.
+- The next edge-flip bridge is now formalized: deleting the two faces leaves no face containing
+  the removed diagonal, and if neither diagonal is contained in a retained face, that face shares
+  at most two of the quadrilateral's four vertices. The generic four-vertex cardinality lemma and
+  its specialization to `deleteInteriorEdgePair` pass the focused `SimplicialComplex` and
+  `OlerComplex` builds; the full `Axioms` target passes (9,206 jobs) with all three new public
+  declarations guarded to `[propext, Classical.choice, Quot.sound]`. The remaining geometric task
+  is to show each retained face meets each new triangle exactly in the common boundary face.

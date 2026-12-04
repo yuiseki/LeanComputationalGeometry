@@ -253,6 +253,36 @@ theorem olerFunctional_deleteLongestEdge_of_two_incident_of_flipLength
   · simpa [t, u] using hinc
   · simpa [t, u] using hfunctional
 
+/-- A face retained after deleting the two triangles of the old diagonal can
+share at most two vertices with the quadrilateral once neither diagonal is
+contained in that face. This reduces the later flip-intersection proof to
+retained vertices, edges, and triangles with at most one local vertex. -/
+theorem retainedFace_intersects_flipQuadrilateral_in_at_most_two_vertices
+    (a b c d : Fin n)
+    (hab : a ≠ b) (hac : a ≠ c) (had : a ≠ d)
+    (hbc : b ≠ c) (hbd : b ≠ d) (hcd : c ≠ d)
+    (he : ({a, b} : Finset (Fin n)) ∈ K.edges)
+    (ht : ({a, b, c} : Finset (Fin n)) ∈ K.triangles)
+    (hu : ({a, b, d} : Finset (Fin n)) ∈ K.triangles)
+    (hinc : K.incidentTriangles {a, b} =
+      {({a, b, c} : Finset (Fin n)), {a, b, d}})
+    (hnotcd : ({c, d} : Finset (Fin n)) ∉ K.edges)
+    (s : Finset (Fin n))
+    (hs : s ∈ (K.deleteInteriorEdgePair {a, b} {a, b, c} {a, b, d}
+      he ht hu hinc).faces) :
+    (s ∩ {a, b, c, d}).card ≤ 2 := by
+  have hnotab : ¬ ({a, b} : Finset (Fin n)) ⊆ s :=
+    K.not_subset_face_deleteInteriorEdgePair {a, b} {a, b, c} {a, b, d}
+      he ht hu hinc s hs
+  have hs' : s ∈ (((K.faces.erase {a, b}).erase {a, b, c}).erase {a, b, d}) := by
+    simpa [deleteInteriorEdgePair] using hs
+  have hsK : s ∈ K.faces :=
+    (Finset.mem_erase.mp (Finset.mem_erase.mp (Finset.mem_erase.mp hs').2).2).2
+  have hnotcd' : ¬ ({c, d} : Finset (Fin n)) ⊆ s :=
+    K.not_subset_face_of_not_edge (by simp [hcd]) hnotcd s hsK
+  exact card_inter_four_le_two_of_not_opposite_pairs s a b c d
+    hab hac had hbc hbd hcd hnotab hnotcd'
+
 /-- A triangle incident to a longest edge satisfies the local Oler estimate
 when all edges have length at least one. The perimeter correction is the sum
 of the other two side lengths, and the face measure is its Euclidean area. -/
