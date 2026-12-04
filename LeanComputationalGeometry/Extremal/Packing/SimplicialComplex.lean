@@ -174,6 +174,12 @@ theorem edgeLength_eq_dist {e : Finset (Fin n)} (he : e.card = 2) :
   refine ⟨a, b, hab, rfl, ?_⟩
   simp [edgeLength, hab, dist_comm]
 
+/-- The unordered-pair edge-length definition reduces to the distance for a
+specified ordering of two distinct endpoints. -/
+theorem edgeLength_pair_eq_dist {a b : Fin n} (hab : a ≠ b) :
+    edgeLength (x := x) ({a, b} : Finset (Fin n)) = dist (x a) (x b) := by
+  simp [edgeLength, hab, dist_comm]
+
 /-- Total Euclidean length of all one-dimensional faces. -/
 noncomputable def edgeLengthSum : ℝ := ∑ e ∈ K.edges, edgeLength (x := x) e
 
@@ -600,6 +606,29 @@ theorem edge_face_of_triangle {t e : Finset (Fin n)} (ht : t ∈ K.triangles)
   have he_nonempty : e.Nonempty := Finset.card_pos.mp (by omega)
   have he_faces := K.face_closed (K.triangle_mem_faces ht) he he_nonempty
   exact Finset.mem_filter.mpr ⟨he_faces, he2⟩
+
+/-- Every side of a triangular face incident to a longest edge is bounded by
+that edge's length. -/
+theorem triangle_outer_sides_le_of_longest_edge {e t : Finset (Fin n)}
+    (he : e.card = 2) (ht : t ∈ K.incidentTriangles e)
+    (hmax : ∀ f ∈ K.edges, edgeLength (x := x) f ≤ edgeLength (x := x) e) :
+    ∃ a b c, e = {a, b} ∧ t = {a, b, c} ∧ a ≠ b ∧ a ≠ c ∧ b ≠ c ∧
+      dist (x a) (x c) ≤ dist (x a) (x b) ∧
+      dist (x b) (x c) ≤ dist (x a) (x b) := by
+  obtain ⟨htri, _⟩ := K.mem_incidentTriangles_iff.mp ht
+  obtain ⟨a, b, c, heq, hteq, hab, hac, hbc⟩ :=
+    K.exists_face_vertices_of_incidentTriangle he ht
+  have hacard : ({a, c} : Finset (Fin n)).card = 2 := by simp [hac]
+  have hbccard : ({b, c} : Finset (Fin n)).card = 2 := by simp [hbc]
+  have hacedge : ({a, c} : Finset (Fin n)) ∈ K.edges :=
+    K.edge_face_of_triangle (hteq ▸ htri) (by simp) hacard
+  have hbcedge : ({b, c} : Finset (Fin n)) ∈ K.edges :=
+    K.edge_face_of_triangle (hteq ▸ htri) (by simp) hbccard
+  have hmaxac := hmax {a, c} hacedge
+  have hmaxbc := hmax {b, c} hbcedge
+  rw [edgeLength_pair_eq_dist hac, heq, edgeLength_pair_eq_dist hab] at hmaxac
+  rw [edgeLength_pair_eq_dist hbc, heq, edgeLength_pair_eq_dist hab] at hmaxbc
+  exact ⟨a, b, c, heq, hteq, hab, hac, hbc, hmaxac, hmaxbc⟩
 
 /-- Every vertex of a triangle is a zero-dimensional face of the complex. -/
 theorem vertex_face_of_triangle {t v : Finset (Fin n)} (ht : t ∈ K.triangles)

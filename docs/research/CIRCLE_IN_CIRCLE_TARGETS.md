@@ -502,3 +502,10 @@ from either endpoint than the edge length projects strictly between them. Both t
 public axiom audit and the full root build (9,205 jobs). Their application to third vertices of
 incident faces, convexity of the two-face union, and the edge-flip/minimality argument are still
 unproved.
+
+The complex now exposes `edgeLength_pair_eq_dist` and
+`PlanarSimplicialComplex.triangle_outer_sides_le_of_longest_edge`. The latter uses closure under
+faces to make the two outer sides into edges, then applies maximality to compare their lengths
+with the incident shared edge. The theorem has an axiom guard, and the full root build including
+the audit and examples passed (9,205 jobs). A4 still needs the two-face convexity, flip, and
+minimality contradiction.

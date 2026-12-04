@@ -4970,6 +4970,10 @@ builds it.
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.PlanarSimplicialComplex.edgeLength_eq_dist
 
+/-- info: 'ComputationalGeometry.PlanarSimplicialComplex.edgeLength_pair_eq_dist' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.PlanarSimplicialComplex.edgeLength_pair_eq_dist
+
 /-- info: 'ComputationalGeometry.PlanarSimplicialComplex.exists_min_edgeLengthSum' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.PlanarSimplicialComplex.exists_min_edgeLengthSum
@@ -4985,6 +4989,10 @@ builds it.
 /-- info: 'ComputationalGeometry.PlanarSimplicialComplex.exists_two_incident_face_vertices' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.PlanarSimplicialComplex.exists_two_incident_face_vertices
+
+/-- info: 'ComputationalGeometry.PlanarSimplicialComplex.triangle_outer_sides_le_of_longest_edge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.PlanarSimplicialComplex.triangle_outer_sides_le_of_longest_edge
 
 /-- info: 'ComputationalGeometry.card_le_two_of_pairwise_negative_products' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in

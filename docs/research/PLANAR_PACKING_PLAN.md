@@ -425,3 +425,9 @@ including `Axioms.lean` passes all 9,204 jobs. No global Oler bound is claimed.
   are included in `Axioms.lean`; the focused module and axiom audit, plus the full root build,
   passed (9,205 jobs). The lemma has not yet been connected to the two incident faces, and no
   convexity or edge-flip result is claimed.
+- `PlanarSimplicialComplex.edgeLength_pair_eq_dist` gives the exact distance for a specified
+  two-vertex edge. `triangle_outer_sides_le_of_longest_edge` now uses face closure and the
+  extremal-edge hypothesis to bound both non-shared sides of any incident triangle by the selected
+  edge length. Both theorem guards pass in `Axioms.lean`, and the full root build including the
+  audit and examples passed (9,205 jobs). Applying the projection-coordinate bounds simultaneously
+  to two faces, and proving convexity and the valid edge flip, remain to be done.
