@@ -415,6 +415,84 @@ theorem midpoint_mem_frontier_of_singleIncidentEdge
   rw [frontier, hclosed.closure_eq]
   exact ⟨hpHull, hpnotInterior⟩
 
+/-- A non-isolated edge on a supporting line of the whole realization has
+exactly one incident triangle. Two incident faces would have third vertices
+on opposite sides by the shared-edge intersection theorem, while containment
+in the supporting half-plane forces both orientations to have the same sign. -/
+theorem incidentTriangles_card_eq_one_of_supportingEdge
+    {a b : Fin n} (hab : a ≠ b)
+    (he : ({a, b} : Finset (Fin n)) ∈ K.edges)
+    (hnoThree : NoThreeCollinear x)
+    (hhalf : K.realization ⊆ {p | 0 ≤ orient (x a) (x b) p})
+    (hpositive : 0 < (K.incidentTriangles {a, b}).card) :
+    (K.incidentTriangles {a, b}).card = 1 := by
+  have hupper := K.incidentTriangles_card_le_two (K.card_eq_two_of_mem_edges he)
+  have hnotTwo : (K.incidentTriangles {a, b}).card ≠ 2 := by
+    intro htwo
+    obtain ⟨a', b', c, d, heq, htriC, htriD, ha'b', ha'c, hb'c,
+      ha'd, hb'd, hcd, hproduct⟩ :=
+      K.exists_two_incident_face_vertices (K.card_eq_two_of_mem_edges he) htwo
+    have hpair : (a' = a ∧ b' = b) ∨ (a' = b ∧ b' = a) := by
+      have ha'mem : a' ∈ ({a, b} : Finset (Fin n)) := by rw [heq]; simp
+      have hb'mem : b' ∈ ({a, b} : Finset (Fin n)) := by rw [heq]; simp
+      simp only [Finset.mem_insert, Finset.mem_singleton] at ha'mem hb'mem
+      rcases ha'mem with haA | haB <;> rcases hb'mem with hbA | hbB
+      · exact False.elim (ha'b' (haA.trans hbA.symm))
+      · exact Or.inl ⟨haA, hbB⟩
+      · exact Or.inr ⟨haB, hbA⟩
+      · exact False.elim (ha'b' (haB.trans hbB.symm))
+    have hca : a ≠ c := by
+      rcases hpair with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+      · exact ha'c
+      · exact hb'c
+    have hcb : b ≠ c := by
+      rcases hpair with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+      · exact hb'c
+      · exact ha'c
+    have hda : a ≠ d := by
+      rcases hpair with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+      · exact ha'd
+      · exact hb'd
+    have hdb : b ≠ d := by
+      rcases hpair with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+      · exact hb'd
+      · exact ha'd
+    have hca' := hnoThree a b c hab hca hcb
+    have hda' := hnoThree a b d hab hda hdb
+    have hcReal : x c ∈ K.realization := by
+      rw [realization]
+      apply Set.mem_iUnion.mpr
+      refine ⟨{a', b', c}, Set.mem_iUnion.mpr ⟨(Finset.mem_filter.mp htriC).1, ?_⟩⟩
+      exact subset_convexHull ℝ _ ⟨c, by simp, rfl⟩
+    have hdReal : x d ∈ K.realization := by
+      rw [realization]
+      apply Set.mem_iUnion.mpr
+      refine ⟨{a', b', d}, Set.mem_iUnion.mpr ⟨(Finset.mem_filter.mp htriD).1, ?_⟩⟩
+      exact subset_convexHull ℝ _ ⟨d, by simp, rfl⟩
+    have hcge : 0 ≤ orient (x a) (x b) (x c) := hhalf hcReal
+    have hdge : 0 ≤ orient (x a) (x b) (x d) := hhalf hdReal
+    have hcPositive : 0 < orient (x a) (x b) (x c) := by
+      rcases hcge.eq_or_lt with heq0 | hgt
+      · exact False.elim (hca' heq0.symm)
+      · exact hgt
+    have hdPositive : 0 < orient (x a) (x b) (x d) := by
+      rcases hdge.eq_or_lt with heq0 | hgt
+      · exact False.elim (hda' heq0.symm)
+      · exact hgt
+    have hprodPos : 0 < orient (x a') (x b') (x c) * orient (x a') (x b') (x d) := by
+      rcases hpair with ⟨haeq, hbeq⟩ | ⟨haeq, hbeq⟩
+      · rw [haeq, hbeq]
+        exact mul_pos hcPositive hdPositive
+      · have hcNegative : orient (x a') (x b') (x c) < 0 := by
+          rw [haeq, hbeq, orient_swap₁₂]
+          linarith
+        have hdNegative : orient (x a') (x b') (x d) < 0 := by
+          rw [haeq, hbeq, orient_swap₁₂]
+          linarith
+        exact mul_pos_of_neg_of_neg hcNegative hdNegative
+    linarith
+  omega
+
 /-- A triangle and an edge on the opposite side of one of its supporting
 diagonals meet only at their shared endpoint. The separating linear
 functional is the signed distance coordinate induced by the diagonal. -/

@@ -5541,3 +5541,7 @@ builds it.
 /-- info: 'ComputationalGeometry.PlanarSimplicialComplex.midpoint_mem_frontier_of_singleIncidentEdge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.PlanarSimplicialComplex.midpoint_mem_frontier_of_singleIncidentEdge
+
+/-- info: 'ComputationalGeometry.PlanarSimplicialComplex.incidentTriangles_card_eq_one_of_supportingEdge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.PlanarSimplicialComplex.incidentTriangles_card_eq_one_of_supportingEdge

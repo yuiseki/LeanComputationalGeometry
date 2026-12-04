@@ -547,6 +547,12 @@ incidence count, using the existing upper bound of two incident triangles.
 test: for a complex realizing the convex hull, every edge with incidence one has
 its midpoint on the topological frontier. The converse and the edge-length sum
 identity with the hull polygon perimeter are still open.
+`incidentTriangles_card_eq_one_of_supportingEdge` proves that any non-isolated
+edge lying on a supporting line of the entire realization has exactly one
+incident triangle, by combining the common-edge opposite-orientation theorem
+with the supporting half-plane condition. Applying this to every hull side
+still requires connecting the existing hull-chain enumeration to its supporting
+half-planes and proving each such side occurs in the triangulation.
 This is a local incidence lemma only; it does not yet establish that a proposed
 edge flip intersects every retained simplex in the required shared face, so the
 convex-hull perimeter/Euler specialization and numeric Oler bound remain open.
