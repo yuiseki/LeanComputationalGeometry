@@ -1480,6 +1480,183 @@ theorem outerVertices_mem_deleteInteriorEdgePair
   · exact (K.deleteInteriorEdgePair {a, b} {a, b, c} {a, b, d}
       he ht hu hinc).face_closed hBD (by intro i hi; simp only [Finset.mem_singleton] at hi ⊢; simp [hi]) (by simp)
 
+/-- Replace an interior diagonal and its incident triangle pair by the other
+diagonal and its two triangles. The full nonempty subface families make
+closure automatic; the affine and geometric axioms are inherited from the
+two replacement triangles and the flip intersection lemmas. -/
+def flipInteriorEdgePairComplex
+    (a b c d : Fin n)
+    (hab : a ≠ b) (hac : a ≠ c) (had : a ≠ d)
+    (hbc : b ≠ c) (hbd : b ≠ d) (hcd : c ≠ d)
+    (he : ({a, b} : Finset (Fin n)) ∈ K.edges)
+    (ht : ({a, b, c} : Finset (Fin n)) ∈ K.triangles)
+    (hu : ({a, b, d} : Finset (Fin n)) ∈ K.triangles)
+    (hinc : K.incidentTriangles {a, b} =
+      {({a, b, c} : Finset (Fin n)), {a, b, d}})
+    (hnotcd : ({c, d} : Finset (Fin n)) ∉ K.edges)
+    (hSC : (olerQuadrilateralRing (x a) (x d) (x b) (x c)).StrictlyConvex) :
+    PlanarSimplicialComplex x := by
+  classical
+  let L := K.deleteInteriorEdgePair {a, b} {a, b, c} {a, b, d} he ht hu hinc
+  let A := ({a, c, d} : Finset (Fin n))
+  let B := ({b, c, d} : Finset (Fin n))
+  let FA := A.powerset.erase ∅
+  let FB := B.powerset.erase ∅
+  let F := L.faces ∪ (FA ∪ FB)
+  have hAI := newFlipTriangles_affineIndependent (x := x) a b c d
+    hac had hbc hbd hcd hSC
+  have hretA (s w : Finset (Fin n)) (hs : s ∈ L.faces) (hw : w ⊆ A) :
+      simplexHull x s ∩ simplexHull x w = simplexHull x (s ∩ w) := by
+    have hfull := K.retainedFace_intersects_firstFlipTriangle
+      a b c d hab hac had hbc hbd hcd he ht hu hinc hnotcd hSC s hs
+    have hmono : simplexHull x w ⊆ simplexHull x A := by
+      unfold simplexHull
+      apply convexHull_mono
+      rintro p ⟨i, hi, rfl⟩
+      exact ⟨i, hw hi, rfl⟩
+    have hreduce : simplexHull x s ∩ simplexHull x w =
+        (simplexHull x s ∩ simplexHull x A) ∩ simplexHull x w := by
+      ext p
+      simp only [Set.mem_inter_iff]
+      constructor
+      · rintro ⟨hps, hpw⟩
+        exact ⟨⟨hps, hmono hpw⟩, hpw⟩
+      · rintro ⟨⟨hps, _⟩, hpw⟩
+        exact ⟨hps, hpw⟩
+    have hsub : s ∩ A ⊆ A := Finset.inter_subset_right
+    have hfin : (s ∩ A) ∩ w = s ∩ w := by
+      ext i
+      simp only [Finset.mem_inter]
+      constructor
+      · rintro ⟨⟨his, _⟩, hiw⟩
+        exact ⟨his, hiw⟩
+      · rintro ⟨his, hiw⟩
+        exact ⟨⟨his, hw hiw⟩, hiw⟩
+    rw [hreduce, hfull]
+    rw [simplexHull_inter_subfaces_of_affineIndependent
+      (x := x) (s ∩ A) w A hsub hw L.vertices_injective hAI.1]
+    rw [hfin]
+  have hretB (s w : Finset (Fin n)) (hs : s ∈ L.faces) (hw : w ⊆ B) :
+      simplexHull x s ∩ simplexHull x w = simplexHull x (s ∩ w) := by
+    have hfull := K.retainedFace_intersects_secondFlipTriangle
+      a b c d hab hac had hbc hbd hcd he ht hu hinc hnotcd hSC s hs
+    have hmono : simplexHull x w ⊆ simplexHull x B := by
+      unfold simplexHull
+      apply convexHull_mono
+      rintro p ⟨i, hi, rfl⟩
+      exact ⟨i, hw hi, rfl⟩
+    have hreduce : simplexHull x s ∩ simplexHull x w =
+        (simplexHull x s ∩ simplexHull x B) ∩ simplexHull x w := by
+      ext p
+      simp only [Set.mem_inter_iff]
+      constructor
+      · rintro ⟨hps, hpw⟩
+        exact ⟨⟨hps, hmono hpw⟩, hpw⟩
+      · rintro ⟨⟨hps, _⟩, hpw⟩
+        exact ⟨hps, hpw⟩
+    have hsub : s ∩ B ⊆ B := Finset.inter_subset_right
+    have hfin : (s ∩ B) ∩ w = s ∩ w := by
+      ext i
+      simp only [Finset.mem_inter]
+      constructor
+      · rintro ⟨⟨his, _⟩, hiw⟩
+        exact ⟨his, hiw⟩
+      · rintro ⟨his, hiw⟩
+        exact ⟨⟨his, hw hiw⟩, hiw⟩
+    rw [hreduce, hfull]
+    rw [simplexHull_inter_subfaces_of_affineIndependent
+      (x := x) (s ∩ B) w B hsub hw L.vertices_injective hAI.2]
+    rw [hfin]
+  have hcase (s : Finset (Fin n)) (hs : s ∈ F) :
+      s ∈ L.faces ∨ s ⊆ A ∨ s ⊆ B := by
+    change s ∈ L.faces ∪ (FA ∪ FB) at hs
+    rcases Finset.mem_union.mp hs with hsL | hsNew
+    · exact Or.inl hsL
+    · rcases Finset.mem_union.mp hsNew with hsA | hsB
+      · exact Or.inr (Or.inl (Finset.mem_powerset.mp (Finset.mem_erase.mp hsA).2))
+      · exact Or.inr (Or.inr (Finset.mem_powerset.mp (Finset.mem_erase.mp hsB).2))
+  refine {
+    faces := F
+    vertices_injective := K.vertices_injective
+    face_nonempty := ?_
+    face_card_le_three := ?_
+    face_affineIndependent := ?_
+    face_closed := ?_
+    geometric_intersection := ?_ }
+  · intro s hs
+    change s ∈ L.faces ∪ (FA ∪ FB) at hs
+    rcases Finset.mem_union.mp hs with hsL | hsNew
+    · exact L.face_nonempty hsL
+    · rcases Finset.mem_union.mp hsNew with hsA | hsB
+      · exact Finset.nonempty_iff_ne_empty.mpr (Finset.mem_erase.mp hsA).1
+      · exact Finset.nonempty_iff_ne_empty.mpr (Finset.mem_erase.mp hsB).1
+  · intro s hs
+    change s ∈ L.faces ∪ (FA ∪ FB) at hs
+    rcases Finset.mem_union.mp hs with hsL | hsNew
+    · exact L.face_card_le_three hsL
+    · rcases Finset.mem_union.mp hsNew with hsA | hsB
+      · calc
+          s.card ≤ A.card := Finset.card_le_card (Finset.mem_powerset.mp (Finset.mem_erase.mp hsA).2)
+          _ = 3 := by simp [A, hac, had, hcd]
+      · calc
+          s.card ≤ B.card := Finset.card_le_card (Finset.mem_powerset.mp (Finset.mem_erase.mp hsB).2)
+          _ = 3 := by simp [B, hbc, hbd, hcd]
+  · intro s hs
+    change s ∈ L.faces ∪ (FA ∪ FB) at hs
+    rcases Finset.mem_union.mp hs with hsL | hsNew
+    · exact L.face_affineIndependent hsL
+    · rcases Finset.mem_union.mp hsNew with hsA | hsB
+      · exact affineIndependent_finset_subset (x := x) s A
+          (Finset.mem_powerset.mp (Finset.mem_erase.mp hsA).2) hAI.1
+      · exact affineIndependent_finset_subset (x := x) s B
+          (Finset.mem_powerset.mp (Finset.mem_erase.mp hsB).2) hAI.2
+  · intro s t hs hst htne
+    change s ∈ L.faces ∪ (FA ∪ FB) at hs
+    rcases Finset.mem_union.mp hs with hsL | hsNew
+    · exact Finset.mem_union.mpr (Or.inl (L.face_closed hsL hst htne))
+    · rcases Finset.mem_union.mp hsNew with hsA | hsB
+      · have hsA' := Finset.mem_erase.mp hsA
+        have hsub : t ⊆ A := hst.trans (Finset.mem_powerset.mp hsA'.2)
+        have htne' : t ≠ ∅ := Finset.nonempty_iff_ne_empty.mp htne
+        exact Finset.mem_union.mpr
+          (Or.inr (Finset.mem_union.mpr
+            (Or.inl (Finset.mem_erase.mpr ⟨htne', Finset.mem_powerset.mpr hsub⟩))))
+      · have hsB' := Finset.mem_erase.mp hsB
+        have hsub : t ⊆ B := hst.trans (Finset.mem_powerset.mp hsB'.2)
+        have htne' : t ≠ ∅ := Finset.nonempty_iff_ne_empty.mp htne
+        exact Finset.mem_union.mpr
+          (Or.inr (Finset.mem_union.mpr
+            (Or.inr (Finset.mem_erase.mpr ⟨htne', Finset.mem_powerset.mpr hsub⟩))))
+  · intro s t hs ht
+    rcases hcase s hs with hsL | hsA | hsB
+    · rcases hcase t ht with htL | htA | htB
+      · exact L.geometric_intersection hsL htL
+      · exact hretA s t hsL htA
+      · exact hretB s t hsL htB
+    · rcases hcase t ht with htL | htA | htB
+      · calc
+          simplexHull x s ∩ simplexHull x t = simplexHull x t ∩ simplexHull x s := Set.inter_comm _ _
+          _ = simplexHull x (t ∩ s) := hretA t s htL hsA
+          _ = simplexHull x (s ∩ t) := by rw [Finset.inter_comm]
+      · exact simplexHull_inter_subfaces_of_affineIndependent
+          (x := x) s t A hsA htA L.vertices_injective hAI.1
+      · exact simplexHull_inter_subfaces_of_flipTriangles
+          (x := x) a b c d s t hsA htB L.vertices_injective hSC
+          hab hac had hbc hbd hcd
+    · rcases hcase t ht with htL | htA | htB
+      · calc
+          simplexHull x s ∩ simplexHull x t = simplexHull x t ∩ simplexHull x s := Set.inter_comm _ _
+          _ = simplexHull x (t ∩ s) := hretB t s htL hsB
+          _ = simplexHull x (s ∩ t) := by rw [Finset.inter_comm]
+      · calc
+          simplexHull x s ∩ simplexHull x t = simplexHull x t ∩ simplexHull x s := Set.inter_comm _ _
+          _ = simplexHull x (t ∩ s) := simplexHull_inter_subfaces_of_flipTriangles
+            (x := x) a b c d t s htA hsB L.vertices_injective hSC
+            hab hac had hbc hbd hcd
+          _ = simplexHull x (s ∩ t) := by rw [Finset.inter_comm]
+      · exact simplexHull_inter_subfaces_of_affineIndependent
+          (x := x) s t B hsB htB L.vertices_injective hAI.2
+
 /-- A triangle incident to a longest edge satisfies the local Oler estimate
 when all edges have length at least one. The perimeter correction is the sum
 of the other two side lengths, and the face measure is its Euclidean area. -/
