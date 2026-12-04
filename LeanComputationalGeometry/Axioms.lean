@@ -1931,6 +1931,10 @@ builds it.
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.RawPolygon.strictlyConvex_of
 
+/-- info: 'ComputationalGeometry.RawPolygon.StrictlyConvex.rotate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.RawPolygon.StrictlyConvex.rotate
+
 /-- info: 'ComputationalGeometry.RawPolygon.StrictlyConvex.isSimple' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.RawPolygon.StrictlyConvex.isSimple

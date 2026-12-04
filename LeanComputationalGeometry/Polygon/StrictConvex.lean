@@ -67,6 +67,21 @@ variable {P : RawPolygon}
 def StrictlyConvex (P : RawPolygon) : Prop :=
   ∀ i j, j ≠ i → j ≠ P.next i → 0 < orient (P.vertex i) (P.vertex (P.next i)) (P.vertex j)
 
+/-- Cyclically changing the first vertex preserves strict convexity. -/
+theorem StrictlyConvex.rotate {P : RawPolygon} (hSC : P.StrictlyConvex) :
+    P.rotate.StrictlyConvex := by
+  intro i j hji hjnext
+  change 0 < orient (P.vertex (P.next i))
+    (P.vertex (P.next (P.next i))) (P.vertex (P.next j))
+  have hji' : P.next j ≠ P.next i := by
+    intro h
+    exact hji ((finRotate P.n).injective h)
+  change j ≠ P.next i at hjnext
+  have hjnext' : P.next j ≠ P.next (P.next i) := by
+    intro h
+    exact hjnext ((finRotate P.n).injective h)
+  exact hSC (P.next i) (P.next j) hji' hjnext'
+
 /-- Three distinct collinear points: one lies strictly between the other two. -/
 theorem openSegment_of_collinear {x y z : Point2D} (h : Collinear ℝ ({x, y, z} : Set Point2D))
     (hxy : x ≠ y) (hxz : x ≠ z) (hyz : y ≠ z) :
