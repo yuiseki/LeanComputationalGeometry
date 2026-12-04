@@ -1053,6 +1053,93 @@ theorem perimeter_deleteBoundaryTriangle
   rw [← hsplit]
   ring
 
+/-- In a triangular face, the perimeter correction after removing one of its
+sides is exactly the sum of the lengths of the other two sides. -/
+theorem perimeterCorrection_eq_outerSideLengths
+    (e t : Finset (Fin n)) (he : e ∈ K.edges) (ht : t ∈ K.triangles)
+    (hinc : K.incidentTriangles e = {t}) :
+    ∃ a b c, e = {a, b} ∧ t = {a, b, c} ∧ a ≠ b ∧ a ≠ c ∧ b ≠ c ∧
+      (∑ f ∈ K.edges.erase e,
+        (if f ⊆ t then edgeLength (x := x) f else 0)) =
+          dist (x a) (x c) + dist (x b) (x c) := by
+  classical
+  have hecard : e.card = 2 := (Finset.mem_filter.mp he).2
+  have htinc : t ∈ K.incidentTriangles e := by
+    rw [hinc]
+    simp
+  obtain ⟨a, b, c, heq, hteq, hab, hac, hbc⟩ :=
+    K.exists_face_vertices_of_incidentTriangle hecard htinc
+  have hsideSet :
+      (K.edges.erase e).filter (fun f => f ⊆ t) =
+        ({({a, c} : Finset (Fin n)), {b, c}} : Finset (Finset (Fin n))) := by
+    ext f
+    constructor
+    · intro hf
+      have hbase := (Finset.mem_filter.mp hf).1
+      have hsub := (Finset.mem_filter.mp hf).2
+      have hne := (Finset.mem_erase.mp hbase).1
+      have hedge := (Finset.mem_erase.mp hbase).2
+      have hcard : f.card = 2 := (Finset.mem_filter.mp hedge).2
+      rcases Finset.card_eq_two.mp hcard with ⟨u, v, huv, rfl⟩
+      have hu : u = a ∨ u = b ∨ u = c := by
+        have : u ∈ t := hsub (by simp)
+        simpa [hteq] using this
+      have hv : v = a ∨ v = b ∨ v = c := by
+        have : v ∈ t := hsub (by simp)
+        simpa [hteq] using this
+      rcases hu with rfl | rfl | rfl <;>
+        rcases hv with rfl | rfl | rfl <;>
+        simp_all [Finset.pair_comm]
+    · intro h
+      simp only [Finset.mem_insert, Finset.mem_singleton] at h
+      rcases h with h | h
+      · subst f
+        have hsub : ({a, c} : Finset (Fin n)) ⊆ t := by simp [hteq]
+        have hfc : ({a, c} : Finset (Fin n)).card = 2 := by simp [hac]
+        have hfaces := K.face_closed (K.triangle_mem_faces ht) hsub
+          (Finset.card_pos.mp (by omega))
+        have hedge : ({a, c} : Finset (Fin n)) ∈ K.edges :=
+          Finset.mem_filter.mpr ⟨hfaces, hfc⟩
+        have hne : ({a, c} : Finset (Fin n)) ≠ e := by
+          intro heq'
+          rw [heq] at heq'
+          have hc : c ∈ ({a, c} : Finset (Fin n)) := by simp
+          rw [heq'] at hc
+          simp only [Finset.mem_insert, Finset.mem_singleton] at hc
+          rcases hc with hca' | hcb'
+          · exact hac hca'.symm
+          · exact hbc hcb'.symm
+        apply Finset.mem_filter.mpr
+        refine ⟨Finset.mem_erase.mpr ⟨hne, hedge⟩, hsub⟩
+      · subst f
+        have hsub : ({b, c} : Finset (Fin n)) ⊆ t := by simp [hteq]
+        have hfc : ({b, c} : Finset (Fin n)).card = 2 := by simp [hbc]
+        have hfaces := K.face_closed (K.triangle_mem_faces ht) hsub
+          (Finset.card_pos.mp (by omega))
+        have hedge : ({b, c} : Finset (Fin n)) ∈ K.edges :=
+          Finset.mem_filter.mpr ⟨hfaces, hfc⟩
+        have hne : ({b, c} : Finset (Fin n)) ≠ e := by
+          intro heq'
+          rw [heq] at heq'
+          have hc : c ∈ ({b, c} : Finset (Fin n)) := by simp
+          rw [heq'] at hc
+          simp only [Finset.mem_insert, Finset.mem_singleton] at hc
+          rcases hc with hca' | hcb'
+          · exact hac hca'.symm
+          · exact hbc hcb'.symm
+        apply Finset.mem_filter.mpr
+        refine ⟨Finset.mem_erase.mpr ⟨hne, hedge⟩, hsub⟩
+  refine ⟨a, b, c, heq, hteq, hab, hac, hbc, ?_⟩
+  rw [← Finset.sum_filter, hsideSet]
+  have hsets : ({a, c} : Finset (Fin n)) ≠ {b, c} := by
+    intro h
+    have ha : a ∈ ({b, c} : Finset (Fin n)) := by rw [← h]; simp
+    simp only [Finset.mem_insert, Finset.mem_singleton] at ha
+    rcases ha with hab' | hac'
+    · exact hab hab'
+    · exact hac hac'
+  simp [hsets, edgeLength_pair_eq_dist, hac, hbc]
+
 /-- Every two-element subset of a triangle is an edge of the complex. -/
 theorem edge_face_of_triangle {t e : Finset (Fin n)} (ht : t ∈ K.triangles)
     (he : e ⊆ t) (he2 : e.card = 2) : e ∈ K.edges := by

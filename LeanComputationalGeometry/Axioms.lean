@@ -5042,6 +5042,10 @@ builds it.
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.PlanarSimplicialComplex.perimeter_deleteBoundaryTriangle
 
+/-- info: 'ComputationalGeometry.PlanarSimplicialComplex.perimeterCorrection_eq_outerSideLengths' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.PlanarSimplicialComplex.perimeterCorrection_eq_outerSideLengths
+
 /-- info: 'ComputationalGeometry.PlanarSimplicialComplex.perimeter_deleteIsolatedEdge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.PlanarSimplicialComplex.perimeter_deleteIsolatedEdge
