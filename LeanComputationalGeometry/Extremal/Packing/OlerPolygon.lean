@@ -1,4 +1,5 @@
 import LeanComputationalGeometry.Extremal.Packing.Oler
+import LeanComputationalGeometry.Extremal.Packing.SimplicialComplex
 import LeanComputationalGeometry.Polygon.StrictConvex
 import Mathlib.Geometry.Euclidean.Angle.Unoriented.TriangleInequality
 
@@ -11,6 +12,153 @@ open Point2D EuclideanGeometry
 /-- The ordered four-vertex ring used to state the quadrilateral bridge. -/
 def olerQuadrilateralRing (A B C D : Point2D) : RawPolygon :=
   ⟨4, ![A, B, C, D]⟩
+
+/-- A pair of points on opposite sides of a baseline, each projecting strictly
+inside its segment, determines a strictly convex quadrilateral in the order
+`A, D, B, C`. -/
+theorem olerQuadrilateralRing_strictlyConvex_of_projection_bounds
+    {A B C D : Point2D} (hAB : A ≠ B)
+    (hCproj : 0 < dot (C - A) (B - A) ∧
+      dot (C - A) (B - A) < sqDist B A)
+    (hDproj : 0 < dot (D - A) (B - A) ∧
+      dot (D - A) (B - A) < sqDist B A)
+    (hCside : 0 < orient A B C) (hDside : orient A B D < 0) :
+    (olerQuadrilateralRing A D B C).StrictlyConvex := by
+  let L := dot (B - A) (B - A)
+  let sC := dot (C - A) (B - A)
+  let sD := dot (D - A) (B - A)
+  let tC := orient A B C
+  let tD := orient A B D
+  have hL : 0 < L := by
+    dsimp [L]
+    rw [← sqDist_eq_dot B A]
+    have hne : sqDist B A ≠ 0 := by
+      intro h
+      exact hAB ((sqDist_eq_zero B A).mp h).symm
+    exact lt_of_le_of_ne (sqDist_nonneg B A) (Ne.symm hne)
+  have hsC : 0 < sC := hCproj.1
+  have hsC' : sC < L := by simpa [L, ← sqDist_eq_dot B A] using hCproj.2
+  have hsD : 0 < sD := hDproj.1
+  have hsD' : sD < L := by simpa [L, ← sqDist_eq_dot B A] using hDproj.2
+  have htC : 0 < tC := hCside
+  have htD : tD < 0 := hDside
+  have hADBC : orient A D C * L = sD * tC - tD * sC := by
+    have h := orient_mul_sqDist_eq_projected_det A B A D C
+    rw [sqDist_eq_dot B A] at h
+    simp only [orient_self₁₃] at h
+    dsimp [L, sD, tC, tD, sC, dot] at h ⊢
+    linear_combination h
+  have hDBCA : orient D B A * L = -L * tD := by
+    have h := orient_mul_sqDist_eq_projected_det A B D B A
+    rw [sqDist_eq_dot B A] at h
+    simp only [orient_self₁₃, orient_self₂₃] at h
+    dsimp [L, sD, tD, dot] at h ⊢
+    linear_combination h
+  have hDBCC : orient D B C * L = (L - sD) * tC + tD * (sC - L) := by
+    have h := orient_mul_sqDist_eq_projected_det A B D B C
+    rw [sqDist_eq_dot B A] at h
+    simp only [orient_self₂₃] at h
+    dsimp [L, sD, tD, sC, tC, dot] at h ⊢
+    linear_combination h
+  have hBCDA : orient B C D * L = (L - sC) * (-tD) + tC * (L - sD) := by
+    have h := orient_mul_sqDist_eq_projected_det A B B C D
+    rw [sqDist_eq_dot B A] at h
+    simp only [orient_self₂₃] at h
+    dsimp [L, sC, sD, tC, tD, dot] at h ⊢
+    linear_combination h
+  have hCADD : orient C A D * L = tC * sD - sC * tD := by
+    have h := orient_mul_sqDist_eq_projected_det A B C A D
+    rw [sqDist_eq_dot B A] at h
+    simp only [orient_self₁₃] at h
+    dsimp [L, sC, sD, tC, tD, dot] at h ⊢
+    linear_combination h
+  have hADB : 0 < orient A D B := by
+    rw [orient_swap₂₃]
+    change 0 < -tD
+    linarith
+  have hADC : 0 < orient A D C := by
+    have hprod1 : 0 < sD * tC := mul_pos hsD htC
+    have hprod2 : 0 < -tD * sC := mul_pos (neg_pos.mpr htD) hsC
+    have hsum : 0 < sD * tC - tD * sC := by nlinarith
+    have hmul : 0 < orient A D C * L := by rw [hADBC]; exact hsum
+    rcases mul_pos_iff.mp hmul with ⟨hpos, _⟩ | ⟨_, hneg⟩
+    · exact hpos
+    · linarith
+  have hDBA : 0 < orient D B A := by
+    have hsum : 0 < -L * tD := by
+      calc
+        0 < L * (-tD) := mul_pos hL (neg_pos.mpr htD)
+        _ = -L * tD := by ring
+    have hmul : 0 < orient D B A * L := by rw [hDBCA]; exact hsum
+    rcases mul_pos_iff.mp hmul with ⟨hpos, _⟩ | ⟨_, hneg⟩
+    · exact hpos
+    · linarith
+  have hDBC : 0 < orient D B C := by
+    have hprod1 : 0 < (L - sD) * tC := mul_pos (by linarith) htC
+    have hprod2 : 0 < tD * (sC - L) := by
+      have h := mul_pos (neg_pos.mpr htD) (by linarith : 0 < L - sC)
+      nlinarith
+    have hsum : 0 < (L - sD) * tC + tD * (sC - L) := by nlinarith
+    have hmul : 0 < orient D B C * L := by rw [hDBCC]; exact hsum
+    rcases mul_pos_iff.mp hmul with ⟨hpos, _⟩ | ⟨_, hneg⟩
+    · exact hpos
+    · linarith
+  have hBCD : 0 < orient B C D := by
+    have hprod1 : 0 < (L - sC) * (-tD) := mul_pos (by linarith) (neg_pos.mpr htD)
+    have hprod2 : 0 < tC * (L - sD) := mul_pos htC (by linarith)
+    have hsum : 0 < (L - sC) * (-tD) + tC * (L - sD) := by nlinarith
+    have hmul : 0 < orient B C D * L := by rw [hBCDA]; exact hsum
+    rcases mul_pos_iff.mp hmul with ⟨hpos, _⟩ | ⟨_, hneg⟩
+    · exact hpos
+    · linarith
+  have hBCA : 0 < orient B C A := by
+    rw [orient_rotate]
+    exact htC
+  have hCAB : 0 < orient C A B := by
+    rw [orient_rotate, orient_rotate]
+    exact htC
+  have hCAD : 0 < orient C A D := by
+    have hprod1 : 0 < tC * sD := mul_pos htC hsD
+    have hprod2 : 0 < -sC * tD := by
+      have h := mul_pos hsC (neg_pos.mpr htD)
+      nlinarith
+    have hsum : 0 < tC * sD - sC * tD := by nlinarith
+    have hmul : 0 < orient C A D * L := by rw [hCADD]; exact hsum
+    rcases mul_pos_iff.mp hmul with ⟨hpos, _⟩ | ⟨_, hneg⟩
+    · exact hpos
+    · linarith
+  change ∀ i j, j ≠ i → j ≠ finRotate 4 i →
+    0 < orient (![A, D, B, C] i) (![A, D, B, C] (finRotate 4 i)) (![A, D, B, C] j)
+  have hn0 : finRotate 4 (0 : Fin 4) = 1 := by decide
+  have hn1 : finRotate 4 (1 : Fin 4) = 2 := by decide
+  have hn2 : finRotate 4 (2 : Fin 4) = 3 := by decide
+  have hn3 : finRotate 4 (3 : Fin 4) = 0 := by decide
+  intro i j hji hjnext
+  fin_cases i
+  · have hn : finRotate 4 (0 : Fin 4) = 1 := hn0
+    fin_cases j
+    · exact (hji rfl).elim
+    · exact (hjnext hn.symm).elim
+    · simpa [hn, Matrix.cons_val_zero, Matrix.cons_val_succ] using hADB
+    · simpa [hn, Matrix.cons_val_zero, Matrix.cons_val_succ] using hADC
+  · have hn : finRotate 4 (1 : Fin 4) = 2 := hn1
+    fin_cases j
+    · simpa [hn, Matrix.cons_val_zero, Matrix.cons_val_succ] using hDBA
+    · exact (hji rfl).elim
+    · exact (hjnext hn.symm).elim
+    · simpa [hn, Matrix.cons_val_zero, Matrix.cons_val_succ] using hDBC
+  · have hn : finRotate 4 (2 : Fin 4) = 3 := hn2
+    fin_cases j
+    · simpa [hn, Matrix.cons_val_zero, Matrix.cons_val_succ] using hBCA
+    · simpa [hn, Matrix.cons_val_zero, Matrix.cons_val_succ] using hBCD
+    · exact (hji rfl).elim
+    · exact (hjnext hn.symm).elim
+  · have hn : finRotate 4 (3 : Fin 4) = 0 := hn3
+    fin_cases j
+    · exact (hjnext hn.symm).elim
+    · simpa [hn, Matrix.cons_val_zero, Matrix.cons_val_succ] using hCAD
+    · simpa [hn, Matrix.cons_val_zero, Matrix.cons_val_succ] using hCAB
+    · exact (hji rfl).elim
 
 /-- A strictly convex counterclockwise four-vertex ring has positive
 orientations for the four triangles in its two diagonal triangulations. -/
@@ -39,6 +187,39 @@ theorem RawPolygon.StrictlyConvex.quadrilateral_diagonal_orientations
   · have hh : 0 < orient D A B := by
       simpa [hn3, Matrix.cons_val_zero, Matrix.cons_val_succ] using hDAB
     simpa [orient_rotate] using hh
+
+/-- A longest edge with two incident faces determines a strictly convex
+quadrilateral whose shared edge is the baseline. The two third vertices are
+ordered by which side of that baseline they occupy. -/
+theorem PlanarSimplicialComplex.exists_strictlyConvex_incidentQuadrilateral
+    {n : ℕ} {x : Fin n → Point2D} (K : PlanarSimplicialComplex x)
+    {e : Finset (Fin n)} (he : e.card = 2)
+    (hcard : (K.incidentTriangles e).card = 2)
+    (hmax : ∀ f ∈ K.edges, edgeLength (x := x) f ≤ edgeLength (x := x) e) :
+    ∃ a b c d,
+      e = {a, b} ∧
+      ({a, b, c} : Finset (Fin n)) ∈ K.triangles ∧
+      ({a, b, d} : Finset (Fin n)) ∈ K.triangles ∧
+      (olerQuadrilateralRing (x a) (x d) (x b) (x c)).StrictlyConvex := by
+  obtain ⟨a, b, c, d, heq, htri₁, htri₂, hab, hac, hbc, had, hbd, hcd,
+      hside, hcLower, hcUpper, hdLower, hdUpper⟩ :=
+    K.two_incident_third_vertices_project_between he hcard hmax
+  have hAB : x a ≠ x b := by
+    intro h
+    exact hab (K.vertices_injective h)
+  have hcne : orient (x a) (x b) (x c) ≠ 0 := by
+    intro h
+    rw [h] at hside
+    norm_num at hside
+  rcases lt_or_gt_of_ne hcne with hcneg | hcpos
+  · have hdpos : 0 < orient (x a) (x b) (x d) := by nlinarith [hside]
+    refine ⟨a, b, d, c, heq, htri₂, htri₁, ?_⟩
+    exact olerQuadrilateralRing_strictlyConvex_of_projection_bounds hAB
+      ⟨hdLower, hdUpper⟩ ⟨hcLower, hcUpper⟩ hdpos hcneg
+  · have hdneg : orient (x a) (x b) (x d) < 0 := by nlinarith [hside]
+    exact ⟨a, b, c, d, heq, htri₁, htri₂,
+      olerQuadrilateralRing_strictlyConvex_of_projection_bounds hAB
+        ⟨hcLower, hcUpper⟩ ⟨hdLower, hdUpper⟩ hcpos hdneg⟩
 
 /-- The two triangle angle sums of a strictly convex quadrilateral select an
 opposite angle pair summing to at most `π`, or the two endpoint-split sums

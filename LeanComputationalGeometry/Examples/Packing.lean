@@ -67,6 +67,17 @@ theorem unitSquareOlerRing_strictlyConvex : unitSquareOlerRing.StrictlyConvex :=
   fin_cases i <;> fin_cases j <;>
     norm_num [finRotate_apply, orient_def] at *
 
+/-- Opposite sides of a baseline with interior projections produce a strictly
+convex quadrilateral, as certified by the general projection theorem. -/
+example : (olerQuadrilateralRing (Point2D.mk 0 0) (Point2D.mk 3 (-1))
+    (Point2D.mk 4 0) (Point2D.mk 1 1)).StrictlyConvex := by
+  apply olerQuadrilateralRing_strictlyConvex_of_projection_bounds
+  · norm_num [Point2D.mk, Point2D.x, Point2D.y]
+  · norm_num [dot, sqDist, Point2D.mk, Point2D.x, Point2D.y]
+  · norm_num [dot, sqDist, Point2D.mk, Point2D.x, Point2D.y]
+  · norm_num [orient_def, Point2D.mk, Point2D.x, Point2D.y]
+  · norm_num [orient_def, Point2D.mk, Point2D.x, Point2D.y]
+
 noncomputable def thinOlerRing : RawPolygon :=
   olerQuadrilateralRing (Point2D.mk 0 0) (Point2D.mk 10 0)
     (Point2D.mk 9 (1 / 10)) (Point2D.mk 1 (1 / 10))

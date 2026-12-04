@@ -4926,6 +4926,14 @@ builds it.
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.RawPolygon.StrictlyConvex.quadrilateral_diagonal_orientations
 
+/-- info: 'ComputationalGeometry.olerQuadrilateralRing_strictlyConvex_of_projection_bounds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.olerQuadrilateralRing_strictlyConvex_of_projection_bounds
+
+/-- info: 'ComputationalGeometry.PlanarSimplicialComplex.exists_strictlyConvex_incidentQuadrilateral' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.PlanarSimplicialComplex.exists_strictlyConvex_incidentQuadrilateral
+
 /-- info: 'ComputationalGeometry.RawPolygon.StrictlyConvex.quadrilateral_angle_pair_choice' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.RawPolygon.StrictlyConvex.quadrilateral_angle_pair_choice

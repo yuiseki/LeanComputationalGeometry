@@ -520,3 +520,12 @@ The determinant identity `orient_mul_sqDist_eq_projected_det` now relates orient
 baseline-relative dot-product and signed-area coordinates. It passes the public axiom audit and
 the full root build (9,205 jobs), and supplies the algebraic bridge for proving the required
 orientation signs from the A4 projection bounds.
+
+The generic result `olerQuadrilateralRing_strictlyConvex_of_projection_bounds` now proves strict
+convexity from opposite-side signs and strict interior projections. Its complex-level specialization
+`PlanarSimplicialComplex.exists_strictlyConvex_incidentQuadrilateral` applies that result to the
+third vertices around a longest edge with two incident faces, choosing their order from their
+orientation signs. A rational worked example, the axiom guard, and the full root build pass
+(9,205 jobs). The four-library joint check also passed all 9,404 jobs, including both joint axiom
+audits, `JointWorld`, and rejection of the deliberately false proposition. A4's edge flip, global
+deletion induction, and area/perimeter/Euler change formulas are still open.

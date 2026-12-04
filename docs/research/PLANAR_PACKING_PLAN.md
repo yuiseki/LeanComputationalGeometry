@@ -444,3 +444,18 @@ including `Axioms.lean` passes all 9,204 jobs. No global Oler bound is claimed.
   build including the audit and examples passed (9,205 jobs). It provides the coordinate identity
   for converting the strict projection and opposite-side facts from the preceding A4 lemmas into
   the eight orientation inequalities needed by `RawPolygon.StrictlyConvex`.
+- A4 now reaches the strict-convexity step. `olerQuadrilateralRing_strictlyConvex_of_projection_bounds`
+  proves that two points on opposite sides of a nondegenerate baseline, each projecting strictly
+  inside its segment, form a strictly convex ring in the order `A,D,B,C`. The specialization
+  `PlanarSimplicialComplex.exists_strictlyConvex_incidentQuadrilateral` connects this to the
+  two-face longest-edge data, swapping the third vertices when needed to orient the ring. A
+  worked rational example is in `Examples/Packing.lean`. The public axiom audit and full root build
+  passed (9,205 jobs). The four-library check matched Lean `v4.35.0` and Mathlib
+  `56a005855ea17e0b0958f73ec801ae140b0a1679`, built `Joint`, both joint axiom audits, `JointWorld`,
+  and its axiom audit (9,404 jobs), and rejected its deliberately false proposition. A4's edge
+  flip, diagonal minimality contradiction, and deletion induction remain incomplete.
+- On 2026-12-04, the completed `.lake/joint-check-1869c9d` scratch project was removed, reclaiming
+  about 7.4 GiB while preserving the shared `.lake/build` symlink and package caches. Historical
+  `.lake/joint-check-*` paths above describe where earlier checks generated their files; they are
+  not retained build artifacts. The latest four-library run used an external `.cache` workdir and
+  removed that workdir after verification; its log is at `/home/yuiseki/.cache/lcg-jointcheck-a4convex-20261204/joint-check.log`.
