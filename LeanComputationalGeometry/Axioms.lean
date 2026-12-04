@@ -5285,3 +5285,11 @@ builds it.
 /-- info: 'ComputationalGeometry.PlanarSimplicialComplex.exists_min_edgeLengthSum_with_invariants' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.PlanarSimplicialComplex.exists_min_edgeLengthSum_with_invariants
+
+/-- info: 'ComputationalGeometry.PlanarSimplicialComplex.segment_mem_line_eq_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.PlanarSimplicialComplex.segment_mem_line_eq_endpoint
+
+/-- info: 'ComputationalGeometry.PlanarSimplicialComplex.newFlipTriangles_inter_eq_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.PlanarSimplicialComplex.newFlipTriangles_inter_eq_diagonal

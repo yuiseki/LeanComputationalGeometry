@@ -264,6 +264,110 @@ theorem simplexHull_inter_triangle_of_subset
   · intro hp
     exact ⟨hp, hmono hp⟩
 
+/-- A segment point lying on a different line through one endpoint must be
+that endpoint. This elementary fact handles the outer sides at the boundary
+of the first replacement triangle. -/
+theorem segment_mem_line_eq_endpoint
+    (p q u v z : Point2D)
+    (hq : orient u v q = 0) (hp : orient u v p ≠ 0)
+    (hz : z ∈ segment ℝ p q) (hline : orient u v z = 0) : z = q := by
+  obtain ⟨t, ht, hparam⟩ := (Segment.mem_toSet_iff_exists (s := ⟨p, q⟩)).mp hz
+  have hinterp := orient_lineMap u v p q t
+  rw [← hparam] at hline
+  rw [hinterp, hq, mul_zero, add_zero] at hline
+  have htone : t = 1 := by
+    rcases mul_eq_zero.mp hline with hzero | hzero
+    · linarith
+    · exact (hp hzero).elim
+  rw [htone] at hparam
+  simpa using hparam.symm
+
+/-- The two triangles introduced by a strictly convex quadrilateral meet
+exactly in their new common diagonal. The diagonal is a supporting edge for
+each triangle, with the opposite vertices on strict opposite sides. -/
+theorem newFlipTriangles_inter_eq_diagonal
+    (a b c d : Fin n)
+    (hSC : (olerQuadrilateralRing (x a) (x d) (x b) (x c)).StrictlyConvex) :
+    simplexHull x ({a, c, d} : Finset (Fin n)) ∩
+        simplexHull x ({b, c, d} : Finset (Fin n)) =
+      simplexHull x ({c, d} : Finset (Fin n)) := by
+  obtain ⟨hABC, _, hBCD, hBDA⟩ := hSC.quadrilateral_diagonal_orientations
+  let T1 : Triangle := ⟨x a, x c, x d⟩
+  let T1ccw : Triangle := T1.reverse
+  let T2 : Triangle := ⟨x b, x c, x d⟩
+  have hT1 : simplexHull x ({a, c, d} : Finset (Fin n)) = T1.toSet := by
+    rw [simplexHull_triple_eq_triangle_toSet]
+  have hT2 : simplexHull x ({b, c, d} : Finset (Fin n)) = T2.toSet := by
+    rw [simplexHull_triple_eq_triangle_toSet]
+  have hT1rev : T1ccw.toSet = T1.toSet := by
+    unfold T1ccw T1 Triangle.toSet Triangle.reverse
+    congr 1
+    ext p
+    simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
+    tauto
+  have hT1ccw : T1ccw.IsCCW := by
+    change 0 < orient (x a) (x d) (x c)
+    have h := hBDA
+    simpa [orient_rotate] using h
+  have hT2ccw : T2.IsCCW := by
+    change 0 < orient (x b) (x c) (x d)
+    simpa [orient_rotate] using hBCD
+  have hADline : orient (x d) (x c) (x a) ≠ 0 := by
+    have h := hBDA
+    exact ne_of_gt h
+  have hpair : simplexHull x ({c, d} : Finset (Fin n)) =
+      segment ℝ (x c) (x d) := by
+    unfold simplexHull
+    have himage : x '' (({c, d} : Finset (Fin n)) : Set (Fin n)) =
+        ({x c, x d} : Set Point2D) := by
+      ext p
+      simp
+    rw [himage, convexHull_pair]
+  have hsegment : segment ℝ (x c) (x d) ⊆
+      simplexHull x ({c, d} : Finset (Fin n)) := by
+    rw [← hpair]
+  apply Set.Subset.antisymm
+  · intro p hp
+    rw [hT1, hT2] at hp
+    rcases hp with ⟨hp1, hp2⟩
+    have htest1 := (Triangle.mem_toSet_iff_containsTest hT1ccw p).mp (hT1rev ▸ hp1)
+    have htest2 := (Triangle.mem_toSet_iff_containsTest hT2ccw p).mp hp2
+    have hlineLo : 0 ≤ orient (x d) (x c) p := htest1.2.1
+    have hlineHi : 0 ≤ orient (x c) (x d) p := htest2.2.1
+    have hline : orient (x d) (x c) p = 0 := by
+      rw [orient_swap₁₂] at hlineHi
+      linarith
+    have hfront : p ∈ frontier T1ccw.toSet := by
+      apply (Triangle.mem_frontier_toSet_iff hT1ccw p).2
+      exact ⟨htest1, Or.inr (Or.inl hline)⟩
+    rcases (Triangle.mem_frontier_toSet_iff_edges hT1ccw p).mp hfront with hAB | hBD | hDA
+    · have hpEq := segment_mem_line_eq_endpoint
+        (x a) (x d) (x d) (x c) p (by simp) hADline hAB hline
+      subst p
+      exact hsegment (right_mem_segment ℝ (x c) (x d))
+    · change p ∈ segment ℝ (x d) (x c) at hBD
+      have hBD' : p ∈ segment ℝ (x c) (x d) := by
+        simpa [segment_symm] using hBD
+      exact hsegment hBD'
+    · change p ∈ segment ℝ (x c) (x a) at hDA
+      have hDA' : p ∈ segment ℝ (x a) (x c) := by
+        simpa [segment_symm] using hDA
+      have hpEq := segment_mem_line_eq_endpoint
+        (x a) (x c) (x d) (x c) p (by simp) hADline hDA' hline
+      subst p
+      exact hsegment (left_mem_segment ℝ (x c) (x d))
+  · intro p hp
+    have hp' : p ∈ segment ℝ (x c) (x d) := by
+      rw [hpair] at hp
+      exact hp
+    constructor
+    · rw [hT1, ← hT1rev]
+      exact (convex_convexHull ℝ {x a, x d, x c}).segment_subset
+        (subset_convexHull ℝ _ (by simp)) (subset_convexHull ℝ _ (by simp)) hp'
+    · rw [hT2]
+      exact (convex_convexHull ℝ {x b, x c, x d}).segment_subset
+        (subset_convexHull ℝ _ (by simp)) (subset_convexHull ℝ _ (by simp)) hp'
+
 /-- For a strictly convex flip quadrilateral, each outer side omitted from a
 new triangle meets that triangle exactly at the shared endpoint. The four
 cases are stated together so the flip constructor can discharge every new
