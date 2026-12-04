@@ -122,14 +122,16 @@ theorem exists_separating_line {a b c d e g : Point2D} (h₁ : 0 < orient a b c)
 /-- **Edge to edge.** Two counterclockwise triangles on points in general
 position with disjoint interiors meet exactly in the convex hull of their
 shared vertices. -/
-theorem inter_eq_convexHull_shared {n : ℕ} {x : Fin n → Point2D} (hn : 3 ≤ n)
-    (hx : NoThreeCollinear x) {t t' : Fin n × Fin n × Fin n}
+theorem inter_eq_convexHull_shared_of_local_general_position
+    {n : ℕ} {x : Fin n → Point2D} (hinj : Function.Injective x)
+    {t t' : Fin n × Fin n × Fin n}
+    (hx : ∀ i ∈ verts t ∪ verts t', ∀ j ∈ verts t ∪ verts t',
+      ∀ k ∈ verts t ∪ verts t', i ≠ j → i ≠ k → j ≠ k →
+        orient (x i) (x j) (x k) ≠ 0)
     (ht : 0 < orient (x t.1) (x t.2.1) (x t.2.2)) (ht' : 0 < orient (x t'.1) (x t'.2.1) (x t'.2.2))
     (hd : Disjoint (interior (triOf x t).toSet) (interior (triOf x t').toSet)) :
     (triOf x t).toSet ∩ (triOf x t').toSet = convexHull ℝ (x '' ↑(verts t ∩ verts t')) := by
   classical
-  have hinj : Function.Injective x := fun i j h => by
-    by_contra hne; exact distinct_of_noThree hx hn hne h
   refine subset_antisymm ?_ (subset_inter ?_ ?_)
   rotate_left
   · rw [triOf_toSet_eq]
@@ -163,10 +165,13 @@ theorem inter_eq_convexHull_shared {n : ℕ} {x : Fin n → Point2D} (hn : 3 ≤
   rw [e1] at k1
   rw [e2] at k2
   -- the line holds at most two of the points
-  have hline : ∀ i j k, f (x i) = u → f (x j) = u → f (x k) = u → i = j ∨ i = k ∨ j = k := by
-    intro i j k hi hj hk
+  have hline : ∀ i j k, i ∈ verts t ∪ verts t' → j ∈ verts t ∪ verts t' →
+      k ∈ verts t ∪ verts t' → f (x i) = u → f (x j) = u → f (x k) = u →
+        i = j ∨ i = k ∨ j = k := by
+    intro i j k hi' hj' hk' hi hj hk
     by_contra h; push Not at h
-    exact hx i j k h.1 h.2.1 h.2.2 (orient_eq_zero_of_level hf0 hi hj hk)
+    exact hx i hi' j hj' k hk' h.1 h.2.1 h.2.2
+      (orient_eq_zero_of_level hf0 hi hj hk)
   have hW : W1 ∩ W2 ⊆ verts t ∩ verts t' :=
     Finset.inter_subset_inter (Finset.filter_subset _ _) (Finset.filter_subset _ _)
   refine convexHull_mono (image_mono (Finset.coe_subset.mpr hW)) ?_
@@ -181,13 +186,21 @@ theorem inter_eq_convexHull_shared {n : ℕ} {x : Fin n → Point2D} (hn : 3 ≤
   have hju := (Finset.mem_filter.mp hj2).2
   have s1 : x '' ↑W1 ⊆ {x i} := by
     rintro _ ⟨k, hk, rfl⟩
-    rcases hline i j k hiu hju (Finset.mem_filter.mp hk).2 with h | h | h
+    rcases hline i j k
+      (Finset.mem_union_left _ (Finset.mem_filter.mp hi1).1)
+      (Finset.mem_union_right _ (Finset.mem_filter.mp hj2).1)
+      (Finset.mem_union_left _ (Finset.mem_filter.mp hk).1)
+      hiu hju (Finset.mem_filter.mp hk).2 with h | h | h
     · exact absurd (h ▸ hi1) hj1
     · rw [h]; rfl
     · exact absurd (h ▸ hk) hj1
   have s2 : x '' ↑W2 ⊆ {x j} := by
     rintro _ ⟨k, hk, rfl⟩
-    rcases hline j i k hju hiu (Finset.mem_filter.mp hk).2 with h | h | h
+    rcases hline j i k
+      (Finset.mem_union_right _ (Finset.mem_filter.mp hj2).1)
+      (Finset.mem_union_left _ (Finset.mem_filter.mp hi1).1)
+      (Finset.mem_union_right _ (Finset.mem_filter.mp hk).1)
+      hju hiu (Finset.mem_filter.mp hk).2 with h | h | h
     · exact absurd (h ▸ hj2) hi2
     · rw [h]; rfl
     · exact absurd (h ▸ hk) hi2
@@ -196,6 +209,22 @@ theorem inter_eq_convexHull_shared {n : ℕ} {x : Fin n → Point2D} (hn : 3 ≤
   rw [convexHull_singleton, mem_singleton_iff] at p1 p2
   have : i = j := hinj (p1.symm.trans p2)
   exact hi2 (this ▸ hj2)
+
+/-- If the full indexed configuration has no collinear triples, then the
+shared-face intersection formula follows from the local version. -/
+theorem inter_eq_convexHull_shared {n : ℕ} {x : Fin n → Point2D} (hn : 3 ≤ n)
+    (hx : NoThreeCollinear x) {t t' : Fin n × Fin n × Fin n}
+    (ht : 0 < orient (x t.1) (x t.2.1) (x t.2.2)) (ht' : 0 < orient (x t'.1) (x t'.2.1) (x t'.2.2))
+    (hd : Disjoint (interior (triOf x t).toSet) (interior (triOf x t').toSet)) :
+    (triOf x t).toSet ∩ (triOf x t').toSet = convexHull ℝ (x '' ↑(verts t ∩ verts t')) := by
+  have hinj : Function.Injective x := fun i j h => by
+    by_contra hne
+    exact distinct_of_noThree hx hn hne h
+  exact inter_eq_convexHull_shared_of_local_general_position hinj
+    (by
+      intro i hi j hj k hk hij hik hjk
+      exact hx i j k hij hik hjk)
+    ht ht' hd
 
 /-- **Two triangles of a triangulation share nothing, a vertex or an edge.** -/
 theorem inter_trichotomy {n : ℕ} {x : Fin n → Point2D} (hn : 3 ≤ n)

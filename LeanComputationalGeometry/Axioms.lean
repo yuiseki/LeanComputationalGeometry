@@ -3446,6 +3446,10 @@ builds it.
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.inter_eq_convexHull_shared
 
+/-- info: 'ComputationalGeometry.inter_eq_convexHull_shared_of_local_general_position' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.inter_eq_convexHull_shared_of_local_general_position
+
 /-- info: 'ComputationalGeometry.inter_trichotomy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.inter_trichotomy
@@ -4933,6 +4937,10 @@ builds it.
 /-- info: 'ComputationalGeometry.olerQuadrilateralRing_two_fan_regions' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.olerQuadrilateralRing_two_fan_regions
+
+/-- info: 'ComputationalGeometry.olerQuadrilateralRing_noThreeCollinear' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.olerQuadrilateralRing_noThreeCollinear
 
 /-- info: 'ComputationalGeometry.simplexHull_twoTriangles_eq_of_strictlyConvex' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in

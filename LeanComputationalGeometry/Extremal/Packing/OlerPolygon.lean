@@ -189,6 +189,48 @@ theorem RawPolygon.StrictlyConvex.quadrilateral_diagonal_orientations
       simpa [hn3, Matrix.cons_val_zero, Matrix.cons_val_succ] using hDAB
     simpa [orient_rotate] using hh
 
+/-- Any three distinct vertices of a strictly convex quadrilateral are
+noncollinear. The claim is local to its four vertices, so unrelated points in
+the ambient configuration may be collinear. -/
+theorem olerQuadrilateralRing_noThreeCollinear
+    {n : ℕ} {x : Fin n → Point2D} (a b c d : Fin n)
+    (hSC : (olerQuadrilateralRing (x a) (x d) (x b) (x c)).StrictlyConvex) :
+    ∀ i j k, i ∈ ({a, b, c, d} : Finset (Fin n)) →
+      j ∈ ({a, b, c, d} : Finset (Fin n)) →
+      k ∈ ({a, b, c, d} : Finset (Fin n)) →
+      i ≠ j → i ≠ k → j ≠ k → orient (x i) (x j) (x k) ≠ 0 := by
+  have hquad := hSC.quadrilateral_diagonal_orientations
+  have hnc₁ : ¬ Collinear ℝ ({x a, x d, x b} : Set Point2D) := by
+    intro hc
+    have hz := (orient_eq_zero_iff_collinear (x a) (x d) (x b)).mpr hc
+    linarith [hquad.1]
+  have hnc₂ : ¬ Collinear ℝ ({x a, x b, x c} : Set Point2D) := by
+    intro hc
+    have hz := (orient_eq_zero_iff_collinear (x a) (x b) (x c)).mpr hc
+    linarith [hquad.2.1]
+  have hnc₃ : ¬ Collinear ℝ ({x d, x b, x c} : Set Point2D) := by
+    intro hc
+    have hz := (orient_eq_zero_iff_collinear (x d) (x b) (x c)).mpr hc
+    linarith [hquad.2.2]
+  have hnc₄ : ¬ Collinear ℝ ({x d, x c, x a} : Set Point2D) := by
+    intro hc
+    have hz := (orient_eq_zero_iff_collinear (x d) (x c) (x a)).mpr hc
+    linarith [hquad.2.2.2]
+  intro i j k hi hj hk hij hik hjk
+  simp only [Finset.mem_insert, Finset.mem_singleton] at hi hj hk
+  rcases hi with rfl | rfl | rfl | rfl <;>
+    rcases hj with rfl | rfl | rfl | rfl <;>
+    rcases hk with rfl | rfl | rfl | rfl
+  all_goals simp_all
+  all_goals
+    intro hz
+    have hc := (orient_eq_zero_iff_collinear _ _ _).mp hz
+    first
+    | exact hnc₁ (hc.subset (by grind))
+    | exact hnc₂ (hc.subset (by grind))
+    | exact hnc₃ (hc.subset (by grind))
+    | exact hnc₄ (hc.subset (by grind))
+
 /-- A strictly convex quadrilateral admits both diagonal fan triangulations.
 The first fan uses diagonal `A-C`; the cyclically shifted fan uses `B-D`.
 Both cover the same polygonal region. -/
