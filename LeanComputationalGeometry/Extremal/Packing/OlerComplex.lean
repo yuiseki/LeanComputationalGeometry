@@ -1326,6 +1326,37 @@ theorem outerEdges_mem_deleteInteriorEdgePair
     simp only [Finset.mem_erase]
     exact ⟨hADneU, hADneT, hADneE, hAD⟩
 
+/-- The four vertices of the replacement quadrilateral remain as singleton
+faces after deleting the old diagonal and its incident triangles. -/
+theorem outerVertices_mem_deleteInteriorEdgePair
+    (a b c d : Fin n)
+    (hab : a ≠ b) (hac : a ≠ c) (had : a ≠ d)
+    (hbc : b ≠ c) (hbd : b ≠ d)
+    (he : ({a, b} : Finset (Fin n)) ∈ K.edges)
+    (ht : ({a, b, c} : Finset (Fin n)) ∈ K.triangles)
+    (hu : ({a, b, d} : Finset (Fin n)) ∈ K.triangles)
+    (hinc : K.incidentTriangles {a, b} =
+      {({a, b, c} : Finset (Fin n)), {a, b, d}}) :
+    ({a} : Finset (Fin n)) ∈
+        (K.deleteInteriorEdgePair {a, b} {a, b, c} {a, b, d} he ht hu hinc).faces ∧
+    ({b} : Finset (Fin n)) ∈
+        (K.deleteInteriorEdgePair {a, b} {a, b, c} {a, b, d} he ht hu hinc).faces ∧
+    ({c} : Finset (Fin n)) ∈
+        (K.deleteInteriorEdgePair {a, b} {a, b, c} {a, b, d} he ht hu hinc).faces ∧
+    ({d} : Finset (Fin n)) ∈
+        (K.deleteInteriorEdgePair {a, b} {a, b, c} {a, b, d} he ht hu hinc).faces := by
+  have ⟨hAC, hBC, hBD, hAD⟩ := K.outerEdges_mem_deleteInteriorEdgePair
+    a b c d hab hac had hbc hbd he ht hu hinc
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · exact (K.deleteInteriorEdgePair {a, b} {a, b, c} {a, b, d}
+      he ht hu hinc).face_closed hAC (by intro i hi; simp only [Finset.mem_singleton] at hi ⊢; simp [hi]) (by simp)
+  · exact (K.deleteInteriorEdgePair {a, b} {a, b, c} {a, b, d}
+      he ht hu hinc).face_closed hBC (by intro i hi; simp only [Finset.mem_singleton] at hi ⊢; simp [hi]) (by simp)
+  · exact (K.deleteInteriorEdgePair {a, b} {a, b, c} {a, b, d}
+      he ht hu hinc).face_closed hAC (by intro i hi; simp only [Finset.mem_singleton] at hi ⊢; simp [hi]) (by simp)
+  · exact (K.deleteInteriorEdgePair {a, b} {a, b, c} {a, b, d}
+      he ht hu hinc).face_closed hBD (by intro i hi; simp only [Finset.mem_singleton] at hi ⊢; simp [hi]) (by simp)
+
 /-- A triangle incident to a longest edge satisfies the local Oler estimate
 when all edges have length at least one. The perimeter correction is the sum
 of the other two side lengths, and the face measure is its Euclidean area. -/
