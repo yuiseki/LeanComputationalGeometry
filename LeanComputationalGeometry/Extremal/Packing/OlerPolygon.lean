@@ -1,6 +1,7 @@
 import LeanComputationalGeometry.Extremal.Packing.Oler
 import LeanComputationalGeometry.Extremal.Packing.SimplicialComplex
 import LeanComputationalGeometry.Polygon.StrictConvex
+import LeanComputationalGeometry.Polygon.ConvexRegion
 import Mathlib.Geometry.Euclidean.Angle.Unoriented.TriangleInequality
 
 /-! # Strictly convex quadrilaterals for Oler's local estimate -/
@@ -187,6 +188,97 @@ theorem RawPolygon.StrictlyConvex.quadrilateral_diagonal_orientations
   · have hh : 0 < orient D A B := by
       simpa [hn3, Matrix.cons_val_zero, Matrix.cons_val_succ] using hDAB
     simpa [orient_rotate] using hh
+
+/-- A strictly convex quadrilateral admits both diagonal fan triangulations.
+The first fan uses diagonal `A-C`; the cyclically shifted fan uses `B-D`.
+Both cover the same polygonal region. -/
+theorem olerQuadrilateralRing_two_fan_regions
+    {A B C D : Point2D} (hSC : (olerQuadrilateralRing A B C D).StrictlyConvex) :
+    (olerQuadrilateralRing A B C D).region =
+        (⟨A, B, C⟩ : Triangle).toSet ∪ (⟨A, C, D⟩ : Triangle).toSet ∧
+      (olerQuadrilateralRing A B C D).region =
+        (⟨B, C, D⟩ : Triangle).toSet ∪ (⟨B, D, A⟩ : Triangle).toSet := by
+  let P := olerQuadrilateralRing A B C D
+  have horient := hSC.quadrilateral_diagonal_orientations
+  obtain ⟨hABC, hACD, hBCD, hBDA⟩ := horient
+  have hDAB : 0 < orient D A B := by rw [orient_rotate B D A]; exact hBDA
+  have hCDA : 0 < orient C D A := by rw [orient_rotate A C D]; exact hACD
+  have hLC : P.LocallyConvex := by
+    intro i
+    fin_cases i
+    · change 0 < orient D A B
+      exact hDAB
+    · change 0 < orient A B C
+      exact hABC
+    · change 0 < orient B C D
+      exact hBCD
+    · change 0 < orient C D A
+      exact hCDA
+  have h3 : 3 ≤ P.n := by norm_num [P, olerQuadrilateralRing]
+  have hsim := hSC.isSimple hLC h3
+  have hfan := P.isTriangulation_fan hSC h3
+  have hreg : P.region =
+      (⟨A, B, C⟩ : Triangle).toSet ∪ (⟨A, C, D⟩ : Triangle).toSet := by
+    ext p
+    rw [hfan.mem_region_iff hsim]
+    change (∃ t : Fin 4 × Fin 4 × Fin 4,
+      t ∈ [(0, 1, 2), (0, 2, 3)] ∧
+        p ∈ (P.idxTriangle t).toSet) ↔ _
+    constructor
+    · rintro ⟨t, ht, hp⟩
+      have ht' : t = (0, 1, 2) ∨ t = (0, 2, 3) := by simpa using ht
+      rcases ht' with ht | ht
+      · subst t
+        exact Or.inl (by simpa [P, olerQuadrilateralRing, RawPolygon.idxTriangle] using hp)
+      · subst t
+        exact Or.inr (by simpa [P, olerQuadrilateralRing, RawPolygon.idxTriangle] using hp)
+    · rintro (hp | hp)
+      · exact ⟨(0, 1, 2), by simp,
+          (by simpa [P, olerQuadrilateralRing, RawPolygon.idxTriangle] using hp)⟩
+      · exact ⟨(0, 2, 3), by simp,
+          (by simpa [P, olerQuadrilateralRing, RawPolygon.idxTriangle] using hp)⟩
+  have hSC' : P.rotate.StrictlyConvex := hSC.rotate
+  have hLC' : P.rotate.LocallyConvex := by
+    intro i
+    fin_cases i
+    · change 0 < orient A B C
+      exact hABC
+    · change 0 < orient B C D
+      exact hBCD
+    · change 0 < orient C D A
+      exact hCDA
+    · change 0 < orient D A B
+      exact hDAB
+  have h3' : 3 ≤ P.rotate.n := by norm_num [P, olerQuadrilateralRing, RawPolygon.rotate]
+  have hsim' := hSC'.isSimple hLC' h3'
+  have hfan' := P.rotate.isTriangulation_fan hSC' h3'
+  have hreg' : P.rotate.region =
+      (⟨B, C, D⟩ : Triangle).toSet ∪ (⟨B, D, A⟩ : Triangle).toSet := by
+    ext p
+    rw [hfan'.mem_region_iff hsim']
+    change (∃ t : Fin 4 × Fin 4 × Fin 4,
+      t ∈ [(0, 1, 2), (0, 2, 3)] ∧
+        p ∈ (P.rotate.idxTriangle t).toSet) ↔ _
+    constructor
+    · rintro ⟨t, ht, hp⟩
+      have ht' : t = (0, 1, 2) ∨ t = (0, 2, 3) := by simpa using ht
+      rcases ht' with ht | ht
+      · subst t
+        exact Or.inl (by simpa [P, olerQuadrilateralRing, RawPolygon.rotate,
+          RawPolygon.idxTriangle] using hp)
+      · subst t
+        exact Or.inr (by simpa [P, olerQuadrilateralRing, RawPolygon.rotate,
+          RawPolygon.idxTriangle] using hp)
+    · rintro (hp | hp)
+      · exact ⟨(0, 1, 2), by simp,
+          (by simpa [P, olerQuadrilateralRing, RawPolygon.rotate,
+            RawPolygon.idxTriangle] using hp)⟩
+      · exact ⟨(0, 2, 3), by simp,
+          (by simpa [P, olerQuadrilateralRing, RawPolygon.rotate,
+            RawPolygon.idxTriangle] using hp)⟩
+  constructor
+  · exact hreg
+  · rw [← RawPolygon.region_rotate, hreg']
 
 /-- A longest edge with two incident faces determines a strictly convex
 quadrilateral whose shared edge is the baseline. The two third vertices are
