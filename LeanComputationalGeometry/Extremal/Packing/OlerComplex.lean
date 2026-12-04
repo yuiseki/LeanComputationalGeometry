@@ -141,6 +141,109 @@ theorem simplexHull_outerEdge_inter_newTriangle_eq_endpoint
   exact convexHull_segment_inter_triangle_eq_endpoint
     (x a) (x b) (x c) (x d) hside
 
+/-- A subface of an outer edge has the expected intersection with a new
+triangle whenever the whole edge meets that triangle only at one endpoint. -/
+theorem simplexHull_subset_edge_inter_triangle
+    (b c : Fin n) (t u : Finset (Fin n))
+    (hbc : b ≠ c) (hinj : Function.Injective x)
+    (hu : u ⊆ {b, c}) (hbT : b ∈ t)
+    (hinter : simplexHull x ({b, c} : Finset (Fin n)) ∩ simplexHull x t = {x b}) :
+    simplexHull x u ∩ simplexHull x t = simplexHull x (u ∩ t) := by
+  have hB : x b ∈ simplexHull x t := by
+    apply subset_convexHull ℝ _
+    exact ⟨b, by simpa using hbT, rfl⟩
+  have hCpair : x c ∈ simplexHull x ({b, c} : Finset (Fin n)) := by
+    apply subset_convexHull ℝ _
+    exact ⟨c, by simp, rfl⟩
+  have hCnotT : x c ∉ simplexHull x t := by
+    intro hC
+    have hmem : x c ∈ simplexHull x ({b, c} : Finset (Fin n)) ∩ simplexHull x t :=
+      ⟨hCpair, hC⟩
+    rw [hinter] at hmem
+    have heq : x c = x b := by simpa using hmem
+    exact hbc (hinj heq).symm
+  have hcT : c ∉ t := by
+    intro hc
+    exact hCnotT (by
+      apply subset_convexHull ℝ _
+      exact ⟨c, by simpa using hc, rfl⟩)
+  have hmono : simplexHull x u ⊆ simplexHull x ({b, c} : Finset (Fin n)) := by
+    unfold simplexHull
+    apply convexHull_mono
+    rintro p ⟨i, hi, rfl⟩
+    exact ⟨i, hu hi, rfl⟩
+  by_cases hb : b ∈ u
+  · have hfin : u ∩ t = ({b} : Finset (Fin n)) := by
+      ext i
+      simp only [Finset.mem_inter, Finset.mem_singleton]
+      constructor
+      · rintro ⟨hiu, hit⟩
+        have hi := hu hiu
+        simp only [Finset.mem_insert, Finset.mem_singleton] at hi
+        rcases hi with hib | hic
+        · subst i
+          simp
+        · subst i
+          exact (hcT hit).elim
+      · intro hi
+        have : i = b := by simpa using hi
+        subst i
+        exact ⟨hb, hbT⟩
+    rw [hfin]
+    have hsingleton : simplexHull x ({b} : Finset (Fin n)) = {x b} := by
+      simp [simplexHull]
+    rw [hsingleton]
+    ext p
+    simp only [Set.mem_inter_iff, Set.mem_singleton_iff]
+    constructor
+    · rintro ⟨hp, hpT⟩
+      have hpair : p ∈ simplexHull x ({b, c} : Finset (Fin n)) ∩ simplexHull x t :=
+        ⟨hmono hp, hpT⟩
+      rw [hinter] at hpair
+      exact hpair
+    · intro hp
+      subst p
+      constructor
+      · apply subset_convexHull ℝ _
+        exact ⟨b, by simp [hb], rfl⟩
+      · exact hB
+  · have hfin : u ∩ t = ∅ := by
+      ext i
+      simp only [Finset.mem_inter]
+      constructor
+      · rintro ⟨hiu, hit⟩
+        have hi := hu hiu
+        simp only [Finset.mem_insert, Finset.mem_singleton] at hi
+        rcases hi with hib | hic
+        · subst i
+          exact (hb hiu).elim
+        · subst i
+          exact (hcT hit).elim
+      · simp
+    rw [hfin]
+    have hsingleton : simplexHull x ({c} : Finset (Fin n)) = {x c} := by
+      simp [simplexHull]
+    have hmonoC : simplexHull x u ⊆ {x c} := by
+      rw [← hsingleton]
+      unfold simplexHull
+      apply convexHull_mono
+      rintro p ⟨i, hi, rfl⟩
+      have hu' := hu hi
+      simp only [Finset.mem_insert, Finset.mem_singleton] at hu'
+      rcases hu' with hib | hic
+      · subst i
+        exact (hb hi).elim
+      · subst i
+        simp
+    ext p
+    simp only [Set.mem_inter_iff, simplexHull]
+    simp
+    intro hp hpT
+    have hpc := hmonoC hp
+    have hpEq : p = x c := by simpa using hpc
+    subst p
+    exact hCnotT hpT
+
 /-- For a strictly convex flip quadrilateral, each outer side omitted from a
 new triangle meets that triangle exactly at the shared endpoint. The four
 cases are stated together so the flip constructor can discharge every new
