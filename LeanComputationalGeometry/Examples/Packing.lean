@@ -4,6 +4,7 @@ import LeanComputationalGeometry.Extremal.Packing.AreaBound
 import LeanComputationalGeometry.Extremal.Packing.MomentBound
 import LeanComputationalGeometry.Extremal.Packing.Certificate
 import LeanComputationalGeometry.Extremal.Packing.CircleInCircleOptimal
+import LeanComputationalGeometry.Extremal.Packing.OlerComplex
 import LeanComputationalGeometry.Extremal.Packing.SimplicialComplex
 import Mathlib.Algebra.Group.Pointwise.Set.Scalar
 
@@ -26,6 +27,17 @@ example {α : Type*} [DecidableEq α] (s : Finset α) (side : α → ℝ)
     (hopp : ∀ a ∈ s, ∀ b ∈ s, a ≠ b → side a * side b < 0) :
     s.card ≤ 2 :=
   card_le_two_of_pairwise_negative_products s side hnz hopp
+
+/-- Any open disk contains a point off a prescribed line. -/
+example :
+    ∃ q ∈ Metric.ball (0 : Point2D) 1,
+      orient (Point2D.mk 0 0) (Point2D.mk 1 0) q ≠ 0 := by
+  obtain ⟨q, hq, havoid⟩ :=
+    PlanarSimplicialComplex.exists_point_in_ball_off_finite_lines
+      (p := 0) (r := 1) (by norm_num)
+      ({(Point2D.mk 0 0, Point2D.mk 1 0)} : Finset (Point2D × Point2D))
+      (by intro ab hab; simp_all [Point2D.mk])
+  exact ⟨q, hq, by simpa using havoid (Point2D.mk 0 0, Point2D.mk 1 0) (by simp)⟩
 
 /-- Heron's identity and the geometric triangle form of Oler's local bound
 apply to a rationally scaled `3-4-5` triangle. -/

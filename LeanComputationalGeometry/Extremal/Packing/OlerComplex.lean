@@ -3,6 +3,7 @@ import LeanComputationalGeometry.Extremal.Packing.OlerPolygon
 import LeanComputationalGeometry.Extremal.Packing.SimplicialComplex
 import LeanComputationalGeometry.Extremal.TriangulationFaces
 import LeanComputationalGeometry.Polygon.ConvexBoundary
+import Mathlib.Topology.GDelta.Basic
 
 /-! # Oler estimates for finite planar simplicial complexes -/
 
@@ -164,6 +165,67 @@ theorem exists_opposite_orientation_points_in_ball
       simp [d]
     rw [hNeg]
     exact neg_lt_zero.mpr (mul_pos hδ hcross)
+
+/-- A line through two distinct points is closed and has empty interior. The
+opposite-side perturbation lemma supplies points off the line in every ball
+centered on it. -/
+theorem orientationZero_isNowhereDense {a b : Point2D} (hab : a ≠ b) :
+    IsNowhereDense {p : Point2D | orient a b p = 0} := by
+  have hclosed : IsClosed {p : Point2D | orient a b p = 0} := by
+    apply isClosed_eq
+    · fun_prop
+    · exact continuous_const
+  apply hclosed.isNowhereDense_iff.mpr
+  ext p
+  simp only [Set.mem_empty_iff_false, iff_false]
+  intro hp
+  obtain ⟨r, hr, hball⟩ := Metric.isOpen_iff.mp isOpen_interior p hp
+  have hline : orient a b p = 0 := by
+    have hmem : p ∈ {q : Point2D | orient a b q = 0} :=
+      (interior_subset : interior {q : Point2D | orient a b q = 0} ⊆
+        {q : Point2D | orient a b q = 0}) hp
+    exact hmem
+  obtain ⟨qPos, qNeg, hposDist, hnegDist, hpos, hneg⟩ :=
+    exists_opposite_orientation_points_in_ball hab hline hr
+  have hqball : qPos ∈ Metric.ball p r := by
+    rw [Metric.mem_ball, dist_comm]
+    exact hposDist
+  have hqline := hball hqball
+  have hqmem : qPos ∈ {q : Point2D | orient a b q = 0} :=
+    (interior_subset : interior {q : Point2D | orient a b q = 0} ⊆
+      {q : Point2D | orient a b q = 0}) hqline
+  have hqzero : orient a b qPos = 0 := hqmem
+  linarith
+
+/-- A finite family of lines cannot cover any open ball. This local density
+fact is the geometric step needed to perturb one point while avoiding all
+lines determined by previously chosen pairs. -/
+theorem exists_point_in_ball_off_finite_lines {p : Point2D} {r : ℝ} (hr : 0 < r)
+    (L : Finset (Point2D × Point2D))
+    (hL : ∀ ab ∈ L, ab.1 ≠ ab.2) :
+    ∃ q ∈ Metric.ball p r, ∀ ab ∈ L, orient ab.1 ab.2 q ≠ 0 := by
+  let bad : Set Point2D := ⋃ ab ∈ L, {q | orient ab.1 ab.2 q = 0}
+  have hbad : IsNowhereDense bad := by
+    change IsNowhereDense (⋃ ab ∈ L, {q | orient ab.1 ab.2 q = 0})
+    apply IsNowhereDense.biUnion
+    intro ab hab
+    exact orientationZero_isNowhereDense (hL ab hab)
+  have hclosed : IsClosed bad := by
+    dsimp [bad]
+    apply isClosed_biUnion_finset
+    intro ab hab
+    apply isClosed_eq
+    · fun_prop
+    · exact continuous_const
+  have hbadDense : Dense badᶜ :=
+    interior_eq_empty_iff_dense_compl.mp (hclosed.isNowhereDense_iff.mp hbad)
+  obtain ⟨q, hq⟩ := hbadDense.inter_open_nonempty (Metric.ball p r)
+      Metric.isOpen_ball ⟨p, by simpa using hr⟩
+  refine ⟨q, hq.1, ?_⟩
+  intro ab hab hzero
+  apply hq.2
+  change q ∈ ⋃ ab ∈ L, {q | orient ab.1 ab.2 q = 0}
+  exact Set.mem_iUnion.mpr ⟨ab, Set.mem_iUnion.mpr ⟨hab, hzero⟩⟩
 
 /-- The linear functional measuring signed displacement from a line direction. -/
 noncomputable def olerFlipCrossLinear (v : Point2D) : Point2D →L[ℝ] ℝ :=

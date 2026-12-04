@@ -5464,6 +5464,14 @@ builds it.
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.PlanarSimplicialComplex.exists_generalPosition_oler_complex_bound
 
+/-- info: 'ComputationalGeometry.PlanarSimplicialComplex.orientationZero_isNowhereDense' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.PlanarSimplicialComplex.orientationZero_isNowhereDense
+
+/-- info: 'ComputationalGeometry.PlanarSimplicialComplex.exists_point_in_ball_off_finite_lines' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.PlanarSimplicialComplex.exists_point_in_ball_off_finite_lines
+
 /-- info: 'ComputationalGeometry.PlanarSimplicialComplex.simplexHull_inter_subfaces_of_flipTriangles' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.PlanarSimplicialComplex.simplexHull_inter_subfaces_of_flipTriangles
