@@ -595,6 +595,45 @@ theorem incidentTriangles_deleteInteriorEdgePair
   simp only [incidentTriangles, htriangles, Finset.mem_filter, Finset.mem_erase]
   simp only [and_assoc]
 
+/-- Removing two incident triangles increases an edge's perimeter
+multiplicity once for each removed triangle containing that edge. -/
+theorem perimeterMultiplicity_deleteInteriorEdgePair
+    (e t u f : Finset (Fin n)) (he : e ∈ K.edges)
+    (ht : t ∈ K.triangles) (hu : u ∈ K.triangles) (htu : t ≠ u)
+    (hinc : K.incidentTriangles e = {t, u}) (hf : f ∈ K.edges)
+    (hle : (K.incidentTriangles f).card ≤ 2) :
+    2 - ((K.deleteInteriorEdgePair e t u he ht hu hinc).incidentTriangles f).card =
+      (2 - (K.incidentTriangles f).card) + (if f ⊆ t then 1 else 0) +
+        (if f ⊆ u then 1 else 0) := by
+  classical
+  have hnew := K.incidentTriangles_deleteInteriorEdgePair e t u f he ht hu hinc
+  have hfc : f.card = 2 := (Finset.mem_filter.mp hf).2
+  have hft (h : f ⊆ t) : t ∈ K.incidentTriangles f :=
+    Finset.mem_filter.mpr ⟨ht, h⟩
+  have hfu (h : f ⊆ u) : u ∈ K.incidentTriangles f :=
+    Finset.mem_filter.mpr ⟨hu, h⟩
+  have htmem (h : ¬ f ⊆ t) : t ∉ K.incidentTriangles f := by
+    intro htmem
+    exact h (Finset.mem_filter.mp htmem).2
+  have humem (h : ¬ f ⊆ u) : u ∉ K.incidentTriangles f := by
+    intro humem
+    exact h (Finset.mem_filter.mp humem).2
+  rw [hnew, Finset.card_erase_eq_ite, Finset.card_erase_eq_ite]
+  by_cases hft' : f ⊆ t <;> by_cases hfu' : f ⊆ u
+  · have hcard : 2 ≤ (K.incidentTriangles f).card :=
+      (Finset.Nontrivial.two_le_card ⟨t, hft hft', u, hfu hfu', htu⟩)
+    simp [hft hft', hfu hfu', hft', hfu', Ne.symm htu]
+    omega
+  · have hpos : 0 < (K.incidentTriangles f).card :=
+      Finset.card_pos.mpr ⟨t, hft hft'⟩
+    simp [hft hft', humem hfu', hft', hfu']
+    omega
+  · have hpos : 0 < (K.incidentTriangles f).card :=
+      Finset.card_pos.mpr ⟨u, hfu hfu'⟩
+    simp [htmem hft', hfu hfu', hft', hfu']
+    omega
+  · simp [htmem hft', humem hfu', hft', hfu']
+
 /-- Deleting an isolated edge increases the Euler characteristic by one. -/
 theorem eulerCharacteristic_deleteIsolatedEdge
     (e : Finset (Fin n)) (he : e ∈ K.edges)
@@ -1316,6 +1355,68 @@ theorem perimeter_deleteBoundaryTriangle
   rw [perimeter, hedges, hsum]
   rw [← hsplit]
   ring
+
+/-- Perimeter recurrence for deleting an interior edge with its two incident
+triangles. The shared edge has zero old boundary multiplicity; each outer side
+gains one copy for each removed triangle that contains it. -/
+theorem perimeter_deleteInteriorEdgePair
+    (e t u : Finset (Fin n)) (he : e ∈ K.edges)
+    (ht : t ∈ K.triangles) (hu : u ∈ K.triangles) (htu : t ≠ u)
+    (hinc : K.incidentTriangles e = {t, u}) :
+    (K.deleteInteriorEdgePair e t u he ht hu hinc).perimeter =
+      K.perimeter + ∑ f ∈ K.edges.erase e,
+        ((if f ⊆ t then edgeLength (x := x) f else 0) +
+          (if f ⊆ u then edgeLength (x := x) f else 0)) := by
+  classical
+  let L := K.deleteInteriorEdgePair e t u he ht hu hinc
+  obtain ⟨_, hedges, _⟩ := K.faces_deleteInteriorEdgePair e t u he ht hu hinc
+  have hincard : (K.incidentTriangles e).card = 2 := by
+    rw [hinc]
+    simp [htu]
+  let oldWeight (f : Finset (Fin n)) : ℝ :=
+    ((2 - (K.incidentTriangles f).card : ℕ) : ℝ)
+  let newWeight (f : Finset (Fin n)) : ℝ :=
+    ((2 - (L.incidentTriangles f).card : ℕ) : ℝ)
+  have hsum :
+      (∑ f ∈ K.edges.erase e, newWeight f * edgeLength (x := x) f) =
+        (∑ f ∈ K.edges.erase e, oldWeight f * edgeLength (x := x) f) +
+          ∑ f ∈ K.edges.erase e,
+            ((if f ⊆ t then edgeLength (x := x) f else 0) +
+              (if f ⊆ u then edgeLength (x := x) f else 0)) := by
+    calc
+      _ = ∑ f ∈ K.edges.erase e,
+          (oldWeight f * edgeLength (x := x) f +
+            (if f ⊆ t then edgeLength (x := x) f else 0) +
+            (if f ⊆ u then edgeLength (x := x) f else 0)) := by
+        apply Finset.sum_congr rfl
+        intro f hf
+        have hmem : f ∈ K.edges := (Finset.mem_erase.mp hf).2
+        have hfc : f.card = 2 := (Finset.mem_filter.mp hmem).2
+        have hm := K.perimeterMultiplicity_deleteInteriorEdgePair
+          e t u f he ht hu htu hinc hmem (K.incidentTriangles_card_le_two hfc)
+        have hm' := congrArg (fun m : ℕ => (m : ℝ)) hm
+        simp only [Nat.cast_add, Nat.cast_ite, Nat.cast_one] at hm'
+        dsimp [newWeight, oldWeight]
+        have hcoeff :
+            (2 - (L.incidentTriangles f).card : ℕ) =
+              (2 - (K.incidentTriangles f).card : ℕ) +
+                (if f ⊆ t then 1 else 0) + (if f ⊆ u then 1 else 0) := by
+          apply Nat.cast_injective (R := ℝ)
+          simpa [L] using hm'
+        rw [hcoeff]
+        by_cases hft : f ⊆ t <;> by_cases hfu : f ⊆ u <;>
+          simp [hft, hfu] <;> ring
+      _ = _ := by
+        simp_rw [Finset.sum_add_distrib]
+        ring
+  have hsplit :
+      (∑ f ∈ K.edges.erase e, oldWeight f * edgeLength (x := x) f) = K.perimeter := by
+    rw [perimeter]
+    rw [← Finset.sum_erase_add K.edges
+      (fun f => oldWeight f * edgeLength (x := x) f) he]
+    simp only [oldWeight, hincard]
+    ring
+  rw [perimeter, hedges, hsum, ← hsplit]
 
 /-- In a triangular face, the perimeter correction after removing one of its
 sides is exactly the sum of the lengths of the other two sides. -/
