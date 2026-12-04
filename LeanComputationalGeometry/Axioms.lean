@@ -5326,6 +5326,18 @@ builds it.
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.PlanarSimplicialComplex.area_ofTriangleFamily
 
+/-- info: 'ComputationalGeometry.PlanarSimplicialComplex.perimeter_eq_sum_singleIncidentEdges' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.PlanarSimplicialComplex.perimeter_eq_sum_singleIncidentEdges
+
+/-- info: 'ComputationalGeometry.PlanarSimplicialComplex.incidentTriangles_nonempty_ofTriangleFamily' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.PlanarSimplicialComplex.incidentTriangles_nonempty_ofTriangleFamily
+
+/-- info: 'ComputationalGeometry.PlanarSimplicialComplex.perimeter_ofTriangleFamily_eq_boundaryEdgeSum' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.PlanarSimplicialComplex.perimeter_ofTriangleFamily_eq_boundaryEdgeSum
+
 /-- info: 'ComputationalGeometry.PlanarSimplicialComplex.exists_planarComplex_of_generalPositionTriangulation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.PlanarSimplicialComplex.exists_planarComplex_of_generalPositionTriangulation
