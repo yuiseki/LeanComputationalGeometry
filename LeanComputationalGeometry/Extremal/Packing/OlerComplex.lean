@@ -2096,6 +2096,34 @@ theorem card_triangles_flipInteriorEdgePairComplex
     Finset.card_insert_of_notMem hBnotL, hLtriCount]
   omega
 
+/-- The flip preserves the number of edges. -/
+theorem card_edges_flipInteriorEdgePairComplex
+    (a b c d : Fin n)
+    (hab : a ≠ b) (hac : a ≠ c) (had : a ≠ d)
+    (hbc : b ≠ c) (hbd : b ≠ d) (hcd : c ≠ d)
+    (he : ({a, b} : Finset (Fin n)) ∈ K.edges)
+    (ht : ({a, b, c} : Finset (Fin n)) ∈ K.triangles)
+    (hu : ({a, b, d} : Finset (Fin n)) ∈ K.triangles)
+    (hinc : K.incidentTriangles {a, b} =
+      {({a, b, c} : Finset (Fin n)), {a, b, d}})
+    (hnotcd : ({c, d} : Finset (Fin n)) ∉ K.edges)
+    (hSC : (olerQuadrilateralRing (x a) (x d) (x b) (x c)).StrictlyConvex) :
+    (K.flipInteriorEdgePairComplex a b c d hab hac had hbc hbd hcd
+      he ht hu hinc hnotcd hSC).edges.card = K.edges.card := by
+  classical
+  let L := K.deleteInteriorEdgePair {a, b} {a, b, c} {a, b, d} he ht hu hinc
+  have hflip := K.edges_flipInteriorEdgePairComplex a b c d
+    hab hac had hbc hbd hcd he ht hu hinc hnotcd hSC
+  have hLedges := K.faces_deleteInteriorEdgePair {a, b} {a, b, c} {a, b, d}
+    he ht hu hinc
+  have hcdnotL : ({c, d} : Finset (Fin n)) ∉ L.edges := by
+    rw [hLedges.2.1]
+    simp [hnotcd]
+  have hpos : 0 < K.edges.card := Finset.card_pos.mpr ⟨{a, b}, he⟩
+  rw [hflip, Finset.card_insert_of_notMem hcdnotL, hLedges.2.1,
+    Finset.card_erase_of_mem he]
+  omega
+
 /-- A triangle incident to a longest edge satisfies the local Oler estimate
 when all edges have length at least one. The perimeter correction is the sum
 of the other two side lengths, and the face measure is its Euclidean area. -/
