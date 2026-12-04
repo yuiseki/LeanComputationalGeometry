@@ -409,3 +409,9 @@ including `Axioms.lean` passes all 9,204 jobs. No global Oler bound is claimed.
   joint axiom audits and rejection of the false proposition. All pins matched Lean `v4.35.0` and
   Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`; `LEAN_NUM_THREADS=1` was used under the
   required resource scope.
+- A4's finite extremal choice is now captured by
+  `PlanarSimplicialComplex.exists_longest_edge`: every nonempty edge set has an edge whose length
+  bounds all others. Its public axiom guard passed, along with the focused and full root builds
+  (9,206 jobs) and the four-library joint check (9,404 jobs, both joint axiom audits, false
+  proposition rejection). This only selects the longest edge; extracting its incident faces,
+  proving the edge flip preserves the complex, and using minimality to compare diagonals remain.

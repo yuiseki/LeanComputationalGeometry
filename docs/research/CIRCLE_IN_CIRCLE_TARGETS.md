@@ -485,3 +485,7 @@ public theorem axiom audit, the full root build (9,206 jobs), and a fresh four-l
 (9,404 jobs), including both joint axiom audits and rejection of the false proposition. The joint
 run matched Lean `v4.35.0` and Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679` under the
 required resource cap with `LEAN_NUM_THREADS=1`.
+For A4, `PlanarSimplicialComplex.exists_longest_edge` now selects a maximum-length edge from any
+nonempty edge set. Its axiom guard, focused build, full root build (9,206 jobs), and four-library
+check (9,404 jobs, including both joint axiom audits and the false-proposition rejection) passed.
+The incident-face extraction and edge-flip validity proof remain open.

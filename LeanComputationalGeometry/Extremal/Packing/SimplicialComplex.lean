@@ -177,6 +177,15 @@ theorem edgeLength_eq_dist {e : Finset (Fin n)} (he : e.card = 2) :
 /-- Total Euclidean length of all one-dimensional faces. -/
 noncomputable def edgeLengthSum : ℝ := ∑ e ∈ K.edges, edgeLength (x := x) e
 
+/-- Any nonempty finite edge set has a longest edge under the Euclidean edge
+length. This supplies the extremal edge used by the Oler deletion argument. -/
+theorem exists_longest_edge {K : PlanarSimplicialComplex x}
+    (hne : K.edges.Nonempty) :
+    ∃ e ∈ K.edges, ∀ f ∈ K.edges,
+      edgeLength (x := x) f ≤ edgeLength (x := x) e := by
+  classical
+  exact Finset.exists_max_image K.edges (fun e => edgeLength (x := x) e) hne
+
 set_option linter.style.haveILetI false in
 /-- Among complexes with the same vertex indices and the same geometric
 realization, one has minimum total edge length. This is a finite-set existence
