@@ -493,6 +493,106 @@ theorem triangles_ofTriangleFamily (T : Finset (Finset (Fin n)))
     have := hcard s hs
     simp [hzero] at this
 
+/-- Double-count edge--triangle incidences in a finite planar simplicial
+complex. This turns the sum of edge valences into a sum over triangle boundary
+edges. -/
+theorem sum_incidentTriangle_card_eq_sum_triangle_edges
+    (K : PlanarSimplicialComplex x) :
+    (∑ e ∈ K.edges, (K.incidentTriangles e).card) =
+      ∑ t ∈ K.triangles, (K.edges.filter (fun e => e ⊆ t)).card := by
+  classical
+  simp only [incidentTriangles, Finset.card_eq_sum_ones, Finset.sum_filter]
+  rw [Finset.sum_comm]
+
+/-- Every triangle of a face-closed simplicial complex has exactly three
+one-dimensional faces. -/
+theorem card_edges_subset_triangle_eq_three
+    (K : PlanarSimplicialComplex x) {t : Finset (Fin n)}
+    (ht : t ∈ K.triangles) : (K.edges.filter (fun e => e ⊆ t)).card = 3 := by
+  classical
+  have htface := K.triangle_mem_faces ht
+  have htcard := K.card_eq_three_of_mem_triangles ht
+  have hsubsets : K.edges.filter (fun e => e ⊆ t) =
+      t.powerset.filter (fun e => e.card = 2) := by
+    ext e
+    simp only [Finset.mem_filter, PlanarSimplicialComplex.edges,
+      Finset.mem_powerset]
+    constructor
+    · rintro ⟨⟨heface, hecard⟩, het⟩
+      exact ⟨het, hecard⟩
+    · rintro ⟨het, hecard⟩
+      have heface : e ∈ K.faces := K.face_closed htface het
+        (Finset.card_pos.mp (by rw [hecard]; omega))
+      exact ⟨⟨heface, hecard⟩, het⟩
+  rw [hsubsets]
+  obtain ⟨a, b, c, hab, hac, hbc, rfl⟩ := Finset.card_eq_three.mp htcard
+  rw [← Finset.powersetCard_eq_filter]
+  simp [hab, hac, hbc]
+
+/-- Summing the local triangle-incidence counts over all edges gives three
+incidences per triangular face. -/
+theorem sum_incidentTriangle_card_eq_three_mul_triangles
+    (K : PlanarSimplicialComplex x) :
+    (∑ e ∈ K.edges, (K.incidentTriangles e).card) = 3 * K.triangles.card := by
+  rw [sum_incidentTriangle_card_eq_sum_triangle_edges]
+  calc
+    (∑ t ∈ K.triangles, (K.edges.filter (fun e => e ⊆ t)).card) =
+        ∑ t ∈ K.triangles, 3 := by
+      apply Finset.sum_congr rfl
+      intro t ht
+      exact K.card_edges_subset_triangle_eq_three ht
+    _ = 3 * K.triangles.card := by simp [Nat.mul_comm]
+
+/-- When every edge has incidence one or two, twice the edge count is the
+incidence total plus the number of edges incident to exactly one triangle. -/
+theorem two_mul_edges_card_eq_incidenceSum_add_boundaryCard
+    (K : PlanarSimplicialComplex x)
+    (hpositive : ∀ e ∈ K.edges, 0 < (K.incidentTriangles e).card) :
+    2 * K.edges.card =
+      (∑ e ∈ K.edges, (K.incidentTriangles e).card) +
+        (K.edges.filter (fun e => (K.incidentTriangles e).card = 1)).card := by
+  classical
+  have hpoint : ∀ e ∈ K.edges,
+      2 = (K.incidentTriangles e).card +
+        (if (K.incidentTriangles e).card = 1 then 1 else 0) := by
+    intro e he
+    have hinc := K.incidentTriangles_card_le_two (K.card_eq_two_of_mem_edges he)
+    have hpos := hpositive e he
+    by_cases hone : (K.incidentTriangles e).card = 1
+    · simp [hone]
+    · have htwo : (K.incidentTriangles e).card = 2 := by omega
+      simp [htwo]
+  calc
+    2 * K.edges.card = ∑ e ∈ K.edges, 2 := by simp [Nat.mul_comm]
+    _ = ∑ e ∈ K.edges,
+        ((K.incidentTriangles e).card +
+          (if (K.incidentTriangles e).card = 1 then 1 else 0)) := by
+      apply Finset.sum_congr rfl
+      intro e he
+      exact hpoint e he
+    _ = (∑ e ∈ K.edges, (K.incidentTriangles e).card) +
+        (K.edges.filter (fun e => (K.incidentTriangles e).card = 1)).card := by
+      have hfilter :
+          (∑ e ∈ K.edges,
+            (if (K.incidentTriangles e).card = 1 then 1 else 0)) =
+          (K.edges.filter (fun e => (K.incidentTriangles e).card = 1)).card := by
+        calc
+          _ = ∑ e ∈ K.edges.filter (fun e => (K.incidentTriangles e).card = 1), 1 := by
+            rw [← Finset.sum_filter]
+          _ = _ := by simp
+      rw [Finset.sum_add_distrib, hfilter]
+
+/-- In a finite face-closed complex where every edge is incident to a triangle,
+the edge count is determined by the triangle count and the number of
+one-triangle edges. -/
+theorem two_mul_edges_card_eq_threeTriangles_add_boundaryCard
+    (K : PlanarSimplicialComplex x)
+    (hpositive : ∀ e ∈ K.edges, 0 < (K.incidentTriangles e).card) :
+    2 * K.edges.card = 3 * K.triangles.card +
+      (K.edges.filter (fun e => (K.incidentTriangles e).card = 1)).card := by
+  rw [two_mul_edges_card_eq_incidenceSum_add_boundaryCard K hpositive,
+    sum_incidentTriangle_card_eq_three_mul_triangles]
+
 /-- If every edge of a finite planar simplicial complex lies in at least
 one triangle, its weighted perimeter is exactly the length sum over edges
 incident to one triangle. -/
@@ -582,9 +682,12 @@ theorem exists_planarComplex_of_generalPositionTriangulation
       K.area = volume (convexHull ℝ (Set.range x)) ∧
       K.perimeter =
         ∑ e ∈ K.edges.filter (fun e => (K.incidentTriangles e).card = 1),
-          edgeLength (x := x) e := by
+          edgeLength (x := x) e ∧
+      K.triangles.card + hullCount x + 2 = 2 * n ∧
+      2 * K.edges.card = 3 * K.triangles.card +
+        (K.edges.filter (fun e => (K.incidentTriangles e).card = 1)).card := by
   classical
-  obtain ⟨G, _, hccw, hcover, hdisjoint, hunion, harea, _⟩ :=
+  obtain ⟨G, hGcard, hccw, hcover, hdisjoint, hunion, harea, _⟩ :=
     exists_triangulation_full x hn hx
   have hverts_inj : Set.InjOn verts (G : Set (Fin n × Fin n × Fin n)) := by
     intro t ht u hu huv
@@ -659,7 +762,7 @@ theorem exists_planarComplex_of_generalPositionTriangulation
       rw [← hAt, ← hBu]
       simpa [simplexHull, triOf_toSet_eq] using hgeom
   let K := PlanarSimplicialComplex.ofTriangleFamily T hinj hcardT hAIT hinterT
-  refine ⟨K, ?_, ?_, ?_, ?_⟩
+  refine ⟨K, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · ext i
     constructor
     · intro _
@@ -726,6 +829,15 @@ theorem exists_planarComplex_of_generalPositionTriangulation
       _ = volume (convexHull ℝ (Set.range x)) := harea
   · simpa [K] using perimeter_ofTriangleFamily_eq_boundaryEdgeSum
       T hinj hcardT hAIT hinterT
+  · have htriangles : K.triangles.card = G.card := by
+      rw [PlanarSimplicialComplex.triangles_ofTriangleFamily]
+      exact Finset.card_image_of_injOn hverts_inj
+    rw [htriangles]
+    exact hGcard
+  · have hpositive : ∀ e ∈ K.edges, 0 < (K.incidentTriangles e).card := by
+      intro e he
+      exact incidentTriangles_nonempty_ofTriangleFamily T hinj hcardT hAIT hinterT he
+    exact K.two_mul_edges_card_eq_threeTriangles_add_boundaryCard hpositive
 
 /-- The singleton faces are in bijection with the indexed vertices of a
 finite planar simplicial complex. -/
@@ -3596,7 +3708,7 @@ theorem exists_generalPosition_oler_complex_bound
       (n : ℝ) ≤ (2 / Real.sqrt 3) *
         (volume (convexHull ℝ (Set.range x))).toReal +
           K.perimeter / 2 + K.eulerCharacteristic := by
-  obtain ⟨K, hvertices, hrealization, harea, hperimeter⟩ :=
+  obtain ⟨K, hvertices, hrealization, harea, hperimeter, _, _⟩ :=
     exists_planarComplex_of_generalPositionTriangulation x hn hx
   refine ⟨K, hvertices, hrealization, harea, hperimeter, ?_⟩
   have hsepK : ∀ i ∈ K.vertexIndices, ∀ j ∈ K.vertexIndices,

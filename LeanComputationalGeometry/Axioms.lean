@@ -5338,6 +5338,26 @@ builds it.
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.PlanarSimplicialComplex.perimeter_ofTriangleFamily_eq_boundaryEdgeSum
 
+/-- info: 'ComputationalGeometry.PlanarSimplicialComplex.card_edges_subset_triangle_eq_three' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.PlanarSimplicialComplex.card_edges_subset_triangle_eq_three
+
+/-- info: 'ComputationalGeometry.PlanarSimplicialComplex.sum_incidentTriangle_card_eq_sum_triangle_edges' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.PlanarSimplicialComplex.sum_incidentTriangle_card_eq_sum_triangle_edges
+
+/-- info: 'ComputationalGeometry.PlanarSimplicialComplex.sum_incidentTriangle_card_eq_three_mul_triangles' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.PlanarSimplicialComplex.sum_incidentTriangle_card_eq_three_mul_triangles
+
+/-- info: 'ComputationalGeometry.PlanarSimplicialComplex.two_mul_edges_card_eq_incidenceSum_add_boundaryCard' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.PlanarSimplicialComplex.two_mul_edges_card_eq_incidenceSum_add_boundaryCard
+
+/-- info: 'ComputationalGeometry.PlanarSimplicialComplex.two_mul_edges_card_eq_threeTriangles_add_boundaryCard' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.PlanarSimplicialComplex.two_mul_edges_card_eq_threeTriangles_add_boundaryCard
+
 /-- info: 'ComputationalGeometry.PlanarSimplicialComplex.exists_planarComplex_of_generalPositionTriangulation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.PlanarSimplicialComplex.exists_planarComplex_of_generalPositionTriangulation
