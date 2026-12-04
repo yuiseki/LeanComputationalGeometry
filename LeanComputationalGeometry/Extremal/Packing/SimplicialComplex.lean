@@ -405,6 +405,37 @@ theorem mem_incidentTriangles_iff {e t : Finset (Fin n)} :
     t ∈ K.incidentTriangles e ↔ t ∈ K.triangles ∧ e ⊆ t := by
   simp [incidentTriangles]
 
+/-- An incident triangular face is exactly the three-vertex set consisting of
+the two endpoints of its edge and its unique third vertex. -/
+theorem exists_face_vertices_of_incidentTriangle {e t : Finset (Fin n)}
+    (he : e.card = 2) (ht : t ∈ K.incidentTriangles e) :
+    ∃ a b c, e = {a, b} ∧ t = {a, b, c} ∧
+      a ≠ b ∧ a ≠ c ∧ b ≠ c := by
+  classical
+  obtain ⟨a, b, hab, rfl⟩ := Finset.card_eq_two.mp he
+  rw [K.mem_incidentTriangles_iff] at ht
+  rcases ht with ⟨htri, hsub⟩
+  have htcard := K.card_eq_three_of_mem_triangles htri
+  let c := thirdVertex {a, b} t (by simp [hab])
+  have hcs := thirdVertex_spec (e := {a, b}) (t := t) (by simp [hab])
+    ⟨hsub, htcard⟩
+  change c ∈ t ∧ c ∉ ({a, b} : Finset (Fin n)) at hcs
+  have hca : c ≠ a := by intro h; exact hcs.2 (by simp [h])
+  have hcb : c ≠ b := by intro h; exact hcs.2 (by simp [h])
+  have hsubset : ({a, b, c} : Finset (Fin n)) ⊆ t := by
+    intro z hz
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hz
+    rcases hz with hza | hzb | hzc
+    · subst z; exact hsub (by simp)
+    · subst z; exact hsub (by simp)
+    · subst z; exact hcs.1
+  have hset : ({a, b, c} : Finset (Fin n)) = t := by
+    apply Finset.eq_of_subset_of_card_le hsubset
+    have hcard : ({a, b, c} : Finset (Fin n)).card = 3 := by
+      simp [hab, hca.symm, hcb.symm]
+    rw [hcard, htcard]
+  exact ⟨a, b, c, rfl, hset.symm, hab, hca.symm, hcb.symm⟩
+
 /-- At most two triangular faces of a planar simplicial complex can contain
 one edge. The proof labels each incident face by the orientation of its
 unique third vertex; face intersection forces every pair of labels to have
@@ -504,6 +535,63 @@ theorem incidentTriangles_card_le_two {e : Finset (Fin n)} (he : e.card = 2) :
     have hside_u : side u = orient (x a) (x b) (x d) := by simp [side, d]
     rw [hside_t, hside_u]
     exact hprod
+
+/-- If an edge has exactly two incident triangular faces, they have distinct
+third vertices on opposite sides of the edge's supporting line. -/
+theorem exists_two_incident_face_vertices {e : Finset (Fin n)} (he : e.card = 2)
+    (hcard : (K.incidentTriangles e).card = 2) :
+    ∃ a b c d,
+      e = {a, b} ∧
+      ({a, b, c} : Finset (Fin n)) ∈ K.triangles ∧
+      ({a, b, d} : Finset (Fin n)) ∈ K.triangles ∧
+      a ≠ b ∧ a ≠ c ∧ b ≠ c ∧ a ≠ d ∧ b ≠ d ∧ c ≠ d ∧
+      orient (x a) (x b) (x c) * orient (x a) (x b) (x d) < 0 := by
+  classical
+  obtain ⟨t, u, htu, hfaces⟩ := Finset.card_eq_two.mp hcard
+  have ht : t ∈ K.incidentTriangles e := by
+    rw [hfaces]
+    simp
+  have hu : u ∈ K.incidentTriangles e := by
+    rw [hfaces]
+    simp
+  obtain ⟨htt, _⟩ := K.mem_incidentTriangles_iff.mp ht
+  obtain ⟨hut, husub⟩ := K.mem_incidentTriangles_iff.mp hu
+  obtain ⟨a, b, c, heq, ht_eq, hab, hac, hbc⟩ :=
+    K.exists_face_vertices_of_incidentTriangle he ht
+  rw [heq] at husub
+  have hucard := K.card_eq_three_of_mem_triangles hut
+  let d := thirdVertex {a, b} u (by simp [hab])
+  have hds := thirdVertex_spec (e := {a, b}) (t := u) (by simp [hab])
+    ⟨husub, hucard⟩
+  change d ∈ u ∧ d ∉ ({a, b} : Finset (Fin n)) at hds
+  have hda : d ≠ a := by intro h; exact hds.2 (by simp [h])
+  have hdb : d ≠ b := by intro h; exact hds.2 (by simp [h])
+  have hsubset_u : ({a, b, d} : Finset (Fin n)) ⊆ u := by
+    intro z hz
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hz
+    rcases hz with hza | hzb | hzd
+    · subst z; exact husub (by simp)
+    · subst z; exact husub (by simp)
+    · subst z; exact hds.1
+  have hu_eq : ({a, b, d} : Finset (Fin n)) = u := by
+    apply Finset.eq_of_subset_of_card_le hsubset_u
+    have htriple_card : ({a, b, d} : Finset (Fin n)).card = 3 := by
+      simp [hab, hda.symm, hdb.symm]
+    rw [htriple_card, hucard]
+  have hcd : c ≠ d := by
+    intro h
+    apply htu
+    rw [ht_eq, ← hu_eq, h]
+  have htt' : ({a, b, c} : Finset (Fin n)) ∈ K.triangles := by
+    rw [← ht_eq]
+    exact htt
+  have hut' : ({a, b, d} : Finset (Fin n)) ∈ K.triangles := by
+    rw [hu_eq]
+    exact hut
+  have hdistinct : a ≠ b ∧ a ≠ c ∧ b ≠ c ∧ a ≠ d ∧ b ≠ d ∧ c ≠ d :=
+    ⟨hab, hac, hbc, hda.symm, hdb.symm, hcd⟩
+  exact ⟨a, b, c, d, heq, htt', hut', hab, hac, hbc, hda.symm, hdb.symm, hcd,
+    K.orient_mul_neg_of_shared_edge_faces htt' hut' hdistinct⟩
 
 
 /-- Every two-element subset of a triangle is an edge of the complex. -/

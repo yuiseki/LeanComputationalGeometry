@@ -488,4 +488,9 @@ required resource cap with `LEAN_NUM_THREADS=1`.
 For A4, `PlanarSimplicialComplex.exists_longest_edge` now selects a maximum-length edge from any
 nonempty edge set. Its axiom guard, focused build, full root build (9,206 jobs), and four-library
 check (9,404 jobs, including both joint axiom audits and the false-proposition rejection) passed.
-The incident-face extraction and edge-flip validity proof remain open.
+`exists_face_vertices_of_incidentTriangle` identifies the two endpoints and unique third vertex of
+an incident face. `exists_two_incident_face_vertices` proves that when an edge has two incident
+faces, their third vertices are distinct and have opposite orientation signs. The focused module
+and axiom build, full root build (9,206 jobs), and four-library check (9,404 jobs with both audits
+and false-proposition rejection) also passed for these extraction results. Proving that the union
+is a convex quadrilateral and that flipping the diagonal preserves the complex remains open.
