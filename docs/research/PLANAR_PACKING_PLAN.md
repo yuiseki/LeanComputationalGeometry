@@ -541,6 +541,8 @@ lemma and explicit points on both sides of an edge line. Together they prove
 `exists_incidentTriangles_on_opposite_sides_of_interior_midpoint`: when an edge
 midpoint lies in the interior of a complex realization, there are incident
 triangles on both strict sides. The focused module build and axiom audit pass.
+`incidentTriangles_card_eq_two_of_interior_midpoint` now turns this into an exact
+incidence count, using the existing upper bound of two incident triangles.
 This is a local incidence lemma only; it does not yet establish that a proposed
 edge flip intersects every retained simplex in the required shared face, so the
 convex-hull perimeter/Euler specialization and numeric Oler bound remain open.

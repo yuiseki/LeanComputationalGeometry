@@ -302,6 +302,84 @@ theorem exists_incidentTriangles_on_opposite_sides_of_interior_midpoint
   have hd := exists_vertex_negative_side_of_mem_simplexHull hqNegSide hqNegU
   exact ⟨t, u, htinc, huinc, hc, hd⟩
 
+/-- If the midpoint of an edge lies in the interior of the realization, that
+edge is incident to exactly two triangles. The previous lemma supplies
+triangles on both sides; a single triangular face cannot contain vertices on
+both strict sides while also containing both edge endpoints. -/
+theorem incidentTriangles_card_eq_two_of_interior_midpoint
+    {a b : Fin n} (hab : a ≠ b)
+    (he : ({a, b} : Finset (Fin n)) ∈ K.edges)
+    (hp : ((1 / 2 : ℝ) • (x a + x b)) ∈ interior K.realization) :
+    (K.incidentTriangles {a, b}).card = 2 := by
+  obtain ⟨t, u, ht, hu, ⟨c, hc, hcpos⟩, ⟨d, hd, hdneg⟩⟩ :=
+    K.exists_incidentTriangles_on_opposite_sides_of_interior_midpoint hab he hp
+  have hxab : x a ≠ x b := fun h => hab (K.vertices_injective h)
+  have hca : c ≠ a := by
+    intro h
+    subst c
+    simp [orient] at hcpos
+  have hcb : c ≠ b := by
+    intro h
+    subst c
+    simp [orient] at hcpos
+  have hda : d ≠ a := by
+    intro h
+    subst d
+    simp [orient] at hdneg
+  have hdb : d ≠ b := by
+    intro h
+    subst d
+    simp [orient] at hdneg
+  have hcd : c ≠ d := by
+    intro h
+    subst d
+    linarith
+  have htTri : t ∈ K.triangles := (Finset.mem_filter.mp ht).1
+  have huTri : u ∈ K.triangles := (Finset.mem_filter.mp hu).1
+  have htFace : t ∈ K.faces := (Finset.mem_filter.mp htTri).1
+  have huFace : u ∈ K.faces := (Finset.mem_filter.mp huTri).1
+  have hne : t ≠ u := by
+    intro h
+    have hfour : ({a, b, c, d} : Finset (Fin n)) ⊆ t := by
+      intro i hi
+      simp only [Finset.mem_insert, Finset.mem_singleton] at hi
+      rcases hi with rfl | rfl | rfl | rfl
+      · exact (Finset.mem_filter.mp ht).2 (by simp)
+      · exact (Finset.mem_filter.mp ht).2 (by simp)
+      · exact hc
+      · rw [h]
+        exact hd
+    have hcard4 : ({a, b, c, d} : Finset (Fin n)).card = 4 := by
+      have hnotbcd : b ∉ ({c, d} : Finset (Fin n)) := by
+        simp [hcb.symm, hdb.symm]
+      have hcdcard : ({c, d} : Finset (Fin n)).card = 2 := by
+        simp [hcd]
+      calc
+        ({a, b, c, d} : Finset (Fin n)).card = ({b, c, d} : Finset (Fin n)).card + 1 :=
+          Finset.card_insert_of_notMem (by simp [hab, hca.symm, hda.symm])
+        _ = ({c, d} : Finset (Fin n)).card + 2 := by
+          rw [Finset.card_insert_of_notMem hnotbcd]
+        _ = 4 := by rw [hcdcard]
+    have hbad : 4 ≤ t.card := by
+      rw [← hcard4]
+      exact Finset.card_le_card hfour
+    have hbad' : 4 ≤ u.card := hbad.trans_eq (congrArg Finset.card h)
+    have hucard : u.card ≤ 3 := K.face_card_le_three huFace
+    omega
+  have htcard : t.card ≤ 3 := K.face_card_le_three htFace
+  have hpair : ({t, u} : Finset (Finset (Fin n))) ⊆ K.incidentTriangles {a, b} := by
+    intro z hz
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hz
+    rcases hz with rfl | rfl
+    · exact ht
+    · exact hu
+  have hle : 2 ≤ (K.incidentTriangles {a, b}).card := by
+    calc
+      2 = ({t, u} : Finset (Finset (Fin n))).card := by simp [hne]
+      _ ≤ _ := Finset.card_le_card hpair
+  have hge := K.incidentTriangles_card_le_two (K.card_eq_two_of_mem_edges he)
+  omega
+
 /-- A triangle and an edge on the opposite side of one of its supporting
 diagonals meet only at their shared endpoint. The separating linear
 functional is the signed distance coordinate induced by the diagonal. -/

@@ -5533,3 +5533,7 @@ builds it.
 /-- info: 'ComputationalGeometry.PlanarSimplicialComplex.exists_incidentTriangles_on_opposite_sides_of_interior_midpoint' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.PlanarSimplicialComplex.exists_incidentTriangles_on_opposite_sides_of_interior_midpoint
+
+/-- info: 'ComputationalGeometry.PlanarSimplicialComplex.incidentTriangles_card_eq_two_of_interior_midpoint' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.PlanarSimplicialComplex.incidentTriangles_card_eq_two_of_interior_midpoint
