@@ -424,7 +424,7 @@ theorem realization_subset_halfplane_of_vertex_support
   have h := hconvex hp
   change f (x a) ≤ f p at h
   change 0 ≤ orient (x a) (x b) p
-  rw [horient]
+  rw [horient p]
   linarith
 
 /-- If a point of a simplex lies strictly on one side of an edge line, then
