@@ -591,8 +591,12 @@ thickenings. This is the set convergence needed for the perturbation argument.
 for strict convex hull chains, and
 `strictlyConvexSeq_perimeter_abs_sub_le_of_pointwise_close` bounds perimeter
 change by `2π ε` when corresponding vertices move by at most `ε`. Extending
-this estimate across changing hull chains and proving continuity of hull area
-still need work before the direct degenerate convex-hull inequality follows.
+`generalPosition_hullSideLengthSum_abs_sub_le_of_pointwise_close` extends the
+perimeter estimate to general-position configurations even when their hull
+vertex chains differ. This settles the perimeter-continuity part of the
+perturbation route. Continuity of convex-hull area under pointwise perturbation,
+and the direct degenerate convex-hull inequality that depends on it, still need
+work.
 
 The Oler algebraic circle step is now formalized independently of that missing
 geometry. `oler_disk_radius_lower_bound` inverts
