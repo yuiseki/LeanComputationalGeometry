@@ -5318,6 +5318,14 @@ builds it.
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.PlanarSimplicialComplex.ofTriangleFamily
 
+/-- info: 'ComputationalGeometry.PlanarSimplicialComplex.triangles_ofTriangleFamily' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.PlanarSimplicialComplex.triangles_ofTriangleFamily
+
+/-- info: 'ComputationalGeometry.PlanarSimplicialComplex.area_ofTriangleFamily' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.PlanarSimplicialComplex.area_ofTriangleFamily
+
 /-- info: 'ComputationalGeometry.PlanarSimplicialComplex.exists_planarComplex_of_generalPositionTriangulation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.PlanarSimplicialComplex.exists_planarComplex_of_generalPositionTriangulation
