@@ -3521,7 +3521,9 @@ theorem exists_generalPosition_oler_complex_bound
       K.vertexIndices = Finset.univ ∧
       K.realization = convexHull ℝ (Set.range x) ∧
       K.area = volume (convexHull ℝ (Set.range x)) ∧
-      (n : ℝ) ≤ K.olerFunctional := by
+      (n : ℝ) ≤ (2 / Real.sqrt 3) *
+        (volume (convexHull ℝ (Set.range x))).toReal +
+          K.perimeter / 2 + K.eulerCharacteristic := by
   obtain ⟨K, hvertices, hrealization, harea⟩ :=
     exists_planarComplex_of_generalPositionTriangulation x hn hx
   refine ⟨K, hvertices, hrealization, harea, ?_⟩
@@ -3534,7 +3536,7 @@ theorem exists_generalPosition_oler_complex_bound
     rw [card_vertices_eq_vertexIndices_card, hvertices]
     simp
   rw [hcard] at hbound
-  exact hbound
+  simpa [PlanarSimplicialComplex.olerFunctional, harea] using hbound
 
 
 
