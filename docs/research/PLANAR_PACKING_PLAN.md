@@ -567,9 +567,10 @@ supporting-face lemma. `PlanarSimplicialComplex.hullChain_edges_mem` combines
 both support proofs in one enumeration and proves that every consecutive and
 cyclic closing side is an edge of the triangulation. Given the existing
 non-isolated-edge condition, it also proves that every hull side has exactly
-one incident triangle. Classifying every one-triangle edge as a hull side
-remains necessary to match the complex and hull perimeters and finish the
-Euler step.
+one incident triangle. `singleIncidentEdge_is_hullSide` proves the converse,
+and `perimeter_eq_hullChain_sideLengthSum` identifies the complex perimeter
+with the cyclic hull-side length sum. The triangulation counts then give Euler
+characteristic one in `exists_generalPosition_hullComplex_boundaryData`.
 The flip construction and the full Folkman–Graham induction are now in place:
 `oler_global_bound` proves the functional inequality for finite complexes,
 including holes, isolated faces, and disconnected components. A
@@ -580,6 +581,12 @@ specialization and exact rational radius thresholds for 22–36 now follow.
 The remaining Oler gap is the requested direct convex-hull specialization for
 arbitrary (including degenerate) finite point sets, with its perimeter and
 Euler characteristic identified without a general-position assumption.
+`generalPosition_oler_bound_by_hull_sides` now exposes the classical
+general-position result directly as `n ≤ (2/√3) Area(conv X) + P(conv X)/2 + 1`,
+where `P(conv X)` is represented by the proved cyclic hull-side length sum.
+The strict-convex width integral formula in `Width.lean` supplies a route to
+control this boundary term under the perturbations used for the arbitrary-set
+extension; continuity of hull area remains to be established as well.
 
 The Oler algebraic circle step is now formalized independently of that missing
 geometry. `oler_disk_radius_lower_bound` inverts

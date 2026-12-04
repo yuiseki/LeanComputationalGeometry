@@ -5220,6 +5220,34 @@ theorem exists_generalPosition_oler_complex_bound
   rw [hvertexCard] at hbound
   simpa [PlanarSimplicialComplex.olerFunctional, harea, heuler] using hbound
 
+/-- The global complex inequality specialized to a general-position finite
+configuration, with the boundary term written explicitly as the length of its
+cyclic convex-hull sides. -/
+theorem generalPosition_oler_bound_by_hull_sides
+    {n : ℕ} (x : Fin n → Point2D) (hn : 3 ≤ n) (hx : NoThreeCollinear x)
+    (hsep : ∀ i j, i ≠ j → 1 ≤ dist (x i) (x j)) :
+    ∃ σ : Fin (hullCount x) → Fin n, Function.Injective σ ∧
+      (n : ℝ) ≤ (2 / Real.sqrt 3) *
+        (volume (convexHull ℝ (Set.range x))).toReal +
+          (∑ i : Fin (hullCount x),
+            edgeLength (x := x) {σ i,
+              σ ((⟨hullCount x, fun j => x (σ j)⟩ : RawPolygon).next i)}) / 2 + 1 := by
+  obtain ⟨K, hvertices, hrealization, harea, σ, hσ, hperimeter, heuler⟩ :=
+    exists_generalPosition_hullComplex_boundaryData x hn hx
+  have hvertexCard : K.vertices.card = n := by
+    rw [card_vertices_eq_vertexIndices_card, hvertices]
+    simp
+  have hsepK : ∀ i ∈ K.vertexIndices, ∀ j ∈ K.vertexIndices,
+      i ≠ j → 1 ≤ dist (x i) (x j) := by
+    intro i _ j _ hij
+    exact hsep i j hij
+  have hglobal := K.oler_global_bound hsepK
+  rw [hvertexCard] at hglobal
+  have hbound : (n : ℝ) ≤ (2 / Real.sqrt 3) *
+      (volume (convexHull ℝ (Set.range x))).toReal + K.perimeter / 2 + 1 := by
+    simpa [PlanarSimplicialComplex.olerFunctional, harea, heuler] using hglobal
+  exact ⟨σ, hσ, by rw [hperimeter] at hbound; exact hbound⟩
+
 
 /-- Oler's estimate for a general-position separated point set in a disk,
 with the hull perimeter term replaced by the containing disk circumference. -/

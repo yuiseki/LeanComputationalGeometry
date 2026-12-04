@@ -5504,6 +5504,10 @@ builds it.
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.PlanarSimplicialComplex.exists_generalPosition_oler_complex_bound
 
+/-- info: 'ComputationalGeometry.PlanarSimplicialComplex.generalPosition_oler_bound_by_hull_sides' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.PlanarSimplicialComplex.generalPosition_oler_bound_by_hull_sides
+
 /-- info: 'ComputationalGeometry.PlanarSimplicialComplex.generalPosition_oler_bound_in_disk' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.PlanarSimplicialComplex.generalPosition_oler_bound_in_disk
