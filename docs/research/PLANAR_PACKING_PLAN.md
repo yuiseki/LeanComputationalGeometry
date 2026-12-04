@@ -510,7 +510,14 @@ including `Axioms.lean` passes all 9,204 jobs. No global Oler bound is claimed.
   triangle carriers, and `perimeter_ofTriangleFamily_eq_boundaryEdgeSum` exposes this finite edge
   sum as part of the convex-hull triangulation result at `899f382`. Matching those edges and their
   length sum with the convex-hull boundary remains the next geometric step.
-- After the edge-sum bridge, `lake build` succeeded (9,207 jobs) and the four-library joint check passed
+- At `a890d24`, the general-position hull complex also carries the triangulation count
+  `F + h + 2 = 2n` and the incidence identity `2E = 3F + B`, where `B` is the number of
+  one-triangle edges. `card_edges_subset_triangle_eq_three` and
+  `sum_incidentTriangle_card_eq_three_mul_triangles` provide the finite double count; all new
+  public results are guarded to the standard three axioms. At `c4b3baa`,
+  `eulerCharacteristic_eq_one_of_triangulation_counts` proves `χ = 1` from those two counts and
+  the remaining geometric fact `B = h`. The boundary-edge count is not yet proved.
+- At `c4b3baa`, the full root build succeeded (9,207 jobs) and the four-library joint check passed
   all 9,405 jobs, including both joint axiom audits and the deliberate false-proposition rejection.
-  The fixed external Leaps snapshot `a6ae5665c5c18bafae09da57a4693987a29082e7` was also rechecked:
-  official ingestion reported `Lean: 3 of 3 ok` and `3 of 3 certificates passed` for N=4,6,7.
+  The fixed external Leaps snapshot `a6ae5665c5c18bafae09da57a4693987a29082e7` was also rechecked
+  earlier: official ingestion reported `Lean: 3 of 3 ok` and `3 of 3 certificates passed` for N=4,6,7.

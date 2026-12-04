@@ -442,8 +442,10 @@ and Euler terms have not yet been identified with the convex-hull boundary, and 
 is claimed. At `e52961b`, `perimeter_eq_sum_singleIncidentEdges` proves that the weighted perimeter
 is the length sum of one-triangle edges when all edges belong to a triangle. Triangle-family
 complexes satisfy this incidence premise, so the general-position hull bridge now returns that edge
-sum explicitly (`899f382`). Proving those edges are exactly the convex-hull boundary edges and
-handling collinear configurations are still open.
+sum explicitly (`899f382`). At `a890d24`, the same construction exposes `F + h + 2 = 2n` and `2E = 3F + B`,
+where `B` counts its one-triangle edges. At `c4b3baa`, an audited arithmetic lemma proves
+`χ = 1` once `B = h`; establishing that boundary-edge count and matching the edge-length sum to
+the convex-hull perimeter remain open, as does handling collinear configurations.
 
 ### Folkman–Graham proof review and complex foundation
 
