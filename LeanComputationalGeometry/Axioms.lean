@@ -3710,6 +3710,10 @@ builds it.
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.supportFn_abs_sub_le_of_pointwise_close
 
+/-- info: 'ComputationalGeometry.supportFn_eq_of_convexHull_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.supportFn_eq_of_convexHull_eq
+
 /-- info: 'ComputationalGeometry.lf_neg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.lf_neg
@@ -3741,6 +3745,14 @@ builds it.
 /-- info: 'ComputationalGeometry.widthFn_abs_sub_le_of_pointwise_close' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.widthFn_abs_sub_le_of_pointwise_close
+
+/-- info: 'ComputationalGeometry.continuous_widthFn_trig' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.continuous_widthFn_trig
+
+/-- info: 'ComputationalGeometry.integral_width_abs_sub_le_of_pointwise_close' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.integral_width_abs_sub_le_of_pointwise_close
 
 /-- info: 'ComputationalGeometry.strictlyConvexSeq_perimeter_abs_sub_le_of_pointwise_close' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
@@ -4243,6 +4255,10 @@ builds it.
 /-- info: 'ComputationalGeometry.PlanarSimplicialComplex.hullChain_internal_edge_supports_configuration' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.PlanarSimplicialComplex.hullChain_internal_edge_supports_configuration
+
+/-- info: 'ComputationalGeometry.PlanarSimplicialComplex.generalPosition_hullSideLengthSum_abs_sub_le_of_pointwise_close' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.PlanarSimplicialComplex.generalPosition_hullSideLengthSum_abs_sub_le_of_pointwise_close
 
 /-- info: 'ComputationalGeometry.PlanarSimplicialComplex.exists_strictlyConvexRawPolygon_of_hullChain' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in

@@ -542,6 +542,69 @@ theorem hullChain_internal_edge_supports_configuration
     rw [horient]
     linarith
 
+set_option linter.style.haveILetI false in
+/-- The cyclic hull-side length sum is stable under pointwise perturbations,
+even when the chosen hull vertices differ between the two configurations.
+The proof identifies each hull chain's support function with that of the full
+configuration, then applies the integral width estimate. -/
+theorem generalPosition_hullSideLengthSum_abs_sub_le_of_pointwise_close
+    {n : ℕ} (x y : Fin n → Point2D) (hn : 3 ≤ n)
+    (hx : NoThreeCollinear x) (hy : NoThreeCollinear y)
+    [NeZero (hullCount x)] [NeZero (hullCount y)]
+    {ε : ℝ} (hclose : ∀ i, ‖x i - y i‖ ≤ ε) :
+    ∃ σ : Fin (hullCount x) → Fin n,
+      ∃ τ : Fin (hullCount y) → Fin n,
+        Function.Injective σ ∧ Function.Injective τ ∧
+        StrictlyConvexSeq (x ∘ σ) ∧ StrictlyConvexSeq (y ∘ τ) ∧
+        |(∑ i : Fin (hullCount x), ‖x (σ (i + 1)) - x (σ i)‖) -
+          (∑ i : Fin (hullCount y), ‖y (τ (i + 1)) - y (τ i)‖)| ≤
+            2 * ε * Real.pi := by
+  haveI : NeZero n := ⟨by omega⟩
+  haveI : NeZero (hullCount x) := ⟨by have hh := three_le_hullCount hn hx; omega⟩
+  haveI : NeZero (hullCount y) := ⟨by have hh := three_le_hullCount hn hy; omega⟩
+  obtain ⟨σ, hσ, hHullX, _, _, hseqX⟩ :=
+    hullChain_internal_edge_supports_configuration x hn hx
+  obtain ⟨τ, hτ, hHullY, _, _, hseqY⟩ :=
+    hullChain_internal_edge_supports_configuration y hn hy
+  let V : Fin (hullCount x) → Point2D := x ∘ σ
+  let W : Fin (hullCount y) → Point2D := y ∘ τ
+  have hwidthX (θ : ℝ) :
+      widthFn V (Real.cos θ) (Real.sin θ) =
+        widthFn x (Real.cos θ) (Real.sin θ) := by
+    unfold widthFn
+    rw [supportFn_eq_of_convexHull_eq (m := n) (V := V) (W := x) hHullX,
+      supportFn_eq_of_convexHull_eq (m := n) (V := V) (W := x) hHullX]
+  have hwidthY (θ : ℝ) :
+      widthFn W (Real.cos θ) (Real.sin θ) =
+        widthFn y (Real.cos θ) (Real.sin θ) := by
+    unfold widthFn
+    rw [supportFn_eq_of_convexHull_eq (m := n) (V := W) (W := y) hHullY,
+      supportFn_eq_of_convexHull_eq (m := n) (V := W) (W := y) hHullY]
+  have hperimeterX :
+      (∑ i : Fin (hullCount x), ‖x (σ (i + 1)) - x (σ i)‖) =
+        ∫ θ in (0 : ℝ)..Real.pi, widthFn x (Real.cos θ) (Real.sin θ) := by
+    have h := strictlyConvexSeq_perimeter_eq_integral_width
+      (three_le_hullCount hn hx) hseqX
+    calc
+      _ = ∫ θ in (0 : ℝ)..Real.pi, widthFn V (Real.cos θ) (Real.sin θ) := by
+        simpa [V, Function.comp_def] using h
+      _ = ∫ θ in (0 : ℝ)..Real.pi, widthFn x (Real.cos θ) (Real.sin θ) := by
+        rw [intervalIntegral.integral_congr (fun θ _ => hwidthX θ)]
+  have hperimeterY :
+      (∑ i : Fin (hullCount y), ‖y (τ (i + 1)) - y (τ i)‖) =
+        ∫ θ in (0 : ℝ)..Real.pi, widthFn y (Real.cos θ) (Real.sin θ) := by
+    have h := strictlyConvexSeq_perimeter_eq_integral_width
+      (three_le_hullCount hn hy) hseqY
+    calc
+      _ = ∫ θ in (0 : ℝ)..Real.pi, widthFn W (Real.cos θ) (Real.sin θ) := by
+        simpa [W, Function.comp_def] using h
+      _ = ∫ θ in (0 : ℝ)..Real.pi, widthFn y (Real.cos θ) (Real.sin θ) := by
+        rw [intervalIntegral.integral_congr (fun θ _ => hwidthY θ)]
+  have hbound := integral_width_abs_sub_le_of_pointwise_close hclose
+  refine ⟨σ, τ, hσ, hτ, hseqX, hseqY, ?_⟩
+  rw [hperimeterX, hperimeterY]
+  exact hbound
+
 /-- The hull-chain enumeration, read as a cyclic `RawPolygon`, is strictly
 convex and locally convex. The support inequalities handle the cyclic wrap;
 general position makes all non-endpoint inequalities strict. -/

@@ -255,6 +255,51 @@ theorem supportFn_abs_sub_le_of_pointwise_close
   rw [abs_le]
   exact ⟨by linarith, by linarith⟩
 
+/-- The support function depends only on the convex hull of the finite point
+configuration. -/
+theorem supportFn_eq_of_convexHull_eq
+    {m : ℕ} [NeZero m] {V : Fin n → Point2D} {W : Fin m → Point2D}
+    (hHull : convexHull ℝ (Set.range V) = convexHull ℝ (Set.range W))
+    (α β : ℝ) :
+    supportFn V α β = supportFn W α β := by
+  have hlin : IsLinearMap ℝ (fun p : Point2D => lf α β p) := by
+    refine ⟨?_, ?_⟩
+    · intro p q
+      simp only [lf, x_add, y_add]
+      ring
+    · intro c p
+      simp only [smul_eq_mul, lf, x_smul, y_smul]
+      ring
+  have hWrange : Set.range W ⊆ {p | lf α β p ≤ supportFn W α β} := by
+    rintro p ⟨i, rfl⟩
+    exact lf_le_supportFn W α β i
+  have hWconvexHull : convexHull ℝ (Set.range W) ⊆
+      {p | lf α β p ≤ supportFn W α β} :=
+    convexHull_min hWrange (convex_halfSpace_le hlin _)
+  have hVsub : ∀ i, V i ∈ convexHull ℝ (Set.range W) := by
+    intro i
+    rw [← hHull]
+    exact subset_convexHull ℝ (Set.range V) ⟨i, rfl⟩
+  have hVle : supportFn V α β ≤ supportFn W α β := by
+    apply supportFn_le_iff.mpr
+    intro i
+    exact hWconvexHull (hVsub i)
+  have hVrange : Set.range V ⊆ {p | lf α β p ≤ supportFn V α β} := by
+    rintro p ⟨i, rfl⟩
+    exact lf_le_supportFn V α β i
+  have hVconvexHull : convexHull ℝ (Set.range V) ⊆
+      {p | lf α β p ≤ supportFn V α β} :=
+    convexHull_min hVrange (convex_halfSpace_le hlin _)
+  have hWsub : ∀ i, W i ∈ convexHull ℝ (Set.range V) := by
+    intro i
+    rw [hHull]
+    exact subset_convexHull ℝ (Set.range W) ⟨i, rfl⟩
+  have hWle : supportFn W α β ≤ supportFn V α β := by
+    apply supportFn_le_iff.mpr
+    intro i
+    exact hVconvexHull (hWsub i)
+  exact le_antisymm hVle hWle
+
 /-- A point set contained in the radius-`ρ` disk has width at most `2ρ` in
 each of the two directions used by rotation. -/
 theorem rotated_widthFn_le_two_mul_radius {V : Fin n → Point2D} {ρ : ℝ}
@@ -442,6 +487,56 @@ theorem widthFn_abs_sub_le_of_pointwise_close
   unfold widthFn
   rw [abs_le]
   constructor <;> linarith [abs_le.mp hplus, abs_le.mp hminus]
+
+/-- The rotated width of any nonempty finite point configuration is
+continuous in its angle. -/
+theorem continuous_widthFn_trig (V : Fin n → Point2D) :
+    Continuous (fun θ => widthFn V (Real.cos θ) (Real.sin θ)) := by
+  dsimp [widthFn]
+  have hplus : Continuous (fun θ => supportFn V (Real.cos θ) (Real.sin θ)) := by
+    unfold supportFn
+    apply Continuous.finset_sup'_apply univ_nonempty
+    intro i hi
+    dsimp [lf]
+    fun_prop
+  have hminus : Continuous (fun θ => supportFn V (-Real.cos θ) (-Real.sin θ)) := by
+    unfold supportFn
+    apply Continuous.finset_sup'_apply univ_nonempty
+    intro i hi
+    dsimp [lf]
+    fun_prop
+  exact hplus.add hminus
+
+/-- The integral of the rotated widths changes by at most `2πε` when
+corresponding points move by at most `ε`. This estimate does not require the
+convex hulls to keep the same cyclic vertex order. -/
+theorem integral_width_abs_sub_le_of_pointwise_close
+    {V W : Fin n → Point2D} {ε : ℝ}
+    (hclose : ∀ i, ‖V i - W i‖ ≤ ε) :
+    |(∫ θ in (0 : ℝ)..Real.pi, widthFn V (Real.cos θ) (Real.sin θ)) -
+      ∫ θ in (0 : ℝ)..Real.pi, widthFn W (Real.cos θ) (Real.sin θ)| ≤
+        2 * ε * Real.pi := by
+  let wV : ℝ → ℝ := fun θ => widthFn V (Real.cos θ) (Real.sin θ)
+  let wW : ℝ → ℝ := fun θ => widthFn W (Real.cos θ) (Real.sin θ)
+  have hwV : Continuous wV := continuous_widthFn_trig V
+  have hwW : Continuous wW := continuous_widthFn_trig W
+  have hsub : (∫ θ in (0 : ℝ)..Real.pi, wV θ) -
+      ∫ θ in (0 : ℝ)..Real.pi, wW θ =
+        ∫ θ in (0 : ℝ)..Real.pi, (wV θ - wW θ) := by
+    symm
+    exact intervalIntegral.integral_sub
+      (hwV.intervalIntegrable 0 Real.pi) (hwW.intervalIntegrable 0 Real.pi)
+  have hnorm := intervalIntegral.norm_integral_le_of_norm_le_const
+    (a := (0 : ℝ)) (b := Real.pi) (C := 2 * ε) (fun θ hθ => by
+      rw [Real.norm_eq_abs]
+      exact widthFn_abs_sub_le_of_pointwise_close hclose θ)
+  calc
+    |(∫ θ in (0 : ℝ)..Real.pi, wV θ) -
+        ∫ θ in (0 : ℝ)..Real.pi, wW θ| =
+          ‖∫ θ in (0 : ℝ)..Real.pi, (wV θ - wW θ)‖ := by
+            rw [hsub, Real.norm_eq_abs]
+    _ ≤ 2 * ε * Real.pi := by
+      simpa [abs_of_pos Real.pi_pos] using hnorm
 
 /-- Cauchy's formula makes perimeter Lipschitz under pointwise perturbations
 when both configurations have the same strictly convex cyclic order. -/
