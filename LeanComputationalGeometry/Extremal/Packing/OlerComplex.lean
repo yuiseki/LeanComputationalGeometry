@@ -579,7 +579,10 @@ theorem exists_planarComplex_of_generalPositionTriangulation
     ∃ K : PlanarSimplicialComplex x,
       K.vertexIndices = Finset.univ ∧
       K.realization = convexHull ℝ (Set.range x) ∧
-      K.area = volume (convexHull ℝ (Set.range x)) := by
+      K.area = volume (convexHull ℝ (Set.range x)) ∧
+      K.perimeter =
+        ∑ e ∈ K.edges.filter (fun e => (K.incidentTriangles e).card = 1),
+          edgeLength (x := x) e := by
   classical
   obtain ⟨G, _, hccw, hcover, hdisjoint, hunion, harea, _⟩ :=
     exists_triangulation_full x hn hx
@@ -656,7 +659,7 @@ theorem exists_planarComplex_of_generalPositionTriangulation
       rw [← hAt, ← hBu]
       simpa [simplexHull, triOf_toSet_eq] using hgeom
   let K := PlanarSimplicialComplex.ofTriangleFamily T hinj hcardT hAIT hinterT
-  refine ⟨K, ?_, ?_, ?_⟩
+  refine ⟨K, ?_, ?_, ?_, ?_⟩
   · ext i
     constructor
     · intro _
@@ -721,6 +724,8 @@ theorem exists_planarComplex_of_generalPositionTriangulation
         ext t
         simp [simplexHull, triOf_toSet_eq]
       _ = volume (convexHull ℝ (Set.range x)) := harea
+  · simpa [K] using perimeter_ofTriangleFamily_eq_boundaryEdgeSum
+      T hinj hcardT hAIT hinterT
 
 /-- The singleton faces are in bijection with the indexed vertices of a
 finite planar simplicial complex. -/
@@ -3585,12 +3590,15 @@ theorem exists_generalPosition_oler_complex_bound
       K.vertexIndices = Finset.univ ∧
       K.realization = convexHull ℝ (Set.range x) ∧
       K.area = volume (convexHull ℝ (Set.range x)) ∧
+      K.perimeter =
+        ∑ e ∈ K.edges.filter (fun e => (K.incidentTriangles e).card = 1),
+          edgeLength (x := x) e ∧
       (n : ℝ) ≤ (2 / Real.sqrt 3) *
         (volume (convexHull ℝ (Set.range x))).toReal +
           K.perimeter / 2 + K.eulerCharacteristic := by
-  obtain ⟨K, hvertices, hrealization, harea⟩ :=
+  obtain ⟨K, hvertices, hrealization, harea, hperimeter⟩ :=
     exists_planarComplex_of_generalPositionTriangulation x hn hx
-  refine ⟨K, hvertices, hrealization, harea, ?_⟩
+  refine ⟨K, hvertices, hrealization, harea, hperimeter, ?_⟩
   have hsepK : ∀ i ∈ K.vertexIndices, ∀ j ∈ K.vertexIndices,
       i ≠ j → 1 ≤ dist (x i) (x j) := by
     intro i _ j _ hij
