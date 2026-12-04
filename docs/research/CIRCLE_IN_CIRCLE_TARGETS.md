@@ -446,7 +446,10 @@ most three, closed under nonempty subsets and with exact geometric face intersec
 sets include isolated vertices and edges, so the representation is not tied to a convex polygon
 or a simply connected realization. It exposes vertex, edge, and triangle sets, the realization,
 the sum of triangle areas, and `V - E + F`; face closure proves that triangle edges and vertices
-are present. `existsUnique_thirdVertex` extracts the unique vertex outside an edge contained in a
+are present. `finite_planarSimplicialComplex` proves that, for a fixed finite indexed point
+configuration, only finitely many complexes exist because their finite face set determines all
+proof fields. Existence of a minimum-edge-length-sum complex and the actual edge-sum objective
+remain open. `existsUnique_thirdVertex` extracts the unique vertex outside an edge contained in a
 triangle. The combinatorial lemma `card_le_two_of_pairwise_negative_products` also proves that
 at most two nonzero side labels can be pairwise opposite; this isolates the final counting step
 once the geometric sign reversal for incident triangles is established.
@@ -464,10 +467,15 @@ The separating-functional step uses an explicit determinant identity. The new th
 incident face, labels that face by orientation, and derives the global edge-incidence count from
 the pairwise negative-product lemma. This proves the 0/1/2 upper bound for incident triangles;
 the stronger boundary/interior classification and its use in the deletion induction remain open.
-Area/perimeter change formulas, finite minimum-complex construction, edge flip, induction, and
+Area/perimeter change formulas, minimum-edge-sum attainment, edge flip, induction, and
 convex-hull specialization remain unproved. In particular, the area sum is not yet proved equal
 to the measure of the realization. Commit `1869c9d` passed the focused module and axiom-audit
 build, the full root build (9,206 jobs), and the four-library joint check (9,404 jobs), including
 both joint axiom audits and rejection of the false proposition. The joint run matched Lean
 `v4.35.0` and Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`; `LEAN_NUM_THREADS=1` kept it
 within the required 8 GiB/no-swap/400% CPU scope.
+The follow-on `finite_planarSimplicialComplex` result is also included in `Axioms.lean` and passed
+the focused build, the 9,206-job root build, and a fresh 9,404-job four-library check with both
+joint axiom audits and the false-proposition rejection probe. This proves only that the candidate
+complex type is finite; the admissible subset and edge-length objective for minimum attainment
+remain to be formalized.

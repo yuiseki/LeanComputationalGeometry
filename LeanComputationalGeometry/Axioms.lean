@@ -4954,6 +4954,10 @@ builds it.
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.PlanarSimplicialComplex.incidentTriangles_card_le_two
 
+/-- info: 'ComputationalGeometry.finite_planarSimplicialComplex' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.finite_planarSimplicialComplex
+
 /-- info: 'ComputationalGeometry.card_le_two_of_pairwise_negative_products' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.card_le_two_of_pairwise_negative_products

@@ -69,6 +69,19 @@ structure PlanarSimplicialComplex {n : ℕ} (x : Fin n → Point2D) where
   geometric_intersection : ∀ ⦃s t⦄, s ∈ faces → t ∈ faces →
     simplexHull x s ∩ simplexHull x t = simplexHull x (s ∩ t)
 
+/-- For a fixed finite indexed point configuration, there are only finitely
+many planar simplicial complexes: the face set determines all proof fields. -/
+theorem finite_planarSimplicialComplex {n : ℕ} (x : Fin n → Point2D) :
+    Finite (PlanarSimplicialComplex x) := by
+  classical
+  apply Finite.of_injective (fun K : PlanarSimplicialComplex x => K.faces)
+  intro A B h
+  cases A with
+  | mk A_faces A_injective A_nonempty A_card A_independent A_closed A_intersection =>
+    cases B with
+    | mk B_faces B_injective B_nonempty B_card B_independent B_closed B_intersection =>
+      simp_all
+
 /-- If two closed triangles meet only along the side `a-b`, then their
 interiors are disjoint. The proof uses the strict orientation test for the
 interior of the first triangle and the fact that every point of the shared

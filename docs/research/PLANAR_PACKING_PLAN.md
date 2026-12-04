@@ -398,3 +398,11 @@ including `Axioms.lean` passes all 9,204 jobs. No global Oler bound is claimed.
   false proposition. The check matched Lean `v4.35.0` and Mathlib
   `56a005855ea17e0b0958f73ec801ae140b0a1679`; it required `LEAN_NUM_THREADS=1` under the required
   8 GiB/no-swap/400% CPU scope to avoid an earlier OOM-killed run.
+- The follow-on `finite_planarSimplicialComplex` theorem proves that a fixed finite indexed point
+  configuration admits only finitely many planar simplicial-complex structures, via injectivity
+  of the face-set projection. Its axiom guard, focused module build, full root build (9,206 jobs),
+  and four-library joint check (9,404 jobs) all passed. The joint check again built both axiom
+  audits and rejected its false proposition, with all four libraries on the pinned Lean and
+  Mathlib versions and `LEAN_NUM_THREADS=1` under the required resource scope. This establishes
+  finiteness of candidate complexes only; existence of an edge-weight minimizer still needs a
+  defined objective and an explicit finite admissible set.
