@@ -559,8 +559,12 @@ and `PlanarSimplicialComplex.hullChain_internal_edge_supports_configuration`
 prove that every nonclosing consecutive side in the resulting strict convex
 enumeration supports all input points. `StrictlyConvexSeq.left_of_closing_edge`
 and `PlanarSimplicialComplex.hullChain_closing_edge_supports_configuration`
-now establish the same support property for the cyclic closing side. The proof
-that each supported hull side occurs as a triangulation edge remains open.
+now establish the same support property for the cyclic closing side. The new
+`PlanarSimplicialComplex.edge_mem_of_supporting_midpoint` proves the local
+bridge: in a full convex-hull realization, a supported segment with no third
+collinear input point is an edge, using the simplicial face axiom and the
+supporting-face lemma. Connecting this lemma to one common hull enumeration,
+then deriving all triangulation incidence and perimeter counts, remains open.
 This is a local incidence lemma only; it does not yet establish that a proposed
 edge flip intersects every retained simplex in the required shared face, so the
 convex-hull perimeter/Euler specialization and numeric Oler bound remain open.

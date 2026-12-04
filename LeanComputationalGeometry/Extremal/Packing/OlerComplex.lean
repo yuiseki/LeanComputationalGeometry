@@ -307,6 +307,108 @@ theorem hullChain_closing_edge_supports_configuration
     rw [horient]
     linarith
 
+/-- A strict midpoint on a supporting line of a full convex-hull realization
+forces the two support vertices to be an edge of its simplicial complex. -/
+theorem edge_mem_of_supporting_midpoint
+    (K : PlanarSimplicialComplex x) {a b : Fin n} (hab : a ≠ b)
+    (hnoThree : NoThreeCollinear x)
+    (hreal : K.realization = convexHull ℝ (Set.range x))
+    (hsupport : ∀ i, 0 ≤ orient (x a) (x b) (x i)) :
+    ({a, b} : Finset (Fin n)) ∈ K.edges := by
+  classical
+  have hinj : Function.Injective x := K.vertices_injective
+  have habx : x a ≠ x b := fun heq => hab (hinj heq)
+  let p := midpoint ℝ (x a) (x b)
+  let f := olerFlipCrossLinear (x b - x a)
+  have horient (z : Point2D) : orient (x a) (x b) z = f z - f (x a) := by
+    rw [orient_def, ← f.map_sub, olerFlipCrossLinear_apply]
+    rfl
+  have hpseg : p ∈ segment ℝ (x a) (x b) := by
+    exact midpoint_mem_segment (x a) (x b)
+  have hpHull : p ∈ convexHull ℝ (Set.range x) := by
+    exact segment_subset_convexHull (Set.mem_range_self a) (Set.mem_range_self b) hpseg
+  have hpReal : p ∈ K.realization := by rw [hreal]; exact hpHull
+  rw [realization] at hpReal
+  rcases Set.mem_iUnion.mp hpReal with ⟨s, hs⟩
+  rcases Set.mem_iUnion.mp hs with ⟨hsFaces, hps⟩
+  have hsupportF : ∀ i, f (x a) ≤ f (x i) := by
+    intro i
+    have h := hsupport i
+    rw [horient] at h
+    linarith
+  have hpzero : orient (x a) (x b) p = 0 :=
+    Segment.orient_eq_zero_of_mem ⟨x a, x b⟩ hpseg
+  have hpeq : f p = f (x a) := by
+    have h := horient p
+    rw [hpzero] at h
+    linarith
+  let E : Set Point2D := {y | y ∈ x '' (s : Set (Fin n)) ∧ f y = f (x a)}
+  have hface : p ∈ convexHull ℝ E := by
+    have hbound : ∀ y ∈ x '' (s : Set (Fin n)), (-f) y ≤ -f (x a) := by
+      rintro y ⟨i, hi, rfl⟩
+      exact neg_le_neg (hsupportF i)
+    have hpEq : (-f) p = -f (x a) := by simp [hpeq]
+    simpa [E] using
+      (mem_convexHull_face (f := -f) (u := -f (x a)) hbound hps hpEq)
+  have hEpair : E ⊆ ({x a, x b} : Set Point2D) := by
+    intro y hy
+    rcases hy with ⟨⟨i, his, rfl⟩, hval⟩
+    have hzero : orient (x a) (x b) (x i) = 0 := by
+      have h := horient (x i)
+      rw [h]
+      linarith
+    by_cases hia : i = a
+    · simp [hia]
+    · by_cases hib : i = b
+      · simp [hib]
+      · exact False.elim (hnoThree a b i hab (Ne.symm hia) (Ne.symm hib) hzero)
+  have hstrict := sbtw_midpoint_of_ne (R := ℝ) habx
+  have hxaE : x a ∈ E := by
+    by_contra hnot
+    have hsub : E ⊆ ({x b} : Set Point2D) := by
+      intro y hy
+      have hpair := hEpair hy
+      simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hpair
+      rcases hpair with h | h
+      · subst y
+        exact False.elim (hnot hy)
+      · simp [h]
+    have hpSingle := convexHull_mono hsub hface
+    rw [convexHull_singleton, Set.mem_singleton_iff] at hpSingle
+    exact hstrict.2.2 hpSingle
+  have hxbE : x b ∈ E := by
+    by_contra hnot
+    have hsub : E ⊆ ({x a} : Set Point2D) := by
+      intro y hy
+      have hpair := hEpair hy
+      simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hpair
+      rcases hpair with h | h
+      · simp [h]
+      · subst y
+        exact False.elim (hnot hy)
+    have hpSingle := convexHull_mono hsub hface
+    rw [convexHull_singleton, Set.mem_singleton_iff] at hpSingle
+    exact hstrict.2.1 hpSingle
+  have ha : a ∈ s := by
+    obtain ⟨i, his, hix⟩ := hxaE.1
+    have : i = a := hinj hix
+    simpa [this] using his
+  have hb : b ∈ s := by
+    obtain ⟨i, his, hix⟩ := hxbE.1
+    have : i = b := hinj hix
+    simpa [this] using his
+  have hpair : ({a, b} : Finset (Fin n)) ⊆ s := by
+    intro i hi
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hi
+    rcases hi with rfl | rfl
+    · exact ha
+    · exact hb
+  have hcardPair : ({a, b} : Finset (Fin n)).card = 2 := by
+    rw [Finset.card_pair hab]
+  have hfacePair : ({a, b} : Finset (Fin n)) ∈ K.faces :=
+    K.face_closed hsFaces hpair (by simp)
+  exact Finset.mem_filter.mpr ⟨hfacePair, hcardPair⟩
+
 /-- If a point of a simplex lies strictly on one side of an edge line, then
 some vertex of the simplex lies strictly on that same side. -/
 theorem exists_vertex_positive_side_of_mem_simplexHull
