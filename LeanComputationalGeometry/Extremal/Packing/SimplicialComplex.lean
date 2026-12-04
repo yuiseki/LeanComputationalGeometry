@@ -312,6 +312,27 @@ theorem eulerCharacteristic_deleteIsolatedEdge
     omega)]
   ring_nf
 
+/-- Removing an isolated edge does not change the sum of the areas of the
+triangular faces. -/
+theorem area_deleteIsolatedEdge
+    (e : Finset (Fin n)) (he : e ∈ K.edges)
+    (hfree : ∀ t ∈ K.triangles, ¬ e ⊆ t) :
+    (K.deleteIsolatedEdge e he hfree).area = K.area := by
+  have htriangles : (K.deleteIsolatedEdge e he hfree).triangles = K.triangles := by
+    ext t
+    simp only [deleteIsolatedEdge, triangles, Finset.mem_filter, Finset.mem_erase]
+    constructor
+    · rintro ⟨⟨_, hmem⟩, hcard⟩
+      exact ⟨hmem, hcard⟩
+    · rintro ⟨hmem, hcard⟩
+      have hne : t ≠ e := by
+        intro h
+        have hcard' : t.card = e.card := congrArg Finset.card h
+        have hecard : e.card = 2 := (Finset.mem_filter.mp he).2
+        omega
+      exact ⟨⟨hne, hmem⟩, hcard⟩
+  simp only [area, htriangles]
+
 /-- Removing an edge incident to no triangles reduces the weighted perimeter
 by twice its length. -/
 theorem perimeter_deleteIsolatedEdge
