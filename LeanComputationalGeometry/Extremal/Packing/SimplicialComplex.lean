@@ -160,6 +160,46 @@ def vertexIndices : Finset (Fin n) := K.faces.biUnion id
 /-- The geometric realization, allowing holes and disconnected components. -/
 def realization : Set Point2D := ⋃ s ∈ K.faces, simplexHull x s
 
+/-- Length assigned to an unordered finite edge. Summing distances over both
+orders and dividing by two makes the value independent of any choice of
+endpoint ordering. -/
+noncomputable def edgeLength (e : Finset (Fin n)) : ℝ :=
+  (∑ i ∈ e, ∑ j ∈ e, dist (x i) (x j)) / 2
+
+/-- On a two-element edge, the symmetric ordered-pair definition is exactly
+the Euclidean distance between its endpoints. -/
+theorem edgeLength_eq_dist {e : Finset (Fin n)} (he : e.card = 2) :
+    ∃ a b, a ≠ b ∧ e = {a, b} ∧ edgeLength (x := x) e = dist (x a) (x b) := by
+  obtain ⟨a, b, hab, rfl⟩ := Finset.card_eq_two.mp he
+  refine ⟨a, b, hab, rfl, ?_⟩
+  simp [edgeLength, hab, dist_comm]
+
+/-- Total Euclidean length of all one-dimensional faces. -/
+noncomputable def edgeLengthSum : ℝ := ∑ e ∈ K.edges, edgeLength (x := x) e
+
+set_option linter.style.haveILetI false in
+/-- Among complexes with the same vertex indices and the same geometric
+realization, one has minimum total edge length. This is a finite-set existence
+argument; it does not assume convexity or a triangulation algorithm. -/
+theorem exists_min_edgeLengthSum (K : PlanarSimplicialComplex x) :
+    ∃ L : PlanarSimplicialComplex x,
+      L.vertexIndices = K.vertexIndices ∧ L.realization = K.realization ∧
+      ∀ M : PlanarSimplicialComplex x,
+        M.vertexIndices = K.vertexIndices → M.realization = K.realization →
+          L.edgeLengthSum ≤ M.edgeLengthSum := by
+  classical
+  letI : Fintype (PlanarSimplicialComplex x) :=
+    Classical.choice (@nonempty_fintype (PlanarSimplicialComplex x)
+      (finite_planarSimplicialComplex x))
+  let admissible : Set (PlanarSimplicialComplex x) :=
+    {L | L.vertexIndices = K.vertexIndices ∧ L.realization = K.realization}
+  have hadmissible : admissible.Nonempty := ⟨K, rfl, rfl⟩
+  obtain ⟨L, hL, hmin⟩ := Set.exists_min_image admissible
+    (fun L => L.edgeLengthSum) (Set.toFinite admissible) hadmissible
+  refine ⟨L, hL.1, hL.2, ?_⟩
+  intro M hvertices hrealization
+  exact hmin M ⟨hvertices, hrealization⟩
+
 /-- The sum of the Euclidean areas of the two-dimensional faces. Its equality
 with the measure of the realization is a finite additivity theorem to be
 established alongside the geometric incidence lemmas. -/
