@@ -4927,22 +4927,28 @@ theorem exists_generalPosition_oler_complex_bound
       K.perimeter =
         ∑ e ∈ K.edges.filter (fun e => (K.incidentTriangles e).card = 1),
           edgeLength (x := x) e ∧
+      K.eulerCharacteristic = 1 ∧
       (n : ℝ) ≤ (2 / Real.sqrt 3) *
         (volume (convexHull ℝ (Set.range x))).toReal +
-          K.perimeter / 2 + K.eulerCharacteristic := by
-  obtain ⟨K, hvertices, hrealization, harea, hperimeter, _, _⟩ :=
+          K.perimeter / 2 + 1 := by
+  obtain ⟨K, hvertices, hrealization, harea, hperimeter, hpositive,
+      htriangles, hincidence⟩ :=
     exists_planarComplex_of_generalPositionTriangulation x hn hx
-  refine ⟨K, hvertices, hrealization, harea, hperimeter, ?_⟩
+  obtain ⟨_, _, _, hboundary⟩ :=
+    K.perimeter_eq_hullChain_sideLengthSum hn hx hrealization hpositive
+  have hvertexCard : K.vertices.card = n := by
+    rw [card_vertices_eq_vertexIndices_card, hvertices]
+    simp
+  have heuler := K.eulerCharacteristic_eq_one_of_triangulation_counts
+    hvertexCard htriangles hincidence hboundary
+  refine ⟨K, hvertices, hrealization, harea, hperimeter, heuler, ?_⟩
   have hsepK : ∀ i ∈ K.vertexIndices, ∀ j ∈ K.vertexIndices,
       i ≠ j → 1 ≤ dist (x i) (x j) := by
     intro i _ j _ hij
     exact hsep i j hij
   have hbound := PlanarSimplicialComplex.oler_global_bound K hsepK
-  have hcard : K.vertices.card = n := by
-    rw [card_vertices_eq_vertexIndices_card, hvertices]
-    simp
-  rw [hcard] at hbound
-  simpa [PlanarSimplicialComplex.olerFunctional, harea] using hbound
+  rw [hvertexCard] at hbound
+  simpa [PlanarSimplicialComplex.olerFunctional, harea, heuler] using hbound
 
 
 
