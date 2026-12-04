@@ -5294,6 +5294,10 @@ builds it.
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.PlanarSimplicialComplex.outerVertices_mem_deleteInteriorEdgePair
 
+/-- info: 'ComputationalGeometry.PlanarSimplicialComplex.simplexHull_inter_subfaces_of_affineIndependent' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.PlanarSimplicialComplex.simplexHull_inter_subfaces_of_affineIndependent
+
 /-- info: 'ComputationalGeometry.PlanarSimplicialComplex.exists_min_edgeLengthSum_with_invariants' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.PlanarSimplicialComplex.exists_min_edgeLengthSum_with_invariants

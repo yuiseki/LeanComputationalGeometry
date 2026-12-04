@@ -264,6 +264,44 @@ theorem simplexHull_inter_triangle_of_subset
   · intro hp
     exact ⟨hp, hmono hp⟩
 
+/-- Two subfaces of one affinely independent finite face intersect in the
+simplex on their common indexed vertices. -/
+theorem simplexHull_inter_subfaces_of_affineIndependent
+    (s t big : Finset (Fin n)) (hs : s ⊆ big) (ht : t ⊆ big)
+    (hinj : Function.Injective x)
+    (hAI : AffineIndependent ℝ (fun i : {i // i ∈ big} => x i.1)) :
+    simplexHull x s ∩ simplexHull x t = simplexHull x (s ∩ t) := by
+  classical
+  let source : Type :=
+    {p // p ∈ Finset.image x s ∪ Finset.image x t}
+  let target : Type := {i // i ∈ big}
+  have hpreimage (p : source) : ∃ i : target, x i.1 = p.1 := by
+    rcases Finset.mem_union.mp p.2 with hp | hp
+    · obtain ⟨i, hi, hpi⟩ := Finset.mem_image.mp hp
+      exact ⟨⟨i, hs hi⟩, hpi⟩
+    · obtain ⟨i, hi, hpi⟩ := Finset.mem_image.mp hp
+      exact ⟨⟨i, ht hi⟩, hpi⟩
+  let e : source ↪ target := {
+    toFun := fun p => Classical.choose (hpreimage p)
+    inj' := by
+      intro p q hpq
+      apply Subtype.ext
+      calc
+        p.1 = x (Classical.choose (hpreimage p)).1 :=
+          (Classical.choose_spec (hpreimage p)).symm
+        _ = x (Classical.choose (hpreimage q)).1 :=
+          congrArg x (congrArg Subtype.val hpq)
+        _ = q.1 := Classical.choose_spec (hpreimage q)
+  }
+  have hcomp : (fun p : source => x (e p).1) = (fun p => p.1) := by
+    funext p
+    exact Classical.choose_spec (hpreimage p)
+  have hsource : AffineIndependent ℝ (fun p : source => p.1) := by
+    rw [← hcomp]
+    exact hAI.comp_embedding e
+  exact simplexHull_inter_eq_of_affineIndependent_union
+    s t hinj hsource
+
 /-- Affine independence of an ordered triple transfers to the indexed
 subtype of its three-element face. -/
 theorem affineIndependent_finset_triple
