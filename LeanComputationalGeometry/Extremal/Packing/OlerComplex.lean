@@ -12,6 +12,102 @@ namespace PlanarSimplicialComplex
 
 variable {n : ℕ} {x : Fin n → Point2D} (K : PlanarSimplicialComplex x)
 
+/-- The linear functional measuring signed displacement from a line direction. -/
+noncomputable def olerFlipCrossLinear (v : Point2D) : Point2D →L[ℝ] ℝ :=
+  v.x • EuclideanSpace.proj (1 : Fin 2) - v.y • EuclideanSpace.proj (0 : Fin 2)
+
+theorem olerFlipCrossLinear_apply (v p : Point2D) :
+    olerFlipCrossLinear v p = cross v p := by
+  simp [olerFlipCrossLinear, cross, Point2D.x, Point2D.y]
+
+/-- A triangle and an edge on the opposite side of one of its supporting
+diagonals meet only at their shared endpoint. The separating linear
+functional is the signed distance coordinate induced by the diagonal. -/
+theorem convexHull_segment_inter_triangle_eq_endpoint
+    (A B C D : Point2D)
+    (hA : 0 < orient B D A) (hC : orient B D C < 0) :
+    convexHull ℝ ({B, C} : Set Point2D) ∩
+      convexHull ℝ ({A, B, D} : Set Point2D) = {B} := by
+  let f := olerFlipCrossLinear (D - B)
+  let u := f B
+  have horient (p : Point2D) : orient B D p = f p - u := by
+    rw [orient_def, ← f.map_sub, olerFlipCrossLinear_apply]
+    rfl
+  have hD : f D = u := by
+    have h := horient D
+    simp [f, u] at h
+    linarith
+  have hA' : u < f A := by
+    have h := horient A
+    rw [h] at hA
+    linarith
+  have hC' : f C < u := by
+    have h := horient C
+    rw [h] at hC
+    linarith
+  have hpair : ∀ p ∈ ({B, C} : Set Point2D), f p ≤ u := by
+    intro p hp
+    simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hp
+    rcases hp with rfl | rfl
+    · exact le_rfl
+    · exact hC'.le
+  have htriangle : ∀ p ∈ ({A, B, D} : Set Point2D), u ≤ f p := by
+    intro p hp
+    simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hp
+    rcases hp with rfl | rfl | rfl
+    · exact hA'.le
+    · exact le_rfl
+    · rw [hD]
+  have hpairHull : convexHull ℝ ({B, C} : Set Point2D) ⊆ {p | f p ≤ u} :=
+    convexHull_min hpair (convex_halfSpace_le f.toLinearMap.isLinear u)
+  have htriangleHull : convexHull ℝ ({A, B, D} : Set Point2D) ⊆ {p | u ≤ f p} :=
+    convexHull_min htriangle (convex_halfSpace_ge f.toLinearMap.isLinear u)
+  apply Set.Subset.antisymm
+  · intro p hp
+    have hle := hpairHull hp.1
+    have hge := htriangleHull hp.2
+    have hpeq : f p = u := le_antisymm hle hge
+    have hface := mem_convexHull_face hpair hp.1 hpeq
+    have hset : {p ∈ ({B, C} : Set Point2D) | f p = u} = {B} := by
+      ext p
+      simp only [Set.mem_ofPred_eq, Set.mem_insert_iff, Set.mem_singleton_iff]
+      constructor
+      · rintro ⟨(rfl | rfl), hval⟩
+        · simp
+        · exact False.elim ((ne_of_lt hC') hval)
+      · rintro rfl
+        exact ⟨Or.inl rfl, rfl⟩
+    rw [hset, convexHull_singleton] at hface
+    simpa using hface
+  · intro p hp
+    have hpB : p = B := by simpa using hp
+    subst p
+    constructor
+    · exact subset_convexHull ℝ _ (by simp)
+    · exact subset_convexHull ℝ _ (by simp)
+
+/-- Indexed form of the supporting-diagonal intersection lemma for a retained
+outer edge and one of the replacement triangles. -/
+theorem simplexHull_outerEdge_inter_newTriangle_eq_endpoint
+    (a b c d : Fin n)
+    (hA : 0 < orient (x b) (x d) (x a))
+    (hC : orient (x b) (x d) (x c) < 0) :
+    simplexHull x ({b, c} : Finset (Fin n)) ∩
+      simplexHull x ({a, b, d} : Finset (Fin n)) = {x b} := by
+  have hpair : simplexHull x ({b, c} : Finset (Fin n)) =
+      convexHull ℝ ({x b, x c} : Set Point2D) := by
+    unfold simplexHull
+    congr 1
+    ext p
+    simp
+  have htriangle : simplexHull x ({a, b, d} : Finset (Fin n)) =
+      convexHull ℝ ({x a, x b, x d} : Set Point2D) := by
+    rw [simplexHull_triple_eq_triangle_toSet]
+    rfl
+  rw [hpair, htriangle]
+  exact convexHull_segment_inter_triangle_eq_endpoint
+    (x a) (x b) (x c) (x d) hA hC
+
 /-- The longest-edge induction has precisely the three incidence cases used
 by Folkman--Graham: no incident triangle, one incident triangle, or two. -/
 theorem exists_longest_edge_incidence_cases
