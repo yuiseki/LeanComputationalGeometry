@@ -459,3 +459,12 @@ including `Axioms.lean` passes all 9,204 jobs. No global Oler bound is claimed.
   `.lake/joint-check-*` paths above describe where earlier checks generated their files; they are
   not retained build artifacts. The latest four-library run used an external `.cache` workdir and
   removed that workdir after verification; its log is at `/home/yuiseki/.cache/lcg-jointcheck-a4convex-20261204/joint-check.log`.
+- At `88495853dbf3fb7b1feb626147828af9bd6ef89a`, the two-face local estimate now also returns
+  strict convexity of the incident quadrilateral and proves its alternate diagonal is not already
+  an edge. `OlerComplex`, `Axioms`, and the full root build passed (9,207 jobs). On the fixed
+  Leaps snapshot, the official structural check and Lean ingestion passed for N=4,6,7 (`3 of 3`);
+  the full external build passed (18,530 jobs), and each imported certificate theorem reports
+  only `[propext, Classical.choice, Quot.sound]`. The four-library check passed all 9,405 jobs,
+  both joint axiom audits, and rejection of the deliberately false proposition. The valid global
+  edge-flip construction and Oler induction remain unfinished; this verification does not claim
+  the global inequality.
