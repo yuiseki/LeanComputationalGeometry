@@ -5254,6 +5254,10 @@ builds it.
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.card_le_two_of_pairwise_negative_products
 
+/-- info: 'ComputationalGeometry.PlanarSimplicialComplex.edge_subset_face_of_mem_segment' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.PlanarSimplicialComplex.edge_subset_face_of_mem_segment
+
 /-- info: 'ComputationalGeometry.card_inter_four_le_two_of_not_opposite_pairs' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.card_inter_four_le_two_of_not_opposite_pairs

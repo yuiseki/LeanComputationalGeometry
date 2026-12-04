@@ -13,6 +13,54 @@ namespace PlanarSimplicialComplex
 
 variable {n : ℕ} {x : Fin n → Point2D} (K : PlanarSimplicialComplex x)
 
+/-- A point strictly between the endpoints of a face edge can belong only to
+faces containing that whole edge. This is the local simplicial consequence
+of the geometric-intersection axiom and will let us read incident triangles
+from points on either side of an edge. -/
+theorem edge_subset_face_of_mem_segment
+    {a b : Fin n} (hab : a ≠ b) (he : ({a, b} : Finset (Fin n)) ∈ K.faces)
+    {p : Point2D} (hp : p ∈ segment ℝ (x a) (x b))
+    (hpa : p ≠ x a) (hpb : p ≠ x b)
+    {s : Finset (Fin n)} (hs : s ∈ K.faces)
+    (hps : p ∈ simplexHull x s) : ({a, b} : Finset (Fin n)) ⊆ s := by
+  classical
+  let e : Finset (Fin n) := {a, b}
+  have hpair : simplexHull x e = segment ℝ (x a) (x b) := by
+    simp [e, simplexHull, Set.image_insert_eq, convexHull_pair]
+  have hpe : p ∈ simplexHull x e := by rw [hpair]; exact hp
+  let u := e ∩ s
+  have hgeom := K.geometric_intersection he hs
+  have hpu : p ∈ simplexHull x u := by
+    rw [← hgeom]
+    exact ⟨hpe, hps⟩
+  have husub : u ⊆ e := Finset.inter_subset_left
+  have hcardu : u.card ≤ 2 := by
+    calc
+      u.card ≤ e.card := Finset.card_le_card husub
+      _ = 2 := by simp [e, hab]
+  have hcardnot : ¬ u.card ≤ 1 := by
+    intro hle
+    by_cases hz : u.card = 0
+    · have hu : u = ∅ := Finset.card_eq_zero.mp hz
+      simp [simplexHull, hu] at hpu
+    · have hone : u.card = 1 := by omega
+      obtain ⟨i, hi⟩ := Finset.card_eq_one.mp hone
+      have hpi : p = x i := by
+        rw [hi] at hpu
+        simpa [simplexHull] using hpu
+      have hie : i ∈ e := (Finset.mem_inter.mp (hi ▸ Finset.mem_singleton_self i)).1
+      have hia : i = a ∨ i = b := by simpa [e] using hie
+      rcases hia with rfl | rfl
+      · exact hpa hpi
+      · exact hpb hpi
+  have hcardeq : u.card = 2 := by omega
+  have hpairSub : e ⊆ u := by
+    by_contra hnot
+    have hlt := Finset.card_lt_card ⟨husub, hnot⟩
+    simp [e, hab] at hlt
+    omega
+  exact hpairSub.trans (by change e ∩ s ⊆ s; exact Finset.inter_subset_right)
+
 /-- The linear functional measuring signed displacement from a line direction. -/
 noncomputable def olerFlipCrossLinear (v : Point2D) : Point2D →L[ℝ] ℝ :=
   v.x • EuclideanSpace.proj (1 : Fin 2) - v.y • EuclideanSpace.proj (0 : Fin 2)
