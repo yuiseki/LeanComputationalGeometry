@@ -2,6 +2,7 @@ import LeanComputationalGeometry.Extremal.Packing.Oler
 import LeanComputationalGeometry.Extremal.Packing.OlerPolygon
 import LeanComputationalGeometry.Extremal.Packing.SimplicialComplex
 import LeanComputationalGeometry.Extremal.TriangulationFaces
+import LeanComputationalGeometry.Polygon.ConvexBoundary
 
 /-! # Oler estimates for finite planar simplicial complexes -/
 
@@ -284,6 +285,76 @@ theorem hullChain_internal_edge_supports_configuration
     change 0 ≤ orient A B (x k)
     rw [horient]
     linarith
+
+/-- The hull-chain enumeration, read as a cyclic `RawPolygon`, is strictly
+convex and locally convex. The support inequalities handle the cyclic wrap;
+general position makes all non-endpoint inequalities strict. -/
+theorem exists_strictlyConvexRawPolygon_of_hullChain
+    {n : ℕ} (x : Fin n → Point2D) (hn : 3 ≤ n)
+    (hnoThree : NoThreeCollinear x) :
+    ∃ σ : Fin (hullCount x) → Fin n,
+      Function.Injective σ ∧
+      let P : RawPolygon := ⟨hullCount x, fun i => x (σ i)⟩
+      P.StrictlyConvex ∧ P.LocallyConvex := by
+  obtain ⟨σ, hσ, hsupport, hclosing⟩ :=
+    hullChain_internal_edge_supports_configuration x hn hnoThree
+  let P : RawPolygon := ⟨hullCount x, fun i => x (σ i)⟩
+  have hcount : 3 ≤ P.n := by simpa [P] using three_le_hullCount hn hnoThree
+  have hnextNe (i : Fin P.n) : i ≠ P.next i := by
+    intro heq
+    have hv := congrArg Fin.val heq
+    rw [P.val_next_eq_ite] at hv
+    by_cases hwrap : i.val + 1 = P.n
+    · simp [hwrap] at hv
+      omega
+    · simp [hwrap] at hv
+  have hnextNextNe (i : Fin P.n) : P.next (P.next i) ≠ i := by
+    intro heq
+    have hv := congrArg Fin.val heq
+    rw [P.val_next_eq_ite (P.next i), P.val_next_eq_ite i] at hv
+    split_ifs at hv <;> omega
+  have hprevNeNext (i : Fin P.n) : P.prev i ≠ P.next i := by
+    intro heq
+    have h := congrArg P.next heq
+    rw [P.next_prev] at h
+    exact hnextNextNe i h.symm
+  have hSC : P.StrictlyConvex := by
+    intro i j hji hjnext
+    change 0 < orient (x (σ i)) (x (σ (P.next i))) (x (σ j))
+    have hge : 0 ≤ orient (x (σ i)) (x (σ (P.next i))) (x (σ j)) := by
+      by_cases hnonwrap : i.val + 1 < P.n
+      · let k : Fin P.n := ⟨i.val + 1, hnonwrap⟩
+        have hnext : P.next i = k := by
+          apply Fin.ext
+          rw [P.val_next_eq_ite]
+          simp [k, show i.val + 1 ≠ P.n by omega]
+        rw [hnext]
+        exact hsupport i hnonwrap (σ j)
+      · have hwrap : i.val + 1 = P.n := by omega
+        have hnext : P.next i = ⟨0, by omega⟩ := by
+          apply Fin.ext
+          rw [P.val_next_eq_ite]
+          simp [hwrap]
+        have hiLastVal : i.val = P.n - 1 := by
+          omega
+        have hiLast : i = ⟨P.n - 1, by omega⟩ := Fin.ext hiLastVal
+        have hnextLast : P.next ⟨P.n - 1, by omega⟩ = ⟨0, by omega⟩ := by
+          simpa [hiLast] using hnext
+        simpa [P, hiLast, hnextLast] using hclosing (σ j)
+    rcases hge.eq_or_lt with heq | hlt
+    · have hij : σ i ≠ σ j := fun he => hji (hσ he).symm
+      have hnextj : σ (P.next i) ≠ σ j := fun he => hjnext (hσ he).symm
+      have hinext : σ i ≠ σ (P.next i) := fun he => hnextNe i (hσ he)
+      exact False.elim (hnoThree (σ i) (σ (P.next i)) (σ j)
+        hinext hij hnextj heq.symm)
+    · exact hlt
+  have hLC : P.LocallyConvex := by
+    intro i
+    change 0 < orient (P.vertex (P.prev i)) (P.vertex i) (P.vertex (P.next i))
+    have hnextNotI : P.next i ≠ P.next (P.prev i) := by
+      simpa [P.next_prev] using (hnextNe i).symm
+    simpa [P.next_prev] using hSC (P.prev i) (P.next i) (hprevNeNext i).symm hnextNotI
+  exact ⟨σ, hσ, hSC, hLC⟩
 
 /-- The closing side of the strictly convex hull-chain enumeration supports
 the full input configuration as well. -/
