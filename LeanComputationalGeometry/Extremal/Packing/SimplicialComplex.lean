@@ -999,6 +999,23 @@ theorem face_subset_vertexIndices {s : Finset (Fin n)} (hs : s ∈ K.faces) :
   intro i hi
   exact K.mem_vertexIndices_of_mem_face hs hi
 
+/-- In a face-closed simplicial complex, the union of all face vertices is
+already the union of its singleton faces. -/
+theorem vertexIndices_eq_biUnion_vertices :
+    K.vertexIndices = K.vertices.biUnion id := by
+  classical
+  ext i
+  simp only [vertexIndices, Finset.mem_biUnion, vertices, Finset.mem_filter]
+  constructor
+  · rintro ⟨s, hs, hi⟩
+    refine ⟨{i}, ?_, by simp⟩
+    refine ⟨K.face_closed hs ?_ (by simp), by simp⟩
+    intro j hj
+    have hji : j = i := by simpa using hj
+    simpa [hji] using hi
+  · rintro ⟨s, hs, hi⟩
+    exact ⟨s, hs.1, hi⟩
+
 theorem vertex_mem_faces {v : Finset (Fin n)} (hv : v ∈ K.vertices) : v ∈ K.faces :=
   (Finset.mem_filter.mp hv).1
 

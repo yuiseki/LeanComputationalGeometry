@@ -1657,6 +1657,81 @@ def flipInteriorEdgePairComplex
       · exact simplexHull_inter_subfaces_of_affineIndependent
           (x := x) s t B hsB htB L.vertices_injective hAI.2
 
+/-- An edge flip preserves the finite vertex-index set. The deleted complex
+already has the original singleton faces, and the added subfaces use only the
+four existing quadrilateral vertices. -/
+theorem vertexIndices_flipInteriorEdgePairComplex
+    (a b c d : Fin n)
+    (hab : a ≠ b) (hac : a ≠ c) (had : a ≠ d)
+    (hbc : b ≠ c) (hbd : b ≠ d) (hcd : c ≠ d)
+    (he : ({a, b} : Finset (Fin n)) ∈ K.edges)
+    (ht : ({a, b, c} : Finset (Fin n)) ∈ K.triangles)
+    (hu : ({a, b, d} : Finset (Fin n)) ∈ K.triangles)
+    (hinc : K.incidentTriangles {a, b} =
+      {({a, b, c} : Finset (Fin n)), {a, b, d}})
+    (hnotcd : ({c, d} : Finset (Fin n)) ∉ K.edges)
+    (hSC : (olerQuadrilateralRing (x a) (x d) (x b) (x c)).StrictlyConvex) :
+    (K.flipInteriorEdgePairComplex a b c d hab hac had hbc hbd hcd
+      he ht hu hinc hnotcd hSC).vertexIndices = K.vertexIndices := by
+  classical
+  let L := K.deleteInteriorEdgePair {a, b} {a, b, c} {a, b, d} he ht hu hinc
+  let M := K.flipInteriorEdgePairComplex a b c d hab hac had hbc hbd hcd
+    he ht hu hinc hnotcd hSC
+  have hLvertices : L.vertices = K.vertices :=
+    (K.faces_deleteInteriorEdgePair {a, b} {a, b, c} {a, b, d} he ht hu hinc).1
+  have hLindices : L.vertexIndices = K.vertexIndices := by
+    rw [L.vertexIndices_eq_biUnion_vertices, K.vertexIndices_eq_biUnion_vertices,
+      hLvertices]
+  have houter := K.outerVertices_mem_deleteInteriorEdgePair
+    a b c d hab hac had hbc hbd he ht hu hinc
+  have hsingletonIndex {v : Fin n} (hv : ({v} : Finset (Fin n)) ∈ L.faces) :
+      v ∈ K.vertexIndices := by
+    rw [← hLindices]
+    exact L.mem_vertexIndices_of_mem_face hv (by simp)
+  have hLsubset : L.faces ⊆ M.faces := by
+    intro s hs
+    change s ∈ L.faces ∪ _
+    exact Finset.mem_union.mpr (Or.inl hs)
+  have hforward : K.vertexIndices ⊆ M.vertexIndices := by
+    rw [← hLindices]
+    intro i hi
+    obtain ⟨v, hv, hiv⟩ := Finset.mem_biUnion.mp hi
+    exact M.mem_vertexIndices_of_mem_face (hLsubset hv) hiv
+  have hcase (s : Finset (Fin n)) (hs : s ∈ M.faces) :
+      s ∈ L.faces ∨ s ⊆ ({a, c, d} : Finset (Fin n)) ∨
+        s ⊆ ({b, c, d} : Finset (Fin n)) := by
+    change s ∈ L.faces ∪ _ at hs
+    rcases Finset.mem_union.mp hs with hsL | hsNew
+    · exact Or.inl hsL
+    · rcases Finset.mem_union.mp hsNew with hsA | hsB
+      · exact Or.inr (Or.inl (Finset.mem_powerset.mp (Finset.mem_erase.mp hsA).2))
+      · exact Or.inr (Or.inr (Finset.mem_powerset.mp (Finset.mem_erase.mp hsB).2))
+  have hback : M.vertexIndices ⊆ K.vertexIndices := by
+    intro i hi
+    obtain ⟨s, hs, his⟩ := Finset.mem_biUnion.mp hi
+    rcases hcase s hs with hsL | hsA | hsB
+    · rw [← hLindices]
+      exact L.mem_vertexIndices_of_mem_face hsL his
+    · have his' := hsA his
+      simp only [Finset.mem_insert, Finset.mem_singleton] at his'
+      rcases his' with his' | his' | his'
+      · subst i
+        exact hsingletonIndex houter.1
+      · subst i
+        exact hsingletonIndex houter.2.2.1
+      · subst i
+        exact hsingletonIndex houter.2.2.2
+    · have his' := hsB his
+      simp only [Finset.mem_insert, Finset.mem_singleton] at his'
+      rcases his' with his' | his' | his'
+      · subst i
+        exact hsingletonIndex houter.2.1
+      · subst i
+        exact hsingletonIndex houter.2.2.1
+      · subst i
+        exact hsingletonIndex houter.2.2.2
+  exact Finset.Subset.antisymm hback hforward
+
 /-- A triangle incident to a longest edge satisfies the local Oler estimate
 when all edges have length at least one. The perimeter correction is the sum
 of the other two side lengths, and the face measure is its Euclidean area. -/
