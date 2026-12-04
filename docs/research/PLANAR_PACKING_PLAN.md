@@ -468,3 +468,11 @@ including `Axioms.lean` passes all 9,204 jobs. No global Oler bound is claimed.
   both joint axiom audits, and rejection of the deliberately false proposition. The valid global
   edge-flip construction and Oler induction remain unfinished; this verification does not claim
   the global inequality.
+- The reusable lemma `PlanarSimplicialComplex.not_subset_face_of_not_edge` now makes explicit
+  that a missing two-vertex edge cannot occur as a subset of any existing face, by downward
+  closure. The Oler two-face local estimate carries this fact for the alternate diagonal alongside
+  strict convexity and edge non-membership. Its focused module build and the full `Axioms` target
+  (9,206 jobs) passed; the axiom guard reports only `[propext, Classical.choice, Quot.sound]`.
+  This supplies the face-closure side condition for inserting the flipped diagonal, while the
+  geometric intersection conditions with retained faces and the resulting global induction remain
+  open.

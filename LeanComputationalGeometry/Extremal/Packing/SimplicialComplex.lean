@@ -920,6 +920,17 @@ theorem edge_mem_faces {e : Finset (Fin n)} (he : e ∈ K.edges) : e ∈ K.faces
 theorem triangle_mem_faces {t : Finset (Fin n)} (ht : t ∈ K.triangles) : t ∈ K.faces :=
   (Finset.mem_filter.mp ht).1
 
+/-- A two-vertex set which is not an edge cannot be contained in any face:
+closure under nonempty subsets would otherwise make it an edge. -/
+theorem not_subset_face_of_not_edge {e : Finset (Fin n)}
+    (hecard : e.card = 2) (hnot : e ∉ K.edges) :
+    ∀ s ∈ K.faces, ¬ e ⊆ s := by
+  intro s hs hsub
+  have hpos : 0 < e.card := by rw [hecard]; omega
+  have henonempty : e.Nonempty := Finset.card_pos.mp hpos
+  have heface := K.face_closed hs hsub henonempty
+  exact hnot (Finset.mem_filter.mpr ⟨heface, hecard⟩)
+
 theorem card_eq_one_of_mem_vertices {v : Finset (Fin n)} (hv : v ∈ K.vertices) :
     v.card = 1 := (Finset.mem_filter.mp hv).2
 

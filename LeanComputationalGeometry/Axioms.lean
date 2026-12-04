@@ -5138,6 +5138,10 @@ builds it.
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.PlanarSimplicialComplex.exists_longest_edge_incidence_cases
 
+/-- info: 'ComputationalGeometry.PlanarSimplicialComplex.not_subset_face_of_not_edge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.PlanarSimplicialComplex.not_subset_face_of_not_edge
+
 /-- info: 'ComputationalGeometry.PlanarSimplicialComplex.olerFunctional_deleteLongestEdge_of_zero_incidence' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.PlanarSimplicialComplex.olerFunctional_deleteLongestEdge_of_zero_incidence

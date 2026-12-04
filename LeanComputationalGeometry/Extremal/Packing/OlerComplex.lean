@@ -68,6 +68,7 @@ theorem twoIncidentTriangles_localEstimate_of_flipLength
       0 < orient (x a) (x d) (x b) ∧ 0 < orient (x a) (x b) (x c) ∧
       (olerQuadrilateralRing (x a) (x d) (x b) (x c)).StrictlyConvex ∧
       ({c, d} : Finset (Fin n)) ∉ K.edges ∧
+      (∀ s ∈ K.faces, ¬ ({c, d} : Finset (Fin n)) ⊆ s) ∧
       dist (x a) (x d) + dist (x d) (x b) +
           dist (x b) (x c) + dist (x c) (x a) ≤
         4 / Real.sqrt 3 *
@@ -146,9 +147,10 @@ theorem twoIncidentTriangles_localEstimate_of_flipLength
   have hnotedge := otherDiagonal_not_edge_of_strictlyConvex K a b c d
     ⟨habne, hcan.symm, hadne, hbcne, hdbne.symm, hcdne⟩
     (by simpa [heq] using he) hQ
+  have hnotface := K.not_subset_face_of_not_edge (by simp [hcdne]) hnotedge
   refine ⟨a, b, c, d, heq, htri₁, htri₂,
     habne, hcan.symm, hbcne, hadne, hdbne.symm, hcdne,
-    hquad.1, hquad.2.1, hQ, hnotedge, ?_⟩
+    hquad.1, hquad.2.1, hQ, hnotedge, hnotface, ?_⟩
   simpa [add_comm, add_left_comm, add_assoc] using hresult
 
 /-- The two-face deletion decreases the Oler functional when the selected
@@ -173,7 +175,7 @@ theorem olerFunctional_deleteLongestEdge_of_two_incident_of_flipLength
           (K.deleteInteriorEdgePair e {a, b, c} {a, b, d} he htri₁ htri₂ hinc).olerFunctional ≤
             K.olerFunctional := by
   obtain ⟨a, b, c, d, heq, htri₁, htri₂, hab, hac, hbc, had, hbd, hcd,
-      horient₁, horient₂, hSC, hnotedge, hlocalGeom⟩ :=
+      horient₁, horient₂, hSC, hnotedge, hnotface, hlocalGeom⟩ :=
     K.twoIncidentTriangles_localEstimate_of_flipLength e he hcard hlen hmax hflip
   let t : Finset (Fin n) := {a, b, c}
   let u : Finset (Fin n) := {a, b, d}
