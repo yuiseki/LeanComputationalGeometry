@@ -490,7 +490,7 @@ including `Axioms.lean` passes all 9,204 jobs. No global Oler bound is claimed.
   comparison: they derive it from that minimum and the existing strict-convexity/non-edge lemmas.
   `OlerComplex` and the full axiom-audit build passed (9,206 jobs).
 - At `ef6deda`, `PlanarSimplicialComplex.oler_global_bound` proves the Folkman–Graham inequality
-  for every finite planar simplicial complex on a globally 1-separated indexed configuration:
+  for every finite planar simplicial complex whose vertices are pairwise 1-separated:
   `(K.vertices.card : ℝ) ≤ K.olerFunctional`, where the functional is
   `(2 / √3) * area + perimeter / 2 + χ`. Its strong induction handles zero-, one-, and two-face
   edge incidence, and the two-face case re-runs the invariant-constrained minimization. The focused

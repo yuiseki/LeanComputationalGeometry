@@ -2975,16 +2975,20 @@ whose distinct indexed points are separated by at least one. The proof uses
 strong induction on the edge count and minimizes edge length among complexes
 preserving the six invariants needed by the flip. -/
 theorem oler_global_bound (K : PlanarSimplicialComplex x)
-    (hsep : ∀ i j, i ≠ j → 1 ≤ dist (x i) (x j)) :
+    (hsep : ∀ i ∈ K.vertexIndices, ∀ j ∈ K.vertexIndices,
+      i ≠ j → 1 ≤ dist (x i) (x j)) :
     (K.vertices.card : ℝ) ≤ K.olerFunctional := by
   classical
   suffices hstrong : ∀ m : ℕ, ∀ L : PlanarSimplicialComplex x,
-      L.edges.card = m → (L.vertices.card : ℝ) ≤ L.olerFunctional by
-    exact hstrong K.edges.card K rfl
+      L.edges.card = m →
+      (∀ i ∈ L.vertexIndices, ∀ j ∈ L.vertexIndices,
+        i ≠ j → 1 ≤ dist (x i) (x j)) →
+      (L.vertices.card : ℝ) ≤ L.olerFunctional by
+    exact hstrong K.edges.card K rfl hsep
   intro m
   induction m using Nat.strong_induction_on with
   | h m ih =>
-    intro L hm
+    intro L hm hsepL
     by_cases hm0 : m = 0
     · subst m
       have hedges : L.edges = ∅ := Finset.card_eq_zero.mp hm0
@@ -3020,13 +3024,24 @@ theorem oler_global_bound (K : PlanarSimplicialComplex x)
         · exact hNarea.trans harea
         · exact hNperim.trans hperim
         · exact hNeuler.trans heuler
-      have hsepM : ∀ i j, i ≠ j → 1 ≤ dist (x i) (x j) := hsep
+      have hsepM : ∀ i ∈ M.vertexIndices, ∀ j ∈ M.vertexIndices,
+          i ≠ j → 1 ≤ dist (x i) (x j) := by
+        intro i hi j hj hij
+        apply hsepL i _ j _ hij
+        · rw [← hidx]
+          exact hi
+        · rw [← hidx]
+          exact hj
       have hlenM : ∀ f ∈ M.edges, 1 ≤ edgeLength (x := x) f := by
         intro f hf
         obtain ⟨a, b, hab, rfl, hdist⟩ :=
           edgeLength_eq_dist (x := x) (Finset.mem_filter.mp hf).2
         rw [hdist]
-        exact hsepM a b hab
+        have ha : a ∈ M.vertexIndices := M.mem_vertexIndices_of_mem_face
+          (Finset.mem_filter.mp hf).1 (by simp)
+        have hb : b ∈ M.vertexIndices := M.mem_vertexIndices_of_mem_face
+          (Finset.mem_filter.mp hf).1 (by simp)
+        exact hsepM a ha b hb hab
       have hMcard : M.edges.card = m := by rw [hedgeCount, hm]
       have hMnonempty : M.edges.Nonempty := by
         apply Finset.card_pos.mp
@@ -3065,7 +3080,16 @@ theorem oler_global_bound (K : PlanarSimplicialComplex x)
           have hDsmall : D.edges.card < m := by
             rw [hedgesD, Finset.card_erase_of_mem he, hMcard]
             omega
-          have hDind := ih D.edges.card hDsmall D rfl
+          have hidxD : D.vertexIndices = M.vertexIndices := by
+            simp only [PlanarSimplicialComplex.vertexIndices_eq_biUnion_vertices,
+              hvertices]
+          have hsepD : ∀ i ∈ D.vertexIndices, ∀ j ∈ D.vertexIndices,
+              i ≠ j → 1 ≤ dist (x i) (x j) := by
+            intro i hi j hj hij
+            have hiM : i ∈ M.vertexIndices := by rw [← hidxD]; exact hi
+            have hjM : j ∈ M.vertexIndices := by rw [← hidxD]; exact hj
+            exact hsepM i hiM j hjM hij
+          have hDind := ih D.edges.card hDsmall D rfl hsepD
           calc
             (M.vertices.card : ℝ) = (D.vertices.card : ℝ) := by rw [hvertices]
             _ ≤ D.olerFunctional := hDind
@@ -3115,7 +3139,16 @@ theorem oler_global_bound (K : PlanarSimplicialComplex x)
           have hDsmall : D.edges.card < m := by
             rw [hedgesD, Finset.card_erase_of_mem he, hMcard]
             omega
-          have hDind := ih D.edges.card hDsmall D rfl
+          have hidxD : D.vertexIndices = M.vertexIndices := by
+            simp only [PlanarSimplicialComplex.vertexIndices_eq_biUnion_vertices,
+              hvertices]
+          have hsepD : ∀ i ∈ D.vertexIndices, ∀ j ∈ D.vertexIndices,
+              i ≠ j → 1 ≤ dist (x i) (x j) := by
+            intro i hi j hj hij
+            have hiM : i ∈ M.vertexIndices := by rw [← hidxD]; exact hi
+            have hjM : j ∈ M.vertexIndices := by rw [← hidxD]; exact hj
+            exact hsepM i hiM j hjM hij
+          have hDind := ih D.edges.card hDsmall D rfl hsepD
           calc
             (M.vertices.card : ℝ) = (D.vertices.card : ℝ) := by rw [hvertices]
             _ ≤ D.olerFunctional := hDind
@@ -3129,7 +3162,16 @@ theorem oler_global_bound (K : PlanarSimplicialComplex x)
           have hDsmall : D.edges.card < m := by
             rw [hedgesD, Finset.card_erase_of_mem he, hMcard]
             omega
-          have hDind := ih D.edges.card hDsmall D rfl
+          have hidxD : D.vertexIndices = M.vertexIndices := by
+            simp only [D, PlanarSimplicialComplex.vertexIndices_eq_biUnion_vertices,
+              hvertices]
+          have hsepD : ∀ i ∈ D.vertexIndices, ∀ j ∈ D.vertexIndices,
+              i ≠ j → 1 ≤ dist (x i) (x j) := by
+            intro i hi j hj hij
+            have hiM : i ∈ M.vertexIndices := by rw [← hidxD]; exact hi
+            have hjM : j ∈ M.vertexIndices := by rw [← hidxD]; exact hj
+            exact hsepM i hiM j hjM hij
+          have hDind := ih D.edges.card hDsmall D rfl hsepD
           calc
             (M.vertices.card : ℝ) = (D.vertices.card : ℝ) := by rw [hvertices]
             _ ≤ D.olerFunctional := hDind

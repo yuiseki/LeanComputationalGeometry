@@ -424,7 +424,7 @@ same trapezoid also has every side at least `1`, while its perimeter exceeds
 for arbitrary convex quadrilaterals, even with unit minimum side length; its geometric
 hypotheses cannot be dropped. The simplicial-complex counting/Euler argument is now completed:
 at `ef6deda`, `PlanarSimplicialComplex.oler_global_bound` proves
-`V ≤ (2 / √3) A + P / 2 + χ` for finite complexes on globally unit-separated configurations,
+`V ≤ (2 / √3) A + P / 2 + χ` for finite complexes with pairwise unit-separated vertices,
 including holes, isolated faces, and disconnected components. The two-face deletion derives the
 alternate-diagonal comparison from constrained edge-length minimization. Circle-packing bounds
 still require the convex-hull specialization for degenerate configurations and the disk area and
