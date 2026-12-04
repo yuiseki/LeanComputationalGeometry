@@ -1384,6 +1384,7 @@ theorem perimeter_eq_hullChain_sideLengthSum
     rw [hboundary]
     exact hcardSides
 
+set_option linter.style.haveILetI false in
 /-- The weighted boundary perimeter of a full triangulation of a point set
 contained in a disk is bounded by the circumference of that disk. -/
 theorem perimeter_le_two_pi_mul_radius_of_hull_in_disk

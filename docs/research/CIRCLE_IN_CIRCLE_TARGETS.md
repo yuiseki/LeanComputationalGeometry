@@ -374,8 +374,10 @@ Oler's inequality is stated for compact convex planar `X` with area `A(X)` and p
 above follows by applying it to `(1/2) • C`: area scales by `1/4`, perimeter by `1/2`, and
 distances by `1/2`. A primary source with this statement and an elementary simplicial-complex
 proof is Folkman and Graham, “A Packing Inequality for Compact Convex Subsets of the Plane,”
-[Canadian Mathematical Bulletin 12 (1969)](https://doi.org/10.4153/CMB-1969-096-7). The global complex inequality is formalized, while the convex-hull perimeter and Euler
-specialization remain genuine prerequisites; they do not follow from the area connection alone.
+[Canadian Mathematical Bulletin 12 (1969)](https://doi.org/10.4153/CMB-1969-096-7). The global
+complex inequality is formalized. A perturbation limit proves its disk-area consequence for
+arbitrary finite separated configurations, and scaling gives the unit-circle container bound.
+The separate convex-hull perimeter and Euler specialization for degenerate point sets remains open.
 
 ### Oler formalization progress
 

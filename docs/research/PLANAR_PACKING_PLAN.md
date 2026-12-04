@@ -591,8 +591,10 @@ variant convert any exact rational threshold into a strict lower bound.
 At `55b3667`, `olerRationalCenterThreshold` records rational center-radius
 thresholds for `n = 22,…,36`. The theorem
 `oler_rational_center_threshold_lt` verifies each threshold using exact
-rational arithmetic and certified bounds on π and √3. Consequently, once the
-geometric disk Oler estimate is proved, the container-radius bounds follow:
+rational arithmetic and certified bounds on π and √3. The geometric disk
+estimate is now proved for arbitrary configurations by `oler_bound_in_disk`,
+and `oler_unit_circle_packing_radius_gt_rational_threshold` applies these
+thresholds unconditionally to unit-circle packings:
 
 | n | center radius `ρ` | container radius `R` |
 |---:|---:|---:|
@@ -612,11 +614,9 @@ geometric disk Oler estimate is proved, the container-radius bounds follow:
 | 35 | `> 5.2` | `> 6.2` |
 | 36 | `> 5.3` | `> 6.3` |
 
-These are conditional certificates, not yet unconditional packing bounds: the
-geometric Oler disk inequality is still needed to discharge their common
-premise. The Oler module build and its public axiom audit pass after these
-additions. The full root build and four-library check have not yet been rerun
-since these latest algebraic additions. The fixed Leaps snapshot's N=4,6,7
+The Oler module and axiom audit pass. The full root build passed with 9,207
+jobs, and the four-library joint project including `JointWorld` passed with
+9,391 jobs at the current code. The fixed Leaps snapshot's N=4,6,7
 ingestion was re-run in this continuation segment using its existing `.venv`
 Python because system `python3` lacks `truststore`. With
 `LEAPS_PYTHON=../leaps-in-bounds.integration-a6ae/.venv/bin/python`, the
