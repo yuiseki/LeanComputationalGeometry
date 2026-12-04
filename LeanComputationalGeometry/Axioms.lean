@@ -4260,6 +4260,10 @@ builds it.
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.PlanarSimplicialComplex.perimeter_eq_hullChain_sideLengthSum
 
+/-- info: 'ComputationalGeometry.PlanarSimplicialComplex.perimeter_le_two_pi_mul_radius_of_hull_in_disk' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.PlanarSimplicialComplex.perimeter_le_two_pi_mul_radius_of_hull_in_disk
+
 /-- info: 'ComputationalGeometry.Heilbronn.abs_cross_le_hexn' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.Heilbronn.abs_cross_le_hexn
@@ -5495,6 +5499,14 @@ builds it.
 /-- info: 'ComputationalGeometry.PlanarSimplicialComplex.exists_generalPosition_oler_complex_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.PlanarSimplicialComplex.exists_generalPosition_oler_complex_bound
+
+/-- info: 'ComputationalGeometry.PlanarSimplicialComplex.generalPosition_oler_bound_in_disk' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.PlanarSimplicialComplex.generalPosition_oler_bound_in_disk
+
+/-- info: 'ComputationalGeometry.PlanarSimplicialComplex.generalPosition_oler_area_bound_in_disk' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.PlanarSimplicialComplex.generalPosition_oler_area_bound_in_disk
 
 /-- info: 'ComputationalGeometry.PlanarSimplicialComplex.orientationZero_isNowhereDense' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in

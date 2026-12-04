@@ -1,6 +1,8 @@
 import LeanComputationalGeometry.Extremal.Packing.Oler
 import LeanComputationalGeometry.Extremal.Packing.OlerPolygon
 import LeanComputationalGeometry.Extremal.Packing.SimplicialComplex
+import LeanComputationalGeometry.Extremal.Packing.AreaBound
+import LeanComputationalGeometry.Extremal.Width
 import LeanComputationalGeometry.Extremal.TriangulationFaces
 import LeanComputationalGeometry.Polygon.ConvexBoundary
 import Mathlib.Topology.GDelta.Basic
@@ -402,7 +404,8 @@ theorem hullChain_internal_edge_supports_configuration
       (∀ k : Fin n,
         0 ≤ orient (x (σ ⟨hullCount x - 1,
             by have hh := three_le_hullCount hn hnoThree; omega⟩))
-          (x (σ ⟨0, by have hh := three_le_hullCount hn hnoThree; omega⟩)) (x k)) := by
+          (x (σ ⟨0, by have hh := three_le_hullCount hn hnoThree; omega⟩)) (x k)) ∧
+      StrictlyConvexSeq (x ∘ σ) := by
   obtain ⟨σ, hσ, hchain, hhull⟩ := exists_hull_chain x hn hnoThree
   obtain ⟨τ, hτ, hseq⟩ := ConvexChain.exists_seq (three_le_hullCount hn hnoThree) hchain
   let ρ : Fin (hullCount x) → Fin n := σ ∘ τ
@@ -417,7 +420,7 @@ theorem hullChain_internal_edge_supports_configuration
       exact ⟨j, rfl⟩
   have hρhull : convexHull ℝ (Set.range (x ∘ ρ)) = convexHull ℝ (Set.range x) := by
     rw [hρrange, hhull]
-  refine ⟨ρ, ?_, hρhull, ?_, ?_⟩
+  refine ⟨ρ, ?_, hρhull, ?_, ?_, hseq⟩
   · intro i j hij
     exact hτ (hσ hij)
   · intro i hi k
@@ -518,8 +521,8 @@ theorem exists_strictlyConvexRawPolygon_of_hullChain
           have hh := three_le_hullCount hn hnoThree; omega⟩))
         (x (σ ⟨0, by have hh := three_le_hullCount hn hnoThree; omega⟩)) (x k)) ∧
       let P : RawPolygon := ⟨hullCount x, fun i => x (σ i)⟩
-      P.StrictlyConvex ∧ P.LocallyConvex := by
-  obtain ⟨σ, hσ, hσhull, hsupport, hclosing⟩ :=
+      P.StrictlyConvex ∧ P.LocallyConvex ∧ StrictlyConvexSeq (x ∘ σ) := by
+  obtain ⟨σ, hσ, hσhull, hsupport, hclosing, hseq⟩ :=
     hullChain_internal_edge_supports_configuration x hn hnoThree
   let P : RawPolygon := ⟨hullCount x, fun i => x (σ i)⟩
   have hcount : 3 ≤ P.n := by simpa [P] using three_le_hullCount hn hnoThree
@@ -577,7 +580,7 @@ theorem exists_strictlyConvexRawPolygon_of_hullChain
     have hnextNotI : P.next i ≠ P.next (P.prev i) := by
       simpa [P.next_prev] using (hnextNe i).symm
     simpa [P.next_prev] using hSC (P.prev i) (P.next i) (hprevNeNext i).symm hnextNotI
-  exact ⟨σ, hσ, hσhull, hsupport, hclosing, hSC, hLC⟩
+  exact ⟨σ, hσ, hσhull, hsupport, hclosing, hSC, hLC, hseq⟩
 
 /-- The closing side of the strictly convex hull-chain enumeration supports
 the full input configuration as well. -/
@@ -590,7 +593,7 @@ theorem hullChain_closing_edge_supports_configuration
         0 ≤ orient (x (σ ⟨hullCount x - 1,
             by have hh := three_le_hullCount hn hnoThree; omega⟩))
           (x (σ ⟨0, by have hh := three_le_hullCount hn hnoThree; omega⟩)) (x k) := by
-  obtain ⟨σ, hσ, _, _, hclosing⟩ :=
+  obtain ⟨σ, hσ, _, _, hclosing, _⟩ :=
     hullChain_internal_edge_supports_configuration x hn hnoThree
   exact ⟨σ, hσ, hclosing⟩
 
@@ -1167,10 +1170,11 @@ theorem hullChain_edges_mem
       (∀ e ∈ K.edges, (K.incidentTriangles e).card = 1 →
         ∃ i : Fin (hullCount x), e = {σ i,
           σ ⟨(i.val + 1) % hullCount x,
-            Nat.mod_lt _ (by have hh := three_le_hullCount hn hnoThree; omega)⟩}) := by
-  obtain ⟨σ, hσ, hσhull, hsupport, hclosing, hSC, hLC⟩ :=
+            Nat.mod_lt _ (by have hh := three_le_hullCount hn hnoThree; omega)⟩}) ∧
+      StrictlyConvexSeq (x ∘ σ) := by
+  obtain ⟨σ, hσ, hσhull, hsupport, hclosing, hSC, hLC, hseq⟩ :=
     exists_strictlyConvexRawPolygon_of_hullChain x hn hnoThree
-  refine ⟨σ, hσ, ?_, ?_, ?_⟩
+  refine ⟨σ, hσ, ?_, ?_, ?_, hseq⟩
   · intro i hi
     let j : Fin (hullCount x) := ⟨i.val + 1, hi⟩
     have hij : i ≠ j := by
@@ -1287,8 +1291,8 @@ theorem perimeter_eq_hullChain_sideLengthSum
         edgeLength (x := x) {σ i,
           σ ((⟨hullCount x, fun j => x (σ j)⟩ : RawPolygon).next i)} ∧
       (K.edges.filter (fun e => (K.incidentTriangles e).card = 1)).card =
-        hullCount x := by
-  obtain ⟨σ, hσ, hforward, hclosing, hconverse⟩ :=
+        hullCount x ∧ StrictlyConvexSeq (x ∘ σ) := by
+  obtain ⟨σ, hσ, hforward, hclosing, hconverse, hseq⟩ :=
     K.hullChain_edges_mem hn hnoThree hreal hpositive
   let P : RawPolygon := ⟨hullCount x, fun j => x (σ j)⟩
   let side : Fin P.n → Finset (Fin n) := fun i => {σ i, σ (P.next i)}
@@ -1363,7 +1367,7 @@ theorem perimeter_eq_hullChain_sideLengthSum
   have hsum := Finset.sum_image (s := (Finset.univ : Finset (Fin P.n)))
     (g := side) (f := fun e => edgeLength (x := x) e)
     (fun i _ j _ hij => hSideInjective hij)
-  refine ⟨σ, hσ, ?_, ?_⟩
+  refine ⟨σ, hσ, ?_, ?_, hseq⟩
   · change (∑ e ∈ Finset.univ.image side, edgeLength (x := x) e) =
       ∑ i : Fin P.n, edgeLength (x := x) (side i)
     simpa [P, side] using hsum
@@ -1374,6 +1378,52 @@ theorem perimeter_eq_hullChain_sideLengthSum
     change boundary.card = hullCount x
     rw [hboundary]
     exact hcardSides
+
+/-- The weighted boundary perimeter of a full triangulation of a point set
+contained in a disk is bounded by the circumference of that disk. -/
+theorem perimeter_le_two_pi_mul_radius_of_hull_in_disk
+    (K : PlanarSimplicialComplex x) (hn : 3 ≤ n)
+    (hnoThree : NoThreeCollinear x)
+    (hreal : K.realization = convexHull ℝ (Set.range x))
+    (hpositive : ∀ e ∈ K.edges, 0 < (K.incidentTriangles e).card)
+    {ρ : ℝ} (hbound : ∀ i, ‖x i‖ ≤ ρ) :
+    K.perimeter ≤ 2 * Real.pi * ρ := by
+  obtain ⟨σ, hσ, hperim, _, hseq⟩ :=
+    K.perimeter_eq_hullChain_sideLengthSum hn hnoThree hreal hpositive
+  let P : RawPolygon := ⟨hullCount x, fun i => x (σ i)⟩
+  have hPbound : 3 ≤ P.n := by
+    simpa [P] using three_le_hullCount hn hnoThree
+  haveI : NeZero P.n := ⟨by omega⟩
+  have hnextEq (i : Fin P.n) : P.next i = i + 1 := by
+    apply Fin.ext
+    rw [P.val_next_eq_ite, Fin.val_add]
+    by_cases hi : i.val + 1 < P.n
+    · simp [Nat.mod_eq_of_lt hi]
+      exact Nat.ne_of_lt hi
+    · have heq : i.val + 1 = P.n := by omega
+      simp [heq]
+  have hnextNe (i : Fin P.n) : i ≠ P.next i := by
+    rw [hnextEq]
+    exact (fin_three_consecutive hPbound i).1
+  have hlength :
+      (∑ i : Fin P.n, edgeLength (x := x) {σ i, σ (P.next i)}) =
+        ∑ i : Fin P.n, ‖x (σ (i + 1)) - x (σ i)‖ := by
+    apply Finset.sum_congr rfl
+    intro i hi
+    rw [hnextEq]
+    have hσne : σ i ≠ σ (i + 1) := by
+      intro he
+      have he' : σ i = σ (P.next i) := by simpa [hnextEq] using he
+      exact hnextNe i (hσ he')
+    rw [edgeLength_pair_eq_dist hσne, dist_eq_norm]
+    rw [norm_sub_rev]
+  have hperim' : K.perimeter =
+      ∑ i : Fin P.n, edgeLength (x := x) {σ i, σ (P.next i)} := by
+    simpa [P] using hperim
+  have hseqBound := strictlyConvexSeq_perimeter_le_two_pi_mul_radius
+    hPbound hseq (fun i => hbound (σ i))
+  rw [hperim', hlength]
+  simpa [Function.comp] using hseqBound
 
 /-- A triangle and an edge on the opposite side of one of its supporting
 diagonals meet only at their shared endpoint. The separating linear
@@ -2305,7 +2355,7 @@ theorem exists_generalPosition_hullComplex_boundaryData
   have hvertexCard : K.vertices.card = n := by
     rw [card_vertices_eq_vertexIndices_card, hvertices]
     simp
-  obtain ⟨σ, hσ, hperimeter, hboundary⟩ :=
+  obtain ⟨σ, hσ, hperimeter, hboundary, _⟩ :=
     K.perimeter_eq_hullChain_sideLengthSum hn hx hrealization hpositive
   have heuler := K.eulerCharacteristic_eq_one_of_triangulation_counts
     hvertexCard htriangles hincidence hboundary
@@ -5148,7 +5198,7 @@ theorem exists_generalPosition_oler_complex_bound
   obtain ⟨K, hvertices, hrealization, harea, hperimeter, hpositive,
       htriangles, hincidence⟩ :=
     exists_planarComplex_of_generalPositionTriangulation x hn hx
-  obtain ⟨_, _, _, hboundary⟩ :=
+  obtain ⟨_, _, _, hboundary, _⟩ :=
     K.perimeter_eq_hullChain_sideLengthSum hn hx hrealization hpositive
   have hvertexCard : K.vertices.card = n := by
     rw [card_vertices_eq_vertexIndices_card, hvertices]
@@ -5163,6 +5213,56 @@ theorem exists_generalPosition_oler_complex_bound
   have hbound := PlanarSimplicialComplex.oler_global_bound K hsepK
   rw [hvertexCard] at hbound
   simpa [PlanarSimplicialComplex.olerFunctional, harea, heuler] using hbound
+
+
+/-- Oler's estimate for a general-position separated point set in a disk,
+with the hull perimeter term replaced by the containing disk circumference. -/
+theorem generalPosition_oler_bound_in_disk
+    {n : ℕ} (x : Fin n → Point2D) (hn : 3 ≤ n) (hx : NoThreeCollinear x)
+    (hsep : ∀ i j, i ≠ j → 1 ≤ dist (x i) (x j))
+    {ρ : ℝ} (hpoints : ∀ i, ‖x i‖ ≤ ρ) :
+    (n : ℝ) ≤ (2 / Real.sqrt 3) *
+      (volume (convexHull ℝ (Set.range x))).toReal + Real.pi * ρ + 1 := by
+  obtain ⟨K, hvertices, hreal, harea, _, hpositive,
+      htriangles, hincidence⟩ :=
+    exists_planarComplex_of_generalPositionTriangulation x hn hx
+  obtain ⟨_, _, _, hboundary, _⟩ :=
+    K.perimeter_eq_hullChain_sideLengthSum hn hx hreal hpositive
+  have hvertexCard : K.vertices.card = n := by
+    rw [card_vertices_eq_vertexIndices_card, hvertices]
+    simp
+  have heuler := K.eulerCharacteristic_eq_one_of_triangulation_counts
+    hvertexCard htriangles hincidence hboundary
+  have hsepK : ∀ i ∈ K.vertexIndices, ∀ j ∈ K.vertexIndices,
+      i ≠ j → 1 ≤ dist (x i) (x j) := by
+    intro i _ j _ hij
+    exact hsep i j hij
+  have hglobal := K.oler_global_bound hsepK
+  rw [hvertexCard] at hglobal
+  have hglobal' : (n : ℝ) ≤ (2 / Real.sqrt 3) *
+      (volume (convexHull ℝ (Set.range x))).toReal + K.perimeter / 2 + 1 := by
+    simpa [PlanarSimplicialComplex.olerFunctional, harea, heuler] using hglobal
+  have hperimeter := K.perimeter_le_two_pi_mul_radius_of_hull_in_disk
+    hn hx hreal hpositive hpoints
+  have hhalf : K.perimeter / 2 ≤ Real.pi * ρ := by nlinarith [hperimeter]
+  linarith [hglobal', hhalf]
+
+/-- The general-position Oler bound specialized to a disk using its area.
+This yields the classical quadratic term and linear boundary correction. -/
+theorem generalPosition_oler_area_bound_in_disk
+    {n : ℕ} (x : Fin n → Point2D) (hn : 3 ≤ n) (hx : NoThreeCollinear x)
+    (hsep : ∀ i j, i ≠ j → 1 ≤ dist (x i) (x j))
+    {ρ : ℝ} (hpoints : ∀ i, ‖x i‖ ≤ ρ) :
+    (n : ℝ) ≤ (2 / Real.sqrt 3) * (Real.pi * ρ ^ 2) +
+      Real.pi * ρ + 1 := by
+  have hρ : 0 ≤ ρ := by
+    have hzero := hpoints ⟨0, by omega⟩
+    exact le_trans (norm_nonneg _) hzero
+  have harea := convexHull_volume_le_disk hρ hpoints
+  have hcoeff : 0 ≤ 2 / Real.sqrt 3 := by positivity
+  have harea' := mul_le_mul_of_nonneg_left harea hcoeff
+  have hbound := generalPosition_oler_bound_in_disk x hn hx hsep hpoints
+  linarith [harea']
 
 
 
