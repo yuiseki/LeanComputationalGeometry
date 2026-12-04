@@ -3738,6 +3738,14 @@ builds it.
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.integral_rotated_l1_sum
 
+/-- info: 'ComputationalGeometry.lf_eq_inner' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.lf_eq_inner
+
+/-- info: 'ComputationalGeometry.abs_lf_le_norm_of_norm_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.abs_lf_le_norm_of_norm_eq_one
+
 /-- info: 'ComputationalGeometry.mem_strip' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.mem_strip

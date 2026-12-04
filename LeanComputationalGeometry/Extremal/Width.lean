@@ -1,5 +1,6 @@
 import LeanComputationalGeometry.Extremal.ConvexPolygon
 import LeanComputationalGeometry.Extremal.OrderType
+import LeanComputationalGeometry.Distance
 import Mathlib.Analysis.SpecialFunctions.Complex.Arg
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
@@ -150,6 +151,22 @@ theorem integral_rotated_l1_vector (v : Point2D) :
     _ = ‖v‖ * ∫ θ in (0 : ℝ)..(Real.pi / 2),
         quarterTurnAbsSum (θ + z.arg) := intervalIntegral.integral_const_mul ‖v‖ _
     _ = 2 * ‖v‖ := by rw [integral_quarterTurnAbsSum_shift]; ring
+
+/-- The linear functional `lf` is the inner product with its coefficient
+vector. -/
+theorem lf_eq_inner (α β : ℝ) (p : Point2D) :
+    lf α β p = inner ℝ (Point2D.mk α β) p := by
+  rw [inner_eq_dot]
+  simp [lf, dot]
+
+/-- A unit coefficient vector makes `lf` bounded by the Euclidean norm. -/
+theorem abs_lf_le_norm_of_norm_eq_one {α β : ℝ} (p : Point2D)
+    (hdir : ‖Point2D.mk α β‖ = 1) : |lf α β p| ≤ ‖p‖ := by
+  rw [lf_eq_inner]
+  calc
+    |inner ℝ (Point2D.mk α β) p| ≤ ‖Point2D.mk α β‖ * ‖p‖ :=
+      abs_real_inner_le_norm _ _
+    _ = ‖p‖ := by rw [hdir]; ring
 
 /-- Rotational averaging commutes with a finite sum of planar edge vectors.
 This is the integration form needed to compare total polygonal perimeter
