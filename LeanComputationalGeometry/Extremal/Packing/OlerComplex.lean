@@ -640,6 +640,30 @@ theorem incidentTriangles_nonempty_ofTriangleFamily
     exact Finset.mem_filter.mpr ⟨hAtriangle, hsub⟩
   exact Finset.card_pos.mpr ⟨A, hincident⟩
 
+/-- The triangle-count and incidence-count identities imply Euler
+characteristic one as soon as the one-triangle edges have the hull-vertex
+count. This isolates the remaining geometric boundary-edge count. -/
+theorem eulerCharacteristic_eq_one_of_triangulation_counts
+    (K : PlanarSimplicialComplex x) {n h : ℕ}
+    (hvertices : K.vertices.card = n)
+    (htriangles : K.triangles.card + h + 2 = 2 * n)
+    (hincidence : 2 * K.edges.card =
+      3 * K.triangles.card +
+        (K.edges.filter (fun e => (K.incidentTriangles e).card = 1)).card)
+    (hboundary : (K.edges.filter (fun e => (K.incidentTriangles e).card = 1)).card = h) :
+    K.eulerCharacteristic = 1 := by
+  have htrianglesZ : (K.triangles.card : ℤ) + h + 2 = 2 * n := by
+    exact_mod_cast htriangles
+  have hincidenceZ : 2 * (K.edges.card : ℤ) =
+      3 * (K.triangles.card : ℤ) +
+        ((K.edges.filter (fun e => (K.incidentTriangles e).card = 1)).card : ℤ) := by
+    exact_mod_cast hincidence
+  have hboundaryZ :
+      ((K.edges.filter (fun e => (K.incidentTriangles e).card = 1)).card : ℤ) = h := by
+    exact_mod_cast hboundary
+  rw [eulerCharacteristic, hvertices]
+  omega
+
 /-- A triangle-family complex has perimeter equal to the length sum of its
 edges incident to exactly one carrier triangle. -/
 theorem perimeter_ofTriangleFamily_eq_boundaryEdgeSum
