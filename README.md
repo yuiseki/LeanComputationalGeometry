@@ -395,12 +395,14 @@ reuses `IsSep` rather than duplicating it. See the
 audited foundations, external specification snapshot, and staged proof targets. The standalone
 angular proof for the exact Leaps `RadicalLowerBound` statements at N=4,6,7 has passed the
 official certificate ingestion checker on the fixed external snapshot. The document records the
-reproducible installation and verification command. The Folkman–Graham induction now proves the
-Oler functional inequality for finite planar simplicial complexes, including disconnected complexes,
-holes, and isolated faces. A general-position triangulation bridge also identifies its area term with
-the convex-hull measure and yields a point-count bound with the complex perimeter and Euler terms.
-Identifying those terms with the convex-hull boundary for arbitrary and degenerate configurations,
-and deriving the disk and explicit circle-packing lower bounds, remain unfinished.
+reproducible installation and verification command. The Folkman–Graham induction proves the Oler
+functional inequality for finite planar simplicial complexes, including disconnected complexes,
+holes, and isolated faces. A general-position triangulation bridge identifies its area term with the
+convex-hull measure. `oler_bound_in_disk` removes general position by perturbation and a limit;
+`oler_unit_circle_packing_bound` gives the Oler inequality for unit-circle centers.
+`oler_unit_circle_packing_radius_gt_rational_threshold` proves strict rational container-radius
+bounds for `n = 22,…,36`. Direct convex-hull perimeter and Euler identification for arbitrary
+degenerate configurations remain open.
 
 ### One-dimensional searching and cost bounds
 

@@ -570,9 +570,16 @@ non-isolated-edge condition, it also proves that every hull side has exactly
 one incident triangle. Classifying every one-triangle edge as a hull side
 remains necessary to match the complex and hull perimeters and finish the
 Euler step.
-This is a local incidence lemma only; it does not yet establish that a proposed
-edge flip intersects every retained simplex in the required shared face, so the
-convex-hull perimeter/Euler specialization and numeric Oler bound remain open.
+The flip construction and the full Folkman–Graham induction are now in place:
+`oler_global_bound` proves the functional inequality for finite complexes,
+including holes, isolated faces, and disconnected components. A
+general-position triangulation gives the convex-hull area term. The latest
+extension removes the general-position assumption for disk bounds by expanding
+and perturbing the configuration and then taking a limit. The circle packing
+specialization and exact rational radius thresholds for 22–36 now follow.
+The remaining Oler gap is the requested direct convex-hull specialization for
+arbitrary (including degenerate) finite point sets, with its perimeter and
+Euler characteristic identified without a general-position assumption.
 
 The Oler algebraic circle step is now formalized independently of that missing
 geometry. `oler_disk_radius_lower_bound` inverts

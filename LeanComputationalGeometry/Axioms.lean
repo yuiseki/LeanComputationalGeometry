@@ -5508,6 +5508,18 @@ builds it.
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.PlanarSimplicialComplex.generalPosition_oler_area_bound_in_disk
 
+/-- info: 'ComputationalGeometry.PlanarSimplicialComplex.oler_bound_in_disk' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.PlanarSimplicialComplex.oler_bound_in_disk
+
+/-- info: 'ComputationalGeometry.PlanarSimplicialComplex.oler_unit_circle_packing_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.PlanarSimplicialComplex.oler_unit_circle_packing_bound
+
+/-- info: 'ComputationalGeometry.PlanarSimplicialComplex.oler_unit_circle_packing_radius_gt_rational_threshold' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.PlanarSimplicialComplex.oler_unit_circle_packing_radius_gt_rational_threshold
+
 /-- info: 'ComputationalGeometry.PlanarSimplicialComplex.orientationZero_isNowhereDense' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.PlanarSimplicialComplex.orientationZero_isNowhereDense

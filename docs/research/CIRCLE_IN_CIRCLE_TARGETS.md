@@ -361,7 +361,7 @@ formalized here.
 
 | Method | Mathematical route and likely payoff | Existing connection | Main formalization cost / boundary issue | Priority |
 |---|---|---|---|---|
-| Oler finite packing inequality | For a finite set with separation at least `2` in a compact convex planar region `C`, scaling Oler's unit-separation inequality gives `n ≤ Area(C)/(2√3) + Perimeter(C)/4 + 1`. Applying it to the radius-`b` disk of admissible centers (`b = R−1`) would give a quadratic lower bound on `R`. | `oler_global_bound` proves the Folkman–Graham functional inequality for finite planar simplicial complexes. `exists_generalPosition_oler_complex_bound` connects it to a general-position point set and convex-hull area. | Still prove Euler characteristic `1` and perimeter equality with the convex-hull boundary, extend the hull construction to degenerate configurations, then evaluate disk area/perimeter. | Active highest-priority target. |
+| Oler finite packing inequality | For unit circles in a radius-`R` container, `n ≤ π(R−1)²/(2√3) + π(R−1)/2 + 1`. | `oler_global_bound` proves the Folkman–Graham functional inequality. `oler_bound_in_disk` removes general position by perturbation and a limit. `oler_unit_circle_packing_bound` proves the circle specialization, and `oler_unit_circle_packing_radius_gt_rational_threshold` gives exact rational strict bounds for `n = 22,…,36`. | The direct convex-hull perimeter/Euler specialization for arbitrary degenerate point sets is still open; disk and circle bounds avoid that specialization. | Disk and circle target proved. |
 | Pirl angular/radial estimates | Combine cyclic angular gaps with radial constraints to improve on the simple minimum-angle bound for selected `n`. | `AngularOrder`, `RadialDistance`, and exact circle geometry are available; Pirl's [1969 unit-disk minimum-distance paper](https://onlinelibrary.wiley.com/doi/abs/10.1002/mana.19690400110) is the classical source, and the [2026 five-case paper](https://nor-git.pages.dev/circle-packing/paper.pdf) gives a detailed related radial/angular workflow. | Case splits depend on radial types and cyclic order; a reusable theorem is harder than the current all-`n` angle bound. | High for specialized bounds after Oler. |
 | Delaunay triangulation and convex-hull area | Sum triangle area or angle constraints over a Delaunay triangulation of the centers, retaining boundary edges explicitly. This can use the existing empty-circle predicates and hull machinery. | `Delaunay.lean`, exact predicates, and polygon area modules already exist. | Cocircular degeneracies require a triangulation convention; packing constraints apply to edges, while useful lower bounds need control of triangle shape and boundary contribution. | Medium; promising for equality/certificate analysis. |
 | Voronoi cells | Bound each center's clipped Voronoi cell area from separation, then sum cell areas to cover the center domain. | `Voronoi.lean` and `VoronoiCover.lean` already handle cells and finite convex-polygon coverage. | Unbounded cells and cells clipped by the container boundary do not have the same regular hexagon estimate as interior cells; a rigorous boundary correction is essential. | Medium, after a saturation/boundary decomposition. |
@@ -422,12 +422,14 @@ same trapezoid also has every side at least `1`, while its perimeter exceeds
 `4 A / √3 + 2` (where `A` is its area). This formally refutes that perimeter estimate
 for arbitrary convex quadrilaterals, even with unit minimum side length; its geometric
 hypotheses cannot be dropped. The simplicial-complex counting/Euler argument is now completed:
-at `ef6deda`, `PlanarSimplicialComplex.oler_global_bound` proves
+`PlanarSimplicialComplex.oler_global_bound` proves
 `V ≤ (2 / √3) A + P / 2 + χ` for finite complexes with pairwise unit-separated vertices,
 including holes, isolated faces, and disconnected components. The two-face deletion derives the
-alternate-diagonal comparison from constrained edge-length minimization. Circle-packing bounds
-still require the convex-hull specialization for degenerate configurations and the disk area and
-perimeter connection; this theorem has not yet yielded a numeric circle-in-circle lower bound.
+alternate-diagonal comparison from constrained edge-length minimization. A perturbation limit now
+proves the disk-area Oler bound for arbitrary configurations, so disk and unit-circle bounds no
+longer require the degenerate convex-hull perimeter/Euler specialization. Exact rational thresholds
+for `n = 22,…,36` are unconditional for unit-circle packings. The direct convex-hull statement for
+arbitrary finite configurations remains open.
 
 At `793deaa`, `exists_planarComplex_of_generalPositionTriangulation` reuses
 `exists_triangulation_full` to construct a face-to-face complex with every indexed point as a vertex

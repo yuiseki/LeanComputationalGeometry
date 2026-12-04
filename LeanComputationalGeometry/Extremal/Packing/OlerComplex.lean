@@ -6,12 +6,17 @@ import LeanComputationalGeometry.Extremal.Width
 import LeanComputationalGeometry.Extremal.TriangulationFaces
 import LeanComputationalGeometry.Polygon.ConvexBoundary
 import Mathlib.Topology.GDelta.Basic
+import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.Topology.Order.OrderClosed
+import Mathlib.Topology.Basic
 
 /-! # Oler estimates for finite planar simplicial complexes -/
 
 namespace ComputationalGeometry
 
 open MeasureTheory
+open Filter
+open scoped Topology
 
 namespace PlanarSimplicialComplex
 
@@ -5263,6 +5268,133 @@ theorem generalPosition_oler_area_bound_in_disk
   have harea' := mul_le_mul_of_nonneg_left harea hcoeff
   have hbound := generalPosition_oler_bound_in_disk x hn hx hsep hpoints
   linarith [harea']
+
+/-- Oler's disk estimate for an arbitrary finite separated configuration.
+The no-three-collinear hypothesis is removed by first expanding the
+configuration slightly, perturbing it into general position, and then taking
+the limit as the expansion tends to zero. -/
+theorem oler_bound_in_disk
+    {n : ℕ} (x : Fin n → Point2D) (hn : 3 ≤ n)
+    (hsep : ∀ i j, i ≠ j → 1 ≤ dist (x i) (x j))
+    {ρ : ℝ} (hpoints : ∀ i, ‖x i‖ ≤ ρ) :
+    (n : ℝ) ≤ (2 / Real.sqrt 3) * (Real.pi * ρ ^ 2) + Real.pi * ρ + 1 := by
+  let ε : ℕ → ℝ := fun k => 1 / (k + 1)
+  let expanded (k : ℕ) (i : Fin n) : Point2D := (1 + 2 * ε k) • x i
+  let radius (k : ℕ) : ℝ := (1 + 2 * ε k) * ρ + ε k
+  have hε (k : ℕ) : 0 < ε k := by
+    dsimp [ε]
+    positivity
+  have hgen (k : ℕ) : ∃ y : Fin n → Point2D,
+      Function.Injective y ∧ NoThreeCollinear y ∧
+        (∀ i j, i ≠ j → 1 ≤ dist (y i) (y j)) ∧
+        (∀ i, ‖y i‖ ≤ radius k) := by
+    obtain ⟨y, hyinj, hygp, hyclose⟩ :=
+      exists_close_generalPosition_configuration (expanded k) (hε k)
+    refine ⟨y, hyinj, hygp, ?_, ?_⟩
+    · intro i j hij
+      have hscale : dist (expanded k i) (expanded k j) =
+          (1 + 2 * ε k) * dist (x i) (x j) := by
+        simp [expanded, dist_smul₀, abs_of_pos (by positivity : 0 < 1 + 2 * ε k)]
+      have htriangle := dist_triangle (expanded k i) (y i) (expanded k j)
+      have htriangle' := dist_triangle (y i) (y j) (expanded k j)
+      have hci := hyclose i
+      have hcj := hyclose j
+      rw [dist_comm (y j) (expanded k j)] at htriangle'
+      rw [hscale] at htriangle
+      have hdist : (1 + 2 * ε k) ≤ dist (expanded k i) (expanded k j) := by
+        rw [hscale]
+        have hcoef : 0 ≤ (1 + 2 * ε k) := by positivity
+        simpa using mul_le_mul_of_nonneg_left (hsep i j hij) hcoef
+      calc
+        1 ≤ (1 + 2 * ε k) - 2 * ε k := by
+          have heq : (1 + 2 * ε k) - 2 * ε k = 1 := by ring
+          rw [heq]
+        _ ≤ dist (expanded k i) (expanded k j) -
+            dist (expanded k i) (y i) - dist (expanded k j) (y j) := by
+          nlinarith [hci, hcj, hdist]
+        _ ≤ dist (y i) (y j) := by
+          nlinarith [htriangle, htriangle']
+    · intro i
+      have hnormdiff : ‖y i - expanded k i‖ = dist (expanded k i) (y i) := by
+        rw [dist_eq_norm, norm_sub_rev]
+      have hnorm : ‖expanded k i‖ = (1 + 2 * ε k) * ‖x i‖ := by
+        simp [expanded, norm_smul, abs_of_pos (by positivity : 0 < 1 + 2 * ε k)]
+      calc
+        ‖y i‖ = ‖expanded k i + (y i - expanded k i)‖ := by congr 1; abel
+        _ ≤ ‖expanded k i‖ + ‖y i - expanded k i‖ := norm_add_le _ _
+        _ ≤ (1 + 2 * ε k) * ρ + ε k := by
+          rw [hnorm, hnormdiff]
+          have := hyclose i
+          have hcoef : 0 ≤ 1 + 2 * ε k := by positivity
+          nlinarith [mul_le_mul_of_nonneg_left (hpoints i) hcoef]
+  have hbound (k : ℕ) : (n : ℝ) ≤
+      (2 / Real.sqrt 3) * (Real.pi * (radius k) ^ 2) +
+        Real.pi * radius k + 1 := by
+    obtain ⟨y, _, hygp, hysep, hypts⟩ := hgen k
+    exact generalPosition_oler_area_bound_in_disk y hn hygp hysep hypts
+  have hεlim : Filter.Tendsto ε Filter.atTop (𝓝 0) := by
+    change Filter.Tendsto (fun k : ℕ => (1 : ℝ) / (k + 1)) Filter.atTop (𝓝 0)
+    exact tendsto_one_div_add_atTop_nhds_zero_nat
+  have hrlim : Filter.Tendsto radius Filter.atTop (𝓝 ρ) := by
+    have hcont : ContinuousAt (fun t : ℝ => (1 + 2 * t) * ρ + t) 0 := by
+      fun_prop
+    change Filter.Tendsto ((fun t : ℝ => (1 + 2 * t) * ρ + t) ∘ ε)
+      Filter.atTop (𝓝 ρ)
+    simpa using hcont.tendsto.comp hεlim
+  have hboundlim : Filter.Tendsto
+      (fun k : ℕ => (2 / Real.sqrt 3) * (Real.pi * (radius k) ^ 2) +
+        Real.pi * radius k + 1) Filter.atTop
+      (𝓝 ((2 / Real.sqrt 3) * (Real.pi * ρ ^ 2) + Real.pi * ρ + 1)) := by
+    have hcont : ContinuousAt
+        (fun r : ℝ => (2 / Real.sqrt 3) * (Real.pi * r ^ 2) + Real.pi * r + 1) ρ := by
+      fun_prop
+    change Filter.Tendsto
+      ((fun r : ℝ => (2 / Real.sqrt 3) * (Real.pi * r ^ 2) + Real.pi * r + 1) ∘ radius)
+      Filter.atTop (𝓝 ((2 / Real.sqrt 3) * (Real.pi * ρ ^ 2) + Real.pi * ρ + 1))
+    exact hcont.tendsto.comp hrlim
+  exact le_of_tendsto_of_tendsto' tendsto_const_nhds hboundlim hbound
+
+/-- Oler's inequality for centers of unit disks in an arbitrary disk
+container. The centers need only be pairwise separated by at least two; no
+general-position assumption is required. -/
+theorem oler_unit_circle_packing_bound
+    {n : ℕ} (x : Fin n → Point2D) (hn : 3 ≤ n)
+    (hsep : ∀ i j, i ≠ j → 2 ≤ dist (x i) (x j))
+    {R : ℝ} (hcenters : ∀ i, ‖x i‖ ≤ R - 1) :
+    (n : ℝ) ≤ Real.pi * (R - 1) ^ 2 / (2 * Real.sqrt 3) +
+      Real.pi * (R - 1) / 2 + 1 := by
+  let y : Fin n → Point2D := fun i => (1 / 2 : ℝ) • x i
+  have hysep : ∀ i j, i ≠ j → 1 ≤ dist (y i) (y j) := by
+    intro i j hij
+    have hdist : dist (y i) (y j) = (1 / 2 : ℝ) * dist (x i) (x j) := by
+      simp [y, dist_smul₀]
+    rw [hdist]
+    nlinarith [hsep i j hij]
+  have hypts : ∀ i, ‖y i‖ ≤ (R - 1) / 2 := by
+    intro i
+    have hnorm : ‖y i‖ = (1 / 2 : ℝ) * ‖x i‖ := by
+      simp [y, norm_smul]
+    rw [hnorm]
+    nlinarith [hcenters i]
+  have hbound := oler_bound_in_disk y hn hysep hypts
+  have hquad : (2 / Real.sqrt 3) *
+      (Real.pi * ((R - 1) / 2) ^ 2) =
+        Real.pi * (R - 1) ^ 2 / (2 * Real.sqrt 3) := by ring
+  rw [hquad] at hbound
+  have hlinear : Real.pi * ((R - 1) / 2) = Real.pi * (R - 1) / 2 := by ring
+  rw [hlinear] at hbound
+  exact hbound
+
+/-- The rational Oler thresholds give strict container-radius lower bounds
+for every packing size from 22 through 36. -/
+theorem oler_unit_circle_packing_radius_gt_rational_threshold
+    {n : ℕ} {R : ℝ} (hn₁ : 22 ≤ n) (hn₂ : n ≤ 36)
+    (hR : 1 ≤ R) (x : Fin n → Point2D)
+    (hsep : ∀ i j, i ≠ j → 2 ≤ dist (x i) (x j))
+    (hcenters : ∀ i, ‖x i‖ ≤ R - 1) :
+    1 + (olerRationalCenterThreshold n : ℝ) < R := by
+  have hbound := oler_unit_circle_packing_bound x (by omega) hsep hcenters
+  exact oler_unit_disk_container_radius_gt_rational_threshold hn₁ hn₂ hR hbound
 
 
 
