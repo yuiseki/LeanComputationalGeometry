@@ -5261,3 +5261,23 @@ builds it.
 /-- info: 'ComputationalGeometry.orient_mul_map_sub_eq_of_map_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.orient_mul_map_sub_eq_of_map_eq
+
+/-- info: 'ComputationalGeometry.PlanarSimplicialComplex.simplexHull_subset_edge_inter_triangle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.PlanarSimplicialComplex.simplexHull_subset_edge_inter_triangle
+
+/-- info: 'ComputationalGeometry.PlanarSimplicialComplex.simplexHull_inter_triangle_of_subset' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.PlanarSimplicialComplex.simplexHull_inter_triangle_of_subset
+
+/-- info: 'ComputationalGeometry.PlanarSimplicialComplex.newFlipTriangle_outerSide_intersections' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.PlanarSimplicialComplex.newFlipTriangle_outerSide_intersections
+
+/-- info: 'ComputationalGeometry.PlanarSimplicialComplex.retainedFace_intersects_firstFlipTriangle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.PlanarSimplicialComplex.retainedFace_intersects_firstFlipTriangle
+
+/-- info: 'ComputationalGeometry.PlanarSimplicialComplex.retainedFace_intersects_secondFlipTriangle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.PlanarSimplicialComplex.retainedFace_intersects_secondFlipTriangle
