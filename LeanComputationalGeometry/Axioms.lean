@@ -3730,6 +3730,10 @@ builds it.
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.rect_perimeter_eq
 
+/-- info: 'ComputationalGeometry.strictlyConvexSeq_perimeter_eq_integral_width' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.strictlyConvexSeq_perimeter_eq_integral_width
+
 /-- info: 'ComputationalGeometry.integral_rotated_l1_vector' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.integral_rotated_l1_vector

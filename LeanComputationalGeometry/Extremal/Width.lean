@@ -296,6 +296,98 @@ theorem rect_perimeter_eq {V : Fin n → Point2D} (hn : 3 ≤ n) (hV : StrictlyC
       2 * (widthFn V α β + widthFn V (-β) α) := by
   rw [sum_add_distrib, sum_abs_lf_eq_two_width hn hV, sum_abs_lf_eq_two_width hn hV]; ring
 
+/-- Cauchy's perimeter formula for a strictly convex polygon: its perimeter
+is the integral of its width over all unoriented directions. -/
+theorem strictlyConvexSeq_perimeter_eq_integral_width
+    {V : Fin n → Point2D} (hn : 3 ≤ n) (hV : StrictlyConvexSeq V) :
+    (∑ i, ‖V (i + 1) - V i‖) =
+      ∫ θ in (0 : ℝ)..Real.pi, widthFn V (Real.cos θ) (Real.sin θ) := by
+  let edges : Fin n → Point2D := fun i => V (i + 1) - V i
+  let f : ℝ → ℝ := fun θ => ∑ i,
+    (|lf (Real.cos θ) (-Real.sin θ) (edges i)| +
+      |lf (Real.sin θ) (Real.cos θ) (edges i)|)
+  let w : ℝ → ℝ := fun θ => widthFn V (Real.cos θ) (Real.sin θ)
+  have hwcont : Continuous w := by
+    dsimp [w, widthFn]
+    have hplus : Continuous (fun θ => supportFn V (Real.cos θ) (Real.sin θ)) := by
+      unfold supportFn
+      apply Continuous.finset_sup'_apply univ_nonempty
+      intro i hi
+      dsimp [lf]
+      fun_prop
+    have hminus : Continuous (fun θ => supportFn V (-Real.cos θ) (-Real.sin θ)) := by
+      unfold supportFn
+      apply Continuous.finset_sup'_apply univ_nonempty
+      intro i hi
+      dsimp [lf]
+      fun_prop
+    exact hplus.add hminus
+  have hrect (θ : ℝ) : f θ = 2 * (w (Real.pi - θ) + w (Real.pi / 2 - θ)) := by
+    have h := rect_perimeter_eq hn hV (Real.cos θ) (-Real.sin θ)
+    have hfirst : w (Real.pi - θ) = widthFn V (Real.cos θ) (-Real.sin θ) := by
+      dsimp [w]
+      have hsymm (a b : ℝ) : widthFn V (-a) (-b) = widthFn V a b := by
+        unfold widthFn
+        simp only [neg_neg]
+        ring
+      rw [Real.cos_pi_sub, Real.sin_pi_sub]
+      simpa only [neg_neg] using hsymm (Real.cos θ) (-Real.sin θ)
+    have hsecond : w (Real.pi / 2 - θ) = widthFn V (Real.sin θ) (Real.cos θ) := by
+      dsimp [w]
+      rw [Real.cos_pi_div_two_sub, Real.sin_pi_div_two_sub]
+    have hsum : f θ = ∑ i,
+        (|lf (Real.cos θ) (-Real.sin θ) (V (i + 1)) -
+            lf (Real.cos θ) (-Real.sin θ) (V i)| +
+          |lf (Real.sin θ) (Real.cos θ) (V (i + 1)) -
+            lf (Real.sin θ) (Real.cos θ) (V i)|) := by
+      dsimp [f, edges]
+      apply Finset.sum_congr rfl
+      intro i hi
+      simp only [lf, x_sub, y_sub]
+      ring_nf
+    simp only [neg_neg] at h
+    calc
+      f θ = 2 * (widthFn V (Real.cos θ) (-Real.sin θ) +
+          widthFn V (Real.sin θ) (Real.cos θ)) := by rw [hsum, h]
+      _ = 2 * (w (Real.pi - θ) + w (Real.pi / 2 - θ)) := by rw [← hfirst, ← hsecond]
+  have hmean := integral_rotated_l1_sum edges
+  have hfrepr : (∫ θ in (0 : ℝ)..(Real.pi / 2), f θ) =
+      2 * ((∫ θ in (0 : ℝ)..(Real.pi / 2), w (Real.pi - θ)) +
+        ∫ θ in (0 : ℝ)..(Real.pi / 2), w (Real.pi / 2 - θ)) := by
+    have hw1 : Continuous (fun θ => w (Real.pi - θ)) := by fun_prop
+    have hw2 : Continuous (fun θ => w (Real.pi / 2 - θ)) := by fun_prop
+    simp only [f, w] at hmean ⊢
+    rw [intervalIntegral.integral_congr (fun θ _ => hrect θ)]
+    rw [intervalIntegral.integral_const_mul]
+    rw [intervalIntegral.integral_add
+      (f := fun θ => w (Real.pi - θ)) (g := fun θ => w (Real.pi / 2 - θ))
+      (hw1.intervalIntegrable 0 (Real.pi / 2))
+      (hw2.intervalIntegrable 0 (Real.pi / 2))]
+  have hfirstIntegral :
+      (∫ θ in (0 : ℝ)..(Real.pi / 2), w (Real.pi - θ)) =
+        ∫ θ in (Real.pi / 2)..Real.pi, w θ := by
+    rw [intervalIntegral.integral_comp_sub_left]
+    congr 1 <;> ring
+  have hsecondIntegral :
+      (∫ θ in (0 : ℝ)..(Real.pi / 2), w (Real.pi / 2 - θ)) =
+        ∫ θ in (0 : ℝ)..(Real.pi / 2), w θ := by
+    rw [intervalIntegral.integral_comp_sub_left]
+    congr 1 <;> ring
+  have hsplit :
+      (∫ θ in (Real.pi / 2)..Real.pi, w θ) +
+        ∫ θ in (0 : ℝ)..(Real.pi / 2), w θ =
+          ∫ θ in (0 : ℝ)..Real.pi, w θ := by
+    rw [add_comm]
+    exact intervalIntegral.integral_add_adjacent_intervals
+      (hwcont.intervalIntegrable 0 (Real.pi / 2))
+      (hwcont.intervalIntegrable (Real.pi / 2) Real.pi)
+  calc
+    (∑ i, ‖V (i + 1) - V i‖) = (1 / 2 : ℝ) *
+        (∫ θ in (0 : ℝ)..(Real.pi / 2), f θ) := by rw [hmean]; ring
+    _ = (∫ θ in (0 : ℝ)..(Real.pi / 2), w (Real.pi - θ)) +
+        ∫ θ in (0 : ℝ)..(Real.pi / 2), w (Real.pi / 2 - θ) := by rw [hfrepr]; ring
+    _ = ∫ θ in (0 : ℝ)..Real.pi, w θ := by rw [hfirstIntegral, hsecondIntegral, hsplit]
+
 /-- The Euclidean perimeter of a strictly convex polygon contained in a disk
 of radius `ρ` is at most the circumference of that disk. The proof averages
 the perimeters of its rotated bounding rectangles. -/
