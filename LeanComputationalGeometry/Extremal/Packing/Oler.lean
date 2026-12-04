@@ -381,4 +381,44 @@ theorem oler_quadrilateral_inequality_of_diagonal_data_of_ccw
   rw [← harea]
   exact hbound
 
+/-- **Quadratic inversion of the disk Oler bound.** If a nonnegative center
+radius `ρ` satisfies the Oler area-and-boundary estimate for `n` unit disks,
+then `ρ` is at least the positive root of the corresponding quadratic. This
+is the algebraic step from a packing-count upper bound to a container-radius
+lower bound. -/
+theorem oler_disk_radius_lower_bound {n : ℕ} {ρ : ℝ}
+    (hn : 1 ≤ n) (hρ : 0 ≤ ρ)
+    (hbound : (n : ℝ) ≤ Real.pi * ρ ^ 2 / (2 * Real.sqrt 3) +
+      Real.pi * ρ / 2 + 1) :
+    Real.sqrt (3 / 4 + (2 * Real.sqrt 3 / Real.pi) * ((n : ℝ) - 1)) -
+        Real.sqrt 3 / 2 ≤ ρ := by
+  have hscale : (2 * Real.sqrt 3 / Real.pi) * ((n : ℝ) - 1) ≤
+      ρ ^ 2 + Real.sqrt 3 * ρ := by
+    have h' : (n : ℝ) - 1 ≤ Real.pi * ρ ^ 2 / (2 * Real.sqrt 3) +
+        Real.pi * ρ / 2 := by linarith [hbound]
+    have hcoeff : (0 : ℝ) ≤ 2 * Real.sqrt 3 / Real.pi := by positivity
+    have h := mul_le_mul_of_nonneg_left h' hcoeff
+    have hpi : Real.pi ≠ 0 := ne_of_gt Real.pi_pos
+    have hsqrt : Real.sqrt 3 ≠ 0 := ne_of_gt (Real.sqrt_pos.2 (by norm_num))
+    have hmul : (2 * Real.sqrt 3 / Real.pi) *
+        (Real.pi * ρ ^ 2 / (2 * Real.sqrt 3) + Real.pi * ρ / 2) =
+        ρ ^ 2 + Real.sqrt 3 * ρ := by
+      field_simp [hpi, hsqrt]
+    rw [hmul] at h
+    exact h
+  have hrad : 0 ≤ 3 / 4 + (2 * Real.sqrt 3 / Real.pi) * ((n : ℝ) - 1) := by
+    have hn' : (1 : ℝ) ≤ n := by exact_mod_cast hn
+    positivity
+  have hsquare :
+      3 / 4 + (2 * Real.sqrt 3 / Real.pi) * ((n : ℝ) - 1) ≤
+        (ρ + Real.sqrt 3 / 2) ^ 2 := by
+    have hsqrt_sq : Real.sqrt 3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
+    nlinarith [hscale, hsqrt_sq]
+  have hroot :
+      Real.sqrt (3 / 4 + (2 * Real.sqrt 3 / Real.pi) * ((n : ℝ) - 1)) ≤
+        ρ + Real.sqrt 3 / 2 := by
+    apply (Real.sqrt_le_iff).2
+    exact ⟨by positivity, hsquare⟩
+  linarith
+
 end ComputationalGeometry

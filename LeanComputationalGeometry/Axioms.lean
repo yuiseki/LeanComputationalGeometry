@@ -4930,6 +4930,10 @@ builds it.
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.oler_quadrilateral_inequality_of_diagonal_data_of_ccw
 
+/-- info: 'ComputationalGeometry.oler_disk_radius_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.oler_disk_radius_lower_bound
+
 /-- info: 'ComputationalGeometry.RawPolygon.StrictlyConvex.quadrilateral_diagonal_orientations' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.RawPolygon.StrictlyConvex.quadrilateral_diagonal_orientations
