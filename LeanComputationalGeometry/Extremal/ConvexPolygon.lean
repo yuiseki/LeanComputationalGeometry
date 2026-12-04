@@ -159,6 +159,27 @@ three, in index order, turn left. -/
 def StrictlyConvexSeq {n : ℕ} (V : Fin n → Point2D) : Prop :=
   ∀ i j k : Fin n, i < j → j < k → 0 < orient (V i) (V j) (V k)
 
+/-- Every vertex of a strictly convex sequence lies strictly to the left of
+each nonclosing consecutive edge. The two cases use the ordered-triple
+orientation directly or after a cyclic rotation. -/
+theorem StrictlyConvexSeq.left_of_consecutive_edge
+    {n : ℕ} (V : Fin n → Point2D) (hV : StrictlyConvexSeq V)
+    {i k : Fin n} (hi : i.val + 1 < n) (hki : k ≠ i)
+    (hkn : k ≠ ⟨i.val + 1, hi⟩) :
+    0 < orient (V i) (V ⟨i.val + 1, hi⟩) (V k) := by
+  have hki' : k.val ≠ i.val := fun h => hki (Fin.ext h)
+  have hkn' : k.val ≠ i.val + 1 := fun h => hkn (Fin.ext h)
+  rcases lt_or_gt_of_ne hki' with hlt | hgt
+  · have hordered : k < i := Fin.mk_lt_mk.mpr hlt
+    have hseq := hV k i ⟨i.val + 1, hi⟩ hordered
+      (Fin.mk_lt_mk.mpr (by omega))
+    rw [orient_rotate (V k) (V i) (V ⟨i.val + 1, hi⟩)]
+    exact hseq
+  · have hnext : (⟨i.val + 1, hi⟩ : Fin n) < k := by
+      apply Fin.mk_lt_mk.mpr
+      omega
+    exact hV i ⟨i.val + 1, hi⟩ k (Fin.mk_lt_mk.mpr (by omega)) hnext
+
 /-- The sequence started at index `s`, read cyclically, as a function on `ℕ`. -/
 def rotSeq {n : ℕ} (V : Fin n → Point2D) (s : Fin n) (i : ℕ) : Point2D :=
   V ⟨(i + s) % n, Nat.mod_lt _ (Nat.pos_of_ne_zero (fun h => by subst h; exact s.elim0))⟩

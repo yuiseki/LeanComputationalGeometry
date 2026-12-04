@@ -1029,7 +1029,8 @@ on a line, the `h = hullCount x` hull vertices, suitably enumerated, are a
 `ConvexChain`: a convex polygon in order. -/
 theorem exists_hull_chain {n : ℕ} (x : Fin n → Point2D) (hn : 3 ≤ n)
     (hx : NoThreeCollinear x) :
-    ∃ σ : Fin (hullCount x) → Fin n, Function.Injective σ ∧ ConvexChain (x ∘ σ) := by
+    ∃ σ : Fin (hullCount x) → Fin n, Function.Injective σ ∧ ConvexChain (x ∘ σ) ∧
+      convexHull ℝ (Set.range (x ∘ σ)) = convexHull ℝ (Set.range x) := by
   classical
   obtain ⟨i₀, q, inH, hq0, hord⟩ := exists_angular_order x hn hx
   have hlex : ∀ a, a < n - 1 → LexAfter (x i₀) (x (q a)) := fun a ha => inH (hq0 ha)
@@ -1090,7 +1091,45 @@ theorem exists_hull_chain {n : ℕ} (x : Fin n → Point2D) (hn : 3 ≤ n)
     if h : k.val = 0 then i₀ else q (e ⟨k.val - 1, by have := k.isLt; omega⟩)
   have hσs : ∀ (a : ℕ) (ha : a < m), σ ⟨a + 1, by omega⟩ = q (e ⟨a, ha⟩) := by
     intro a ha; simp [σ]
-  refine ⟨σ, ?_, ?_⟩
+  have hσrange : Set.range (x ∘ σ) =
+      insert (x i₀) ((fun a => x (q a)) '' (S' : Set ℕ)) := by
+    ext p
+    simp only [Set.mem_range, Function.comp_apply, Set.mem_insert_iff, Set.mem_image]
+    constructor
+    · rintro ⟨k, rfl⟩
+      by_cases hk : k.val = 0
+      · left
+        have hk' : k = 0 := Fin.ext hk
+        subst k
+        simp [σ]
+      · right
+        refine ⟨e ⟨k.val - 1, by have := k.isLt; omega⟩,
+          he ⟨k.val - 1, by have := k.isLt; omega⟩, ?_⟩
+        simp only [σ, hk, ↓reduceDIte]
+    · intro hp
+      rcases hp with hp | ⟨a, ha, hap⟩
+      · subst p
+        refine ⟨⟨0, by omega⟩, ?_⟩
+        simp [σ]
+      · have haRange : a ∈ Set.range e := by
+          rw [Finset.range_orderEmbOfFin]
+          exact ha
+        obtain ⟨t, rfl⟩ := Set.mem_range.mp haRange
+        refine ⟨⟨t.val + 1, by omega⟩, ?_⟩
+        rw [hσs t.val t.isLt]
+        exact hap
+  have hσhull : convexHull ℝ (Set.range (x ∘ σ)) = convexHull ℝ (Set.range x) := by
+    apply Set.Subset.antisymm
+    · apply convexHull_mono
+      rintro p ⟨k, rfl⟩
+      exact ⟨σ k, rfl⟩
+    · apply convexHull_min
+      · intro p hp
+        obtain ⟨i, rfl⟩ := Set.mem_range.mp hp
+        rw [hσrange]
+        exact hhull i
+      · exact convex_convexHull ℝ _
+  refine ⟨σ, ?_, ?_, hσhull⟩
   · intro k l hkl
     simp only [σ] at hkl
     split_ifs at hkl with h1 h2 h2

@@ -146,7 +146,7 @@ theorem square_le_hull {n : ℕ} (hn : 3 ≤ n) {b : ℝ} (hb : 0 < b) {x : Fin 
   refine ⟨h3, hullCount_le' x, ?_, ?_⟩
   · have := le_of_hullCount convex_unitSquare (by rw [volume_unitSquare]; simp) hn hb h
     rwa [volume_unitSquare, ENNReal.toReal_one] at this
-  · obtain ⟨σ, hσ, hc⟩ := exists_hull_chain x hn hx
+  · obtain ⟨σ, hσ, ⟨hc, _⟩⟩ := exists_hull_chain x hn hx
     exact le_of_convexChain subset_rfl h3 (h.comp hσ) hc
 
 /-- **Both bounds in the triangle** (absolute areas; the triangle has area `1/2`). -/
@@ -161,7 +161,7 @@ theorem triangle_le_hull {n : ℕ} (hn : 3 ≤ n) {b : ℝ} (hb : 0 < b) {x : Fi
     rw [volume_unitTriangle, ENNReal.toReal_div, ENNReal.toReal_one, ENNReal.toReal_ofNat] at this
     calc b ≤ 1 / 2 / (2 * n - hullCount x - 2 : ℕ) := this
       _ = _ := by ring
-  · obtain ⟨σ, hσ, hc⟩ := exists_hull_chain x hn hx
+  · obtain ⟨σ, hσ, ⟨hc, _⟩⟩ := exists_hull_chain x hn hx
     obtain ⟨i, j, k, hij, hik, hjk, hs⟩ :=
       exists_small_triangle_of_convexChain_tri h3 hc (fun i => h.1 (σ i))
     calc b ≤ heilbronnArea ((x ∘ σ) i) ((x ∘ σ) j) ((x ∘ σ) k) :=

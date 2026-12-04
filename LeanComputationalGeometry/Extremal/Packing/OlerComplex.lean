@@ -172,6 +172,69 @@ theorem olerFlipCrossLinear_apply (v p : Point2D) :
     olerFlipCrossLinear v p = cross v p := by
   simp [olerFlipCrossLinear, cross, Point2D.x, Point2D.y]
 
+/-- Each nonclosing side of the strictly convex hull chain supports the full
+input configuration. The hull-chain enumeration exposes equality of the two
+convex hulls, and convexity extends the vertex-side inequalities to all input
+points. -/
+theorem hullChain_internal_edge_supports_configuration
+    {n : ℕ} (x : Fin n → Point2D) (hn : 3 ≤ n)
+    (hnoThree : NoThreeCollinear x) :
+    ∃ σ : Fin (hullCount x) → Fin n,
+      Function.Injective σ ∧
+      ∀ i : Fin (hullCount x), ∀ hi : i.val + 1 < hullCount x, ∀ k : Fin n,
+        0 ≤ orient (x (σ i)) (x (σ ⟨i.val + 1, hi⟩)) (x k) := by
+  obtain ⟨σ, hσ, hchain, hhull⟩ := exists_hull_chain x hn hnoThree
+  obtain ⟨τ, hτ, hseq⟩ := ConvexChain.exists_seq (three_le_hullCount hn hnoThree) hchain
+  let ρ : Fin (hullCount x) → Fin n := σ ∘ τ
+  have hτsurj : Function.Surjective τ := Finite.surjective_of_injective hτ
+  have hρrange : Set.range (x ∘ ρ) = Set.range (x ∘ σ) := by
+    ext p
+    constructor
+    · rintro ⟨i, rfl⟩
+      exact ⟨τ i, rfl⟩
+    · rintro ⟨i, rfl⟩
+      obtain ⟨j, rfl⟩ := hτsurj i
+      exact ⟨j, rfl⟩
+  have hρhull : convexHull ℝ (Set.range (x ∘ ρ)) = convexHull ℝ (Set.range x) := by
+    rw [hρrange, hhull]
+  refine ⟨ρ, ?_, ?_⟩
+  · intro i j hij
+    exact hτ (hσ hij)
+  · intro i hi k
+    let j : Fin (hullCount x) := ⟨i.val + 1, hi⟩
+    let A := x (ρ i)
+    let B := x (ρ j)
+    let f := olerFlipCrossLinear (B - A)
+    have horient (z : Point2D) : orient A B z = f z - f A := by
+      rw [orient_def, ← f.map_sub, olerFlipCrossLinear_apply]
+      rfl
+    have hside : ∀ l : Fin (hullCount x), 0 ≤ orient A B (x (ρ l)) := by
+      intro l
+      by_cases hli : l = i
+      · subst l
+        simp [A, B, orient]
+      by_cases hlj : l = j
+      · subst l
+        simp [A, B, orient]
+      · exact le_of_lt (StrictlyConvexSeq.left_of_consecutive_edge
+          (x ∘ ρ) hseq hi hli hlj)
+    have hvertices : Set.range (x ∘ ρ) ⊆ {z | f A ≤ f z} := by
+      rintro z ⟨l, rfl⟩
+      have h := hside l
+      rw [horient] at h
+      change f A ≤ f (x (ρ l))
+      exact (sub_nonneg.mp h)
+    have hconvexHull : convexHull ℝ (Set.range (x ∘ ρ)) ⊆ {z | f A ≤ f z} :=
+      convexHull_min hvertices (convex_halfSpace_ge f.toLinearMap.isLinear (f A))
+    have hxHull : x k ∈ convexHull ℝ (Set.range (x ∘ ρ)) := by
+      rw [hρhull]
+      exact subset_convexHull ℝ _ ⟨k, rfl⟩
+    have hfx := hconvexHull hxHull
+    change f A ≤ f (x k) at hfx
+    change 0 ≤ orient A B (x k)
+    rw [horient]
+    linarith
+
 /-- If a point of a simplex lies strictly on one side of an edge line, then
 some vertex of the simplex lies strictly on that same side. -/
 theorem exists_vertex_positive_side_of_mem_simplexHull
