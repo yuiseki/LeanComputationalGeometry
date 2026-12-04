@@ -384,6 +384,75 @@ def deleteBoundaryTriangle (e t : Finset (Fin n))
       ((Finset.mem_erase.mp (Finset.mem_erase.mp hs).2).2)
       ((Finset.mem_erase.mp (Finset.mem_erase.mp hu).2).2)
 
+/-- Remove an interior edge and its two incident triangles. The four outer
+sides and all vertices remain. This operation is the two-face deletion used
+in the Euler induction; the incidence hypothesis also excludes any other
+triangle containing the removed edge. -/
+def deleteInteriorEdgePair (e t u : Finset (Fin n))
+    (he : e ∈ K.edges) (ht : t ∈ K.triangles) (hu : u ∈ K.triangles)
+    (hinc : K.incidentTriangles e = {t, u}) : PlanarSimplicialComplex x where
+  faces := ((K.faces.erase e).erase t).erase u
+  vertices_injective := K.vertices_injective
+  face_nonempty := by
+    intro s hs
+    exact K.face_nonempty
+      ((Finset.mem_erase.mp (Finset.mem_erase.mp (Finset.mem_erase.mp hs).2).2).2)
+  face_card_le_three := by
+    intro s hs
+    exact K.face_card_le_three
+      ((Finset.mem_erase.mp (Finset.mem_erase.mp (Finset.mem_erase.mp hs).2).2).2)
+  face_affineIndependent := by
+    intro s hs
+    exact K.face_affineIndependent
+      ((Finset.mem_erase.mp (Finset.mem_erase.mp (Finset.mem_erase.mp hs).2).2).2)
+  face_closed := by
+    intro s v hs hvs hv
+    have hsU := Finset.mem_erase.mp hs
+    have hsT := Finset.mem_erase.mp hsU.2
+    have hsE := Finset.mem_erase.mp hsT.2
+    have hsK := hsE.2
+    have hvK := K.face_closed hsK hvs hv
+    have hecard : e.card = 2 := (Finset.mem_filter.mp he).2
+    have htcard : t.card = 3 := (Finset.mem_filter.mp ht).2
+    have hucard : u.card = 3 := (Finset.mem_filter.mp hu).2
+    have hneE : v ≠ e := by
+      intro hve
+      subst v
+      have hscard := K.face_card_le_three hsK
+      by_cases hle : s.card ≤ 2
+      · have hse : e = s := Finset.eq_of_subset_of_card_le hvs (by omega)
+        exact hsE.1 hse.symm
+      · have hs3 : s.card = 3 := by omega
+        have htri : s ∈ K.triangles := Finset.mem_filter.mpr ⟨hsK, hs3⟩
+        have hmem : s ∈ K.incidentTriangles e := Finset.mem_filter.mpr ⟨htri, hvs⟩
+        rw [hinc] at hmem
+        simp only [Finset.mem_insert, Finset.mem_singleton] at hmem
+        rcases hmem with hmem | hmem
+        · exact hsT.1 hmem
+        · exact hsU.1 hmem
+    have hneT : v ≠ t := by
+      intro hvt
+      subst v
+      have hscard := K.face_card_le_three hsK
+      have hts : t = s := Finset.eq_of_subset_of_card_le hvs (by omega)
+      exact hsT.1 hts.symm
+    have hneU : v ≠ u := by
+      intro hvu
+      subst v
+      have hscard := K.face_card_le_three hsK
+      have hus : u = s := Finset.eq_of_subset_of_card_le hvs (by omega)
+      exact hsU.1 hus.symm
+    apply Finset.mem_erase.mpr
+    refine ⟨hneU, ?_⟩
+    apply Finset.mem_erase.mpr
+    refine ⟨hneT, ?_⟩
+    exact Finset.mem_erase.mpr ⟨hneE, hvK⟩
+  geometric_intersection := by
+    intro s v hs hv
+    exact K.geometric_intersection
+      ((Finset.mem_erase.mp (Finset.mem_erase.mp (Finset.mem_erase.mp hs).2).2).2)
+      ((Finset.mem_erase.mp (Finset.mem_erase.mp (Finset.mem_erase.mp hv).2).2).2)
+
 /-- Deleting an isolated edge increases the Euler characteristic by one. -/
 theorem eulerCharacteristic_deleteIsolatedEdge
     (e : Finset (Fin n)) (he : e ∈ K.edges)
