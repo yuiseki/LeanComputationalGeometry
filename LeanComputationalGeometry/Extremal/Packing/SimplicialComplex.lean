@@ -950,6 +950,32 @@ theorem exists_two_incident_face_vertices {e : Finset (Fin n)} (he : e.card = 2)
     K.orient_mul_neg_of_shared_edge_faces htt' hut' hdistinct⟩
 
 
+/-- Removing one incident triangle changes an edge's perimeter multiplicity
+by one exactly when that edge is a side of the removed triangle. -/
+theorem perimeterMultiplicity_deleteBoundaryTriangle
+    (e t f : Finset (Fin n)) (he : e ∈ K.edges) (ht : t ∈ K.triangles)
+    (hinc : K.incidentTriangles e = {t}) (hf : f ∈ K.edges) :
+    2 - ((K.deleteBoundaryTriangle e t he ht hinc).incidentTriangles f).card =
+      (2 - (K.incidentTriangles f).card) + if f ⊆ t then 1 else 0 := by
+  classical
+  rw [K.incidentTriangles_deleteBoundaryTriangle e t f he ht hinc]
+  by_cases hft : f ⊆ t
+  · have htmem : t ∈ K.incidentTriangles f :=
+      K.mem_incidentTriangles_iff.mpr ⟨ht, hft⟩
+    rw [Finset.card_erase_eq_ite]
+    have hfc : f.card = 2 := (Finset.mem_filter.mp hf).2
+    have hle := K.incidentTriangles_card_le_two hfc
+    have hpos : 0 < (K.incidentTriangles f).card :=
+      Finset.card_pos.mpr ⟨t, htmem⟩
+    have hcount : (K.incidentTriangles f).card = 1 ∨
+        (K.incidentTriangles f).card = 2 := by omega
+    rcases hcount with hc | hc <;> simp [htmem, hft, hc]
+  · have htmem : t ∉ K.incidentTriangles f := by
+      rw [K.mem_incidentTriangles_iff]
+      exact fun h => hft h.2
+    rw [Finset.card_erase_eq_ite]
+    simp [htmem, hft]
+
 /-- Every two-element subset of a triangle is an edge of the complex. -/
 theorem edge_face_of_triangle {t e : Finset (Fin n)} (ht : t ∈ K.triangles)
     (he : e ⊆ t) (he2 : e.card = 2) : e ∈ K.edges := by
