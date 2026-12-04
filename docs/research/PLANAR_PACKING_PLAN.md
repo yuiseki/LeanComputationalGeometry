@@ -569,6 +569,12 @@ These are conditional certificates, not yet unconditional packing bounds: the
 geometric Oler disk inequality is still needed to discharge their common
 premise. The Oler module build and its public axiom audit pass after these
 additions. The full root build and four-library check have not yet been rerun
-since the latest algebraic additions. The fixed Leaps snapshot's N=4,6,7
-ingestion passed earlier and is preserved; it has not been rerun in this
-continuation segment.
+since these latest algebraic additions. The fixed Leaps snapshot's N=4,6,7
+ingestion was re-run in this continuation segment using its existing `.venv`
+Python because system `python3` lacks `truststore`. With
+`LEAPS_PYTHON=../leaps-in-bounds.integration-a6ae/.venv/bin/python`, the
+official structural check reported all three as pending new certificates, and
+the official verification process reported `Lean: 3 of 3 ok` and
+`3 of 3 certificates passed` at snapshot
+`a6ae5665c5c18bafae09da57a4693987a29082e7`. The generated proof and three YAML
+files remain untracked in that isolated snapshot worktree; no PR was submitted.
