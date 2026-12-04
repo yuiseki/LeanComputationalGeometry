@@ -310,6 +310,26 @@ theorem affineIndependent_finset_triple_of_orient
   apply affineIndependent_finset_triple (x := x) a b c hab hac hbc
   exact (orient_ne_zero_iff_affineIndependent (x a) (x b) (x c)).mp horient
 
+/-- Affine independence transfers to any indexed subset of a finite face. -/
+theorem affineIndependent_finset_subset
+    (s t : Finset (Fin n)) (hst : s ⊆ t)
+    (hAI : AffineIndependent ℝ (fun i : {i // i ∈ t} => x i.1)) :
+    AffineIndependent ℝ (fun i : {i // i ∈ s} => x i.1) := by
+  let e : {i // i ∈ s} ↪ {i // i ∈ t} := {
+    toFun := fun i => ⟨i.1, hst i.2⟩
+    inj' := by
+      intro i j hij
+      apply Subtype.ext
+      exact congrArg (fun z : {z // z ∈ t} => z.1) hij
+  }
+  have hcomp : (fun i : {i // i ∈ s} =>
+      (fun j : {j // j ∈ t} => x j.1) (e i)) =
+      (fun i => x i.1) := by
+    funext i
+    rfl
+  rw [← hcomp]
+  exact hAI.comp_embedding e
+
 /-- Strict convexity of the flip quadrilateral supplies affine independence
 for both replacement triangle faces. -/
 theorem newFlipTriangles_affineIndependent
@@ -337,27 +357,9 @@ theorem newFlipDiagonal_affineIndependent
     AffineIndependent ℝ (fun i : {i // i ∈ ({c, d} : Finset (Fin n))} => x i.1) := by
   have hAI := (newFlipTriangles_affineIndependent (x := x) a b c d
     hac had hbc hbd hcd hSC).1
-  let e : {i // i ∈ ({c, d} : Finset (Fin n))} ↪
-      {i // i ∈ ({a, c, d} : Finset (Fin n))} := {
-    toFun := fun i => ⟨i.1, by
-      have hi := i.2
-      simp only [Finset.mem_insert, Finset.mem_singleton] at hi ⊢
-      rcases hi with hi | hi
-      · simp [hi]
-      · simp [hi]⟩
-    inj' := by
-      intro i j hij
-      apply Subtype.ext
-      exact congrArg
-        (fun z : {z // z ∈ ({a, c, d} : Finset (Fin n))} => z.1) hij
-  }
-  have hcomp : (fun i : {i // i ∈ ({c, d} : Finset (Fin n))} =>
-      (fun j : {j // j ∈ ({a, c, d} : Finset (Fin n))} => x j.1) (e i)) =
-      (fun i => x i.1) := by
-    funext i
-    rfl
-  rw [← hcomp]
-  exact hAI.comp_embedding e
+  exact affineIndependent_finset_subset (x := x) {c, d} {a, c, d}
+    (by intro i hi; simp only [Finset.mem_insert, Finset.mem_singleton] at hi ⊢; tauto)
+    hAI
 
 /-- A segment point lying on a different line through one endpoint must be
 that endpoint. This elementary fact handles the outer sides at the boundary
