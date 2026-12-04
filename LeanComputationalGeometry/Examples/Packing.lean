@@ -13,6 +13,7 @@ import Mathlib.Algebra.Group.Pointwise.Set.Scalar
 namespace ComputationalGeometry.Examples.Packing
 
 open EuclideanGeometry
+open MeasureTheory
 
 /-- The finite-complex API retains every edge face of a triangle, even when
 the complex has no polygonal boundary. -/
@@ -45,6 +46,13 @@ example {n : ℕ} (x : Fin n → Point2D) {ε : ℝ} (hε : 0 < ε) :
     ∃ y : Fin n → Point2D, Function.Injective y ∧ NoThreeCollinear y ∧
       ∀ i, dist (x i) (y i) < ε :=
   PlanarSimplicialComplex.exists_close_generalPosition_configuration x hε
+
+/-- A finite configuration inside a disk has convex-hull area at most the
+area of that disk. -/
+example {n : ℕ} (x : Fin n → Point2D) {ρ : ℝ} (hρ : 0 ≤ ρ)
+    (hbound : ∀ i, ‖x i‖ ≤ ρ) :
+    (volume (convexHull ℝ (Set.range x))).toReal ≤ Real.pi * ρ ^ 2 :=
+  convexHull_volume_le_disk hρ hbound
 
 /-- Heron's identity and the geometric triangle form of Oler's local bound
 apply to a rationally scaled `3-4-5` triangle. -/

@@ -38,6 +38,36 @@ theorem volume_planarSphere (x : Point2D) (r : ℝ) :
     exact ENNReal.mul_ne_top (ENNReal.pow_ne_top ENNReal.ofReal_ne_top)
       ENNReal.ofReal_ne_top
 
+/-- The convex hull of finitely many points in a disk is contained in that
+disk, so its planar area is at most the disk area. This is the area component
+of the Oler specialization to circular containers. -/
+theorem convexHull_volume_le_disk {n : ℕ} {x : Fin n → Point2D} {ρ : ℝ}
+    (hρ : 0 ≤ ρ) (hbound : ∀ i, ‖x i‖ ≤ ρ) :
+    (volume (convexHull ℝ (Set.range x))).toReal ≤ Real.pi * ρ ^ 2 := by
+  let D : Set Point2D := Metric.closedBall 0 ρ
+  have hpoints : Set.range x ⊆ D := by
+    rintro p ⟨i, rfl⟩
+    change dist (x i) 0 ≤ ρ
+    rw [dist_zero_right]
+    exact hbound i
+  have hsubset : convexHull ℝ (Set.range x) ⊆ D :=
+    convexHull_min hpoints (convex_closedBall 0 ρ)
+  have hmeasure : volume (convexHull ℝ (Set.range x)) ≤ volume D :=
+    measure_mono hsubset
+  have hfinite : volume D ≠ ∞ := by
+    change volume (Metric.closedBall (0 : Point2D) ρ) ≠ ∞
+    rw [volume_planarClosedBall]
+    exact ENNReal.mul_ne_top (ENNReal.pow_ne_top ENNReal.ofReal_ne_top)
+      ENNReal.ofReal_ne_top
+  have hreal := ENNReal.toReal_mono hfinite hmeasure
+  change (volume (convexHull ℝ (Set.range x))).toReal ≤
+    (volume (Metric.closedBall (0 : Point2D) ρ)).toReal at hreal
+  rw [volume_planarClosedBall] at hreal
+  calc
+    (volume (convexHull ℝ (Set.range x))).toReal ≤ ρ ^ 2 * Real.pi := by
+      simpa [ENNReal.toReal_ofReal, hρ, Real.pi_pos.le] using hreal
+    _ = Real.pi * ρ ^ 2 := by ring
+
 /-- Finite disjoint open disks contained in a measurable planar region have
 total area at most the region's measure. -/
 theorem sum_volume_planarBall_le {n : ℕ} {r : ℝ} {x : Fin n → Point2D}

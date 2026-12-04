@@ -4484,6 +4484,10 @@ builds it.
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.IsBallPacking.area_bound
 
+/-- info: 'ComputationalGeometry.convexHull_volume_le_disk' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.convexHull_volume_le_disk
+
 /-- info: 'ComputationalGeometry.circleInCircle_area_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.circleInCircle_area_bound
