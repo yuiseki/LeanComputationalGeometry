@@ -421,4 +421,16 @@ theorem oler_disk_radius_lower_bound {n : ℕ} {ρ : ℝ}
     exact ⟨by positivity, hsquare⟩
   linarith
 
+/-- Container-radius form of `oler_disk_radius_lower_bound`: replacing the
+center radius by `R - 1` gives an explicit lower bound for the radius of the
+container holding unit disks. -/
+theorem oler_unit_disk_container_radius_lower_bound {n : ℕ} {R : ℝ}
+    (hn : 1 ≤ n) (hR : 1 ≤ R)
+    (hbound : (n : ℝ) ≤ Real.pi * (R - 1) ^ 2 / (2 * Real.sqrt 3) +
+      Real.pi * (R - 1) / 2 + 1) :
+    1 + (Real.sqrt (3 / 4 + (2 * Real.sqrt 3 / Real.pi) * ((n : ℝ) - 1)) -
+      Real.sqrt 3 / 2) ≤ R := by
+  have hρbound := oler_disk_radius_lower_bound hn (by linarith [hR]) hbound
+  linarith
+
 end ComputationalGeometry

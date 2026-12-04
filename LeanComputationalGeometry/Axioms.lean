@@ -4934,6 +4934,10 @@ builds it.
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.oler_disk_radius_lower_bound
 
+/-- info: 'ComputationalGeometry.oler_unit_disk_container_radius_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.oler_unit_disk_container_radius_lower_bound
+
 /-- info: 'ComputationalGeometry.RawPolygon.StrictlyConvex.quadrilateral_diagonal_orientations' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.RawPolygon.StrictlyConvex.quadrilateral_diagonal_orientations
