@@ -395,8 +395,12 @@ reuses `IsSep` rather than duplicating it. See the
 audited foundations, external specification snapshot, and staged proof targets. The standalone
 angular proof for the exact Leaps `RadicalLowerBound` statements at N=4,6,7 has passed the
 official certificate ingestion checker on the fixed external snapshot. The document records the
-reproducible installation and verification command. The Oler simplicial-complex induction,
-convex-hull specialization, and resulting circle-packing bound remain unfinished research work.
+reproducible installation and verification command. The Folkman–Graham induction now proves the
+Oler functional inequality for finite planar simplicial complexes, including disconnected complexes,
+holes, and isolated faces. A general-position triangulation bridge also identifies its area term with
+the convex-hull measure and yields a point-count bound with the complex perimeter and Euler terms.
+Identifying those terms with the convex-hull boundary for arbitrary and degenerate configurations,
+and deriving the disk and explicit circle-packing lower bounds, remain unfinished.
 
 ### One-dimensional searching and cost bounds
 

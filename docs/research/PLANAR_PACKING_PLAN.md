@@ -495,5 +495,16 @@ including `Axioms.lean` passes all 9,204 jobs. No global Oler bound is claimed.
   `(2 / √3) * area + perimeter / 2 + χ`. Its strong induction handles zero-, one-, and two-face
   edge incidence, and the two-face case re-runs the invariant-constrained minimization. The focused
   module and full `Axioms` target passed (9,206 jobs); its axiom guard is limited to the standard
-  three axioms. Convex-hull triangulation for degenerate point sets, the convex-hull area/perimeter
-  comparison, and disk specialization remain open, so this is not yet a circle-packing bound.
+  three axioms. At `793deaa`, `exists_planarComplex_of_generalPositionTriangulation` reuses the
+  existing face-to-face triangulation and preserves the full vertex set and convex-hull realization
+  under `NoThreeCollinear`. `triangles_ofTriangleFamily` and `area_ofTriangleFamily` expose the
+  carrier faces and area sum; at `2895beb`, disjoint triangle interiors show the carrier map is
+  injective, proving the complex area equals the convex-hull measure. At `b7619c5` and `e6f58a9`,
+  `exists_generalPosition_oler_complex_bound` derives
+  `n ≤ (2/√3) * Area(conv hull) + K.perimeter/2 + K.eulerCharacteristic` for separated
+  general-position points. The perimeter/Euler boundary identities, degenerate configurations, and
+  disk specialization remain open; this is not yet a numeric circle-packing bound.
+- After the area bridge, `lake build` succeeded (9,207 jobs) and the four-library joint check passed
+  all 9,405 jobs, including both joint axiom audits and the deliberate false-proposition rejection.
+  The fixed external Leaps snapshot `a6ae5665c5c18bafae09da57a4693987a29082e7` was also rechecked:
+  official ingestion reported `Lean: 3 of 3 ok` and `3 of 3 certificates passed` for N=4,6,7.

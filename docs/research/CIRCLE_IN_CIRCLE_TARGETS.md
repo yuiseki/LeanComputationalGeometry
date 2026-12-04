@@ -361,7 +361,7 @@ formalized here.
 
 | Method | Mathematical route and likely payoff | Existing connection | Main formalization cost / boundary issue | Priority |
 |---|---|---|---|---|
-| Oler finite packing inequality | For a finite set with separation at least `2` in a compact convex planar region `C`, scaling Oler's unit-separation inequality gives `n ≤ Area(C)/(2√3) + Perimeter(C)/4 + 1`. Apply it to the radius-`b` disk of admissible centers (`b = R−1`) to get a quadratic lower bound on `R` with the correct asymptotic density constant. | `erodedRegion`, compact maximin, and Mathlib area tools are already present. | Formalize the finite-set inequality and perimeter term, or the elementary simplicial-complex proof of Folkman–Graham; then evaluate area/perimeter for the center container. Compact convexity and low-cardinality degeneracies need explicit cases. | Highest next general-bound target. |
+| Oler finite packing inequality | For a finite set with separation at least `2` in a compact convex planar region `C`, scaling Oler's unit-separation inequality gives `n ≤ Area(C)/(2√3) + Perimeter(C)/4 + 1`. Applying it to the radius-`b` disk of admissible centers (`b = R−1`) would give a quadratic lower bound on `R`. | `oler_global_bound` proves the Folkman–Graham functional inequality for finite planar simplicial complexes. `exists_generalPosition_oler_complex_bound` connects it to a general-position point set and convex-hull area. | Still prove Euler characteristic `1` and perimeter equality with the convex-hull boundary, extend the hull construction to degenerate configurations, then evaluate disk area/perimeter. | Active highest-priority target. |
 | Pirl angular/radial estimates | Combine cyclic angular gaps with radial constraints to improve on the simple minimum-angle bound for selected `n`. | `AngularOrder`, `RadialDistance`, and exact circle geometry are available; Pirl's [1969 unit-disk minimum-distance paper](https://onlinelibrary.wiley.com/doi/abs/10.1002/mana.19690400110) is the classical source, and the [2026 five-case paper](https://nor-git.pages.dev/circle-packing/paper.pdf) gives a detailed related radial/angular workflow. | Case splits depend on radial types and cyclic order; a reusable theorem is harder than the current all-`n` angle bound. | High for specialized bounds after Oler. |
 | Delaunay triangulation and convex-hull area | Sum triangle area or angle constraints over a Delaunay triangulation of the centers, retaining boundary edges explicitly. This can use the existing empty-circle predicates and hull machinery. | `Delaunay.lean`, exact predicates, and polygon area modules already exist. | Cocircular degeneracies require a triangulation convention; packing constraints apply to edges, while useful lower bounds need control of triangle shape and boundary contribution. | Medium; promising for equality/certificate analysis. |
 | Voronoi cells | Bound each center's clipped Voronoi cell area from separation, then sum cell areas to cover the center domain. | `Voronoi.lean` and `VoronoiCover.lean` already handle cells and finite convex-polygon coverage. | Unbounded cells and cells clipped by the container boundary do not have the same regular hexagon estimate as interior cells; a rigorous boundary correction is essential. | Medium, after a saturation/boundary decomposition. |
@@ -374,9 +374,8 @@ Oler's inequality is stated for compact convex planar `X` with area `A(X)` and p
 above follows by applying it to `(1/2) • C`: area scales by `1/4`, perimeter by `1/2`, and
 distances by `1/2`. A primary source with this statement and an elementary simplicial-complex
 proof is Folkman and Graham, “A Packing Inequality for Compact Convex Subsets of the Plane,”
-[Canadian Mathematical Bulletin 12 (1969)](https://doi.org/10.4153/CMB-1969-096-7). This makes Oler
-the clearest next P9 target, while its perimeter theorem remains a genuine prerequisite rather
-than something implied by the current area bound.
+[Canadian Mathematical Bulletin 12 (1969)](https://doi.org/10.4153/CMB-1969-096-7). The global complex inequality is formalized, while the convex-hull perimeter and Euler
+specialization remain genuine prerequisites; they do not follow from the area connection alone.
 
 ### Oler formalization progress
 
@@ -429,6 +428,18 @@ including holes, isolated faces, and disconnected components. The two-face delet
 alternate-diagonal comparison from constrained edge-length minimization. Circle-packing bounds
 still require the convex-hull specialization for degenerate configurations and the disk area and
 perimeter connection; this theorem has not yet yielded a numeric circle-in-circle lower bound.
+
+At `793deaa`, `exists_planarComplex_of_generalPositionTriangulation` reuses
+`exists_triangulation_full` to construct a face-to-face complex with every indexed point as a vertex
+and realization equal to the convex hull, under `NoThreeCollinear`. The constructors' triangle
+faces and area sum are exposed by `triangles_ofTriangleFamily` and `area_ofTriangleFamily`. At
+`2895beb`, disjoint triangle interiors establish injectivity of the triangle-to-carrier map, so the
+existing triangulation area sum proves that the complex area equals the convex-hull measure. At
+`b7619c5` and `e6f58a9`, the global theorem is applied to get the explicit bridge
+`n ≤ (2/√3) * Area(conv hull) + K.perimeter/2 + K.eulerCharacteristic` for separated
+general-position input points. These declarations use only the standard three axioms. The perimeter
+and Euler terms have not yet been identified with the convex-hull boundary, and no disk lower bound
+is claimed.
 
 ### Folkman–Graham proof review and complex foundation
 
