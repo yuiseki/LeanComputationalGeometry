@@ -1964,6 +1964,73 @@ theorem edges_flipInteriorEdgePairComplex
       rw [hfaces]
       exact Finset.mem_union.mpr (Or.inl hfL)
 
+/-- A flip adds exactly its two new triangular faces. -/
+theorem triangles_flipInteriorEdgePairComplex
+    (a b c d : Fin n)
+    (hab : a ≠ b) (hac : a ≠ c) (had : a ≠ d)
+    (hbc : b ≠ c) (hbd : b ≠ d) (hcd : c ≠ d)
+    (he : ({a, b} : Finset (Fin n)) ∈ K.edges)
+    (ht : ({a, b, c} : Finset (Fin n)) ∈ K.triangles)
+    (hu : ({a, b, d} : Finset (Fin n)) ∈ K.triangles)
+    (hinc : K.incidentTriangles {a, b} =
+      {({a, b, c} : Finset (Fin n)), {a, b, d}})
+    (hnotcd : ({c, d} : Finset (Fin n)) ∉ K.edges)
+    (hSC : (olerQuadrilateralRing (x a) (x d) (x b) (x c)).StrictlyConvex) :
+    (K.flipInteriorEdgePairComplex a b c d hab hac had hbc hbd hcd
+      he ht hu hinc hnotcd hSC).triangles =
+      insert ({a, c, d} : Finset (Fin n))
+        (insert ({b, c, d} : Finset (Fin n))
+          (K.deleteInteriorEdgePair {a, b} {a, b, c} {a, b, d}
+            he ht hu hinc).triangles) := by
+  classical
+  let L := K.deleteInteriorEdgePair {a, b} {a, b, c} {a, b, d} he ht hu hinc
+  let M := K.flipInteriorEdgePairComplex a b c d hab hac had hbc hbd hcd
+    he ht hu hinc hnotcd hSC
+  let A := ({a, c, d} : Finset (Fin n))
+  let B := ({b, c, d} : Finset (Fin n))
+  have hfaces : M.faces = L.faces ∪
+      ((A.powerset.erase ∅) ∪ (B.powerset.erase ∅)) := rfl
+  have hAcard : A.card = 3 := by simp [A, hac, had, hcd]
+  have hBcard : B.card = 3 := by simp [B, hbc, hbd, hcd]
+  ext f
+  simp only [PlanarSimplicialComplex.triangles, Finset.mem_filter, Finset.mem_insert]
+  constructor
+  · rintro ⟨hf, hcard⟩
+    rw [hfaces] at hf
+    rcases Finset.mem_union.mp hf with hfL | hfNew
+    · exact Or.inr (Or.inr ⟨hfL, hcard⟩)
+    · rcases Finset.mem_union.mp hfNew with hfA | hfB
+      · have hsub : f ⊆ A := Finset.mem_powerset.mp (Finset.mem_erase.mp hfA).2
+        have heq : f = A := Finset.eq_of_subset_of_card_le hsub (by omega)
+        subst f
+        exact Or.inl rfl
+      · have hsub : f ⊆ B := Finset.mem_powerset.mp (Finset.mem_erase.mp hfB).2
+        have heq : f = B := Finset.eq_of_subset_of_card_le hsub (by omega)
+        subst f
+        exact Or.inr (Or.inl rfl)
+  · rintro (rfl | rfl | ⟨hfL, hcard⟩)
+    · constructor
+      · rw [hfaces]
+        apply Finset.mem_union.mpr
+        right
+        apply Finset.mem_union.mpr
+        left
+        apply Finset.mem_erase.mpr
+        exact ⟨by simp, Finset.mem_powerset_self A⟩
+      · exact hAcard
+    · constructor
+      · rw [hfaces]
+        apply Finset.mem_union.mpr
+        right
+        apply Finset.mem_union.mpr
+        right
+        apply Finset.mem_erase.mpr
+        exact ⟨by simp, Finset.mem_powerset_self B⟩
+      · exact hBcard
+    · refine ⟨?_, hcard⟩
+      rw [hfaces]
+      exact Finset.mem_union.mpr (Or.inl hfL)
+
 /-- A triangle incident to a longest edge satisfies the local Oler estimate
 when all edges have length at least one. The perimeter correction is the sum
 of the other two side lengths, and the face measure is its Euclidean area. -/
