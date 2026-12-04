@@ -478,8 +478,8 @@ def olerRationalCenterThreshold (n : ℕ) : ℚ :=
   | 34 => 51 / 10 | 35 => 52 / 10 | 36 => 53 / 10
   | _ => 0
 
-/-- On the range 22–36, the Oler area and boundary coefficients admit these
-simple rational upper bounds. The proof uses only certified bounds on π and
+/-- On the range 22–36, these simple rational upper bounds hold for the Oler
+area and boundary coefficients. The proof uses only certified bounds on π and
 the exact inequality `17/10 < √3`. -/
 theorem oler_disk_coefficients_rational_upper_bounds :
     Real.pi / (2 * Real.sqrt 3) < (63 / 68 : ℝ) ∧
