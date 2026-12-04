@@ -630,6 +630,71 @@ theorem triangle_outer_sides_le_of_longest_edge {e t : Finset (Fin n)}
   rw [edgeLength_pair_eq_dist hbc, heq, edgeLength_pair_eq_dist hab] at hmaxbc
   exact ⟨a, b, c, heq, hteq, hab, hac, hbc, hmaxac, hmaxbc⟩
 
+/-- When a longest edge has two incident faces, each third vertex projects
+strictly between the edge endpoints in the edge direction. This is the
+projection geometry needed before proving the two-face union convex. -/
+theorem two_incident_third_vertices_project_between {e : Finset (Fin n)}
+    (he : e.card = 2) (hcard : (K.incidentTriangles e).card = 2)
+    (hmax : ∀ f ∈ K.edges, edgeLength (x := x) f ≤ edgeLength (x := x) e) :
+    ∃ a b c d,
+      e = {a, b} ∧
+      ({a, b, c} : Finset (Fin n)) ∈ K.triangles ∧
+      ({a, b, d} : Finset (Fin n)) ∈ K.triangles ∧
+      a ≠ b ∧ a ≠ c ∧ b ≠ c ∧ a ≠ d ∧ b ≠ d ∧ c ≠ d ∧
+      orient (x a) (x b) (x c) * orient (x a) (x b) (x d) < 0 ∧
+      0 < dot (x c - x a) (x b - x a) ∧
+        dot (x c - x a) (x b - x a) < sqDist (x b) (x a) ∧
+      0 < dot (x d - x a) (x b - x a) ∧
+        dot (x d - x a) (x b - x a) < sqDist (x b) (x a) := by
+  obtain ⟨a, b, c, d, heq, htri₁, htri₂, hab, hac, hbc, had, hbd, hcd, hside⟩ :=
+    K.exists_two_incident_face_vertices he hcard
+  have hacard : ({a, c} : Finset (Fin n)).card = 2 := by simp [hac]
+  have hbcCard : ({b, c} : Finset (Fin n)).card = 2 := by simp [hbc]
+  have hadCard : ({a, d} : Finset (Fin n)).card = 2 := by simp [had]
+  have hbdCard : ({b, d} : Finset (Fin n)).card = 2 := by simp [hbd]
+  have hacedge : ({a, c} : Finset (Fin n)) ∈ K.edges :=
+    K.edge_face_of_triangle htri₁ (by simp) hacard
+  have hbcedge : ({b, c} : Finset (Fin n)) ∈ K.edges :=
+    K.edge_face_of_triangle htri₁ (by simp) hbcCard
+  have hadedge : ({a, d} : Finset (Fin n)) ∈ K.edges :=
+    K.edge_face_of_triangle htri₂ (by simp) hadCard
+  have hbdedge : ({b, d} : Finset (Fin n)) ∈ K.edges :=
+    K.edge_face_of_triangle htri₂ (by simp) hbdCard
+  have hacle : dist (x a) (x c) ≤ dist (x a) (x b) := by
+    have h := hmax {a, c} hacedge
+    rw [edgeLength_pair_eq_dist hac, heq, edgeLength_pair_eq_dist hab] at h
+    exact h
+  have hbcle : dist (x b) (x c) ≤ dist (x a) (x b) := by
+    have h := hmax {b, c} hbcedge
+    rw [edgeLength_pair_eq_dist hbc, heq, edgeLength_pair_eq_dist hab] at h
+    exact h
+  have hadle : dist (x a) (x d) ≤ dist (x a) (x b) := by
+    have h := hmax {a, d} hadedge
+    rw [edgeLength_pair_eq_dist had, heq, edgeLength_pair_eq_dist hab] at h
+    exact h
+  have hbdle : dist (x b) (x d) ≤ dist (x a) (x b) := by
+    have h := hmax {b, d} hbdedge
+    rw [edgeLength_pair_eq_dist hbd, heq, edgeLength_pair_eq_dist hab] at h
+    exact h
+  have hca : x c ≠ x a := by
+    intro h
+    exact hac (K.vertices_injective h).symm
+  have hcb : x c ≠ x b := by
+    intro h
+    exact hbc (K.vertices_injective h).symm
+  have hda : x d ≠ x a := by
+    intro h
+    exact had (K.vertices_injective h).symm
+  have hdb : x d ≠ x b := by
+    intro h
+    exact hbd (K.vertices_injective h).symm
+  have hcproj := dot_sub_endpoint_strict_between hca hcb
+    (by simpa [dist_comm] using hacle) (by simpa [dist_comm] using hbcle)
+  have hdproj := dot_sub_endpoint_strict_between hda hdb
+    (by simpa [dist_comm] using hadle) (by simpa [dist_comm] using hbdle)
+  exact ⟨a, b, c, d, heq, htri₁, htri₂, hab, hac, hbc, had, hbd, hcd, hside,
+    hcproj.1, hcproj.2, hdproj.1, hdproj.2⟩
+
 /-- Every vertex of a triangle is a zero-dimensional face of the complex. -/
 theorem vertex_face_of_triangle {t v : Finset (Fin n)} (ht : t ∈ K.triangles)
     (hv : v ⊆ t) (hv1 : v.card = 1) : v ∈ K.vertices := by

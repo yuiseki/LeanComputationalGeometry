@@ -431,3 +431,10 @@ including `Axioms.lean` passes all 9,204 jobs. No global Oler bound is claimed.
   edge length. Both theorem guards pass in `Axioms.lean`, and the full root build including the
   audit and examples passed (9,205 jobs). Applying the projection-coordinate bounds simultaneously
   to two faces, and proving convexity and the valid edge flip, remain to be done.
+- `PlanarSimplicialComplex.two_incident_third_vertices_project_between` now combines the two-face
+  incidence extraction, longest-edge outer-side bounds, injectivity of the point configuration,
+  and the distance polarization lemma. For an edge with exactly two incident faces, it proves
+  both third vertices project strictly between the selected edge endpoints and retains their
+  opposite-side orientation condition. Its axiom guard and the full root build (9,205 jobs,
+  including `Axioms.lean` and examples) pass. Proving that these facts imply strict convexity of
+  the union and then defining a valid edge flip remain open.

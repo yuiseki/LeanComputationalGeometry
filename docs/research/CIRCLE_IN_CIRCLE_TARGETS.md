@@ -509,3 +509,9 @@ faces to make the two outer sides into edges, then applies maximality to compare
 with the incident shared edge. The theorem has an axiom guard, and the full root build including
 the audit and examples passed (9,205 jobs). A4 still needs the two-face convexity, flip, and
 minimality contradiction.
+
+`PlanarSimplicialComplex.two_incident_third_vertices_project_between` now applies the projection
+bound to both third vertices of a two-face edge. It also carries through the opposite orientation
+signs and the triangle memberships. The new theorem passes its axiom guard and the full root build
+(9,205 jobs). Strict convexity of the resulting quadrilateral and the edge-flip operation remain
+unproved.
