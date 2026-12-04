@@ -1872,6 +1872,98 @@ theorem realization_flipInteriorEdgePairComplex
       · exact ⟨A, hAinM, hpA⟩
       · exact ⟨B, hBinM, hpB⟩
 
+/-- A two-element subset of a three-element set is one of its three pairs. -/
+theorem card_two_subset_triple_eq_pair {α : Type*} [DecidableEq α]
+    (s : Finset α) (a b c : α) (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c)
+    (hsub : s ⊆ {a, b, c}) (hcard : s.card = 2) :
+    s = {a, b} ∨ s = {a, c} ∨ s = {b, c} := by
+  obtain ⟨i, j, hij, hs⟩ := Finset.card_eq_two.mp hcard
+  rw [hs] at hsub ⊢
+  have hi : i = a ∨ i = b ∨ i = c := by
+    have hiMem : i ∈ ({i, j} : Finset α) := by simp
+    have := hsub hiMem
+    simpa only [Finset.mem_insert, Finset.mem_singleton] using this
+  have hj : j = a ∨ j = b ∨ j = c := by
+    have hjMem : j ∈ ({i, j} : Finset α) := by simp
+    have := hsub hjMem
+    simpa only [Finset.mem_insert, Finset.mem_singleton] using this
+  rcases hi with rfl | rfl | rfl <;>
+    rcases hj with rfl | rfl | rfl <;>
+    simp_all [Finset.pair_comm]
+
+/-- A flip adds exactly the new diagonal to the retained edge set. -/
+theorem edges_flipInteriorEdgePairComplex
+    (a b c d : Fin n)
+    (hab : a ≠ b) (hac : a ≠ c) (had : a ≠ d)
+    (hbc : b ≠ c) (hbd : b ≠ d) (hcd : c ≠ d)
+    (he : ({a, b} : Finset (Fin n)) ∈ K.edges)
+    (ht : ({a, b, c} : Finset (Fin n)) ∈ K.triangles)
+    (hu : ({a, b, d} : Finset (Fin n)) ∈ K.triangles)
+    (hinc : K.incidentTriangles {a, b} =
+      {({a, b, c} : Finset (Fin n)), {a, b, d}})
+    (hnotcd : ({c, d} : Finset (Fin n)) ∉ K.edges)
+    (hSC : (olerQuadrilateralRing (x a) (x d) (x b) (x c)).StrictlyConvex) :
+    (K.flipInteriorEdgePairComplex a b c d hab hac had hbc hbd hcd
+      he ht hu hinc hnotcd hSC).edges =
+      insert ({c, d} : Finset (Fin n))
+        (K.deleteInteriorEdgePair {a, b} {a, b, c} {a, b, d}
+          he ht hu hinc).edges := by
+  classical
+  let L := K.deleteInteriorEdgePair {a, b} {a, b, c} {a, b, d} he ht hu hinc
+  let M := K.flipInteriorEdgePairComplex a b c d hab hac had hbc hbd hcd
+    he ht hu hinc hnotcd hSC
+  let A := ({a, c, d} : Finset (Fin n))
+  let B := ({b, c, d} : Finset (Fin n))
+  have hfaces : M.faces = L.faces ∪
+      ((A.powerset.erase ∅) ∪ (B.powerset.erase ∅)) := rfl
+  have houter := K.outerEdges_mem_deleteInteriorEdgePair
+    a b c d hab hac had hbc hbd he ht hu hinc
+  have hcdcard : ({c, d} : Finset (Fin n)).card = 2 := by simp [hcd]
+  ext f
+  simp only [PlanarSimplicialComplex.edges, Finset.mem_filter, Finset.mem_insert]
+  constructor
+  · intro hf
+    have hf' : f ∈ M.faces ∧ f.card = 2 := hf
+    rw [hfaces] at hf'
+    rcases Finset.mem_union.mp hf'.1 with hfL | hfNew
+    · exact Or.inr ⟨hfL, hf'.2⟩
+    · rcases Finset.mem_union.mp hfNew with hfA | hfB
+      · have hsub : f ⊆ A := Finset.mem_powerset.mp (Finset.mem_erase.mp hfA).2
+        rcases card_two_subset_triple_eq_pair f a c d hac had hcd hsub hf'.2 with
+          hfac | hfacd | hfcd
+        · subst f
+          exact Or.inr ⟨houter.1, by simp [hac]⟩
+        · subst f
+          exact Or.inr ⟨houter.2.2.2, by simp [had]⟩
+        · exact Or.inl hfcd
+      · have hsub : f ⊆ B := Finset.mem_powerset.mp (Finset.mem_erase.mp hfB).2
+        rcases card_two_subset_triple_eq_pair f b c d hbc hbd hcd hsub hf'.2 with
+          hfbc | hfbcd | hfcd
+        · subst f
+          exact Or.inr ⟨houter.2.1, by simp [hbc]⟩
+        · subst f
+          exact Or.inr ⟨houter.2.2.1, by simp [hbd]⟩
+        · exact Or.inl hfcd
+  · rintro (rfl | ⟨hfL, hcard⟩)
+    · constructor
+      ·
+        rw [hfaces]
+        apply Finset.mem_union.mpr
+        right
+        apply Finset.mem_union.mpr
+        left
+        apply Finset.mem_erase.mpr
+        constructor
+        · simp
+        · apply Finset.mem_powerset.mpr
+          intro i hi
+          simp only [Finset.mem_insert, Finset.mem_singleton] at hi ⊢
+          rcases hi with rfl | rfl <;> simp [A, hcd]
+      · exact hcdcard
+    · refine ⟨?_, hcard⟩
+      rw [hfaces]
+      exact Finset.mem_union.mpr (Or.inl hfL)
+
 /-- A triangle incident to a longest edge satisfies the local Oler estimate
 when all edges have length at least one. The perimeter correction is the sum
 of the other two side lengths, and the face measure is its Euclidean area. -/
