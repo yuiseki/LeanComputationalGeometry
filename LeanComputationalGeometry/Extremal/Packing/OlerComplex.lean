@@ -23,28 +23,14 @@ theorem olerFlipCrossLinear_apply (v p : Point2D) :
 /-- A triangle and an edge on the opposite side of one of its supporting
 diagonals meet only at their shared endpoint. The separating linear
 functional is the signed distance coordinate induced by the diagonal. -/
-theorem convexHull_segment_inter_triangle_eq_endpoint
-    (A B C D : Point2D)
-    (hA : 0 < orient B D A) (hC : orient B D C < 0) :
+theorem convexHull_segment_inter_triangle_eq_endpoint_of_separatingFunctional
+    (A B C D : Point2D) (f : Point2D →L[ℝ] ℝ)
+    (hD : f D = f B) (hA : f B < f A) (hC : f C < f B) :
     convexHull ℝ ({B, C} : Set Point2D) ∩
       convexHull ℝ ({A, B, D} : Set Point2D) = {B} := by
-  let f := olerFlipCrossLinear (D - B)
   let u := f B
-  have horient (p : Point2D) : orient B D p = f p - u := by
-    rw [orient_def, ← f.map_sub, olerFlipCrossLinear_apply]
-    rfl
-  have hD : f D = u := by
-    have h := horient D
-    simp [f, u] at h
-    linarith
-  have hA' : u < f A := by
-    have h := horient A
-    rw [h] at hA
-    linarith
-  have hC' : f C < u := by
-    have h := horient C
-    rw [h] at hC
-    linarith
+  have hA' : u < f A := hA
+  have hC' : f C < u := hC
   have hpair : ∀ p ∈ ({B, C} : Set Point2D), f p ≤ u := by
     intro p hp
     simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hp
@@ -86,12 +72,59 @@ theorem convexHull_segment_inter_triangle_eq_endpoint
     · exact subset_convexHull ℝ _ (by simp)
     · exact subset_convexHull ℝ _ (by simp)
 
+/-- A triangle and an edge on opposite sides of a diagonal meet only at
+their common endpoint. The sign condition is symmetric: either diagonal
+orientation may put the triangle on the positive side. -/
+theorem convexHull_segment_inter_triangle_eq_endpoint
+    (A B C D : Point2D)
+    (hside : orient B D A * orient B D C < 0) :
+    convexHull ℝ ({B, C} : Set Point2D) ∩
+      convexHull ℝ ({A, B, D} : Set Point2D) = {B} := by
+  let g := olerFlipCrossLinear (D - B)
+  let u := g B
+  have horient (p : Point2D) : orient B D p = g p - u := by
+    rw [orient_def, ← g.map_sub, olerFlipCrossLinear_apply]
+    rfl
+  have hD : g D = u := by
+    have h := horient D
+    simp [g, u] at h
+    linarith
+  by_cases hApos : 0 < orient B D A
+  · have hCneg : orient B D C < 0 := by nlinarith [hside, hApos]
+    have hA' : u < g A := by
+      have h := horient A
+      rw [h] at hApos
+      linarith
+    have hC' : g C < u := by
+      have h := horient C
+      rw [h] at hCneg
+      linarith
+    exact convexHull_segment_inter_triangle_eq_endpoint_of_separatingFunctional
+      A B C D g hD hA' hC'
+  · have hAneg : orient B D A < 0 := by
+      have hAne : orient B D A ≠ 0 := by
+        intro hz
+        rw [hz, zero_mul] at hside
+        norm_num at hside
+      exact lt_of_le_of_ne (le_of_not_gt hApos) hAne
+    have hCpos : 0 < orient B D C := by nlinarith [hside, hAneg]
+    have hA' : -u < -g A := by
+      have h := horient A
+      rw [h] at hAneg
+      linarith
+    have hC' : -g C < -u := by
+      have h := horient C
+      rw [h] at hCpos
+      linarith
+    have hD' : (-g) D = -u := by change -(g D) = -u; rw [hD]
+    exact convexHull_segment_inter_triangle_eq_endpoint_of_separatingFunctional
+      A B C D (-g) hD' hA' hC'
+
 /-- Indexed form of the supporting-diagonal intersection lemma for a retained
 outer edge and one of the replacement triangles. -/
 theorem simplexHull_outerEdge_inter_newTriangle_eq_endpoint
     (a b c d : Fin n)
-    (hA : 0 < orient (x b) (x d) (x a))
-    (hC : orient (x b) (x d) (x c) < 0) :
+    (hside : orient (x b) (x d) (x a) * orient (x b) (x d) (x c) < 0) :
     simplexHull x ({b, c} : Finset (Fin n)) ∩
       simplexHull x ({a, b, d} : Finset (Fin n)) = {x b} := by
   have hpair : simplexHull x ({b, c} : Finset (Fin n)) =
@@ -106,7 +139,42 @@ theorem simplexHull_outerEdge_inter_newTriangle_eq_endpoint
     rfl
   rw [hpair, htriangle]
   exact convexHull_segment_inter_triangle_eq_endpoint
-    (x a) (x b) (x c) (x d) hA hC
+    (x a) (x b) (x c) (x d) hside
+
+/-- For a strictly convex flip quadrilateral, each outer side omitted from a
+new triangle meets that triangle exactly at the shared endpoint. The four
+cases are stated together so the flip constructor can discharge every new
+edge/triangle intersection from this local certificate. -/
+theorem newFlipTriangle_outerSide_intersections
+    (a b c d : Fin n)
+    (hSC : (olerQuadrilateralRing (x a) (x d) (x b) (x c)).StrictlyConvex) :
+    simplexHull x ({b, d} : Finset (Fin n)) ∩
+        simplexHull x ({a, c, d} : Finset (Fin n)) = {x d} ∧
+    simplexHull x ({b, c} : Finset (Fin n)) ∩
+        simplexHull x ({a, c, d} : Finset (Fin n)) = {x c} ∧
+    simplexHull x ({a, c} : Finset (Fin n)) ∩
+        simplexHull x ({b, c, d} : Finset (Fin n)) = {x c} ∧
+    simplexHull x ({a, d} : Finset (Fin n)) ∩
+        simplexHull x ({b, c, d} : Finset (Fin n)) = {x d} := by
+  obtain ⟨_, _, hBCD, hBDA⟩ := hSC.quadrilateral_diagonal_orientations
+  have hdcB : orient (x d) (x c) (x b) < 0 := by
+    rw [orient_swap₂₃]
+    linarith
+  have hcdA : orient (x c) (x d) (x a) < 0 := by
+    rw [orient_swap₁₂]
+    linarith
+  have hcdB : 0 < orient (x c) (x d) (x b) := by
+    simpa [orient_rotate] using hBCD
+  have hdcA : 0 < orient (x d) (x c) (x a) := hBDA
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · simpa [Finset.pair_comm, Finset.insert_comm] using simplexHull_outerEdge_inter_newTriangle_eq_endpoint
+      (x := x) a d b c (mul_neg_of_pos_of_neg hdcA hdcB)
+  · simpa [Finset.pair_comm, Finset.insert_comm] using simplexHull_outerEdge_inter_newTriangle_eq_endpoint
+      (x := x) a c b d (mul_neg_of_neg_of_pos hcdA hcdB)
+  · simpa [Finset.pair_comm, Finset.insert_comm] using simplexHull_outerEdge_inter_newTriangle_eq_endpoint
+      (x := x) b c a d (mul_neg_of_pos_of_neg hcdB hcdA)
+  · simpa [Finset.pair_comm, Finset.insert_comm] using simplexHull_outerEdge_inter_newTriangle_eq_endpoint
+      (x := x) b d a c (mul_neg_of_neg_of_pos hdcB hdcA)
 
 /-- The longest-edge induction has precisely the three incidence cases used
 by Folkman--Graham: no incident triangle, one incident triangle, or two. -/
