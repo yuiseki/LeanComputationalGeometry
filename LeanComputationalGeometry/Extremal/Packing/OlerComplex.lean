@@ -959,10 +959,14 @@ theorem hullChain_edges_mem
       (({σ ⟨hullCount x - 1, by have hh := three_le_hullCount hn hnoThree; omega⟩,
         σ ⟨0, by have hh := three_le_hullCount hn hnoThree; omega⟩} : Finset (Fin n)) ∈ K.edges ∧
         (K.incidentTriangles {σ ⟨hullCount x - 1, by have hh := three_le_hullCount hn hnoThree; omega⟩,
-          σ ⟨0, by have hh := three_le_hullCount hn hnoThree; omega⟩}).card = 1) := by
-  obtain ⟨σ, hσ, _, hsupport, hclosing⟩ :=
-    hullChain_internal_edge_supports_configuration x hn hnoThree
-  refine ⟨σ, hσ, ?_, ?_⟩
+          σ ⟨0, by have hh := three_le_hullCount hn hnoThree; omega⟩}).card = 1) ∧
+      (∀ e ∈ K.edges, (K.incidentTriangles e).card = 1 →
+        ∃ i : Fin (hullCount x), e = {σ i,
+          σ ⟨(i.val + 1) % hullCount x,
+            Nat.mod_lt _ (by have hh := three_le_hullCount hn hnoThree; omega)⟩}) := by
+  obtain ⟨σ, hσ, hσhull, hsupport, hclosing, hSC, hLC⟩ :=
+    exists_strictlyConvexRawPolygon_of_hullChain x hn hnoThree
+  refine ⟨σ, hσ, ?_, ?_, ?_⟩
   · intro i hi
     let j : Fin (hullCount x) := ⟨i.val + 1, hi⟩
     have hij : i ≠ j := by
@@ -997,6 +1001,12 @@ theorem hullChain_edges_mem
     have hone := K.incidentTriangles_card_eq_one_of_supportingEdge hσne he hnoThree
       hhalf (hpositive _ he)
     exact ⟨he, hone⟩
+  · intro e he hcard
+    have heCard : e.card = 2 := K.card_eq_two_of_mem_edges he
+    obtain ⟨a, b, hab, rfl⟩ := Finset.card_eq_two.mp heCard
+    have hside := K.singleIncidentEdge_is_hullSide σ hσ hσhull hn hnoThree
+      hsupport hclosing hSC hLC hab he hreal hcard
+    exact hside
 
 /-- A triangle and an edge on the opposite side of one of its supporting
 diagonals meet only at their shared endpoint. The separating linear
