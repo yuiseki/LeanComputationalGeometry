@@ -5297,3 +5297,7 @@ builds it.
 /-- info: 'ComputationalGeometry.PlanarSimplicialComplex.affineIndependent_finset_triple' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.PlanarSimplicialComplex.affineIndependent_finset_triple
+
+/-- info: 'ComputationalGeometry.PlanarSimplicialComplex.affineIndependent_finset_triple_of_orient' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.PlanarSimplicialComplex.affineIndependent_finset_triple_of_orient

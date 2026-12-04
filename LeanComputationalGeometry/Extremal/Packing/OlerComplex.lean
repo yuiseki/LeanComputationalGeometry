@@ -301,6 +301,15 @@ theorem affineIndependent_finset_triple
   rw [← hcomp]
   exact hAI.comp_embedding e
 
+/-- A nonzero orientation certifies affine independence of the indexed
+three-vertex face. -/
+theorem affineIndependent_finset_triple_of_orient
+    (a b c : Fin n) (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c)
+    (horient : orient (x a) (x b) (x c) ≠ 0) :
+    AffineIndependent ℝ (fun i : {i // i ∈ ({a, b, c} : Finset (Fin n))} => x i.1) := by
+  apply affineIndependent_finset_triple (x := x) a b c hab hac hbc
+  exact (orient_ne_zero_iff_affineIndependent (x a) (x b) (x c)).mp horient
+
 /-- A segment point lying on a different line through one endpoint must be
 that endpoint. This elementary fact handles the outer sides at the boundary
 of the first replacement triangle. -/
