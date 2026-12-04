@@ -90,10 +90,11 @@ LEAPS_PYTHON=/path/to/leaps/.venv/bin/python \
   /path/to/leaps-in-bounds-at-a6ae5665c5c18bafae09da57a4693987a29082e7
 ```
 
-On 2026-12-04, the structural check recognized all three as new lower bounds,
-and `verify_certificates.py ... --dry-run --base HEAD` reported `Lean: 3 of 3
-ok` and `3 of 3 certificates passed`. The fixed snapshot's complete default
-`lake build` then succeeded with `Build completed successfully (18530 jobs)`.
+On 2026-12-04, and again on 2026-12-05, the structural check recognized all
+three as new lower bounds, and `verify_certificates.py ... --dry-run --base
+HEAD` reported `Lean: 3 of 3 ok` and `3 of 3 certificates passed`. On
+2026-12-05, the fixed snapshot's complete default `lake build` also succeeded
+with `Build completed successfully (18530 jobs)`.
 That upstream build emitted existing warnings in unrelated modules (module
 system imports and linter warnings); the added module compiled without a
 warning. The official check builds the proof
