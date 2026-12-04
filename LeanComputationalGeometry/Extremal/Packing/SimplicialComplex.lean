@@ -461,6 +461,36 @@ theorem area_deleteBoundaryTriangle
   rw [area, area, htriangles]
   exact Finset.sum_erase_add K.triangles (fun f => volume (simplexHull x f)) ht
 
+/-- Deleting a boundary triangle removes precisely that triangle from the
+incidence set of every edge. This records the local combinatorial change
+needed to update the weighted perimeter. -/
+theorem incidentTriangles_deleteBoundaryTriangle
+    (e t f : Finset (Fin n)) (he : e ∈ K.edges) (ht : t ∈ K.triangles)
+    (hinc : K.incidentTriangles e = {t}) :
+    (K.deleteBoundaryTriangle e t he ht hinc).incidentTriangles f =
+      (K.incidentTriangles f).erase t := by
+  classical
+  have htriangles :
+      (K.deleteBoundaryTriangle e t he ht hinc).triangles = K.triangles.erase t := by
+    ext u
+    simp only [triangles, deleteBoundaryTriangle, Finset.mem_filter,
+      Finset.mem_erase]
+    simp only [and_assoc]
+    constructor
+    · rintro ⟨hneT, hneE, hu, hcard⟩
+      exact ⟨hneT, hu, hcard⟩
+    · rintro ⟨hneT, hu, hcard⟩
+      have hneE : u ≠ e := by
+        intro h
+        subst u
+        have hecard : e.card = 2 := (Finset.mem_filter.mp he).2
+        omega
+      exact ⟨hneT, hneE, hu, hcard⟩
+  ext u
+  simp only [incidentTriangles, htriangles, Finset.mem_filter,
+    Finset.mem_erase]
+  tauto
+
 /-- Removing an isolated edge does not change the sum of the areas of the
 triangular faces. -/
 theorem area_deleteIsolatedEdge
