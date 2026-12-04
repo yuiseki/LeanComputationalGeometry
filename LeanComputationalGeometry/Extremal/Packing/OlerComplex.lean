@@ -658,6 +658,42 @@ theorem exists_planarComplex_of_generalPositionTriangulation
         simp [simplexHull, triOf_toSet_eq]
       _ = volume (convexHull ℝ (Set.range x)) := harea
 
+/-- The singleton faces are in bijection with the indexed vertices of a
+finite planar simplicial complex. -/
+private theorem vertices_eq_vertexIndices_singleton_image
+    (K : PlanarSimplicialComplex x) :
+    K.vertices = K.vertexIndices.image (fun i => ({i} : Finset (Fin n))) := by
+  classical
+  ext s
+  constructor
+  · intro hs
+    obtain ⟨i, hi⟩ := Finset.card_eq_one.mp (K.card_eq_one_of_mem_vertices hs)
+    refine Finset.mem_image.mpr ⟨i, ?_, hi.symm⟩
+    have his : i ∈ s := by rw [hi]; simp
+    exact K.mem_vertexIndices_of_mem_face (K.vertex_mem_faces hs) his
+  · intro hs
+    obtain ⟨i, hi, hsi⟩ := Finset.mem_image.mp hs
+    have hi' : i ∈ K.vertexIndices := hi
+    rcases Finset.mem_biUnion.mp (show i ∈ K.vertexIndices from hi') with
+      ⟨t, ht, hit⟩
+    have hsub : ({i} : Finset (Fin n)) ⊆ t := by
+      intro j hj
+      have hji : j = i := by simpa using hj
+      simpa [hji] using hit
+    have hface : ({i} : Finset (Fin n)) ∈ K.faces :=
+      K.face_closed ht hsub (by simp)
+    rw [← hsi]
+    exact Finset.mem_filter.mpr ⟨hface, by simp⟩
+
+/-- The number of zero-dimensional faces is the number of indexed vertices. -/
+private theorem card_vertices_eq_vertexIndices_card
+    (K : PlanarSimplicialComplex x) : K.vertices.card = K.vertexIndices.card := by
+  classical
+  rw [vertices_eq_vertexIndices_singleton_image]
+  exact Finset.card_image_of_injective _ (by
+    intro i j hij
+    simpa using hij)
+
 /-- Strict convexity of the flip quadrilateral supplies affine independence
 for both replacement triangle faces. -/
 theorem newFlipTriangles_affineIndependent
@@ -3472,6 +3508,34 @@ theorem oler_global_bound (K : PlanarSimplicialComplex x)
         simp [olerFunctional, harea, hperim, heuler]
       rw [hvertsLM, hfuncLM]
       exact hMbound
+
+
+/-- Applying the global Oler inequality to the face-to-face triangulation of a
+finite general-position point set gives the corresponding complex-functional
+bound for its full cardinality and convex-hull area. The perimeter and Euler
+terms remain explicit in the resulting complex. -/
+theorem exists_generalPosition_oler_complex_bound
+    {n : ℕ} (x : Fin n → Point2D) (hn : 3 ≤ n) (hx : NoThreeCollinear x)
+    (hsep : ∀ i j, i ≠ j → 1 ≤ dist (x i) (x j)) :
+    ∃ K : PlanarSimplicialComplex x,
+      K.vertexIndices = Finset.univ ∧
+      K.realization = convexHull ℝ (Set.range x) ∧
+      K.area = volume (convexHull ℝ (Set.range x)) ∧
+      (n : ℝ) ≤ K.olerFunctional := by
+  obtain ⟨K, hvertices, hrealization, harea⟩ :=
+    exists_planarComplex_of_generalPositionTriangulation x hn hx
+  refine ⟨K, hvertices, hrealization, harea, ?_⟩
+  have hsepK : ∀ i ∈ K.vertexIndices, ∀ j ∈ K.vertexIndices,
+      i ≠ j → 1 ≤ dist (x i) (x j) := by
+    intro i _ j _ hij
+    exact hsep i j hij
+  have hbound := PlanarSimplicialComplex.oler_global_bound K hsepK
+  have hcard : K.vertices.card = n := by
+    rw [card_vertices_eq_vertexIndices_card, hvertices]
+    simp
+  rw [hcard] at hbound
+  exact hbound
+
 
 
 end PlanarSimplicialComplex

@@ -5330,6 +5330,10 @@ builds it.
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.PlanarSimplicialComplex.exists_planarComplex_of_generalPositionTriangulation
 
+/-- info: 'ComputationalGeometry.PlanarSimplicialComplex.exists_generalPosition_oler_complex_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.PlanarSimplicialComplex.exists_generalPosition_oler_complex_bound
+
 /-- info: 'ComputationalGeometry.PlanarSimplicialComplex.simplexHull_inter_subfaces_of_flipTriangles' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.PlanarSimplicialComplex.simplexHull_inter_subfaces_of_flipTriangles
