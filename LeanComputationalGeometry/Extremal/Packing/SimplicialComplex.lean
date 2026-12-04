@@ -976,6 +976,83 @@ theorem perimeterMultiplicity_deleteBoundaryTriangle
     rw [Finset.card_erase_eq_ite]
     simp [htmem, hft]
 
+/-- Perimeter recurrence for deleting a boundary triangle. Each of its sides
+other than the deleted edge contributes one additional copy to the boundary
+perimeter; all other edge multiplicities are unchanged. -/
+theorem perimeter_deleteBoundaryTriangle
+    (e t : Finset (Fin n)) (he : e ∈ K.edges) (ht : t ∈ K.triangles)
+    (hinc : K.incidentTriangles e = {t}) :
+    (K.deleteBoundaryTriangle e t he ht hinc).perimeter + edgeLength (x := x) e =
+      K.perimeter + ∑ f ∈ K.edges.erase e,
+        (if f ⊆ t then edgeLength (x := x) f else 0) := by
+  classical
+  let L := K.deleteBoundaryTriangle e t he ht hinc
+  have hecard : e.card = 2 := (Finset.mem_filter.mp he).2
+  have htcard : t.card = 3 := K.card_eq_three_of_mem_triangles ht
+  have hedges : L.edges = K.edges.erase e := by
+    change (((K.faces.erase e).erase t).filter (fun f => f.card = 2)) =
+      (K.faces.filter (fun f => f.card = 2)).erase e
+    ext f
+    simp only [Finset.mem_filter, Finset.mem_erase, and_assoc]
+    constructor
+    · rintro ⟨hneT, hneE, hf, hfc⟩
+      exact ⟨hneE, hf, hfc⟩
+    · rintro ⟨hneE, hf, hfc⟩
+      refine ⟨?_, hneE, hf, hfc⟩
+      intro hft
+      have hcard' : f.card = t.card := congrArg Finset.card hft
+      omega
+  have hincard : (K.incidentTriangles e).card = 1 := by
+    rw [hinc]
+    simp
+  let oldWeight (f : Finset (Fin n)) : ℝ :=
+    ((2 - (K.incidentTriangles f).card : ℕ) : ℝ)
+  let newWeight (f : Finset (Fin n)) : ℝ :=
+    ((2 - (L.incidentTriangles f).card : ℕ) : ℝ)
+  have hsum :
+      (∑ f ∈ K.edges.erase e, newWeight f * edgeLength (x := x) f) =
+        (∑ f ∈ K.edges.erase e, oldWeight f * edgeLength (x := x) f) +
+          ∑ f ∈ K.edges.erase e,
+            (if f ⊆ t then edgeLength (x := x) f else 0) := by
+    calc
+      _ = ∑ f ∈ K.edges.erase e,
+          (oldWeight f * edgeLength (x := x) f +
+            (if f ⊆ t then edgeLength (x := x) f else 0)) := by
+        apply Finset.sum_congr rfl
+        intro f hf
+        have hmem : f ∈ K.edges := (Finset.mem_erase.mp hf).2
+        have hm := K.perimeterMultiplicity_deleteBoundaryTriangle e t f he ht hinc hmem
+        have hm' := congrArg (fun m : ℕ => (m : ℝ)) hm
+        simp only [Nat.cast_add, Nat.cast_ite, Nat.cast_one] at hm'
+        dsimp [newWeight, oldWeight]
+        by_cases hft : f ⊆ t
+        · have hcoeff :
+              (2 - (L.incidentTriangles f).card : ℕ) =
+                (2 - (K.incidentTriangles f).card : ℕ) + 1 := by
+            apply Nat.cast_injective (R := ℝ)
+            simpa [L, hft] using hm'
+          rw [hcoeff]
+          simp [hft]
+          ring
+        · have hcoeff :
+              (2 - (L.incidentTriangles f).card : ℕ) =
+                (2 - (K.incidentTriangles f).card : ℕ) := by
+            apply Nat.cast_injective (R := ℝ)
+            simpa [L, hft] using hm'
+          rw [hcoeff]
+          simp [hft]
+      _ = _ := by rw [Finset.sum_add_distrib]
+  have hsplit :
+      (∑ f ∈ K.edges.erase e, oldWeight f * edgeLength (x := x) f) +
+          edgeLength (x := x) e = K.perimeter := by
+    rw [perimeter]
+    rw [← Finset.sum_erase_add K.edges (fun f => oldWeight f * edgeLength (x := x) f) he]
+    simp only [oldWeight, hincard]
+    ring
+  rw [perimeter, hedges, hsum]
+  rw [← hsplit]
+  ring
+
 /-- Every two-element subset of a triangle is an edge of the complex. -/
 theorem edge_face_of_triangle {t e : Finset (Fin n)} (ht : t ∈ K.triangles)
     (he : e ⊆ t) (he2 : e.card = 2) : e ∈ K.edges := by
