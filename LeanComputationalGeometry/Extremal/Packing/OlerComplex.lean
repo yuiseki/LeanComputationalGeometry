@@ -1,6 +1,7 @@
 import LeanComputationalGeometry.Extremal.Packing.Oler
 import LeanComputationalGeometry.Extremal.Packing.OlerPolygon
 import LeanComputationalGeometry.Extremal.Packing.SimplicialComplex
+import LeanComputationalGeometry.Extremal.TriangulationFaces
 
 /-! # Oler estimates for finite planar simplicial complexes -/
 
@@ -367,6 +368,234 @@ theorem affineIndependent_finset_subset
     rfl
   rw [← hcomp]
   exact hAI.comp_embedding e
+
+/-- The nonempty-face closure of a finite family of affinely independent
+triangles is a planar simplicial complex when every pair of carrier triangles
+intersects in the simplex on their common vertices. -/
+def ofTriangleFamily (T : Finset (Finset (Fin n)))
+    (hinj : Function.Injective x)
+    (hcard : ∀ A ∈ T, A.card = 3)
+    (hAI : ∀ A ∈ T, AffineIndependent ℝ (fun i : {i // i ∈ A} => x i.1))
+    (hinter : ∀ A ∈ T, ∀ B ∈ T,
+      simplexHull x A ∩ simplexHull x B = simplexHull x (A ∩ B)) :
+    PlanarSimplicialComplex x where
+  faces := T.biUnion fun A => A.powerset.erase ∅
+  vertices_injective := hinj
+  face_nonempty := by
+    intro s hs
+    obtain ⟨A, hA, hsA⟩ := Finset.mem_biUnion.mp hs
+    exact Finset.nonempty_iff_ne_empty.mpr (Finset.mem_erase.mp hsA).1
+  face_card_le_three := by
+    intro s hs
+    obtain ⟨A, hA, hsA⟩ := Finset.mem_biUnion.mp hs
+    have hAc := hcard A hA
+    exact le_trans (Finset.card_le_card (Finset.mem_powerset.mp
+      (Finset.mem_erase.mp hsA).2)) (by omega)
+  face_affineIndependent := by
+    intro s hs
+    obtain ⟨A, hA, hsA⟩ := Finset.mem_biUnion.mp hs
+    exact affineIndependent_finset_subset s A
+      (Finset.mem_powerset.mp (Finset.mem_erase.mp hsA).2) (hAI A hA)
+  face_closed := by
+    intro s t hs hts ht
+    obtain ⟨A, hA, hsA⟩ := Finset.mem_biUnion.mp hs
+    apply Finset.mem_biUnion.mpr
+    refine ⟨A, hA, Finset.mem_erase.mpr ⟨?_, Finset.mem_powerset.mpr ?_⟩⟩
+    · intro hte
+      exact ht.ne_empty hte
+    · exact hts.trans (Finset.mem_powerset.mp (Finset.mem_erase.mp hsA).2)
+  geometric_intersection := by
+    intro s t hs ht
+    obtain ⟨A, hA, hsA⟩ := Finset.mem_biUnion.mp hs
+    obtain ⟨B, hB, htB⟩ := Finset.mem_biUnion.mp ht
+    let I := A ∩ B
+    let U := s ∩ I
+    have hsA' : s ⊆ A := Finset.mem_powerset.mp (Finset.mem_erase.mp hsA).2
+    have htB' : t ⊆ B := Finset.mem_powerset.mp (Finset.mem_erase.mp htB).2
+    have hAI_A := hAI A hA
+    have hAI_B := hAI B hB
+    have hfirst := simplexHull_inter_subfaces_of_affineIndependent
+      (x := x) s I A hsA' (by intro i hi; exact (Finset.mem_inter.mp hi).1)
+      hinj hAI_A
+    have hsecond := simplexHull_inter_subfaces_of_affineIndependent
+      (x := x) U t B (by
+        intro i hi
+        exact (Finset.mem_inter.mp (Finset.mem_inter.mp hi).2).2)
+      htB' hinj hAI_B
+    have hsets : U ∩ t = s ∩ t := by
+      ext i
+      simp only [U, I, Finset.mem_inter]
+      constructor
+      · rintro ⟨⟨his, _, _⟩, hit⟩
+        exact ⟨his, hit⟩
+      · rintro ⟨his, hit⟩
+        exact ⟨⟨his, hsA' his, htB' hit⟩, hit⟩
+    ext p
+    constructor
+    · intro hp
+      have hpA : p ∈ simplexHull x A :=
+        convexHull_mono (by
+          intro q hq
+          rcases hq with ⟨i, hi, rfl⟩
+          exact ⟨i, hsA' hi, rfl⟩) hp.1
+      have hpB : p ∈ simplexHull x B :=
+        convexHull_mono (by
+          intro q hq
+          rcases hq with ⟨i, hi, rfl⟩
+          exact ⟨i, htB' hi, rfl⟩) hp.2
+      have hpI : p ∈ simplexHull x I := by
+        rw [← hinter A hA B hB]
+        exact ⟨hpA, hpB⟩
+      have hpU : p ∈ simplexHull x U := by
+        rw [← hfirst]
+        exact ⟨hp.1, hpI⟩
+      have hpUt : p ∈ simplexHull x (U ∩ t) := by
+        rw [← hsecond]
+        exact ⟨hpU, hp.2⟩
+      simpa [hsets] using hpUt
+    · intro hp
+      have hpS : p ∈ simplexHull x s :=
+        convexHull_mono (by
+          intro q hq
+          rcases hq with ⟨i, hi, rfl⟩
+          exact ⟨i, Finset.inter_subset_left hi, rfl⟩) hp
+      have hpT : p ∈ simplexHull x t :=
+        convexHull_mono (by
+          intro q hq
+          rcases hq with ⟨i, hi, rfl⟩
+          exact ⟨i, Finset.inter_subset_right hi, rfl⟩) hp
+      exact ⟨hpS, hpT⟩
+
+
+/-- A general-position triangulation supplies a face-to-face simplicial
+complex whose vertex indices are the whole input and whose realization is
+the convex hull. This reuses the existing triangulation instead of rebuilding
+its combinatorics. -/
+theorem exists_planarComplex_of_generalPositionTriangulation
+    {n : ℕ} (x : Fin n → Point2D) (hn : 3 ≤ n) (hx : NoThreeCollinear x) :
+    ∃ K : PlanarSimplicialComplex x,
+      K.vertexIndices = Finset.univ ∧
+      K.realization = convexHull ℝ (Set.range x) := by
+  classical
+  obtain ⟨G, _, hccw, hcover, hdisjoint, hunion, _, _⟩ :=
+    exists_triangulation_full x hn hx
+  have hinj : Function.Injective x := by
+    intro i j hij
+    by_contra hne
+    exact distinct_of_noThree hx hn hne hij
+  let T : Finset (Finset (Fin n)) := G.image verts
+  have hcardT : ∀ A ∈ T, A.card = 3 := by
+    intro A hA
+    obtain ⟨t, ht, rfl⟩ := Finset.mem_image.mp hA
+    have hab : t.1 ≠ t.2.1 := by
+      intro h
+      have hp := hccw t ht
+      rw [h] at hp
+      simp [orient] at hp
+    have hac : t.1 ≠ t.2.2 := by
+      intro h
+      have hp := hccw t ht
+      rw [h] at hp
+      simp [orient] at hp
+    have hbc : t.2.1 ≠ t.2.2 := by
+      intro h
+      have hp := hccw t ht
+      rw [h] at hp
+      simp [orient] at hp
+    simp [verts, hab, hac, hbc]
+  have hAIT : ∀ A ∈ T,
+      AffineIndependent ℝ (fun i : {i // i ∈ A} => x i.1) := by
+    intro A hA
+    obtain ⟨t, ht, rfl⟩ := Finset.mem_image.mp hA
+    have hab : t.1 ≠ t.2.1 := by
+      intro h
+      have hp := hccw t ht
+      rw [h] at hp
+      simp [orient] at hp
+    have hac : t.1 ≠ t.2.2 := by
+      intro h
+      have hp := hccw t ht
+      rw [h] at hp
+      simp [orient] at hp
+    have hbc : t.2.1 ≠ t.2.2 := by
+      intro h
+      have hp := hccw t ht
+      rw [h] at hp
+      simp [orient] at hp
+    exact affineIndependent_finset_triple_of_orient t.1 t.2.1 t.2.2
+      hab hac hbc (ne_of_gt (hccw t ht))
+  have hinterT : ∀ A ∈ T, ∀ B ∈ T,
+      simplexHull x A ∩ simplexHull x B = simplexHull x (A ∩ B) := by
+    intro A hA B hB
+    by_cases hAB : A = B
+    · subst B
+      ext p
+      simp
+    · obtain ⟨t, ht, hAt⟩ := Finset.mem_image.mp hA
+      obtain ⟨u, hu, hBu⟩ := Finset.mem_image.mp hB
+      have htu : t ≠ u := by
+        intro h
+        apply hAB
+        rw [← hAt, ← hBu, h]
+      have hgeom := inter_eq_convexHull_shared hn hx
+        (hccw t ht) (hccw u hu) (hdisjoint ht hu htu)
+      rw [← hAt, ← hBu]
+      simpa [simplexHull, triOf_toSet_eq] using hgeom
+  let K := PlanarSimplicialComplex.ofTriangleFamily T hinj hcardT hAIT hinterT
+  refine ⟨K, ?_, ?_⟩
+  · ext i
+    constructor
+    · intro _
+      simp
+    · intro _
+      obtain ⟨t, ht, hit⟩ := hcover i
+      have hface : verts t ∈ K.faces := by
+        change verts t ∈ (G.image verts).biUnion fun A => A.powerset.erase ∅
+        have hne : verts t ≠ ∅ := by
+          intro h
+          have hcard := hcardT (verts t) (Finset.mem_image.mpr ⟨t, ht, rfl⟩)
+          rw [h] at hcard
+          simp at hcard
+        apply Finset.mem_biUnion.mpr
+        exact ⟨verts t, Finset.mem_image.mpr ⟨t, ht, rfl⟩,
+          Finset.mem_erase.mpr ⟨hne, Finset.mem_powerset.mpr (Finset.Subset.rfl)⟩⟩
+      exact K.mem_vertexIndices_of_mem_face hface hit
+  · ext p
+    constructor
+    · intro hp
+      rcases Set.mem_iUnion.mp hp with ⟨s, hs⟩
+      rcases Set.mem_iUnion.mp hs with ⟨hsK, hps⟩
+      rcases (by simpa [K, PlanarSimplicialComplex.ofTriangleFamily] using hsK) with
+        ⟨A, hA, hsA⟩
+      have hpA : p ∈ simplexHull x A := by
+        change p ∈ convexHull ℝ (x '' (s : Set (Fin n))) at hps
+        change p ∈ convexHull ℝ (x '' (A : Set (Fin n)))
+        exact (convexHull_mono (by
+          intro q hq
+          rcases hq with ⟨i, hi, rfl⟩
+          exact ⟨i, hsA.2 hi, rfl⟩)) hps
+      change p ∈ convexHull ℝ (Set.range x)
+      exact convexHull_mono (by
+        intro q hq
+        rcases hq with ⟨i, hi, rfl⟩
+        exact ⟨i, rfl⟩) hpA
+    · intro hp
+      rw [← hunion] at hp
+      rcases Set.mem_iUnion.mp hp with ⟨t, ht⟩
+      rcases Set.mem_iUnion.mp ht with ⟨htG, hpT⟩
+      have hface : verts t ∈ K.faces := by
+        change verts t ∈ (G.image verts).biUnion fun A => A.powerset.erase ∅
+        have hne : verts t ≠ ∅ := by
+          intro h
+          have hcard := hcardT (verts t) (Finset.mem_image.mpr ⟨t, htG, rfl⟩)
+          rw [h] at hcard
+          simp at hcard
+        apply Finset.mem_biUnion.mpr
+        exact ⟨verts t, Finset.mem_image.mpr ⟨t, htG, rfl⟩,
+          Finset.mem_erase.mpr ⟨hne, Finset.mem_powerset.mpr (Finset.Subset.rfl)⟩⟩
+      have hpA : p ∈ simplexHull x (verts t) := by
+        simpa [simplexHull, triOf_toSet_eq] using hpT
+      exact Set.mem_iUnion.mpr ⟨verts t, Set.mem_iUnion.mpr ⟨hface, hpA⟩⟩
 
 /-- Strict convexity of the flip quadrilateral supplies affine independence
 for both replacement triangle faces. -/
