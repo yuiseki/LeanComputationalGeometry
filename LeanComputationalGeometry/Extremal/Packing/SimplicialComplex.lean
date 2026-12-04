@@ -288,6 +288,21 @@ theorem simplexHull_triple_eq_triangle_toSet (a b c : Fin n) :
   rw [himage]
   rfl
 
+/-- If the image vertices of two indexed faces are jointly affine
+independent, their simplex hulls meet exactly in the hull of their common
+indexed vertices. This is the Mathlib affine-independent simplex intersection
+lemma transported through an injective point configuration. -/
+theorem simplexHull_inter_eq_of_affineIndependent_union
+    (s t : Finset (Fin n)) (hinj : Function.Injective x)
+    (hind : AffineIndependent ℝ
+      ((↑) : ↑(Finset.image x s ∪ Finset.image x t) → Point2D)) :
+    simplexHull x s ∩ simplexHull x t = simplexHull x (s ∩ t) := by
+  classical
+  have h := hind.convexHull_inter'
+  rw [← Finset.coe_inter] at h
+  rw [← Finset.image_inter s t hinj] at h
+  simpa only [simplexHull, ← Finset.coe_image] using h.symm
+
 /-- The measure of the convex hull of three indexed points is the absolute
 orientation divided by two. -/
 theorem volume_simplexHull_triple (a b c : Fin n) :

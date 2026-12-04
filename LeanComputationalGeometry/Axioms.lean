@@ -5106,6 +5106,10 @@ builds it.
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.PlanarSimplicialComplex.simplexHull_triple_eq_triangle_toSet
 
+/-- info: 'ComputationalGeometry.PlanarSimplicialComplex.simplexHull_inter_eq_of_affineIndependent_union' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.PlanarSimplicialComplex.simplexHull_inter_eq_of_affineIndependent_union
+
 /-- info: 'ComputationalGeometry.PlanarSimplicialComplex.olerFunctional_deleteBoundaryTriangle_of_local' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.PlanarSimplicialComplex.olerFunctional_deleteBoundaryTriangle_of_local
