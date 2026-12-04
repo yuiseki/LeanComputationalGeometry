@@ -3750,6 +3750,10 @@ builds it.
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.rotated_coefficient_norms
 
+/-- info: 'ComputationalGeometry.rotated_widthFn_le_two_mul_radius' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.rotated_widthFn_le_two_mul_radius
+
 /-- info: 'ComputationalGeometry.mem_strip' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.mem_strip

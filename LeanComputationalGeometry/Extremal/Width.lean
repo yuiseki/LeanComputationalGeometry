@@ -220,6 +220,44 @@ theorem supportFn_le_iff {V : Fin n → Point2D} {α β c : ℝ} :
     supportFn V α β ≤ c ↔ ∀ i, lf α β (V i) ≤ c := by
   simp [supportFn, sup'_le_iff]
 
+/-- A point set contained in the radius-`ρ` disk has width at most `2ρ` in
+each of the two directions used by rotation. -/
+theorem rotated_widthFn_le_two_mul_radius {V : Fin n → Point2D} {ρ : ℝ}
+    (hV : ∀ i, ‖V i‖ ≤ ρ) (θ : ℝ) :
+    widthFn V (Real.cos θ) (-Real.sin θ) ≤ 2 * ρ ∧
+      widthFn V (Real.sin θ) (Real.cos θ) ≤ 2 * ρ := by
+  have hn1 := (rotated_coefficient_norms θ).1
+  have hn2 := (rotated_coefficient_norms θ).2
+  have hn1neg : ‖Point2D.mk (-(Real.cos θ)) (Real.sin θ)‖ = 1 := by
+    have heq : Point2D.mk (-(Real.cos θ)) (Real.sin θ) =
+        -Point2D.mk (Real.cos θ) (-Real.sin θ) := by
+      apply Point2D.ext <;> simp
+    rw [heq, norm_neg, hn1]
+  have hn2neg : ‖Point2D.mk (-(Real.sin θ)) (-(Real.cos θ))‖ = 1 := by
+    have heq : Point2D.mk (-(Real.sin θ)) (-(Real.cos θ)) =
+        -Point2D.mk (Real.sin θ) (Real.cos θ) := by
+      apply Point2D.ext <;> simp
+    rw [heq, norm_neg, hn2]
+  have h1 : supportFn V (Real.cos θ) (-Real.sin θ) ≤ ρ :=
+    supportFn_le_iff.mpr fun i => le_trans (le_trans (le_abs_self _) 
+      (abs_lf_le_norm_of_norm_eq_one (V i) hn1)) (hV i)
+  have h1neg : supportFn V (-(Real.cos θ)) (Real.sin θ) ≤ ρ :=
+    supportFn_le_iff.mpr fun i => le_trans (le_trans (le_abs_self _)
+      (abs_lf_le_norm_of_norm_eq_one (V i) hn1neg)) (hV i)
+  have h2 : supportFn V (Real.sin θ) (Real.cos θ) ≤ ρ :=
+    supportFn_le_iff.mpr fun i => le_trans (le_trans (le_abs_self _)
+      (abs_lf_le_norm_of_norm_eq_one (V i) hn2)) (hV i)
+  have h2neg : supportFn V (-(Real.sin θ)) (-(Real.cos θ)) ≤ ρ :=
+    supportFn_le_iff.mpr fun i => le_trans (le_trans (le_abs_self _)
+      (abs_lf_le_norm_of_norm_eq_one (V i) hn2neg)) (hV i)
+  constructor
+  · unfold widthFn
+    simp only [neg_neg]
+    linarith
+  · unfold widthFn
+    linarith
+
+
 theorem lf_neg (α β : ℝ) (p : Point2D) : lf (-α) (-β) p = -lf α β p := by
   simp only [lf]; ring
 
