@@ -4938,6 +4938,14 @@ builds it.
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.oler_unit_disk_container_radius_lower_bound
 
+/-- info: 'ComputationalGeometry.oler_disk_radius_gt_of_threshold' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.oler_disk_radius_gt_of_threshold
+
+/-- info: 'ComputationalGeometry.oler_unit_disk_container_radius_gt_of_threshold' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.oler_unit_disk_container_radius_gt_of_threshold
+
 /-- info: 'ComputationalGeometry.RawPolygon.StrictlyConvex.quadrilateral_diagonal_orientations' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.RawPolygon.StrictlyConvex.quadrilateral_diagonal_orientations

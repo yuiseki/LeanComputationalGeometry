@@ -433,4 +433,37 @@ theorem oler_unit_disk_container_radius_lower_bound {n : ℕ} {R : ℝ}
   have hρbound := oler_disk_radius_lower_bound hn (by linarith [hR]) hbound
   linarith
 
+/-- A rational threshold can be certified directly from the disk Oler
+inequality: if the Oler counting expression at `q` is strictly below `n`,
+then every admissible center radius is strictly larger than `q`. This is the
+reusable exact step for producing rational container-radius certificates. -/
+theorem oler_disk_radius_gt_of_threshold {n : ℕ} {ρ q : ℝ}
+    (hρ : 0 ≤ ρ) (hq : 0 ≤ q)
+    (hbound : (n : ℝ) ≤ Real.pi * ρ ^ 2 / (2 * Real.sqrt 3) +
+      Real.pi * ρ / 2 + 1)
+    (hthreshold : Real.pi * q ^ 2 / (2 * Real.sqrt 3) +
+      Real.pi * q / 2 + 1 < n) : q < ρ := by
+  by_contra hnot
+  have hrq : ρ ≤ q := le_of_not_gt hnot
+  have hsq : ρ ^ 2 ≤ q ^ 2 := by nlinarith
+  have hquadNum := mul_le_mul_of_nonneg_left hsq Real.pi_pos.le
+  have hquad : Real.pi * ρ ^ 2 / (2 * Real.sqrt 3) ≤
+      Real.pi * q ^ 2 / (2 * Real.sqrt 3) :=
+    div_le_div_of_nonneg_right hquadNum (by positivity)
+  have hlinearNum := mul_le_mul_of_nonneg_left hrq Real.pi_pos.le
+  have hlinear : Real.pi * ρ / 2 ≤ Real.pi * q / 2 :=
+    div_le_div_of_nonneg_right hlinearNum (by norm_num)
+  linarith
+
+/-- Container-radius form of the exact rational-threshold comparison. -/
+theorem oler_unit_disk_container_radius_gt_of_threshold {n : ℕ} {R q : ℝ}
+    (hR : 1 ≤ R) (hq : 0 ≤ q)
+    (hbound : (n : ℝ) ≤ Real.pi * (R - 1) ^ 2 / (2 * Real.sqrt 3) +
+      Real.pi * (R - 1) / 2 + 1)
+    (hthreshold : Real.pi * q ^ 2 / (2 * Real.sqrt 3) +
+      Real.pi * q / 2 + 1 < n) : 1 + q < R := by
+  have hρ := oler_disk_radius_gt_of_threshold (ρ := R - 1) (by linarith)
+    hq hbound hthreshold
+  linarith
+
 end ComputationalGeometry
