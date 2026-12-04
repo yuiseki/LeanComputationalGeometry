@@ -5078,6 +5078,14 @@ builds it.
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.PlanarSimplicialComplex.perimeterCorrection_eq_outerSideLengths
 
+/-- info: 'ComputationalGeometry.PlanarSimplicialComplex.perimeterCorrection_eq_outerSideLengths_of_vertex_data' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.PlanarSimplicialComplex.perimeterCorrection_eq_outerSideLengths_of_vertex_data
+
+/-- info: 'ComputationalGeometry.PlanarSimplicialComplex.perimeterCorrection_twoTriangles_eq_outerSides' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.PlanarSimplicialComplex.perimeterCorrection_twoTriangles_eq_outerSides
+
 /-- info: 'ComputationalGeometry.PlanarSimplicialComplex.simplexHull_volume_ne_top' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.PlanarSimplicialComplex.simplexHull_volume_ne_top
@@ -5117,6 +5125,10 @@ builds it.
 /-- info: 'ComputationalGeometry.PlanarSimplicialComplex.twoIncidentTriangles_localEstimate_of_flipLength' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.PlanarSimplicialComplex.twoIncidentTriangles_localEstimate_of_flipLength
+
+/-- info: 'ComputationalGeometry.PlanarSimplicialComplex.olerFunctional_deleteLongestEdge_of_two_incident_of_flipLength' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.PlanarSimplicialComplex.olerFunctional_deleteLongestEdge_of_two_incident_of_flipLength
 
 /-- info: 'ComputationalGeometry.PlanarSimplicialComplex.perimeter_deleteIsolatedEdge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in

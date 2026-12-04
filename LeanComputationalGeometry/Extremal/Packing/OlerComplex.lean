@@ -64,6 +64,8 @@ theorem twoIncidentTriangles_localEstimate_of_flipLength
       e = {a, b} ∧
       ({a, b, c} : Finset (Fin n)) ∈ K.triangles ∧
       ({a, b, d} : Finset (Fin n)) ∈ K.triangles ∧
+      a ≠ b ∧ a ≠ c ∧ b ≠ c ∧ a ≠ d ∧ b ≠ d ∧ c ≠ d ∧
+      0 < orient (x a) (x d) (x b) ∧ 0 < orient (x a) (x b) (x c) ∧
       dist (x a) (x d) + dist (x d) (x b) +
           dist (x b) (x c) + dist (x c) (x a) ≤
         4 / Real.sqrt 3 *
@@ -77,6 +79,12 @@ theorem twoIncidentTriangles_localEstimate_of_flipLength
   have hdbne : d ≠ b := by intro h; subst b; simp [orient] at hquad
   have hbcne : b ≠ c := by intro h; subst c; simp [orient] at hquad
   have hcan : c ≠ a := by intro h; subst a; simp [orient] at hquad
+  have hcdne : c ≠ d := by
+    intro h
+    subst d
+    have hpos : 0 < orient (x a) (x c) (x b) := by simpa using hquad.1
+    rw [orient_swap₂₃] at hpos
+    linarith [hquad.2.1]
   have houter (u v : Fin n) (huv : ({u, v} : Finset (Fin n)) ∈ K.edges) :
       1 ≤ dist (x u) (x v) ∧ dist (x u) (x v) ≤ edgeLength (x := x) e := by
     have hlen' := hlen {u, v} huv
@@ -133,8 +141,110 @@ theorem twoIncidentTriangles_localEstimate_of_flipLength
     (le_trans hdb.2 (by simpa [dist_comm] using hcd))
     (le_trans hbc.2 (by simpa [dist_comm] using hcd))
     (le_trans hca.2 (by simpa [dist_comm] using hcd))
-  refine ⟨a, b, c, d, heq, htri₁, htri₂, ?_⟩
+  refine ⟨a, b, c, d, heq, htri₁, htri₂,
+    habne, hcan.symm, hbcne, hadne, hdbne.symm, hcdne,
+    hquad.1, hquad.2.1, ?_⟩
   simpa [add_comm, add_left_comm, add_assoc] using hresult
+
+/-- The two-face deletion decreases the Oler functional when the selected
+edge is longest and the replacement diagonal is no shorter. This is the
+complete incidence-two induction step, conditional only on the flip-length
+comparison. -/
+theorem olerFunctional_deleteLongestEdge_of_two_incident_of_flipLength
+    (e : Finset (Fin n)) (he : e ∈ K.edges)
+    (hcard : (K.incidentTriangles e).card = 2)
+    (hlen : ∀ f ∈ K.edges, 1 ≤ edgeLength (x := x) f)
+    (hmax : ∀ f ∈ K.edges, edgeLength (x := x) f ≤ edgeLength (x := x) e)
+    (hflip : ∀ a b c d, e = {a, b} →
+      ({a, b, c} : Finset (Fin n)) ∈ K.triangles →
+      ({a, b, d} : Finset (Fin n)) ∈ K.triangles →
+      dist (x c) (x d) ≥ edgeLength (x := x) e) :
+    ∃ a b c d,
+      ∃ (htri₁ : ({a, b, c} : Finset (Fin n)) ∈ K.triangles),
+      ∃ (htri₂ : ({a, b, d} : Finset (Fin n)) ∈ K.triangles),
+      ∃ (hinc : K.incidentTriangles e =
+        {({a, b, c} : Finset (Fin n)), {a, b, d}}),
+        e = {a, b} ∧
+          (K.deleteInteriorEdgePair e {a, b, c} {a, b, d} he htri₁ htri₂ hinc).olerFunctional ≤
+            K.olerFunctional := by
+  obtain ⟨a, b, c, d, heq, htri₁, htri₂, hab, hac, hbc, had, hbd, hcd,
+      horient₁, horient₂, hlocalGeom⟩ :=
+    K.twoIncidentTriangles_localEstimate_of_flipLength e he hcard hlen hmax hflip
+  let t : Finset (Fin n) := {a, b, c}
+  let u : Finset (Fin n) := {a, b, d}
+  have htriNe : t ≠ u := by
+    intro htu
+    have hc : c ∈ t := by simp [t]
+    rw [htu] at hc
+    simp only [u, Finset.mem_insert, Finset.mem_singleton] at hc
+    rcases hc with hca | hcb | hcd'
+    · exact hac hca.symm
+    · exact hbc hcb.symm
+    · exact hcd hcd'
+  have hmemT : t ∈ K.incidentTriangles e := by
+    apply Finset.mem_filter.mpr
+    refine ⟨?_, ?_⟩
+    · simpa [t] using htri₁
+    · rw [heq]
+      simp [t]
+  have hmemU : u ∈ K.incidentTriangles e := by
+    apply Finset.mem_filter.mpr
+    refine ⟨?_, ?_⟩
+    · simpa [u] using htri₂
+    · rw [heq]
+      simp [u]
+  have hpairSubset : ({t, u} : Finset (Finset (Fin n))) ⊆ K.incidentTriangles e := by
+    intro f hf
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hf
+    rcases hf with rfl | rfl
+    · exact hmemT
+    · exact hmemU
+  have hinc : K.incidentTriangles e = {t, u} := by
+    have hpairEq : ({t, u} : Finset (Finset (Fin n))) = K.incidentTriangles e :=
+      Finset.eq_of_subset_of_card_le hpairSubset (by simp [hcard, htriNe])
+    exact hpairEq.symm
+  have hcor := K.perimeterCorrection_twoTriangles_eq_outerSides
+    e t u he (by simpa [t] using htri₁) (by simpa [u] using htri₂)
+    a b c d heq rfl rfl hab hac hbc had hbd
+  have hvolT : (volume (simplexHull x t)).toReal =
+      orient (x a) (x b) (x c) / 2 := by
+    change (volume (simplexHull x ({a, b, c} : Finset (Fin n)))).toReal = _
+    rw [volume_simplexHull_triple (x := x) a b c]
+    rw [ENNReal.toReal_ofReal (by positivity), abs_of_pos horient₂]
+  have habdneg : orient (x a) (x b) (x d) < 0 := by
+    rw [orient_swap₂₃] at horient₁
+    linarith
+  have hvolU : (volume (simplexHull x u)).toReal =
+      orient (x a) (x d) (x b) / 2 := by
+    change (volume (simplexHull x ({a, b, d} : Finset (Fin n)))).toReal = _
+    rw [volume_simplexHull_triple (x := x) a b d]
+    rw [ENNReal.toReal_ofReal (by positivity), abs_of_neg habdneg]
+    rw [← orient_swap₂₃]
+  have hareaSum : (volume (simplexHull x t)).toReal +
+      (volume (simplexHull x u)).toReal =
+        (orient (x a) (x d) (x b) + orient (x a) (x b) (x c)) / 2 := by
+    rw [hvolT, hvolU]
+    ring
+  have hlocal :
+      4 / Real.sqrt 3 *
+          ((volume (simplexHull x t)).toReal +
+            (volume (simplexHull x u)).toReal) + 2 ≥
+        ∑ f ∈ K.edges.erase e,
+          ((if f ⊆ t then edgeLength (x := x) f else 0) +
+            (if f ⊆ u then edgeLength (x := x) f else 0)) := by
+    calc
+      _ = 4 / Real.sqrt 3 *
+            ((orient (x a) (x d) (x b) + orient (x a) (x b) (x c)) / 2) + 2 := by
+              rw [hareaSum]
+      _ ≥ dist (x a) (x d) + dist (x d) (x b) +
+            dist (x b) (x c) + dist (x c) (x a) := hlocalGeom
+      _ = _ := hcor.symm
+  have hfunctional := K.olerFunctional_deleteInteriorEdgePair_of_local
+    e t u he (by simpa [t] using htri₁) (by simpa [u] using htri₂) htriNe hinc hlocal
+  refine ⟨a, b, c, d, (by simpa [t] using htri₁), (by simpa [u] using htri₂),
+    ?_, heq, ?_⟩
+  · simpa [t, u] using hinc
+  · simpa [t, u] using hfunctional
 
 /-- A triangle incident to a longest edge satisfies the local Oler estimate
 when all edges have length at least one. The perimeter correction is the sum
@@ -147,8 +257,10 @@ theorem boundaryTriangle_localEstimate_of_longestEdge
     4 / Real.sqrt 3 * (volume (simplexHull x t)).toReal + edgeLength (x := x) e ≥
       ∑ f ∈ K.edges.erase e,
         (if f ⊆ t then edgeLength (x := x) f else 0) := by
+  have htinc : t ∈ K.incidentTriangles e := by rw [hinc]; simp
+  have hsub : e ⊆ t := (K.mem_incidentTriangles_iff.mp htinc).2
   obtain ⟨a, b, c, heq, hteq, hab, hac, hbc, hcor⟩ :=
-    K.perimeterCorrection_eq_outerSideLengths e t he ht hinc
+    K.perimeterCorrection_eq_outerSideLengths e t he ht hsub
   have htriangle : ({a, b, c} : Finset (Fin n)) ∈ K.triangles := by
     rw [← hteq]
     exact ht

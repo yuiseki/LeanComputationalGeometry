@@ -1418,22 +1418,16 @@ theorem perimeter_deleteInteriorEdgePair
     ring
   rw [perimeter, hedges, hsum, ← hsplit]
 
-/-- In a triangular face, the perimeter correction after removing one of its
-sides is exactly the sum of the lengths of the other two sides. -/
-theorem perimeterCorrection_eq_outerSideLengths
+/-- For any edge of a triangular face, the contribution of the other two
+sides to the perimeter correction is their total length. -/
+theorem perimeterCorrection_eq_outerSideLengths_of_vertex_data
     (e t : Finset (Fin n)) (he : e ∈ K.edges) (ht : t ∈ K.triangles)
-    (hinc : K.incidentTriangles e = {t}) :
-    ∃ a b c, e = {a, b} ∧ t = {a, b, c} ∧ a ≠ b ∧ a ≠ c ∧ b ≠ c ∧
-      (∑ f ∈ K.edges.erase e,
-        (if f ⊆ t then edgeLength (x := x) f else 0)) =
-          dist (x a) (x c) + dist (x b) (x c) := by
+    (hsub : e ⊆ t) (a b c : Fin n) (heq : e = {a, b})
+    (hteq : t = {a, b, c}) (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c) :
+    (∑ f ∈ K.edges.erase e,
+      (if f ⊆ t then edgeLength (x := x) f else 0)) =
+        dist (x a) (x c) + dist (x b) (x c) := by
   classical
-  have hecard : e.card = 2 := (Finset.mem_filter.mp he).2
-  have htinc : t ∈ K.incidentTriangles e := by
-    rw [hinc]
-    simp
-  obtain ⟨a, b, c, heq, hteq, hab, hac, hbc⟩ :=
-    K.exists_face_vertices_of_incidentTriangle hecard htinc
   have hsideSet :
       (K.edges.erase e).filter (fun f => f ⊆ t) =
         ({({a, c} : Finset (Fin n)), {b, c}} : Finset (Finset (Fin n))) := by
@@ -1494,7 +1488,6 @@ theorem perimeterCorrection_eq_outerSideLengths
           · exact hbc hcb'.symm
         apply Finset.mem_filter.mpr
         refine ⟨Finset.mem_erase.mpr ⟨hne, hedge⟩, hsub⟩
-  refine ⟨a, b, c, heq, hteq, hab, hac, hbc, ?_⟩
   rw [← Finset.sum_filter, hsideSet]
   have hsets : ({a, c} : Finset (Fin n)) ≠ {b, c} := by
     intro h
@@ -1504,6 +1497,57 @@ theorem perimeterCorrection_eq_outerSideLengths
     · exact hab hab'
     · exact hac hac'
   simp [hsets, edgeLength_pair_eq_dist, hac, hbc]
+
+/-- For any edge of a triangular face, the contribution of the other two
+sides to the perimeter correction is their total length. -/
+theorem perimeterCorrection_eq_outerSideLengths
+    (e t : Finset (Fin n)) (he : e ∈ K.edges) (ht : t ∈ K.triangles)
+    (hsub : e ⊆ t) :
+    ∃ a b c, e = {a, b} ∧ t = {a, b, c} ∧ a ≠ b ∧ a ≠ c ∧ b ≠ c ∧
+      (∑ f ∈ K.edges.erase e,
+        (if f ⊆ t then edgeLength (x := x) f else 0)) =
+          dist (x a) (x c) + dist (x b) (x c) := by
+  classical
+  have hecard : e.card = 2 := (Finset.mem_filter.mp he).2
+  have htinc : t ∈ K.incidentTriangles e := Finset.mem_filter.mpr ⟨ht, hsub⟩
+  obtain ⟨a, b, c, heq, hteq, hab, hac, hbc⟩ :=
+    K.exists_face_vertices_of_incidentTriangle hecard htinc
+  refine ⟨a, b, c, heq, hteq, hab, hac, hbc, ?_⟩
+  exact K.perimeterCorrection_eq_outerSideLengths_of_vertex_data
+    e t he ht hsub a b c heq hteq hab hac hbc
+
+/-- The sum of the two face corrections for adjacent triangles is exactly the
+four-side perimeter of their strictly indexed quadrilateral. -/
+theorem perimeterCorrection_twoTriangles_eq_outerSides
+    (e t u : Finset (Fin n)) (he : e ∈ K.edges)
+    (ht : t ∈ K.triangles) (hu : u ∈ K.triangles)
+    (a b c d : Fin n) (heq : e = {a, b})
+    (hteq : t = {a, b, c}) (hueq : u = {a, b, d})
+    (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c)
+    (had : a ≠ d) (hbd : b ≠ d) :
+    (∑ f ∈ K.edges.erase e,
+      ((if f ⊆ t then edgeLength (x := x) f else 0) +
+        (if f ⊆ u then edgeLength (x := x) f else 0))) =
+      dist (x a) (x d) + dist (x d) (x b) +
+        dist (x b) (x c) + dist (x c) (x a) := by
+  have hsubT : e ⊆ t := by rw [heq, hteq]; simp
+  have hsubU : e ⊆ u := by rw [heq, hueq]; simp
+  have hcorT := K.perimeterCorrection_eq_outerSideLengths_of_vertex_data
+    e t he ht hsubT a b c heq hteq hab hac hbc
+  have hcorU := K.perimeterCorrection_eq_outerSideLengths_of_vertex_data
+    e u he hu hsubU a b d heq hueq hab had hbd
+  calc
+    _ = (∑ f ∈ K.edges.erase e,
+          (if f ⊆ t then edgeLength (x := x) f else 0)) +
+        ∑ f ∈ K.edges.erase e,
+          (if f ⊆ u then edgeLength (x := x) f else 0) := by
+            rw [Finset.sum_add_distrib]
+    _ = dist (x a) (x c) + dist (x b) (x c) +
+        (dist (x a) (x d) + dist (x b) (x d)) := by rw [hcorT, hcorU]
+    _ = dist (x a) (x d) + dist (x d) (x b) +
+        dist (x b) (x c) + dist (x c) (x a) := by
+          rw [dist_comm (x a) (x c), dist_comm (x b) (x d)]
+          ring
 
 /-- The Oler functional does not increase when deleting a boundary triangle,
 provided the local triangle inequality pays for the removed area and perimeter
