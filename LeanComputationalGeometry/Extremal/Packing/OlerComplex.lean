@@ -773,8 +773,8 @@ theorem singleIncidentEdge_is_hullSide
     (hreal : K.realization = convexHull ℝ (Set.range x))
     (hcard : (K.incidentTriangles {a, b}).card = 1) :
     ∃ i : Fin (hullCount x),
-      ({a, b} : Finset (Fin n)) = {σ i, σ (⟨(i.val + 1) % hullCount x,
-        Nat.mod_lt _ (by have h := three_le_hullCount hn hnoThree; omega)⟩)} := by
+      ({a, b} : Finset (Fin n)) = {σ i,
+        σ ((⟨hullCount x, fun i => x (σ i)⟩ : RawPolygon).next i)} := by
   let P : RawPolygon := ⟨hullCount x, fun i => x (σ i)⟩
   have hcount : 3 ≤ P.n := by simpa [P] using three_le_hullCount hn hnoThree
   let p : Point2D := (1 / 2 : ℝ) • (x a + x b)
@@ -849,21 +849,11 @@ theorem singleIncidentEdge_is_hullSide
     have h₂ : σ (P.next i) ≠ b := fun e => h (Or.inr e.symm)
     exact hnoThree (σ i) (σ (P.next i)) b hsideNe h₁ h₂ (by simpa [P] using hzb)
   have habx : x a ≠ x b := fun heq => hab (K.vertices_injective heq)
-  have hnextMod : P.next i = ⟨(i.val + 1) % P.n,
-      Nat.mod_lt _ (by have h := hcount; omega)⟩ := by
-    apply Fin.ext
-    rw [P.val_next_eq_ite]
-    by_cases hlt : i.val + 1 < P.n
-    · simp [Nat.mod_eq_of_lt hlt]
-      omega
-    · have heq : i.val + 1 = P.n := by omega
-      simp [heq]
   refine ⟨i, ?_⟩
-  rw [← hnextMod]
   rcases ha with ha | ha <;> rcases hb with hb | hb
   · exact False.elim (hab (ha.trans hb.symm))
-  · simp [ha, hb, Finset.pair_comm]
-  · simp [ha, hb, Finset.pair_comm]
+  · simp [ha, hb, Finset.pair_comm, P]
+  · simp [ha, hb, Finset.pair_comm, P]
   · exact False.elim (hab (ha.trans hb.symm))
 
 /-- A non-isolated edge on a supporting line of the whole realization has
@@ -1004,9 +994,26 @@ theorem hullChain_edges_mem
   · intro e he hcard
     have heCard : e.card = 2 := K.card_eq_two_of_mem_edges he
     obtain ⟨a, b, hab, rfl⟩ := Finset.card_eq_two.mp heCard
-    have hside := K.singleIncidentEdge_is_hullSide σ hσ hσhull hn hnoThree
+    obtain ⟨i, hside⟩ := K.singleIncidentEdge_is_hullSide σ hσ hσhull hn hnoThree
       hsupport hclosing hSC hLC hab he hreal hcard
-    exact hside
+    let P : RawPolygon := ⟨hullCount x, fun i => x (σ i)⟩
+    have hP : P.n = hullCount x := rfl
+    have hPpos : 0 < hullCount x := by
+      have hh := three_le_hullCount hn hnoThree
+      omega
+    have hi : i.val < hullCount x := i.isLt
+    have hnextMod : P.next i = ⟨(i.val + 1) % hullCount x,
+        Nat.mod_lt _ hPpos⟩ := by
+      apply Fin.ext
+      rw [P.val_next_eq_ite]
+      by_cases hlt : i.val + 1 < hullCount x
+      · simp [Nat.mod_eq_of_lt hlt]
+        omega
+      · have heq : i.val + 1 = hullCount x := by omega
+        have heqP : i.val + 1 = P.n := by simpa [P] using heq
+        simp [heqP, hP, Nat.mod_self]
+    rw [hnextMod] at hside
+    exact ⟨i, hside⟩
 
 /-- A triangle and an edge on the opposite side of one of its supporting
 diagonals meet only at their shared endpoint. The separating linear
