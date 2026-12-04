@@ -250,6 +250,22 @@ theorem area_ne_top : K.area ≠ ⊤ := by
   intro t ht
   exact simplexHull_volume_ne_top (x := x) t
 
+/-- The measure of the convex hull of three indexed points is the absolute
+orientation divided by two. -/
+theorem volume_simplexHull_triple (a b c : Fin n) :
+    volume (simplexHull x ({a, b, c} : Finset (Fin n))) =
+      ENNReal.ofReal (|orient (x a) (x b) (x c)| / 2) := by
+  let T : Triangle := ⟨x a, x b, x c⟩
+  have himage : x '' (({a, b, c} : Finset (Fin n)) : Set (Fin n)) =
+      ({x a, x b, x c} : Set Point2D) := by
+    rw [← Finset.coe_image]
+    simp
+  have hreal : simplexHull x ({a, b, c} : Finset (Fin n)) = T.toSet := by
+    dsimp [simplexHull, T, Triangle.toSet]
+    rw [himage]
+  rw [hreal, volume_toSet]
+  simp [T, Triangle.signedArea2]
+
 /-- Removing an isolated one-dimensional face preserves the simplicial
 complex structure. The edge's endpoints remain as zero-dimensional faces by
 face closure. -/

@@ -5054,6 +5054,10 @@ builds it.
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.PlanarSimplicialComplex.area_ne_top
 
+/-- info: 'ComputationalGeometry.PlanarSimplicialComplex.volume_simplexHull_triple' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.PlanarSimplicialComplex.volume_simplexHull_triple
+
 /-- info: 'ComputationalGeometry.PlanarSimplicialComplex.olerFunctional_deleteBoundaryTriangle_of_local' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.PlanarSimplicialComplex.olerFunctional_deleteBoundaryTriangle_of_local
