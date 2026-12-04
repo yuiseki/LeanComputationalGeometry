@@ -288,6 +288,18 @@ finite face sets. -/
 def eulerCharacteristic : ℤ :=
   (K.vertices.card : ℤ) - K.edges.card + K.triangles.card
 
+/-- Euler characteristic is unchanged when one edge and one triangle are
+added while the vertex set is fixed. This is the numerical update needed when
+a polygon pocket is filled by one triangle and its new diagonal. -/
+theorem eulerCharacteristic_eq_of_add_edge_add_triangle
+    {L : PlanarSimplicialComplex x}
+    (hvertices : L.vertices.card = K.vertices.card)
+    (hedges : L.edges.card = K.edges.card + 1)
+    (htriangles : L.triangles.card = K.triangles.card + 1) :
+    L.eulerCharacteristic = K.eulerCharacteristic := by
+  simp only [eulerCharacteristic]
+  omega
+
 /-- Weighted one-dimensional measure with each edge counted according to its
 number of incident triangles: `2 - e` copies of its length. This agrees with
 the perimeter convention in Folkman--Graham, including isolated edges. -/

@@ -5050,6 +5050,10 @@ builds it.
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.PlanarSimplicialComplex.eulerCharacteristic_deleteIsolatedEdge
 
+/-- info: 'ComputationalGeometry.PlanarSimplicialComplex.eulerCharacteristic_eq_of_add_edge_add_triangle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.PlanarSimplicialComplex.eulerCharacteristic_eq_of_add_edge_add_triangle
+
 /-- info: 'ComputationalGeometry.PlanarSimplicialComplex.eulerCharacteristic_deleteBoundaryTriangle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.PlanarSimplicialComplex.eulerCharacteristic_deleteBoundaryTriangle
