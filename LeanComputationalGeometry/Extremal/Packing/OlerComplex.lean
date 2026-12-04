@@ -1,4 +1,5 @@
 import LeanComputationalGeometry.Extremal.Packing.Oler
+import LeanComputationalGeometry.Extremal.Packing.OlerPolygon
 import LeanComputationalGeometry.Extremal.Packing.SimplicialComplex
 
 /-! # Oler estimates for finite planar simplicial complexes -/
@@ -44,6 +45,96 @@ theorem olerFunctional_deleteLongestEdge_of_zero_incidence
     omega
   refine ⟨hfree, ?_⟩
   exact K.olerFunctional_deleteIsolatedEdge e he hfree hlen
+
+/-- In the two-face case, once the opposite diagonal is known to be at least
+as long as the selected longest edge, the four outer sides are dominated by
+both diagonals. This isolates the geometric estimate needed after an edge
+flip, without assuming that an arbitrary convex quadrilateral has this
+property. -/
+theorem twoIncidentTriangles_localEstimate_of_flipLength
+    (e : Finset (Fin n)) (he : e ∈ K.edges)
+    (hcard : (K.incidentTriangles e).card = 2)
+    (hlen : ∀ f ∈ K.edges, 1 ≤ edgeLength (x := x) f)
+    (hmax : ∀ f ∈ K.edges, edgeLength (x := x) f ≤ edgeLength (x := x) e)
+    (hflip : ∀ a b c d, e = {a, b} →
+      ({a, b, c} : Finset (Fin n)) ∈ K.triangles →
+      ({a, b, d} : Finset (Fin n)) ∈ K.triangles →
+      dist (x c) (x d) ≥ edgeLength (x := x) e) :
+    ∃ a b c d,
+      e = {a, b} ∧
+      ({a, b, c} : Finset (Fin n)) ∈ K.triangles ∧
+      ({a, b, d} : Finset (Fin n)) ∈ K.triangles ∧
+      dist (x a) (x d) + dist (x d) (x b) +
+          dist (x b) (x c) + dist (x c) (x a) ≤
+        4 / Real.sqrt 3 *
+          ((orient (x a) (x d) (x b) + orient (x a) (x b) (x c)) / 2) + 2 := by
+  obtain ⟨a, b, c, d, heq, htri₁, htri₂, hQ⟩ :=
+    K.exists_strictlyConvex_incidentQuadrilateral
+      (K.card_eq_two_of_mem_edges he) hcard hmax
+  have hquad := hQ.quadrilateral_diagonal_orientations
+  have habne : a ≠ b := by intro h; subst b; simp [orient] at hquad
+  have hadne : a ≠ d := by intro h; subst d; simp [orient] at hquad
+  have hdbne : d ≠ b := by intro h; subst b; simp [orient] at hquad
+  have hbcne : b ≠ c := by intro h; subst c; simp [orient] at hquad
+  have hcan : c ≠ a := by intro h; subst a; simp [orient] at hquad
+  have houter (u v : Fin n) (huv : ({u, v} : Finset (Fin n)) ∈ K.edges) :
+      1 ≤ dist (x u) (x v) ∧ dist (x u) (x v) ≤ edgeLength (x := x) e := by
+    have hlen' := hlen {u, v} huv
+    have hmax' := hmax {u, v} huv
+    have hcard' := K.card_eq_two_of_mem_edges huv
+    have huvne : u ≠ v := by
+      intro huvne
+      subst v
+      simp at hcard'
+    rw [edgeLength_pair_eq_dist huvne] at hlen' hmax'
+    exact ⟨hlen', hmax'⟩
+  have hadcard : ({a, d} : Finset (Fin n)).card = 2 := by simp [hadne]
+  have hdbcard : ({d, b} : Finset (Fin n)).card = 2 := by simp [hdbne]
+  have hbcCard : ({b, c} : Finset (Fin n)).card = 2 := by simp [hbcne]
+  have hcacard : ({c, a} : Finset (Fin n)).card = 2 := by simp [hcan]
+  have hadedge := K.edge_face_of_triangle htri₂ (by simp) hadcard
+  have hdbedge := K.edge_face_of_triangle htri₂ (by
+    intro i hi
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hi ⊢
+    rcases hi with rfl | rfl <;> simp)
+    hdbcard
+  have hbcedge := K.edge_face_of_triangle htri₁ (by
+    intro i hi
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hi ⊢
+    rcases hi with rfl | rfl <;> simp)
+    hbcCard
+  have hcaedge := K.edge_face_of_triangle htri₁ (by
+    intro i hi
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hi ⊢
+    rcases hi with rfl | rfl <;> simp)
+    hcacard
+  have had := houter a d hadedge
+  have hdb := houter d b hdbedge
+  have hbc := houter b c hbcedge
+  have hca := houter c a hcaedge
+  have hcd := hflip a b c d heq htri₁ htri₂
+  have habdist : edgeLength (x := x) e = dist (x a) (x b) := by
+    rw [heq, edgeLength_pair_eq_dist habne]
+  have hresult := hQ.oler_local_estimate_of_both_diagonals_longest
+    had.1 hdb.1 hbc.1 hca.1
+    (by calc
+      dist (x a) (x d) ≤ edgeLength (x := x) e := had.2
+      _ = dist (x a) (x b) := habdist)
+    (by calc
+      dist (x d) (x b) ≤ edgeLength (x := x) e := hdb.2
+      _ = dist (x a) (x b) := habdist)
+    (by calc
+      dist (x b) (x c) ≤ edgeLength (x := x) e := hbc.2
+      _ = dist (x a) (x b) := habdist)
+    (by calc
+      dist (x c) (x a) ≤ edgeLength (x := x) e := hca.2
+      _ = dist (x a) (x b) := habdist)
+    (le_trans had.2 (by simpa [dist_comm] using hcd))
+    (le_trans hdb.2 (by simpa [dist_comm] using hcd))
+    (le_trans hbc.2 (by simpa [dist_comm] using hcd))
+    (le_trans hca.2 (by simpa [dist_comm] using hcd))
+  refine ⟨a, b, c, d, heq, htri₁, htri₂, ?_⟩
+  simpa [add_comm, add_left_comm, add_assoc] using hresult
 
 /-- A triangle incident to a longest edge satisfies the local Oler estimate
 when all edges have length at least one. The perimeter correction is the sum
