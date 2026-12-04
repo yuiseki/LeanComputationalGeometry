@@ -96,6 +96,7 @@ import LeanComputationalGeometry.Extremal.ConvexPolygon
 import LeanComputationalGeometry.Extremal.Triangulation
 import LeanComputationalGeometry.Extremal.TriangulationFaces
 import LeanComputationalGeometry.Extremal.Packing.SimplicialComplex
+import LeanComputationalGeometry.Extremal.Packing.OlerComplex
 import LeanComputationalGeometry.Extremal.KEdge
 import LeanComputationalGeometry.Extremal.KEdgeHull
 import LeanComputationalGeometry.Extremal.Heilbronn
