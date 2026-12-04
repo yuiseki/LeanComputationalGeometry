@@ -11,6 +11,40 @@ namespace PlanarSimplicialComplex
 
 variable {n : ℕ} {x : Fin n → Point2D} (K : PlanarSimplicialComplex x)
 
+/-- The longest-edge induction has precisely the three incidence cases used
+by Folkman--Graham: no incident triangle, one incident triangle, or two. -/
+theorem exists_longest_edge_incidence_cases
+    (hne : K.edges.Nonempty) :
+    ∃ e ∈ K.edges,
+      (∀ f ∈ K.edges, edgeLength (x := x) f ≤ edgeLength (x := x) e) ∧
+      ((K.incidentTriangles e).card = 0 ∨
+        (K.incidentTriangles e).card = 1 ∨
+        (K.incidentTriangles e).card = 2) := by
+  obtain ⟨e, he, hmax⟩ := K.exists_longest_edge hne
+  have hcard := K.incidentTriangles_card_le_two (K.card_eq_two_of_mem_edges he)
+  have hcases : (K.incidentTriangles e).card = 0 ∨
+      (K.incidentTriangles e).card = 1 ∨
+      (K.incidentTriangles e).card = 2 := by omega
+  exact ⟨e, he, hmax, hcases⟩
+
+/-- In the zero-incidence case the longest edge is an isolated one-dimensional
+face, so its deletion decreases the Oler functional for unit-separated edges. -/
+theorem olerFunctional_deleteLongestEdge_of_zero_incidence
+    (e : Finset (Fin n)) (he : e ∈ K.edges)
+    (hzero : (K.incidentTriangles e).card = 0)
+    (hlen : 1 ≤ edgeLength (x := x) e) :
+    ∃ hfree : ∀ t ∈ K.triangles, ¬ e ⊆ t,
+      (K.deleteIsolatedEdge e he hfree).olerFunctional ≤ K.olerFunctional := by
+  have hfree : ∀ t ∈ K.triangles, ¬ e ⊆ t := by
+    intro t ht het
+    have hmem : t ∈ K.incidentTriangles e :=
+      K.mem_incidentTriangles_iff.mpr ⟨ht, het⟩
+    have hpos : 0 < (K.incidentTriangles e).card :=
+      Finset.card_pos.mpr ⟨t, hmem⟩
+    omega
+  refine ⟨hfree, ?_⟩
+  exact K.olerFunctional_deleteIsolatedEdge e he hfree hlen
+
 /-- A triangle incident to a longest edge satisfies the local Oler estimate
 when all edges have length at least one. The perimeter correction is the sum
 of the other two side lengths, and the face measure is its Euclidean area. -/

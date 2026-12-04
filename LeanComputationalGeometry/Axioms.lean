@@ -5070,6 +5070,14 @@ builds it.
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.PlanarSimplicialComplex.olerFunctional_deleteBoundaryTriangle_of_longestEdge
 
+/-- info: 'ComputationalGeometry.PlanarSimplicialComplex.exists_longest_edge_incidence_cases' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.PlanarSimplicialComplex.exists_longest_edge_incidence_cases
+
+/-- info: 'ComputationalGeometry.PlanarSimplicialComplex.olerFunctional_deleteLongestEdge_of_zero_incidence' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.PlanarSimplicialComplex.olerFunctional_deleteLongestEdge_of_zero_incidence
+
 /-- info: 'ComputationalGeometry.PlanarSimplicialComplex.perimeter_deleteIsolatedEdge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.PlanarSimplicialComplex.perimeter_deleteIsolatedEdge
