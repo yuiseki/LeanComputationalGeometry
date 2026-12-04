@@ -335,6 +335,59 @@ theorem simplexHull_twoTriangles_eq_of_strictlyConvex
       rw [Set.union_comm]
       exact hfan.2
 
+/-- The alternate diagonal of a strictly convex quadrilateral cannot already
+be an edge of the original simplicial complex: it properly crosses the old
+diagonal, while distinct complex edges have disjoint realizations. -/
+theorem otherDiagonal_not_edge_of_strictlyConvex
+    {n : ℕ} {x : Fin n → Point2D} (K : PlanarSimplicialComplex x)
+    (a b c d : Fin n)
+    (hdistinct : a ≠ b ∧ a ≠ c ∧ a ≠ d ∧ b ≠ c ∧ b ≠ d ∧ c ≠ d)
+    (hcentral : ({a, b} : Finset (Fin n)) ∈ K.edges)
+    (hSC : (olerQuadrilateralRing (x a) (x d) (x b) (x c)).StrictlyConvex) :
+    ({c, d} : Finset (Fin n)) ∉ K.edges := by
+  intro hnew
+  rcases hdistinct with ⟨hab, hac, had, hbc, hbd, hcd⟩
+  let s : Segment := ⟨x a, x b⟩
+  let t : Segment := ⟨x c, x d⟩
+  have horient := hSC.quadrilateral_diagonal_orientations
+  have hACB : orient (x a) (x b) (x d) < 0 := by
+    rw [orient_swap₂₃]
+    exact neg_neg_of_pos horient.1
+  have hACD : 0 < orient (x a) (x b) (x c) := horient.2.1
+  have hBDA : 0 < orient (x d) (x c) (x a) := horient.2.2.2
+  have hBDC : orient (x d) (x c) (x b) < 0 := by
+    rw [orient_swap₂₃]
+    exact neg_neg_of_pos horient.2.2.1
+  have hCDA : orient (x c) (x d) (x a) < 0 := by
+    rw [orient_swap₁₂]
+    linarith
+  have hCDB : 0 < orient (x c) (x d) (x b) := by
+    rw [orient_swap₁₂]
+    linarith
+  have hcross : CrossTest s t := by
+    refine ⟨?_, ?_⟩
+    · change orient (x a) (x b) (x c) * orient (x a) (x b) (x d) < 0
+      exact mul_neg_of_pos_of_neg hACD hACB
+    · change orient (x c) (x d) (x a) * orient (x c) (x d) (x b) < 0
+      exact mul_neg_of_neg_of_pos hCDA hCDB
+  have hproper : ProperlyIntersect s t :=
+    (properlyIntersect_iff_crossTest s t).2 hcross
+  obtain ⟨p, hpS, hpT⟩ := hproper.2
+  have hcentralFace : ({a, b} : Finset (Fin n)) ∈ K.faces :=
+    (Finset.mem_filter.mp hcentral).1
+  have hnewFace : ({c, d} : Finset (Fin n)) ∈ K.faces :=
+    (Finset.mem_filter.mp hnew).1
+  have hindices : ({a, b} : Finset (Fin n)) ∩ {c, d} = ∅ := by
+    ext i
+    simp [hac, had, hbc, hbd]
+  have hfaces := K.geometric_intersection hcentralFace hnewFace
+  have hsegments : s.toSet ∩ t.toSet = ∅ := by
+    simpa [simplexHull, s, t, Segment.toSet, convexHull_pair, hindices] using hfaces
+  have hpoint : p ∈ s.toSet ∩ t.toSet :=
+    ⟨s.relInterior_subset_toSet hpS, t.relInterior_subset_toSet hpT⟩
+  rw [hsegments] at hpoint
+  exact hpoint
+
 /-- A longest edge with two incident faces determines a strictly convex
 quadrilateral whose shared edge is the baseline. The two third vertices are
 ordered by which side of that baseline they occupy. -/

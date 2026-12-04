@@ -4938,6 +4938,10 @@ builds it.
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.simplexHull_twoTriangles_eq_of_strictlyConvex
 
+/-- info: 'ComputationalGeometry.otherDiagonal_not_edge_of_strictlyConvex' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.otherDiagonal_not_edge_of_strictlyConvex
+
 /-- info: 'ComputationalGeometry.olerQuadrilateralRing_strictlyConvex_of_projection_bounds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.olerQuadrilateralRing_strictlyConvex_of_projection_bounds
