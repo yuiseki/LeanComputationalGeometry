@@ -2031,6 +2031,71 @@ theorem triangles_flipInteriorEdgePairComplex
       rw [hfaces]
       exact Finset.mem_union.mpr (Or.inl hfL)
 
+/-- The flip preserves the number of triangular faces. -/
+theorem card_triangles_flipInteriorEdgePairComplex
+    (a b c d : Fin n)
+    (hab : a ≠ b) (hac : a ≠ c) (had : a ≠ d)
+    (hbc : b ≠ c) (hbd : b ≠ d) (hcd : c ≠ d)
+    (he : ({a, b} : Finset (Fin n)) ∈ K.edges)
+    (ht : ({a, b, c} : Finset (Fin n)) ∈ K.triangles)
+    (hu : ({a, b, d} : Finset (Fin n)) ∈ K.triangles)
+    (hinc : K.incidentTriangles {a, b} =
+      {({a, b, c} : Finset (Fin n)), {a, b, d}})
+    (hnotcd : ({c, d} : Finset (Fin n)) ∉ K.edges)
+    (hSC : (olerQuadrilateralRing (x a) (x d) (x b) (x c)).StrictlyConvex) :
+    (K.flipInteriorEdgePairComplex a b c d hab hac had hbc hbd hcd
+      he ht hu hinc hnotcd hSC).triangles.card = K.triangles.card := by
+  classical
+  let L := K.deleteInteriorEdgePair {a, b} {a, b, c} {a, b, d} he ht hu hinc
+  let A := ({a, c, d} : Finset (Fin n))
+  let B := ({b, c, d} : Finset (Fin n))
+  have htri := K.triangles_flipInteriorEdgePairComplex a b c d
+    hab hac had hbc hbd hcd he ht hu hinc hnotcd hSC
+  have hLedges := K.faces_deleteInteriorEdgePair {a, b} {a, b, c} {a, b, d}
+    he ht hu hinc
+  have hcdnotL : ({c, d} : Finset (Fin n)) ∉ L.edges := by
+    rw [hLedges.2.1]
+    simp [hnotcd]
+  have hAcard : A.card = 3 := by simp [A, hac, had, hcd]
+  have hBcard : B.card = 3 := by simp [B, hbc, hbd, hcd]
+  have hAnotL : A ∉ L.triangles := by
+    intro hA
+    exact hcdnotL (L.edge_face_of_triangle hA (by simp [A]) (by simp [hcd]))
+  have hBnotL : B ∉ L.triangles := by
+    intro hB
+    exact hcdnotL (L.edge_face_of_triangle hB (by simp [B]) (by simp [hcd]))
+  have hAB : A ≠ B := by
+    intro h
+    have haA : a ∈ A := by simp [A]
+    rw [h] at haA
+    simp only [B, Finset.mem_insert, Finset.mem_singleton] at haA
+    rcases haA with hab' | hac' | had'
+    · exact hab hab'
+    · exact hac hac'
+    · exact had had'
+  have hAinner : A ∉ insert B L.triangles := by simp [hAB, hAnotL]
+  have htu : ({a, b, c} : Finset (Fin n)) ≠ {a, b, d} := by
+    intro h
+    have hc : c ∈ ({a, b, c} : Finset (Fin n)) := by simp
+    rw [h] at hc
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hc
+    rcases hc with hac' | hab' | hcd'
+    · exact hac hac'.symm
+    · exact hbc hab'.symm
+    · exact hcd hcd'
+  have hUmem : ({a, b, d} : Finset (Fin n)) ∈
+      K.triangles.erase {a, b, c} := Finset.mem_erase.mpr ⟨Ne.symm htu, hu⟩
+  have htriNontrivial : K.triangles.Nontrivial :=
+    ⟨{a, b, c}, ht, {a, b, d}, hu, htu⟩
+  have htwo : 2 ≤ K.triangles.card := htriNontrivial.two_le_card
+  have hLtriCount : L.triangles.card = K.triangles.card - 2 := by
+    rw [hLedges.2.2, Finset.card_erase_of_mem hUmem,
+      Finset.card_erase_of_mem ht]
+    omega
+  rw [htri, Finset.card_insert_of_notMem hAinner,
+    Finset.card_insert_of_notMem hBnotL, hLtriCount]
+  omega
+
 /-- A triangle incident to a longest edge satisfies the local Oler estimate
 when all edges have length at least one. The perimeter correction is the sum
 of the other two side lengths, and the face measure is its Euclidean area. -/
