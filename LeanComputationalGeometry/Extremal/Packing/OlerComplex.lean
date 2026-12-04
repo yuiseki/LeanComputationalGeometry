@@ -1071,7 +1071,9 @@ theorem perimeter_eq_hullChain_sideLengthSum
     ∃ σ : Fin (hullCount x) → Fin n, Function.Injective σ ∧
       K.perimeter = ∑ i : Fin (hullCount x),
         edgeLength (x := x) {σ i,
-          σ ((⟨hullCount x, fun j => x (σ j)⟩ : RawPolygon).next i)} := by
+          σ ((⟨hullCount x, fun j => x (σ j)⟩ : RawPolygon).next i)} ∧
+      (K.edges.filter (fun e => (K.incidentTriangles e).card = 1)).card =
+        hullCount x := by
   obtain ⟨σ, hσ, hforward, hclosing, hconverse⟩ :=
     K.hullChain_edges_mem hn hnoThree hreal hpositive
   let P : RawPolygon := ⟨hullCount x, fun j => x (σ j)⟩
@@ -1147,10 +1149,17 @@ theorem perimeter_eq_hullChain_sideLengthSum
   have hsum := Finset.sum_image (s := (Finset.univ : Finset (Fin P.n)))
     (g := side) (f := fun e => edgeLength (x := x) e)
     (fun i _ j _ hij => hSideInjective hij)
-  refine ⟨σ, hσ, ?_⟩
-  change (∑ e ∈ Finset.univ.image side, edgeLength (x := x) e) =
-    ∑ i : Fin P.n, edgeLength (x := x) (side i)
-  simpa [P, side] using hsum
+  refine ⟨σ, hσ, ?_, ?_⟩
+  · change (∑ e ∈ Finset.univ.image side, edgeLength (x := x) e) =
+      ∑ i : Fin P.n, edgeLength (x := x) (side i)
+    simpa [P, side] using hsum
+  · have hcardSides : sides.card = hullCount x := by
+      change (Finset.univ.image side).card = hullCount x
+      rw [Finset.card_image_of_injOn (fun i _ j _ hij => hSideInjective hij)]
+      simp [P]
+    change boundary.card = hullCount x
+    rw [hboundary]
+    exact hcardSides
 
 /-- A triangle and an edge on the opposite side of one of its supporting
 diagonals meet only at their shared endpoint. The separating linear
@@ -1866,6 +1875,7 @@ theorem exists_planarComplex_of_generalPositionTriangulation
       K.perimeter =
         ∑ e ∈ K.edges.filter (fun e => (K.incidentTriangles e).card = 1),
           edgeLength (x := x) e ∧
+      (∀ e ∈ K.edges, 0 < (K.incidentTriangles e).card) ∧
       K.triangles.card + hullCount x + 2 = 2 * n ∧
       2 * K.edges.card = 3 * K.triangles.card +
         (K.edges.filter (fun e => (K.incidentTriangles e).card = 1)).card := by
@@ -1945,7 +1955,7 @@ theorem exists_planarComplex_of_generalPositionTriangulation
       rw [← hAt, ← hBu]
       simpa [simplexHull, triOf_toSet_eq] using hgeom
   let K := PlanarSimplicialComplex.ofTriangleFamily T hinj hcardT hAIT hinterT
-  refine ⟨K, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  refine ⟨K, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · ext i
     constructor
     · intro _
@@ -2012,6 +2022,8 @@ theorem exists_planarComplex_of_generalPositionTriangulation
       _ = volume (convexHull ℝ (Set.range x)) := harea
   · simpa [K] using perimeter_ofTriangleFamily_eq_boundaryEdgeSum
       T hinj hcardT hAIT hinterT
+  · intro e he
+    exact incidentTriangles_nonempty_ofTriangleFamily T hinj hcardT hAIT hinterT he
   · have htriangles : K.triangles.card = G.card := by
       rw [PlanarSimplicialComplex.triangles_ofTriangleFamily]
       exact Finset.card_image_of_injOn hverts_inj
@@ -2057,6 +2069,33 @@ private theorem card_vertices_eq_vertexIndices_card
   exact Finset.card_image_of_injective _ (by
     intro i j hij
     simpa using hij)
+
+/-- The existing general-position triangulation of a finite point set has
+Euler characteristic one, and its weighted perimeter is the cyclic hull-side
+length sum. This packages the boundary-edge classification with the standard
+triangulation counts. -/
+theorem exists_generalPosition_hullComplex_boundaryData
+    {n : ℕ} (x : Fin n → Point2D) (hn : 3 ≤ n) (hx : NoThreeCollinear x) :
+    ∃ K : PlanarSimplicialComplex x,
+      K.vertexIndices = Finset.univ ∧
+      K.realization = convexHull ℝ (Set.range x) ∧
+      K.area = volume (convexHull ℝ (Set.range x)) ∧
+      ∃ σ : Fin (hullCount x) → Fin n,
+        Function.Injective σ ∧
+        K.perimeter = ∑ i : Fin (hullCount x),
+          edgeLength (x := x) {σ i,
+            σ ((⟨hullCount x, fun j => x (σ j)⟩ : RawPolygon).next i)} ∧
+        K.eulerCharacteristic = 1 := by
+  obtain ⟨K, hvertices, hrealization, harea, _, hpositive, htriangles, hincidence⟩ :=
+    exists_planarComplex_of_generalPositionTriangulation x hn hx
+  have hvertexCard : K.vertices.card = n := by
+    rw [card_vertices_eq_vertexIndices_card, hvertices]
+    simp
+  obtain ⟨σ, hσ, hperimeter, hboundary⟩ :=
+    K.perimeter_eq_hullChain_sideLengthSum hn hx hrealization hpositive
+  have heuler := K.eulerCharacteristic_eq_one_of_triangulation_counts
+    hvertexCard htriangles hincidence hboundary
+  exact ⟨K, hvertices, hrealization, harea, σ, hσ, hperimeter, heuler⟩
 
 /-- Strict convexity of the flip quadrilateral supplies affine independence
 for both replacement triangle faces. -/
