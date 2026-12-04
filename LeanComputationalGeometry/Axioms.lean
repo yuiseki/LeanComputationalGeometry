@@ -3734,6 +3734,10 @@ builds it.
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.integral_rotated_l1_vector
 
+/-- info: 'ComputationalGeometry.integral_rotated_l1_sum' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.integral_rotated_l1_sum
+
 /-- info: 'ComputationalGeometry.mem_strip' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.mem_strip

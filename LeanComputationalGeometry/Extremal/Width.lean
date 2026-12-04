@@ -151,6 +151,25 @@ theorem integral_rotated_l1_vector (v : Point2D) :
         quarterTurnAbsSum (θ + z.arg) := intervalIntegral.integral_const_mul ‖v‖ _
     _ = 2 * ‖v‖ := by rw [integral_quarterTurnAbsSum_shift]; ring
 
+/-- Rotational averaging commutes with a finite sum of planar edge vectors.
+This is the integration form needed to compare total polygonal perimeter
+with the perimeters of rotated bounding rectangles. -/
+theorem integral_rotated_l1_sum {n : ℕ} (v : Fin n → Point2D) :
+    (∫ θ in (0 : ℝ)..(Real.pi / 2),
+      ∑ i, (|lf (Real.cos θ) (-Real.sin θ) (v i)| +
+        |lf (Real.sin θ) (Real.cos θ) (v i)|)) =
+      2 * ∑ i, ‖v i‖ := by
+  rw [intervalIntegral.integral_finsetSum]
+  · simp_rw [integral_rotated_l1_vector]
+    rw [Finset.mul_sum]
+  · intro i hi
+    have hcont : Continuous (fun θ : ℝ =>
+        |lf (Real.cos θ) (-Real.sin θ) (v i)| +
+        |lf (Real.sin θ) (Real.cos θ) (v i)|) := by
+      dsimp [lf]
+      fun_prop
+    exact hcont.intervalIntegrable 0 (Real.pi / 2)
+
 /-- The support function of the vertex set in the direction `(α, β)`. -/
 noncomputable def supportFn (V : Fin n → Point2D) (α β : ℝ) : ℝ :=
   univ.sup' univ_nonempty fun i => lf α β (V i)
