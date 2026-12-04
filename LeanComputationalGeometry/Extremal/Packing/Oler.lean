@@ -1,5 +1,6 @@
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Geometry.Euclidean.Triangle
 import LeanComputationalGeometry.Distance
 import LeanComputationalGeometry.Orientation
@@ -464,6 +465,81 @@ theorem oler_unit_disk_container_radius_gt_of_threshold {n : ℕ} {R q : ℝ}
       Real.pi * q / 2 + 1 < n) : 1 + q < R := by
   have hρ := oler_disk_radius_gt_of_threshold (ρ := R - 1) (by linarith)
     hq hbound hthreshold
+  linarith
+
+/-- Exact rational center-radius thresholds obtained by bounding the two
+coefficients of the disk Oler expression. The default branch is only a
+convenient total definition; the certified range is `22 ≤ n ≤ 36`. -/
+def olerRationalCenterThreshold (n : ℕ) : ℚ :=
+  match n with
+  | 22 => 39 / 10 | 23 => 4 | 24 => 42 / 10 | 25 => 43 / 10
+  | 26 => 44 / 10 | 27 => 45 / 10 | 28 => 46 / 10 | 29 => 47 / 10
+  | 30 => 48 / 10 | 31 => 49 / 10 | 32 => 49 / 10 | 33 => 5
+  | 34 => 51 / 10 | 35 => 52 / 10 | 36 => 53 / 10
+  | _ => 0
+
+/-- On the range 22–36, the Oler area and boundary coefficients admit these
+simple rational upper bounds. The proof uses only certified bounds on π and
+the exact inequality `17/10 < √3`. -/
+theorem oler_disk_coefficients_rational_upper_bounds :
+    Real.pi / (2 * Real.sqrt 3) < (63 / 68 : ℝ) ∧
+      Real.pi / 2 < (63 / 40 : ℝ) := by
+  have hpi : Real.pi < (63 / 20 : ℝ) := by
+    have h := Real.pi_lt_d2
+    norm_num at h ⊢
+    exact h
+  have hsqrt : (17 / 10 : ℝ) < Real.sqrt 3 := by
+    by_contra h
+    have hsquare : Real.sqrt 3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
+    nlinarith [Real.sqrt_nonneg (3 : ℝ)]
+  constructor
+  · rw [div_lt_iff₀ (by positivity : 0 < (2 * Real.sqrt 3 : ℝ))]
+    nlinarith [hpi, hsqrt]
+  · nlinarith [hpi]
+
+/-- The rational thresholds have strictly smaller Oler count expressions than
+their corresponding numbers of disks. All comparisons reduce to exact
+rational arithmetic after applying the coefficient bounds above. -/
+theorem oler_rational_center_threshold_lt (n : ℕ) (hn₁ : 22 ≤ n) (hn₂ : n ≤ 36) :
+    Real.pi * (olerRationalCenterThreshold n : ℝ) ^ 2 / (2 * Real.sqrt 3) +
+      Real.pi * (olerRationalCenterThreshold n : ℝ) / 2 + 1 < n := by
+  obtain ⟨hquad, hlinear⟩ := oler_disk_coefficients_rational_upper_bounds
+  have hq : 0 < (olerRationalCenterThreshold n : ℝ) := by
+    interval_cases n <;> norm_num [olerRationalCenterThreshold]
+  have hq2 := mul_lt_mul_of_pos_right hquad (sq_pos_of_pos hq)
+  have hq1 := mul_lt_mul_of_pos_right hlinear hq
+  have hpoly : (63 / 68 : ℝ) * (olerRationalCenterThreshold n : ℝ) ^ 2 +
+      (63 / 40 : ℝ) * (olerRationalCenterThreshold n : ℝ) + 1 < n := by
+    interval_cases n <;> norm_num [olerRationalCenterThreshold]
+  have hquadEq : Real.pi * (olerRationalCenterThreshold n : ℝ) ^ 2 /
+        (2 * Real.sqrt 3) =
+      (Real.pi / (2 * Real.sqrt 3)) * (olerRationalCenterThreshold n : ℝ) ^ 2 := by ring
+  have hlinearEq : Real.pi * (olerRationalCenterThreshold n : ℝ) / 2 =
+      (Real.pi / 2) * (olerRationalCenterThreshold n : ℝ) := by ring
+  rw [hquadEq, hlinearEq]
+  nlinarith
+
+/-- Conditional rational center-radius lower certificates for every `n` from
+22 through 36, ready to instantiate once the geometric Oler disk inequality
+has been obtained. -/
+theorem oler_disk_radius_gt_rational_threshold {n : ℕ} {ρ : ℝ}
+    (hn₁ : 22 ≤ n) (hn₂ : n ≤ 36) (hρ : 0 ≤ ρ)
+    (hbound : (n : ℝ) ≤ Real.pi * ρ ^ 2 / (2 * Real.sqrt 3) +
+      Real.pi * ρ / 2 + 1) :
+    (olerRationalCenterThreshold n : ℝ) < ρ :=
+  oler_disk_radius_gt_of_threshold hρ (by
+    have hq : (0 : ℚ) ≤ olerRationalCenterThreshold n := by
+      interval_cases n <;> norm_num [olerRationalCenterThreshold]
+    exact_mod_cast hq)
+    hbound (oler_rational_center_threshold_lt n hn₁ hn₂)
+
+/-- Corresponding rational container-radius certificates for unit disks. -/
+theorem oler_unit_disk_container_radius_gt_rational_threshold
+    {n : ℕ} {R : ℝ} (hn₁ : 22 ≤ n) (hn₂ : n ≤ 36) (hR : 1 ≤ R)
+    (hbound : (n : ℝ) ≤ Real.pi * (R - 1) ^ 2 / (2 * Real.sqrt 3) +
+      Real.pi * (R - 1) / 2 + 1) :
+    1 + (olerRationalCenterThreshold n : ℝ) < R := by
+  have hρ := oler_disk_radius_gt_rational_threshold hn₁ hn₂ (by linarith) hbound
   linarith
 
 end ComputationalGeometry

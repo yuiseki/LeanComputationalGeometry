@@ -521,3 +521,54 @@ including `Axioms.lean` passes all 9,204 jobs. No global Oler bound is claimed.
   all 9,405 jobs, including both joint axiom audits and the deliberate false-proposition rejection.
   The fixed external Leaps snapshot `a6ae5665c5c18bafae09da57a4693987a29082e7` was also rechecked
   earlier: official ingestion reported `Lean: 3 of 3 ok` and `3 of 3 certificates passed` for N=4,6,7.
+
+## Current continuation status (2026-12-05)
+
+The edge-flip and strong edge-count induction have since been completed in
+`PlanarSimplicialComplex.oler_global_bound`. The unresolved connection is now
+the convex-hull specialization, not the abstract simplicial-complex inequality.
+For the general-position hull complex, the existing results give the triangle
+count `F + h + 2 = 2n` and incidence identity `2E = 3F + B`. At `4b1abe4`,
+`boundaryEdge_count_eq_of_eulerCharacteristic_eq_one` proves that `χ = 1`
+implies `B = h`; the forward arithmetic implication is also available. The
+geometric proof of `χ = 1` (or directly `B = h`) and the identification of the
+boundary-edge length sum with convex-hull perimeter remain open.
+
+The Oler algebraic circle step is now formalized independently of that missing
+geometry. `oler_disk_radius_lower_bound` inverts
+`n ≤ πρ²/(2√3) + πρ/2 + 1` to an explicit square-root lower bound for the
+center radius `ρ`; `oler_unit_disk_container_radius_lower_bound` gives its
+container-radius form. `oler_disk_radius_gt_of_threshold` and its container
+variant convert any exact rational threshold into a strict lower bound.
+
+At `55b3667`, `olerRationalCenterThreshold` records rational center-radius
+thresholds for `n = 22,…,36`. The theorem
+`oler_rational_center_threshold_lt` verifies each threshold using exact
+rational arithmetic and certified bounds on π and √3. Consequently, once the
+geometric disk Oler estimate is proved, the container-radius bounds follow:
+
+| n | center radius `ρ` | container radius `R` |
+|---:|---:|---:|
+| 22 | `> 3.9` | `> 4.9` |
+| 23 | `> 4.0` | `> 5.0` |
+| 24 | `> 4.2` | `> 5.2` |
+| 25 | `> 4.3` | `> 5.3` |
+| 26 | `> 4.4` | `> 5.4` |
+| 27 | `> 4.5` | `> 5.5` |
+| 28 | `> 4.6` | `> 5.6` |
+| 29 | `> 4.7` | `> 5.7` |
+| 30 | `> 4.8` | `> 5.8` |
+| 31 | `> 4.9` | `> 5.9` |
+| 32 | `> 4.9` | `> 5.9` |
+| 33 | `> 5.0` | `> 6.0` |
+| 34 | `> 5.1` | `> 6.1` |
+| 35 | `> 5.2` | `> 6.2` |
+| 36 | `> 5.3` | `> 6.3` |
+
+These are conditional certificates, not yet unconditional packing bounds: the
+geometric Oler disk inequality is still needed to discharge their common
+premise. The Oler module build and its public axiom audit pass after these
+additions. The full root build and four-library check have not yet been rerun
+since the latest algebraic additions. The fixed Leaps snapshot's N=4,6,7
+ingestion passed earlier and is preserved; it has not been rerun in this
+continuation segment.
