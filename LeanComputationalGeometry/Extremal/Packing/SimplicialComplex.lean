@@ -275,6 +275,62 @@ def deleteIsolatedEdge (e : Finset (Fin n)) (he : e ∈ K.edges)
     intro s t hs ht
     exact K.geometric_intersection (Finset.mem_erase.mp hs).2 (Finset.mem_erase.mp ht).2
 
+/-- Remove an edge and the unique triangle incident to it. The other two
+edges and all vertices of the triangle remain as faces. -/
+def deleteBoundaryTriangle (e t : Finset (Fin n))
+    (he : e ∈ K.edges) (ht : t ∈ K.triangles)
+    (hinc : K.incidentTriangles e = {t}) : PlanarSimplicialComplex x where
+  faces := (K.faces.erase e).erase t
+  vertices_injective := K.vertices_injective
+  face_nonempty := by
+    intro s hs
+    exact K.face_nonempty ((Finset.mem_erase.mp (Finset.mem_erase.mp hs).2).2)
+  face_card_le_three := by
+    intro s hs
+    exact K.face_card_le_three ((Finset.mem_erase.mp (Finset.mem_erase.mp hs).2).2)
+  face_affineIndependent := by
+    intro s hs
+    exact K.face_affineIndependent ((Finset.mem_erase.mp (Finset.mem_erase.mp hs).2).2)
+  face_closed := by
+    intro s u hs hus hu
+    have hsEraseT := Finset.mem_erase.mp hs
+    have hsEraseE := Finset.mem_erase.mp hsEraseT.2
+    have hsK := hsEraseE.2
+    have huK := K.face_closed hsK hus hu
+    have hecard : e.card = 2 := (Finset.mem_filter.mp he).2
+    have htcard : t.card = 3 := (Finset.mem_filter.mp ht).2
+    have hneE : u ≠ e := by
+      intro hue
+      subst u
+      have hscard := K.face_card_le_three hsK
+      by_cases hle : s.card ≤ 2
+      · have hes : e = s := by
+          apply Finset.eq_of_subset_of_card_le hus
+          omega
+        exact hsEraseE.1 hes.symm
+      · have hs3 : s.card = 3 := by omega
+        have hsTri : s ∈ K.triangles := Finset.mem_filter.mpr ⟨hsK, hs3⟩
+        have hsi : s ∈ K.incidentTriangles e := by
+          exact Finset.mem_filter.mpr ⟨hsTri, hus⟩
+        have hseq : s = t := by simpa [hinc] using hsi
+        exact hsEraseT.1 hseq
+    have hneT : u ≠ t := by
+      intro hut
+      subst u
+      have htu : t ⊆ s := hus
+      have hscard := K.face_card_le_three hsK
+      have hts : t = s := Finset.eq_of_subset_of_card_le htu (by omega)
+      exact hsEraseT.1 hts.symm
+    apply Finset.mem_erase.mpr
+    refine ⟨hneT, ?_⟩
+    apply Finset.mem_erase.mpr
+    exact ⟨hneE, huK⟩
+  geometric_intersection := by
+    intro s u hs hu
+    exact K.geometric_intersection
+      ((Finset.mem_erase.mp (Finset.mem_erase.mp hs).2).2)
+      ((Finset.mem_erase.mp (Finset.mem_erase.mp hu).2).2)
+
 /-- Deleting an isolated edge increases the Euler characteristic by one. -/
 theorem eulerCharacteristic_deleteIsolatedEdge
     (e : Finset (Fin n)) (he : e ∈ K.edges)
@@ -316,6 +372,94 @@ theorem eulerCharacteristic_deleteIsolatedEdge
     have hpos : 0 < K.edges.card := Finset.card_pos.mpr ⟨e, he⟩
     omega)]
   ring_nf
+
+/-- Deleting a boundary edge and its unique incident triangle preserves the
+Euler characteristic: one edge and one triangle disappear, while the three
+vertices remain. -/
+theorem eulerCharacteristic_deleteBoundaryTriangle
+    (e t : Finset (Fin n)) (he : e ∈ K.edges) (ht : t ∈ K.triangles)
+    (hinc : K.incidentTriangles e = {t}) :
+    (K.deleteBoundaryTriangle e t he ht hinc).eulerCharacteristic = K.eulerCharacteristic := by
+  classical
+  have hecard : e.card = 2 := (Finset.mem_filter.mp he).2
+  have htcard : t.card = 3 := (Finset.mem_filter.mp ht).2
+  have hnotVertex (v : Finset (Fin n)) (hv : v.card = 1) : v ≠ e ∧ v ≠ t := by
+    constructor
+    · intro h
+      have hcard' : v.card = e.card := congrArg Finset.card h
+      omega
+    · intro h
+      have hcard' : v.card = t.card := congrArg Finset.card h
+      omega
+  have hnotEdgeOfTriangle (f : Finset (Fin n)) (hf : f.card = 2) : f ≠ t := by
+    intro h
+    have hcard' : f.card = t.card := congrArg Finset.card h
+    omega
+  have hnotTriangleOfEdge (f : Finset (Fin n)) (hf : f.card = 3) : f ≠ e := by
+    intro h
+    have hcard' : f.card = e.card := congrArg Finset.card h
+    omega
+  have hvertices : (K.deleteBoundaryTriangle e t he ht hinc).vertices = K.vertices := by
+    ext v
+    simp only [vertices, deleteBoundaryTriangle, Finset.mem_filter, Finset.mem_erase]
+    constructor
+    · rintro ⟨⟨hneT, ⟨_, hmem⟩⟩, hcard⟩
+      exact ⟨hmem, hcard⟩
+    · rintro ⟨hmem, hcard⟩
+      rcases hnotVertex v hcard with ⟨hneE, hneT⟩
+      exact ⟨⟨hneT, ⟨hneE, hmem⟩⟩, hcard⟩
+  have hedges : (K.deleteBoundaryTriangle e t he ht hinc).edges = K.edges.erase e := by
+    ext f
+    simp only [edges, deleteBoundaryTriangle, Finset.mem_filter, Finset.mem_erase]
+    simp only [and_assoc]
+    constructor
+    · rintro ⟨hneT, hneE, hmem, hcard⟩
+      exact ⟨hneE, hmem, hcard⟩
+    · rintro ⟨hneE, hmem, hcard⟩
+      exact ⟨hnotEdgeOfTriangle f hcard, hneE, hmem, hcard⟩
+  have htriangles : (K.deleteBoundaryTriangle e t he ht hinc).triangles = K.triangles.erase t := by
+    ext f
+    simp only [triangles, deleteBoundaryTriangle, Finset.mem_filter, Finset.mem_erase]
+    simp only [and_assoc]
+    constructor
+    · rintro ⟨hneT, hneE, hmem, hcard⟩
+      exact ⟨hneT, hmem, hcard⟩
+    · rintro ⟨hneT, hmem, hcard⟩
+      exact ⟨hneT, hnotTriangleOfEdge f hcard, hmem, hcard⟩
+  rw [eulerCharacteristic, eulerCharacteristic, hvertices, hedges, htriangles,
+    Finset.card_erase_of_mem he, Finset.card_erase_of_mem ht]
+  rw [Nat.cast_sub (by
+    have hpos : 0 < K.edges.card := Finset.card_pos.mpr ⟨e, he⟩
+    omega), Nat.cast_sub (by
+    have hpos : 0 < K.triangles.card := Finset.card_pos.mpr ⟨t, ht⟩
+    omega)]
+  ring_nf
+
+/-- Deleting a boundary edge and its unique incident triangle removes exactly
+that triangle's area from the complex area sum. -/
+theorem area_deleteBoundaryTriangle
+    (e t : Finset (Fin n)) (he : e ∈ K.edges) (ht : t ∈ K.triangles)
+    (hinc : K.incidentTriangles e = {t}) :
+    (K.deleteBoundaryTriangle e t he ht hinc).area +
+      volume (simplexHull x t) = K.area := by
+  classical
+  have htriangles :
+      (K.deleteBoundaryTriangle e t he ht hinc).triangles = K.triangles.erase t := by
+    ext f
+    simp only [triangles, deleteBoundaryTriangle, Finset.mem_filter, Finset.mem_erase]
+    simp only [and_assoc]
+    constructor
+    · rintro ⟨hneT, hneE, hmem, hcard⟩
+      exact ⟨hneT, hmem, hcard⟩
+    · rintro ⟨hneT, hmem, hcard⟩
+      have hneE : f ≠ e := by
+        intro h
+        have hcard' : f.card = e.card := congrArg Finset.card h
+        have hecard : e.card = 2 := (Finset.mem_filter.mp he).2
+        omega
+      exact ⟨hneT, hneE, hmem, hcard⟩
+  rw [area, area, htriangles]
+  exact Finset.sum_erase_add K.triangles (fun f => volume (simplexHull x f)) ht
 
 /-- Removing an isolated edge does not change the sum of the areas of the
 triangular faces. -/
