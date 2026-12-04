@@ -5309,3 +5309,7 @@ builds it.
 /-- info: 'ComputationalGeometry.PlanarSimplicialComplex.newFlipTriangles_affineIndependent' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.PlanarSimplicialComplex.newFlipTriangles_affineIndependent
+
+/-- info: 'ComputationalGeometry.PlanarSimplicialComplex.newFlipDiagonal_affineIndependent' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.PlanarSimplicialComplex.newFlipDiagonal_affineIndependent

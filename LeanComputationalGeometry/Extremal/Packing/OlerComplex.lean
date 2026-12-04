@@ -327,6 +327,38 @@ theorem newFlipTriangles_affineIndependent
   exact ⟨affineIndependent_finset_triple_of_orient a c d hac had hcd hACD,
     affineIndependent_finset_triple_of_orient b c d hbc hbd hcd hBCD⟩
 
+/-- The replacement diagonal is affinely independent as an indexed edge,
+by restricting either replacement triangle's affine independence. -/
+theorem newFlipDiagonal_affineIndependent
+    (a b c d : Fin n)
+    (hac : a ≠ c) (had : a ≠ d)
+    (hbc : b ≠ c) (hbd : b ≠ d) (hcd : c ≠ d)
+    (hSC : (olerQuadrilateralRing (x a) (x d) (x b) (x c)).StrictlyConvex) :
+    AffineIndependent ℝ (fun i : {i // i ∈ ({c, d} : Finset (Fin n))} => x i.1) := by
+  have hAI := (newFlipTriangles_affineIndependent (x := x) a b c d
+    hac had hbc hbd hcd hSC).1
+  let e : {i // i ∈ ({c, d} : Finset (Fin n))} ↪
+      {i // i ∈ ({a, c, d} : Finset (Fin n))} := {
+    toFun := fun i => ⟨i.1, by
+      have hi := i.2
+      simp only [Finset.mem_insert, Finset.mem_singleton] at hi ⊢
+      rcases hi with hi | hi
+      · simp [hi]
+      · simp [hi]⟩
+    inj' := by
+      intro i j hij
+      apply Subtype.ext
+      exact congrArg
+        (fun z : {z // z ∈ ({a, c, d} : Finset (Fin n))} => z.1) hij
+  }
+  have hcomp : (fun i : {i // i ∈ ({c, d} : Finset (Fin n))} =>
+      (fun j : {j // j ∈ ({a, c, d} : Finset (Fin n))} => x j.1) (e i)) =
+      (fun i => x i.1) := by
+    funext i
+    rfl
+  rw [← hcomp]
+  exact hAI.comp_embedding e
+
 /-- A segment point lying on a different line through one endpoint must be
 that endpoint. This elementary fact handles the outer sides at the boundary
 of the first replacement triangle. -/
