@@ -422,9 +422,13 @@ convex quadrilateral has a longest diagonal can discharge this hypothesis. The
 same trapezoid also has every side at least `1`, while its perimeter exceeds
 `4 A / √3 + 2` (where `A` is its area). This formally refutes that perimeter estimate
 for arbitrary convex quadrilaterals, even with unit minimum side length; its geometric
-hypotheses cannot be dropped. The
-simplicial-complex counting/Euler argument and reusable planar perimeter/area API are also
-missing. Oler therefore remains a research target rather than a derived circle-packing bound.
+hypotheses cannot be dropped. The simplicial-complex counting/Euler argument is now completed:
+at `ef6deda`, `PlanarSimplicialComplex.oler_global_bound` proves
+`V ≤ (2 / √3) A + P / 2 + χ` for finite complexes on globally unit-separated configurations,
+including holes, isolated faces, and disconnected components. The two-face deletion derives the
+alternate-diagonal comparison from constrained edge-length minimization. Circle-packing bounds
+still require the convex-hull specialization for degenerate configurations and the disk area and
+perimeter connection; this theorem has not yet yielded a numeric circle-in-circle lower bound.
 
 ### Folkman–Graham proof review and complex foundation
 

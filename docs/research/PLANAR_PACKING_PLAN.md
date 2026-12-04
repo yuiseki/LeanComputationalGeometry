@@ -483,3 +483,17 @@ including `Axioms.lean` passes all 9,204 jobs. No global Oler bound is claimed.
   `OlerComplex` builds; the full `Axioms` target passes (9,206 jobs) with all three new public
   declarations guarded to `[propext, Classical.choice, Quot.sound]`. The remaining geometric task
   is to show each retained face meets each new triangle exactly in the common boundary face.
+
+- At `d52189f`, the A4 flip is now used with the constrained minimum of edge-length sum that
+  preserves vertex indices, realization, edge count, area, perimeter, and Euler characteristic.
+  The incidence-two local Oler estimate and its deletion step no longer assume a diagonal-length
+  comparison: they derive it from that minimum and the existing strict-convexity/non-edge lemmas.
+  `OlerComplex` and the full axiom-audit build passed (9,206 jobs).
+- At `ef6deda`, `PlanarSimplicialComplex.oler_global_bound` proves the Folkman–Graham inequality
+  for every finite planar simplicial complex on a globally 1-separated indexed configuration:
+  `(K.vertices.card : ℝ) ≤ K.olerFunctional`, where the functional is
+  `(2 / √3) * area + perimeter / 2 + χ`. Its strong induction handles zero-, one-, and two-face
+  edge incidence, and the two-face case re-runs the invariant-constrained minimization. The focused
+  module and full `Axioms` target passed (9,206 jobs); its axiom guard is limited to the standard
+  three axioms. Convex-hull triangulation for degenerate point sets, the convex-hull area/perimeter
+  comparison, and disk specialization remain open, so this is not yet a circle-packing bound.
