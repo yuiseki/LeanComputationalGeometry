@@ -5282,6 +5282,10 @@ builds it.
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.PlanarSimplicialComplex.retainedFace_intersects_secondFlipTriangle
 
+/-- info: 'ComputationalGeometry.PlanarSimplicialComplex.retainedFace_intersects_newFlipDiagonal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.PlanarSimplicialComplex.retainedFace_intersects_newFlipDiagonal
+
 /-- info: 'ComputationalGeometry.PlanarSimplicialComplex.exists_min_edgeLengthSum_with_invariants' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.PlanarSimplicialComplex.exists_min_edgeLengthSum_with_invariants

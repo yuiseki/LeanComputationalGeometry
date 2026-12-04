@@ -1087,6 +1087,98 @@ theorem retainedFace_intersects_secondFlipTriangle
     tauto
   rw [hreduce, hOld, hUtriangle, hUeq]
 
+/-- A retained face intersects the replacement diagonal in precisely its
+common vertices with that diagonal. The proof first passes through one new
+triangle, then uses that retained vertices lie on an outer side. -/
+theorem retainedFace_intersects_newFlipDiagonal
+    (a b c d : Fin n)
+    (hab : a ≠ b) (hac : a ≠ c) (had : a ≠ d)
+    (hbc : b ≠ c) (hbd : b ≠ d) (hcd : c ≠ d)
+    (he : ({a, b} : Finset (Fin n)) ∈ K.edges)
+    (ht : ({a, b, c} : Finset (Fin n)) ∈ K.triangles)
+    (hu : ({a, b, d} : Finset (Fin n)) ∈ K.triangles)
+    (hinc : K.incidentTriangles {a, b} =
+      {({a, b, c} : Finset (Fin n)), {a, b, d}})
+    (hnotcd : ({c, d} : Finset (Fin n)) ∉ K.edges)
+    (hSC : (olerQuadrilateralRing (x a) (x d) (x b) (x c)).StrictlyConvex)
+    (s : Finset (Fin n))
+    (hs : s ∈ (K.deleteInteriorEdgePair {a, b} {a, b, c} {a, b, d}
+      he ht hu hinc).faces) :
+    simplexHull x s ∩ simplexHull x ({c, d} : Finset (Fin n)) =
+      simplexHull x (s ∩ {c, d}) := by
+  let U := s ∩ ({a, b, c, d} : Finset (Fin n))
+  let U₁ := s ∩ ({a, c, d} : Finset (Fin n))
+  have hfirst := K.retainedFace_intersects_firstFlipTriangle
+    a b c d hab hac had hbc hbd hcd he ht hu hinc hnotcd hSC s hs
+  have hdiagonal := newFlipTriangles_inter_eq_diagonal (x := x) a b c d hSC
+  have hreduce : simplexHull x s ∩ simplexHull x ({c, d} : Finset (Fin n)) =
+      (simplexHull x s ∩ simplexHull x ({a, c, d} : Finset (Fin n))) ∩
+        simplexHull x ({b, c, d} : Finset (Fin n)) := by
+    rw [← hdiagonal]
+    ext p
+    simp only [Set.mem_inter_iff]
+    tauto
+  have hside := K.retainedFace_commonVertices_subset_outerSide
+    a b c d hab hac had hbc hbd hcd he ht hu hinc hnotcd s hs
+  obtain ⟨hBD, hBC, hAC, hAD⟩ := newFlipTriangle_outerSide_intersections
+    (x := x) a b c d hSC
+  have hU₁U : U₁ ⊆ U := by
+    intro i hi
+    change i ∈ s ∩ ({a, c, d} : Finset (Fin n)) at hi
+    change i ∈ s ∩ ({a, b, c, d} : Finset (Fin n))
+    apply Finset.mem_inter.mpr
+    refine ⟨(Finset.mem_inter.mp hi).1, ?_⟩
+    have hi' := (Finset.mem_inter.mp hi).2
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hi' ⊢
+    tauto
+  have hUtriangle : simplexHull x U₁ ∩
+      simplexHull x ({b, c, d} : Finset (Fin n)) =
+      simplexHull x (U₁ ∩ {b, c, d}) := by
+    rcases hside with hACside | hBCside | hBDside | hADside
+    · exact simplexHull_subset_edge_inter_triangle (x := x) (b := c) (c := a)
+        (t := {b, c, d}) (u := U₁) hac.symm K.vertices_injective
+        (by
+          intro i hi
+          have hiU : i ∈ U := hU₁U hi
+          have hi' := hACside hiU
+          simpa [Finset.pair_comm] using hi')
+        (by simp) (by simpa [Finset.pair_comm] using hAC)
+    · have hsub : U₁ ⊆ ({b, c, d} : Finset (Fin n)) := by
+        intro i hi
+        have hiU : i ∈ U := hU₁U hi
+        have hi' := hBCside hiU
+        simp only [Finset.mem_insert, Finset.mem_singleton] at hi' ⊢
+        rcases hi' with hi' | hi'
+        · subst i
+          simp
+        · subst i
+          simp
+      exact simplexHull_inter_triangle_of_subset (x := x) U₁
+        ({b, c, d} : Finset (Fin n)) hsub
+    · have hsub : U₁ ⊆ ({b, c, d} : Finset (Fin n)) := by
+        intro i hi
+        have hiU : i ∈ U := hU₁U hi
+        have hi' := hBDside hiU
+        simp only [Finset.mem_insert, Finset.mem_singleton] at hi' ⊢
+        rcases hi' with hi' | hi'
+        · subst i
+          simp
+        · subst i
+          simp
+      exact simplexHull_inter_triangle_of_subset (x := x) U₁
+        ({b, c, d} : Finset (Fin n)) hsub
+    · exact simplexHull_subset_edge_inter_triangle (x := x) (b := d) (c := a)
+        (t := {b, c, d}) (u := U₁) had.symm K.vertices_injective
+        (by
+          intro i hi
+          have hiU : i ∈ U := hU₁U hi
+          have hi' := hADside hiU
+          simpa [Finset.pair_comm] using hi')
+        (by simp) (by simpa [Finset.pair_comm] using hAD)
+  have hUeq : U₁ ∩ {b, c, d} = s ∩ {c, d} := by
+    simp [U₁, Finset.inter_assoc, hab, hac, had, hbc, hbd]
+  rw [hreduce, hfirst, hUtriangle, hUeq]
+
 /-- A triangle incident to a longest edge satisfies the local Oler estimate
 when all edges have length at least one. The perimeter correction is the sum
 of the other two side lengths, and the face measure is its Euclidean area. -/
