@@ -4224,6 +4224,14 @@ builds it.
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.PlanarSimplicialComplex.hullChain_edges_mem
 
+/-- info: 'ComputationalGeometry.PlanarSimplicialComplex.hullChain_side_injective' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.PlanarSimplicialComplex.hullChain_side_injective
+
+/-- info: 'ComputationalGeometry.PlanarSimplicialComplex.perimeter_eq_hullChain_sideLengthSum' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.PlanarSimplicialComplex.perimeter_eq_hullChain_sideLengthSum
+
 /-- info: 'ComputationalGeometry.Heilbronn.abs_cross_le_hexn' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.Heilbronn.abs_cross_le_hexn

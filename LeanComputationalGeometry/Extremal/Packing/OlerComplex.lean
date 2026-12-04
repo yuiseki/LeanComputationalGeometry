@@ -1015,6 +1015,143 @@ theorem hullChain_edges_mem
     rw [hnextMod] at hside
     exact ⟨i, hside⟩
 
+/-- Distinct positions on a cyclic polygon with at least three vertices define
+distinct unoriented sides. -/
+theorem hullChain_side_injective
+    (σ : Fin (hullCount x) → Fin n) (hσ : Function.Injective σ)
+    (hn : 3 ≤ hullCount x) :
+    Function.Injective (fun i : Fin (hullCount x) =>
+      ({σ i, σ ((⟨hullCount x, fun j => x (σ j)⟩ : RawPolygon).next i)} : Finset (Fin n))) := by
+  let P : RawPolygon := ⟨hullCount x, fun j => x (σ j)⟩
+  have hPbound : 3 ≤ P.n := by simpa [P] using hn
+  have hnextNe (i : Fin P.n) : i ≠ P.next i := by
+    intro heq
+    have hv := congrArg Fin.val heq
+    rw [P.val_next_eq_ite] at hv
+    by_cases hwrap : i.val + 1 = P.n
+    · simp [hwrap] at hv
+      omega
+    · simp [hwrap] at hv
+  have hnextNextNe (i : Fin P.n) : P.next (P.next i) ≠ i := by
+    intro heq
+    have hv := congrArg Fin.val heq
+    rw [P.val_next_eq_ite (P.next i), P.val_next_eq_ite i] at hv
+    split_ifs at hv <;> omega
+  intro i j hij
+  have hijPair : ({σ i, σ (P.next i)} : Finset (Fin n)) =
+      {σ j, σ (P.next j)} := by simpa [P] using hij
+  have hiMem : σ i ∈ ({σ j, σ (P.next j)} : Finset (Fin n)) := by
+    rw [← hijPair]
+    simp
+  have hiCases : i = j ∨ i = P.next j := by
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hiMem
+    rcases hiMem with h | h
+    · exact Or.inl (hσ h)
+    · exact Or.inr (hσ h)
+  rcases hiCases with rfl | hij'
+  · rfl
+  · have hnextMem : σ (P.next (P.next j)) ∈
+        ({σ j, σ (P.next j)} : Finset (Fin n)) := by
+      rw [← hijPair]
+      simp [hij']
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hnextMem
+    rcases hnextMem with h | h
+    · exact False.elim (hnextNextNe j (hσ h))
+    · have hnextInj := P.next_injective (hσ h)
+      exact False.elim (hnextNe j hnextInj.symm)
+
+/-- In a full triangulation of a nondegenerate convex hull, the weighted
+complex perimeter is exactly the sum of lengths of the sides of its cyclic
+hull-chain polygon. -/
+theorem perimeter_eq_hullChain_sideLengthSum
+    (K : PlanarSimplicialComplex x) (hn : 3 ≤ n)
+    (hnoThree : NoThreeCollinear x)
+    (hreal : K.realization = convexHull ℝ (Set.range x))
+    (hpositive : ∀ e ∈ K.edges, 0 < (K.incidentTriangles e).card) :
+    ∃ σ : Fin (hullCount x) → Fin n, Function.Injective σ ∧
+      K.perimeter = ∑ i : Fin (hullCount x),
+        edgeLength (x := x) {σ i,
+          σ ((⟨hullCount x, fun j => x (σ j)⟩ : RawPolygon).next i)} := by
+  obtain ⟨σ, hσ, hforward, hclosing, hconverse⟩ :=
+    K.hullChain_edges_mem hn hnoThree hreal hpositive
+  let P : RawPolygon := ⟨hullCount x, fun j => x (σ j)⟩
+  let side : Fin P.n → Finset (Fin n) := fun i => {σ i, σ (P.next i)}
+  have hPbound : 3 ≤ P.n := by simpa [P] using three_le_hullCount hn hnoThree
+  have hSideInjective : Function.Injective side := by
+    simpa [side, P] using hullChain_side_injective σ hσ
+      (three_le_hullCount hn hnoThree)
+  have hnextMod (i : Fin P.n) : P.next i =
+      ⟨(i.val + 1) % P.n, Nat.mod_lt _ (by omega)⟩ := by
+    have hi := i.isLt
+    apply Fin.ext
+    rw [P.val_next_eq_ite]
+    by_cases hlt : i.val + 1 < P.n
+    · simp [Nat.mod_eq_of_lt hlt]
+      omega
+    · have heq : i.val + 1 = P.n := by omega
+      simp [heq]
+  have hsideMem : ∀ i : Fin P.n, side i ∈ K.edges ∧
+      (K.incidentTriangles (side i)).card = 1 := by
+    intro i
+    by_cases hlt : i.val + 1 < P.n
+    · let j : Fin P.n := ⟨i.val + 1, hlt⟩
+      have hnext : P.next i = j := by
+        apply Fin.ext
+        rw [P.val_next_eq_ite]
+        simp [j, show i.val + 1 ≠ P.n by omega]
+      have h := hforward i (by simpa [P] using hlt)
+      simpa [side, P, hnext, j] using h
+    · have hi := i.isLt
+      have hwrap : i.val + 1 = P.n := by omega
+      have hiLastVal : i.val = P.n - 1 := by omega
+      have hiLast : i = ⟨P.n - 1, by omega⟩ := Fin.ext hiLastVal
+      have hnextLast : P.next ⟨P.n - 1, by omega⟩ = ⟨0, by omega⟩ := by
+        apply Fin.ext
+        rw [P.val_next_eq_ite]
+        have hlast : P.n - 1 + 1 = P.n := by omega
+        simp [hlast]
+      have h := hclosing
+      simpa [side, P, hiLast, hnextLast] using h
+  let boundary : Finset (Finset (Fin n)) :=
+    K.edges.filter (fun e => (K.incidentTriangles e).card = 1)
+  let sides : Finset (Finset (Fin n)) := Finset.univ.image side
+  have hboundary : boundary = sides := by
+    classical
+    ext e
+    simp only [boundary, sides, Finset.mem_filter, Finset.mem_image,
+      Finset.mem_univ, true_and]
+    constructor
+    · rintro ⟨he, hcard⟩
+      obtain ⟨i, hside⟩ := hconverse e he hcard
+      have hside' : side i = e := by
+        change {σ i, σ (P.next i)} = e
+        rw [hnextMod i]
+        simpa [P] using hside.symm
+      exact ⟨i, hside'⟩
+    · rintro ⟨i, -, rfl⟩
+      exact hsideMem i
+  have hperimeter : K.perimeter =
+      ∑ e ∈ boundary, edgeLength (x := x) e := by
+    classical
+    rw [PlanarSimplicialComplex.perimeter, Finset.sum_filter]
+    apply Finset.sum_congr rfl
+    intro e he
+    have hecard := K.card_eq_two_of_mem_edges he
+    have hinc := K.incidentTriangles_card_le_two hecard
+    have hpos := hpositive e he
+    by_cases hone : (K.incidentTriangles e).card = 1
+    · simp [hone]
+    · have htwo : (K.incidentTriangles e).card = 2 := by omega
+      simp [htwo]
+  rw [hperimeter, hboundary]
+  have hsum := Finset.sum_image (s := (Finset.univ : Finset (Fin P.n)))
+    (g := side) (f := fun e => edgeLength (x := x) e)
+    (fun i _ j _ hij => hSideInjective hij)
+  refine ⟨σ, hσ, ?_⟩
+  change (∑ e ∈ Finset.univ.image side, edgeLength (x := x) e) =
+    ∑ i : Fin P.n, edgeLength (x := x) (side i)
+  simpa [P, side] using hsum
+
 /-- A triangle and an edge on the opposite side of one of its supporting
 diagonals meet only at their shared endpoint. The separating linear
 functional is the signed distance coordinate induced by the diagonal. -/
