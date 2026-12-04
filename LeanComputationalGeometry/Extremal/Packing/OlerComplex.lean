@@ -2255,6 +2255,44 @@ theorem card_edges_flipInteriorEdgePairComplex
     Finset.card_erase_of_mem he]
   omega
 
+/-- Minimal total edge length forces the replacement diagonal to be at least
+as long as the removed diagonal. The minimizer hypothesis is over complexes
+with the same vertex indices and geometric realization. -/
+theorem flipDiagonal_length_ge_of_minimalComplex
+    (a b c d : Fin n)
+    (hab : a ≠ b) (hac : a ≠ c) (had : a ≠ d)
+    (hbc : b ≠ c) (hbd : b ≠ d) (hcd : c ≠ d)
+    (he : ({a, b} : Finset (Fin n)) ∈ K.edges)
+    (ht : ({a, b, c} : Finset (Fin n)) ∈ K.triangles)
+    (hu : ({a, b, d} : Finset (Fin n)) ∈ K.triangles)
+    (hinc : K.incidentTriangles {a, b} =
+      {({a, b, c} : Finset (Fin n)), {a, b, d}})
+    (hnotcd : ({c, d} : Finset (Fin n)) ∉ K.edges)
+    (hSC : (olerQuadrilateralRing (x a) (x d) (x b) (x c)).StrictlyConvex)
+    (hmin : ∀ M : PlanarSimplicialComplex x,
+      M.vertexIndices = K.vertexIndices → M.realization = K.realization →
+        K.edgeLengthSum ≤ M.edgeLengthSum) :
+    edgeLength (x := x) {a, b} ≤ edgeLength (x := x) {c, d} := by
+  let M := K.flipInteriorEdgePairComplex a b c d hab hac had hbc hbd hcd
+    he ht hu hinc hnotcd hSC
+  let L := K.deleteInteriorEdgePair {a, b} {a, b, c} {a, b, d} he ht hu hinc
+  have hvertices := K.vertexIndices_flipInteriorEdgePairComplex a b c d
+    hab hac had hbc hbd hcd he ht hu hinc hnotcd hSC
+  have hrealization := K.realization_flipInteriorEdgePairComplex a b c d
+    hab hac had hbc hbd hcd he ht hu hinc hnotcd hSC
+  have hLedges := K.faces_deleteInteriorEdgePair {a, b} {a, b, c} {a, b, d}
+    he ht hu hinc
+  have hEdges : M.edges = insert ({c, d} : Finset (Fin n))
+      (K.edges.erase {a, b}) := by
+    calc
+      M.edges = insert ({c, d} : Finset (Fin n)) L.edges :=
+        K.edges_flipInteriorEdgePairComplex a b c d
+          hab hac had hbc hbd hcd he ht hu hinc hnotcd hSC
+      _ = insert ({c, d} : Finset (Fin n)) (K.edges.erase {a, b}) := by
+        rw [hLedges.2.1]
+  exact K.edgeLength_le_of_minimal_edgeFlip M hmin hvertices hrealization
+    {a, b} {c, d} he hnotcd hEdges
+
 /-- An edge flip preserves Euler characteristic. -/
 theorem eulerCharacteristic_flipInteriorEdgePairComplex
     (a b c d : Fin n)
