@@ -588,9 +588,11 @@ where `P(conv X)` is represented by the proved cyclic hull-side length sum.
 pointwise-close configurations have convex hulls inside one another's closed
 thickenings. This is the set convergence needed for the perturbation argument.
 `strictlyConvexSeq_perimeter_eq_integral_width` provides the perimeter formula
-for strict convex hull chains, but its stability under changing hull chains and
-the continuity of hull area still need proofs before the direct degenerate
-convex-hull inequality follows.
+for strict convex hull chains, and
+`strictlyConvexSeq_perimeter_abs_sub_le_of_pointwise_close` bounds perimeter
+change by `2π ε` when corresponding vertices move by at most `ε`. Extending
+this estimate across changing hull chains and proving continuity of hull area
+still need work before the direct degenerate convex-hull inequality follows.
 
 The Oler algebraic circle step is now formalized independently of that missing
 geometry. `oler_disk_radius_lower_bound` inverts

@@ -220,6 +220,41 @@ theorem supportFn_le_iff {V : Fin n → Point2D} {α β c : ℝ} :
     supportFn V α β ≤ c ↔ ∀ i, lf α β (V i) ≤ c := by
   simp [supportFn, sup'_le_iff]
 
+/-- Moving every indexed point by at most `ε` changes a support value in a
+unit direction by at most `ε`. -/
+theorem supportFn_abs_sub_le_of_pointwise_close
+    {V W : Fin n → Point2D} {ε α β : ℝ}
+    (hdir : ‖Point2D.mk α β‖ = 1)
+    (hclose : ∀ i, ‖V i - W i‖ ≤ ε) :
+    |supportFn V α β - supportFn W α β| ≤ ε := by
+  have hforward : supportFn V α β ≤ supportFn W α β + ε := by
+    apply supportFn_le_iff.mpr
+    intro i
+    have hlin : lf α β (V i - W i) = lf α β (V i) - lf α β (W i) := by
+      simp only [lf, x_sub, y_sub]
+      ring
+    have hpoint : |lf α β (V i) - lf α β (W i)| ≤ ε := by
+      rw [← hlin]
+      exact (abs_lf_le_norm_of_norm_eq_one (V i - W i) hdir).trans (hclose i)
+    have hle := (abs_le.mp hpoint).2
+    linarith [lf_le_supportFn W α β i]
+  have hbackward : supportFn W α β ≤ supportFn V α β + ε := by
+    apply supportFn_le_iff.mpr
+    intro i
+    have hlin : lf α β (W i - V i) = lf α β (W i) - lf α β (V i) := by
+      simp only [lf, x_sub, y_sub]
+      ring
+    have hnorm : ‖W i - V i‖ ≤ ε := by
+      rw [norm_sub_rev]
+      exact hclose i
+    have hpoint : |lf α β (W i) - lf α β (V i)| ≤ ε := by
+      rw [← hlin]
+      exact (abs_lf_le_norm_of_norm_eq_one (W i - V i) hdir).trans hnorm
+    have hle := (abs_le.mp hpoint).2
+    linarith [lf_le_supportFn V α β i]
+  rw [abs_le]
+  exact ⟨by linarith, by linarith⟩
+
 /-- A point set contained in the radius-`ρ` disk has width at most `2ρ` in
 each of the two directions used by rotation. -/
 theorem rotated_widthFn_le_two_mul_radius {V : Fin n → Point2D} {ρ : ℝ}
@@ -387,6 +422,89 @@ theorem strictlyConvexSeq_perimeter_eq_integral_width
     _ = (∫ θ in (0 : ℝ)..(Real.pi / 2), w (Real.pi - θ)) +
         ∫ θ in (0 : ℝ)..(Real.pi / 2), w (Real.pi / 2 - θ) := by rw [hfrepr]; ring
     _ = ∫ θ in (0 : ℝ)..Real.pi, w θ := by rw [hfirstIntegral, hsecondIntegral, hsplit]
+
+/-- The width of two pointwise-close configurations differs by at most twice
+their pointwise displacement in every direction. -/
+theorem widthFn_abs_sub_le_of_pointwise_close
+    {V W : Fin n → Point2D} {ε : ℝ}
+    (hclose : ∀ i, ‖V i - W i‖ ≤ ε) (θ : ℝ) :
+    |widthFn V (Real.cos θ) (Real.sin θ) -
+      widthFn W (Real.cos θ) (Real.sin θ)| ≤ 2 * ε := by
+  have hdir : ‖Point2D.mk (Real.cos θ) (Real.sin θ)‖ = 1 := by
+    simpa [Real.cos_neg, Real.sin_neg] using (rotated_coefficient_norms (-θ)).1
+  have hneg : Point2D.mk (-(Real.cos θ)) (-(Real.sin θ)) =
+      -Point2D.mk (Real.cos θ) (Real.sin θ) := by
+    apply Point2D.ext <;> simp
+  have hdirNeg : ‖Point2D.mk (-(Real.cos θ)) (-(Real.sin θ))‖ = 1 := by
+    rw [hneg, norm_neg, hdir]
+  have hplus := supportFn_abs_sub_le_of_pointwise_close hdir hclose
+  have hminus := supportFn_abs_sub_le_of_pointwise_close hdirNeg hclose
+  unfold widthFn
+  rw [abs_le]
+  constructor <;> linarith [abs_le.mp hplus, abs_le.mp hminus]
+
+/-- Cauchy's formula makes perimeter Lipschitz under pointwise perturbations
+when both configurations have the same strictly convex cyclic order. -/
+theorem strictlyConvexSeq_perimeter_abs_sub_le_of_pointwise_close
+    {V W : Fin n → Point2D} {ε : ℝ}
+    (hn : 3 ≤ n) (hV : StrictlyConvexSeq V) (hW : StrictlyConvexSeq W)
+    (hclose : ∀ i, ‖V i - W i‖ ≤ ε) :
+    |(∑ i, ‖V (i + 1) - V i‖) - (∑ i, ‖W (i + 1) - W i‖)| ≤
+      2 * ε * Real.pi := by
+  let wV : ℝ → ℝ := fun θ => widthFn V (Real.cos θ) (Real.sin θ)
+  let wW : ℝ → ℝ := fun θ => widthFn W (Real.cos θ) (Real.sin θ)
+  have hwV : Continuous wV := by
+    dsimp [wV, widthFn]
+    have hplus : Continuous (fun θ => supportFn V (Real.cos θ) (Real.sin θ)) := by
+      unfold supportFn
+      apply Continuous.finset_sup'_apply univ_nonempty
+      intro i hi
+      dsimp [lf]
+      fun_prop
+    have hminus : Continuous (fun θ => supportFn V (-Real.cos θ) (-Real.sin θ)) := by
+      unfold supportFn
+      apply Continuous.finset_sup'_apply univ_nonempty
+      intro i hi
+      dsimp [lf]
+      fun_prop
+    exact hplus.add hminus
+  have hwW : Continuous wW := by
+    dsimp [wW, widthFn]
+    have hplus : Continuous (fun θ => supportFn W (Real.cos θ) (Real.sin θ)) := by
+      unfold supportFn
+      apply Continuous.finset_sup'_apply univ_nonempty
+      intro i hi
+      dsimp [lf]
+      fun_prop
+    have hminus : Continuous (fun θ => supportFn W (-Real.cos θ) (-Real.sin θ)) := by
+      unfold supportFn
+      apply Continuous.finset_sup'_apply univ_nonempty
+      intro i hi
+      dsimp [lf]
+      fun_prop
+    exact hplus.add hminus
+  have hperimV := strictlyConvexSeq_perimeter_eq_integral_width hn hV
+  have hperimW := strictlyConvexSeq_perimeter_eq_integral_width hn hW
+  have hsub : (∫ θ in (0 : ℝ)..Real.pi, wV θ) -
+      ∫ θ in (0 : ℝ)..Real.pi, wW θ =
+        ∫ θ in (0 : ℝ)..Real.pi, (wV θ - wW θ) := by
+    symm
+    exact intervalIntegral.integral_sub
+      (hwV.intervalIntegrable 0 Real.pi) (hwW.intervalIntegrable 0 Real.pi)
+  have hnorm := intervalIntegral.norm_integral_le_of_norm_le_const
+    (a := (0 : ℝ)) (b := Real.pi) (C := 2 * ε) (fun θ hθ => by
+      rw [Real.norm_eq_abs]
+      exact widthFn_abs_sub_le_of_pointwise_close hclose θ)
+  have hperimDiff :
+      (∑ i, ‖V (i + 1) - V i‖) - (∑ i, ‖W (i + 1) - W i‖) =
+        ∫ θ in (0 : ℝ)..Real.pi, (wV θ - wW θ) := by
+    rw [hperimV, hperimW, hsub]
+  calc
+    |(∑ i, ‖V (i + 1) - V i‖) - (∑ i, ‖W (i + 1) - W i‖)| =
+        ‖∫ θ in (0 : ℝ)..Real.pi, (wV θ - wW θ)‖ := by
+          rw [hperimDiff, Real.norm_eq_abs]
+    _ ≤ 2 * ε * Real.pi := by
+      simpa [abs_of_pos Real.pi_pos] using hnorm
 
 /-- The Euclidean perimeter of a strictly convex polygon contained in a disk
 of radius `ρ` is at most the circumference of that disk. The proof averages
