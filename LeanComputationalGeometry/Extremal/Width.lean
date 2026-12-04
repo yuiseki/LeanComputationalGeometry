@@ -168,6 +168,23 @@ theorem abs_lf_le_norm_of_norm_eq_one {α β : ℝ} (p : Point2D)
       abs_real_inner_le_norm _ _
     _ = ‖p‖ := by rw [hdir]; ring
 
+/-- The two orthogonal trigonometric coefficient vectors used by rotation
+have unit Euclidean norm. -/
+theorem rotated_coefficient_norms (θ : ℝ) :
+    ‖Point2D.mk (Real.cos θ) (-Real.sin θ)‖ = 1 ∧
+      ‖Point2D.mk (Real.sin θ) (Real.cos θ)‖ = 1 := by
+  have hfirst : ‖Point2D.mk (Real.cos θ) (-Real.sin θ)‖ ^ 2 = 1 := by
+    rw [EuclideanSpace.real_norm_sq_eq, Fin.sum_univ_two]
+    simp [Point2D.mk]
+  have hsecond : ‖Point2D.mk (Real.sin θ) (Real.cos θ)‖ ^ 2 = 1 := by
+    rw [EuclideanSpace.real_norm_sq_eq, Fin.sum_univ_two]
+    simp [Point2D.mk]
+  constructor
+  · have hn := norm_nonneg (Point2D.mk (Real.cos θ) (-Real.sin θ))
+    nlinarith
+  · have hn := norm_nonneg (Point2D.mk (Real.sin θ) (Real.cos θ))
+    nlinarith
+
 /-- Rotational averaging commutes with a finite sum of planar edge vectors.
 This is the integration form needed to compare total polygonal perimeter
 with the perimeters of rotated bounding rectangles. -/

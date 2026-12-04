@@ -3746,6 +3746,10 @@ builds it.
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.abs_lf_le_norm_of_norm_eq_one
 
+/-- info: 'ComputationalGeometry.rotated_coefficient_norms' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.rotated_coefficient_norms
+
 /-- info: 'ComputationalGeometry.mem_strip' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.mem_strip
