@@ -762,106 +762,6 @@ theorem twoIncidentTriangles_localEstimate_of_flipLength
     hquad.1, hquad.2.1, hQ, hnotedge, hnotface, ?_⟩
   simpa [add_comm, add_left_comm, add_assoc] using hresult
 
-/-- The two-face deletion decreases the Oler functional when the selected
-edge is longest and the replacement diagonal is no shorter. This is the
-complete incidence-two induction step, conditional only on the flip-length
-comparison. -/
-theorem olerFunctional_deleteLongestEdge_of_two_incident_of_flipLength
-    (e : Finset (Fin n)) (he : e ∈ K.edges)
-    (hcard : (K.incidentTriangles e).card = 2)
-    (hlen : ∀ f ∈ K.edges, 1 ≤ edgeLength (x := x) f)
-    (hmax : ∀ f ∈ K.edges, edgeLength (x := x) f ≤ edgeLength (x := x) e)
-    (hflip : ∀ a b c d, e = {a, b} →
-      ({a, b, c} : Finset (Fin n)) ∈ K.triangles →
-      ({a, b, d} : Finset (Fin n)) ∈ K.triangles →
-      dist (x c) (x d) ≥ edgeLength (x := x) e) :
-    ∃ a b c d,
-      ∃ (htri₁ : ({a, b, c} : Finset (Fin n)) ∈ K.triangles),
-      ∃ (htri₂ : ({a, b, d} : Finset (Fin n)) ∈ K.triangles),
-      ∃ (hinc : K.incidentTriangles e =
-        {({a, b, c} : Finset (Fin n)), {a, b, d}}),
-        e = {a, b} ∧
-          (K.deleteInteriorEdgePair e {a, b, c} {a, b, d} he htri₁ htri₂ hinc).olerFunctional ≤
-            K.olerFunctional := by
-  obtain ⟨a, b, c, d, heq, htri₁, htri₂, hab, hac, hbc, had, hbd, hcd,
-      horient₁, horient₂, hSC, hnotedge, hnotface, hlocalGeom⟩ :=
-    K.twoIncidentTriangles_localEstimate_of_flipLength e he hcard hlen hmax hflip
-  let t : Finset (Fin n) := {a, b, c}
-  let u : Finset (Fin n) := {a, b, d}
-  have htriNe : t ≠ u := by
-    intro htu
-    have hc : c ∈ t := by simp [t]
-    rw [htu] at hc
-    simp only [u, Finset.mem_insert, Finset.mem_singleton] at hc
-    rcases hc with hca | hcb | hcd'
-    · exact hac hca.symm
-    · exact hbc hcb.symm
-    · exact hcd hcd'
-  have hmemT : t ∈ K.incidentTriangles e := by
-    apply Finset.mem_filter.mpr
-    refine ⟨?_, ?_⟩
-    · simpa [t] using htri₁
-    · rw [heq]
-      simp [t]
-  have hmemU : u ∈ K.incidentTriangles e := by
-    apply Finset.mem_filter.mpr
-    refine ⟨?_, ?_⟩
-    · simpa [u] using htri₂
-    · rw [heq]
-      simp [u]
-  have hpairSubset : ({t, u} : Finset (Finset (Fin n))) ⊆ K.incidentTriangles e := by
-    intro f hf
-    simp only [Finset.mem_insert, Finset.mem_singleton] at hf
-    rcases hf with rfl | rfl
-    · exact hmemT
-    · exact hmemU
-  have hinc : K.incidentTriangles e = {t, u} := by
-    have hpairEq : ({t, u} : Finset (Finset (Fin n))) = K.incidentTriangles e :=
-      Finset.eq_of_subset_of_card_le hpairSubset (by simp [hcard, htriNe])
-    exact hpairEq.symm
-  have hcor := K.perimeterCorrection_twoTriangles_eq_outerSides
-    e t u he (by simpa [t] using htri₁) (by simpa [u] using htri₂)
-    a b c d heq rfl rfl hab hac hbc had hbd
-  have hvolT : (volume (simplexHull x t)).toReal =
-      orient (x a) (x b) (x c) / 2 := by
-    change (volume (simplexHull x ({a, b, c} : Finset (Fin n)))).toReal = _
-    rw [volume_simplexHull_triple (x := x) a b c]
-    rw [ENNReal.toReal_ofReal (by positivity), abs_of_pos horient₂]
-  have habdneg : orient (x a) (x b) (x d) < 0 := by
-    rw [orient_swap₂₃] at horient₁
-    linarith
-  have hvolU : (volume (simplexHull x u)).toReal =
-      orient (x a) (x d) (x b) / 2 := by
-    change (volume (simplexHull x ({a, b, d} : Finset (Fin n)))).toReal = _
-    rw [volume_simplexHull_triple (x := x) a b d]
-    rw [ENNReal.toReal_ofReal (by positivity), abs_of_neg habdneg]
-    rw [← orient_swap₂₃]
-  have hareaSum : (volume (simplexHull x t)).toReal +
-      (volume (simplexHull x u)).toReal =
-        (orient (x a) (x d) (x b) + orient (x a) (x b) (x c)) / 2 := by
-    rw [hvolT, hvolU]
-    ring
-  have hlocal :
-      4 / Real.sqrt 3 *
-          ((volume (simplexHull x t)).toReal +
-            (volume (simplexHull x u)).toReal) + 2 ≥
-        ∑ f ∈ K.edges.erase e,
-          ((if f ⊆ t then edgeLength (x := x) f else 0) +
-            (if f ⊆ u then edgeLength (x := x) f else 0)) := by
-    calc
-      _ = 4 / Real.sqrt 3 *
-            ((orient (x a) (x d) (x b) + orient (x a) (x b) (x c)) / 2) + 2 := by
-              rw [hareaSum]
-      _ ≥ dist (x a) (x d) + dist (x d) (x b) +
-            dist (x b) (x c) + dist (x c) (x a) := hlocalGeom
-      _ = _ := hcor.symm
-  have hfunctional := K.olerFunctional_deleteInteriorEdgePair_of_local
-    e t u he (by simpa [t] using htri₁) (by simpa [u] using htri₂) htriNe hinc hlocal
-  refine ⟨a, b, c, d, (by simpa [t] using htri₁), (by simpa [u] using htri₂),
-    ?_, heq, ?_⟩
-  · simpa [t, u] using hinc
-  · simpa [t, u] using hfunctional
-
 /-- A face retained after deleting the two triangles of the old diagonal can
 share at most two vertices with the quadrilateral once neither diagonal is
 contained in that face. This reduces the later flip-intersection proof to
@@ -2712,6 +2612,363 @@ theorem flipDiagonal_length_ge_of_minimalComplex_with_invariants
         rw [hLedges.2.1]
   exact K.edgeLength_le_of_edgeLengthSum_le_edgeFlip M hsum
     {a, b} {c, d} he hnotcd hEdges
+
+
+/-- In the two-face case, once the opposite diagonal is known to be at least
+as long as the selected longest edge, the four outer sides are dominated by
+both diagonals. This isolates the geometric estimate needed after an edge
+flip, without assuming that an arbitrary convex quadrilateral has this
+property. -/
+theorem twoIncidentTriangles_localEstimate_of_minimality
+    (e : Finset (Fin n)) (he : e ∈ K.edges)
+    (hcard : (K.incidentTriangles e).card = 2)
+    (hlen : ∀ f ∈ K.edges, 1 ≤ edgeLength (x := x) f)
+    (hmax : ∀ f ∈ K.edges, edgeLength (x := x) f ≤ edgeLength (x := x) e)
+    (hmin : ∀ M : PlanarSimplicialComplex x,
+      M.vertexIndices = K.vertexIndices → M.realization = K.realization →
+      M.edges.card = K.edges.card → M.area = K.area →
+      M.perimeter = K.perimeter → M.eulerCharacteristic = K.eulerCharacteristic →
+      K.edgeLengthSum ≤ M.edgeLengthSum) :
+    ∃ a b c d,
+      e = {a, b} ∧
+      ({a, b, c} : Finset (Fin n)) ∈ K.triangles ∧
+      ({a, b, d} : Finset (Fin n)) ∈ K.triangles ∧
+      a ≠ b ∧ a ≠ c ∧ b ≠ c ∧ a ≠ d ∧ b ≠ d ∧ c ≠ d ∧
+      0 < orient (x a) (x d) (x b) ∧ 0 < orient (x a) (x b) (x c) ∧
+      (olerQuadrilateralRing (x a) (x d) (x b) (x c)).StrictlyConvex ∧
+      ({c, d} : Finset (Fin n)) ∉ K.edges ∧
+      (∀ s ∈ K.faces, ¬ ({c, d} : Finset (Fin n)) ⊆ s) ∧
+      dist (x a) (x d) + dist (x d) (x b) +
+          dist (x b) (x c) + dist (x c) (x a) ≤
+        4 / Real.sqrt 3 *
+          ((orient (x a) (x d) (x b) + orient (x a) (x b) (x c)) / 2) + 2 := by
+  obtain ⟨a, b, c, d, heq, htri₁, htri₂, hQ⟩ :=
+    K.exists_strictlyConvex_incidentQuadrilateral
+      (K.card_eq_two_of_mem_edges he) hcard hmax
+  have hquad := hQ.quadrilateral_diagonal_orientations
+  have habne : a ≠ b := by intro h; subst b; simp [orient] at hquad
+  have hadne : a ≠ d := by intro h; subst d; simp [orient] at hquad
+  have hdbne : d ≠ b := by intro h; subst b; simp [orient] at hquad
+  have hbcne : b ≠ c := by intro h; subst c; simp [orient] at hquad
+  have hcan : c ≠ a := by intro h; subst a; simp [orient] at hquad
+  have hcdne : c ≠ d := by
+    intro h
+    subst d
+    have hpos : 0 < orient (x a) (x c) (x b) := by simpa using hquad.1
+    rw [orient_swap₂₃] at hpos
+    linarith [hquad.2.1]
+  have houter (u v : Fin n) (huv : ({u, v} : Finset (Fin n)) ∈ K.edges) :
+      1 ≤ dist (x u) (x v) ∧ dist (x u) (x v) ≤ edgeLength (x := x) e := by
+    have hlen' := hlen {u, v} huv
+    have hmax' := hmax {u, v} huv
+    have hcard' := K.card_eq_two_of_mem_edges huv
+    have huvne : u ≠ v := by
+      intro huvne
+      subst v
+      simp at hcard'
+    rw [edgeLength_pair_eq_dist huvne] at hlen' hmax'
+    exact ⟨hlen', hmax'⟩
+  have hadcard : ({a, d} : Finset (Fin n)).card = 2 := by simp [hadne]
+  have hdbcard : ({d, b} : Finset (Fin n)).card = 2 := by simp [hdbne]
+  have hbcCard : ({b, c} : Finset (Fin n)).card = 2 := by simp [hbcne]
+  have hcacard : ({c, a} : Finset (Fin n)).card = 2 := by simp [hcan]
+  have hadedge := K.edge_face_of_triangle htri₂ (by simp) hadcard
+  have hdbedge := K.edge_face_of_triangle htri₂ (by
+    intro i hi
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hi ⊢
+    rcases hi with rfl | rfl <;> simp)
+    hdbcard
+  have hbcedge := K.edge_face_of_triangle htri₁ (by
+    intro i hi
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hi ⊢
+    rcases hi with rfl | rfl <;> simp)
+    hbcCard
+  have hcaedge := K.edge_face_of_triangle htri₁ (by
+    intro i hi
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hi ⊢
+    rcases hi with rfl | rfl <;> simp)
+    hcacard
+  have had := houter a d hadedge
+  have hdb := houter d b hdbedge
+  have hbc := houter b c hbcedge
+  have hca := houter c a hcaedge
+  have htriNe : ({a, b, c} : Finset (Fin n)) ≠ {a, b, d} := by
+    intro h
+    have hc : c ∈ ({a, b, c} : Finset (Fin n)) := by simp
+    rw [h] at hc
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hc
+    rcases hc with hca | hcb | hcd'
+    · exact hcan hca
+    · exact hbcne hcb.symm
+    · exact hcdne hcd'
+  have hmemT : ({a, b, c} : Finset (Fin n)) ∈ K.incidentTriangles e := by
+    apply Finset.mem_filter.mpr
+    refine ⟨htri₁, ?_⟩
+    rw [heq]
+    simp
+  have hmemU : ({a, b, d} : Finset (Fin n)) ∈ K.incidentTriangles e := by
+    apply Finset.mem_filter.mpr
+    refine ⟨htri₂, ?_⟩
+    rw [heq]
+    simp
+  have hpairSubset :
+      ({({a, b, c} : Finset (Fin n)), {a, b, d}} : Finset (Finset (Fin n)))
+        ⊆ K.incidentTriangles e := by
+    intro t ht
+    simp only [Finset.mem_insert, Finset.mem_singleton] at ht
+    rcases ht with rfl | rfl
+    · exact hmemT
+    · exact hmemU
+  have hinc : K.incidentTriangles e =
+      {({a, b, c} : Finset (Fin n)), {a, b, d}} := by
+    have hp :
+        ({({a, b, c} : Finset (Fin n)), {a, b, d}} : Finset (Finset (Fin n))) =
+          K.incidentTriangles e :=
+      Finset.eq_of_subset_of_card_le hpairSubset (by simp [hcard, htriNe])
+    exact hp.symm
+  have hnotedge := otherDiagonal_not_edge_of_strictlyConvex K a b c d
+    ⟨habne, hcan.symm, hadne, hbcne, hdbne.symm, hcdne⟩
+    (by simpa [heq] using he) hQ
+  have hdiag := K.flipDiagonal_length_ge_of_minimalComplex_with_invariants
+    a b c d habne hcan.symm hadne hbcne hdbne.symm hcdne
+    (by simpa [heq] using he) htri₁ htri₂ (by simpa [heq] using hinc)
+    hnotedge hQ hmin
+  have hdiag' : edgeLength (x := x) e ≤ dist (x c) (x d) := by
+    rw [← heq, edgeLength_pair_eq_dist hcdne] at hdiag
+    exact hdiag
+  have hcd : dist (x c) (x d) ≥ edgeLength (x := x) e := hdiag'
+  have habdist : edgeLength (x := x) e = dist (x a) (x b) := by
+    rw [heq, edgeLength_pair_eq_dist habne]
+  have hresult := hQ.oler_local_estimate_of_both_diagonals_longest
+    had.1 hdb.1 hbc.1 hca.1
+    (by calc
+      dist (x a) (x d) ≤ edgeLength (x := x) e := had.2
+      _ = dist (x a) (x b) := habdist)
+    (by calc
+      dist (x d) (x b) ≤ edgeLength (x := x) e := hdb.2
+      _ = dist (x a) (x b) := habdist)
+    (by calc
+      dist (x b) (x c) ≤ edgeLength (x := x) e := hbc.2
+      _ = dist (x a) (x b) := habdist)
+    (by calc
+      dist (x c) (x a) ≤ edgeLength (x := x) e := hca.2
+      _ = dist (x a) (x b) := habdist)
+    (le_trans had.2 (by simpa [dist_comm] using hcd))
+    (le_trans hdb.2 (by simpa [dist_comm] using hcd))
+    (le_trans hbc.2 (by simpa [dist_comm] using hcd))
+    (le_trans hca.2 (by simpa [dist_comm] using hcd))
+  have hnotedge := otherDiagonal_not_edge_of_strictlyConvex K a b c d
+    ⟨habne, hcan.symm, hadne, hbcne, hdbne.symm, hcdne⟩
+    (by simpa [heq] using he) hQ
+  have hnotface := K.not_subset_face_of_not_edge (by simp [hcdne]) hnotedge
+  refine ⟨a, b, c, d, heq, htri₁, htri₂,
+    habne, hcan.symm, hbcne, hadne, hdbne.symm, hcdne,
+    hquad.1, hquad.2.1, hQ, hnotedge, hnotface, ?_⟩
+  simpa [add_comm, add_left_comm, add_assoc] using hresult
+
+
+
+/-- The two-face deletion decreases the Oler functional when the selected
+edge is longest and the replacement diagonal is no shorter. This is the
+complete incidence-two induction step, conditional only on the flip-length
+comparison. -/
+theorem olerFunctional_deleteLongestEdge_of_two_incident_of_flipLength
+    (e : Finset (Fin n)) (he : e ∈ K.edges)
+    (hcard : (K.incidentTriangles e).card = 2)
+    (hlen : ∀ f ∈ K.edges, 1 ≤ edgeLength (x := x) f)
+    (hmax : ∀ f ∈ K.edges, edgeLength (x := x) f ≤ edgeLength (x := x) e)
+    (hflip : ∀ a b c d, e = {a, b} →
+      ({a, b, c} : Finset (Fin n)) ∈ K.triangles →
+      ({a, b, d} : Finset (Fin n)) ∈ K.triangles →
+      dist (x c) (x d) ≥ edgeLength (x := x) e) :
+    ∃ a b c d,
+      ∃ (htri₁ : ({a, b, c} : Finset (Fin n)) ∈ K.triangles),
+      ∃ (htri₂ : ({a, b, d} : Finset (Fin n)) ∈ K.triangles),
+      ∃ (hinc : K.incidentTriangles e =
+        {({a, b, c} : Finset (Fin n)), {a, b, d}}),
+        e = {a, b} ∧
+          (K.deleteInteriorEdgePair e {a, b, c} {a, b, d} he htri₁ htri₂ hinc).olerFunctional ≤
+            K.olerFunctional := by
+  obtain ⟨a, b, c, d, heq, htri₁, htri₂, hab, hac, hbc, had, hbd, hcd,
+      horient₁, horient₂, hSC, hnotedge, hnotface, hlocalGeom⟩ :=
+    K.twoIncidentTriangles_localEstimate_of_flipLength e he hcard hlen hmax hflip
+  let t : Finset (Fin n) := {a, b, c}
+  let u : Finset (Fin n) := {a, b, d}
+  have htriNe : t ≠ u := by
+    intro htu
+    have hc : c ∈ t := by simp [t]
+    rw [htu] at hc
+    simp only [u, Finset.mem_insert, Finset.mem_singleton] at hc
+    rcases hc with hca | hcb | hcd'
+    · exact hac hca.symm
+    · exact hbc hcb.symm
+    · exact hcd hcd'
+  have hmemT : t ∈ K.incidentTriangles e := by
+    apply Finset.mem_filter.mpr
+    refine ⟨?_, ?_⟩
+    · simpa [t] using htri₁
+    · rw [heq]
+      simp [t]
+  have hmemU : u ∈ K.incidentTriangles e := by
+    apply Finset.mem_filter.mpr
+    refine ⟨?_, ?_⟩
+    · simpa [u] using htri₂
+    · rw [heq]
+      simp [u]
+  have hpairSubset : ({t, u} : Finset (Finset (Fin n))) ⊆ K.incidentTriangles e := by
+    intro f hf
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hf
+    rcases hf with rfl | rfl
+    · exact hmemT
+    · exact hmemU
+  have hinc : K.incidentTriangles e = {t, u} := by
+    have hpairEq : ({t, u} : Finset (Finset (Fin n))) = K.incidentTriangles e :=
+      Finset.eq_of_subset_of_card_le hpairSubset (by simp [hcard, htriNe])
+    exact hpairEq.symm
+  have hcor := K.perimeterCorrection_twoTriangles_eq_outerSides
+    e t u he (by simpa [t] using htri₁) (by simpa [u] using htri₂)
+    a b c d heq rfl rfl hab hac hbc had hbd
+  have hvolT : (volume (simplexHull x t)).toReal =
+      orient (x a) (x b) (x c) / 2 := by
+    change (volume (simplexHull x ({a, b, c} : Finset (Fin n)))).toReal = _
+    rw [volume_simplexHull_triple (x := x) a b c]
+    rw [ENNReal.toReal_ofReal (by positivity), abs_of_pos horient₂]
+  have habdneg : orient (x a) (x b) (x d) < 0 := by
+    rw [orient_swap₂₃] at horient₁
+    linarith
+  have hvolU : (volume (simplexHull x u)).toReal =
+      orient (x a) (x d) (x b) / 2 := by
+    change (volume (simplexHull x ({a, b, d} : Finset (Fin n)))).toReal = _
+    rw [volume_simplexHull_triple (x := x) a b d]
+    rw [ENNReal.toReal_ofReal (by positivity), abs_of_neg habdneg]
+    rw [← orient_swap₂₃]
+  have hareaSum : (volume (simplexHull x t)).toReal +
+      (volume (simplexHull x u)).toReal =
+        (orient (x a) (x d) (x b) + orient (x a) (x b) (x c)) / 2 := by
+    rw [hvolT, hvolU]
+    ring
+  have hlocal :
+      4 / Real.sqrt 3 *
+          ((volume (simplexHull x t)).toReal +
+            (volume (simplexHull x u)).toReal) + 2 ≥
+        ∑ f ∈ K.edges.erase e,
+          ((if f ⊆ t then edgeLength (x := x) f else 0) +
+            (if f ⊆ u then edgeLength (x := x) f else 0)) := by
+    calc
+      _ = 4 / Real.sqrt 3 *
+            ((orient (x a) (x d) (x b) + orient (x a) (x b) (x c)) / 2) + 2 := by
+              rw [hareaSum]
+      _ ≥ dist (x a) (x d) + dist (x d) (x b) +
+            dist (x b) (x c) + dist (x c) (x a) := hlocalGeom
+      _ = _ := hcor.symm
+  have hfunctional := K.olerFunctional_deleteInteriorEdgePair_of_local
+    e t u he (by simpa [t] using htri₁) (by simpa [u] using htri₂) htriNe hinc hlocal
+  refine ⟨a, b, c, d, (by simpa [t] using htri₁), (by simpa [u] using htri₂),
+    ?_, heq, ?_⟩
+  · simpa [t, u] using hinc
+  · simpa [t, u] using hfunctional
+
+/-- The two-face deletion decreases the Oler functional when the selected
+edge is longest and the replacement diagonal is no shorter. This is the
+complete incidence-two induction step, conditional only on the flip-length
+comparison. -/
+theorem olerFunctional_deleteLongestEdge_of_two_incident_of_minimality
+    (e : Finset (Fin n)) (he : e ∈ K.edges)
+    (hcard : (K.incidentTriangles e).card = 2)
+    (hlen : ∀ f ∈ K.edges, 1 ≤ edgeLength (x := x) f)
+    (hmax : ∀ f ∈ K.edges, edgeLength (x := x) f ≤ edgeLength (x := x) e)
+    (hmin : ∀ M : PlanarSimplicialComplex x,
+      M.vertexIndices = K.vertexIndices → M.realization = K.realization →
+      M.edges.card = K.edges.card → M.area = K.area →
+      M.perimeter = K.perimeter → M.eulerCharacteristic = K.eulerCharacteristic →
+      K.edgeLengthSum ≤ M.edgeLengthSum) :
+    ∃ a b c d,
+      ∃ (htri₁ : ({a, b, c} : Finset (Fin n)) ∈ K.triangles),
+      ∃ (htri₂ : ({a, b, d} : Finset (Fin n)) ∈ K.triangles),
+      ∃ (hinc : K.incidentTriangles e =
+        {({a, b, c} : Finset (Fin n)), {a, b, d}}),
+        e = {a, b} ∧
+          (K.deleteInteriorEdgePair e {a, b, c} {a, b, d} he htri₁ htri₂ hinc).olerFunctional ≤
+            K.olerFunctional := by
+  obtain ⟨a, b, c, d, heq, htri₁, htri₂, hab, hac, hbc, had, hbd, hcd,
+      horient₁, horient₂, hSC, hnotedge, hnotface, hlocalGeom⟩ :=
+    K.twoIncidentTriangles_localEstimate_of_minimality e he hcard hlen hmax hmin
+  let t : Finset (Fin n) := {a, b, c}
+  let u : Finset (Fin n) := {a, b, d}
+  have htriNe : t ≠ u := by
+    intro htu
+    have hc : c ∈ t := by simp [t]
+    rw [htu] at hc
+    simp only [u, Finset.mem_insert, Finset.mem_singleton] at hc
+    rcases hc with hca | hcb | hcd'
+    · exact hac hca.symm
+    · exact hbc hcb.symm
+    · exact hcd hcd'
+  have hmemT : t ∈ K.incidentTriangles e := by
+    apply Finset.mem_filter.mpr
+    refine ⟨?_, ?_⟩
+    · simpa [t] using htri₁
+    · rw [heq]
+      simp [t]
+  have hmemU : u ∈ K.incidentTriangles e := by
+    apply Finset.mem_filter.mpr
+    refine ⟨?_, ?_⟩
+    · simpa [u] using htri₂
+    · rw [heq]
+      simp [u]
+  have hpairSubset : ({t, u} : Finset (Finset (Fin n))) ⊆ K.incidentTriangles e := by
+    intro f hf
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hf
+    rcases hf with rfl | rfl
+    · exact hmemT
+    · exact hmemU
+  have hinc : K.incidentTriangles e = {t, u} := by
+    have hpairEq : ({t, u} : Finset (Finset (Fin n))) = K.incidentTriangles e :=
+      Finset.eq_of_subset_of_card_le hpairSubset (by simp [hcard, htriNe])
+    exact hpairEq.symm
+  have hcor := K.perimeterCorrection_twoTriangles_eq_outerSides
+    e t u he (by simpa [t] using htri₁) (by simpa [u] using htri₂)
+    a b c d heq rfl rfl hab hac hbc had hbd
+  have hvolT : (volume (simplexHull x t)).toReal =
+      orient (x a) (x b) (x c) / 2 := by
+    change (volume (simplexHull x ({a, b, c} : Finset (Fin n)))).toReal = _
+    rw [volume_simplexHull_triple (x := x) a b c]
+    rw [ENNReal.toReal_ofReal (by positivity), abs_of_pos horient₂]
+  have habdneg : orient (x a) (x b) (x d) < 0 := by
+    rw [orient_swap₂₃] at horient₁
+    linarith
+  have hvolU : (volume (simplexHull x u)).toReal =
+      orient (x a) (x d) (x b) / 2 := by
+    change (volume (simplexHull x ({a, b, d} : Finset (Fin n)))).toReal = _
+    rw [volume_simplexHull_triple (x := x) a b d]
+    rw [ENNReal.toReal_ofReal (by positivity), abs_of_neg habdneg]
+    rw [← orient_swap₂₃]
+  have hareaSum : (volume (simplexHull x t)).toReal +
+      (volume (simplexHull x u)).toReal =
+        (orient (x a) (x d) (x b) + orient (x a) (x b) (x c)) / 2 := by
+    rw [hvolT, hvolU]
+    ring
+  have hlocal :
+      4 / Real.sqrt 3 *
+          ((volume (simplexHull x t)).toReal +
+            (volume (simplexHull x u)).toReal) + 2 ≥
+        ∑ f ∈ K.edges.erase e,
+          ((if f ⊆ t then edgeLength (x := x) f else 0) +
+            (if f ⊆ u then edgeLength (x := x) f else 0)) := by
+    calc
+      _ = 4 / Real.sqrt 3 *
+            ((orient (x a) (x d) (x b) + orient (x a) (x b) (x c)) / 2) + 2 := by
+              rw [hareaSum]
+      _ ≥ dist (x a) (x d) + dist (x d) (x b) +
+            dist (x b) (x c) + dist (x c) (x a) := hlocalGeom
+      _ = _ := hcor.symm
+  have hfunctional := K.olerFunctional_deleteInteriorEdgePair_of_local
+    e t u he (by simpa [t] using htri₁) (by simpa [u] using htri₂) htriNe hinc hlocal
+  refine ⟨a, b, c, d, (by simpa [t] using htri₁), (by simpa [u] using htri₂),
+    ?_, heq, ?_⟩
+  · simpa [t, u] using hinc
+  · simpa [t, u] using hfunctional
+
 
 
 end PlanarSimplicialComplex

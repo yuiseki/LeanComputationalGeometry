@@ -5166,6 +5166,14 @@ builds it.
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.PlanarSimplicialComplex.olerFunctional_deleteLongestEdge_of_two_incident_of_flipLength
 
+/-- info: 'ComputationalGeometry.PlanarSimplicialComplex.twoIncidentTriangles_localEstimate_of_minimality' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.PlanarSimplicialComplex.twoIncidentTriangles_localEstimate_of_minimality
+
+/-- info: 'ComputationalGeometry.PlanarSimplicialComplex.olerFunctional_deleteLongestEdge_of_two_incident_of_minimality' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.PlanarSimplicialComplex.olerFunctional_deleteLongestEdge_of_two_incident_of_minimality
+
 /-- info: 'ComputationalGeometry.PlanarSimplicialComplex.not_subset_face_deleteInteriorEdgePair' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.PlanarSimplicialComplex.not_subset_face_deleteInteriorEdgePair
