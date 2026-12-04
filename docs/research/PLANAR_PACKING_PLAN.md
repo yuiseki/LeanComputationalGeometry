@@ -534,6 +534,17 @@ implies `B = h`; the forward arithmetic implication is also available. The
 geometric proof of `χ = 1` (or directly `B = h`) and the identification of the
 boundary-edge length sum with convex-hull perimeter remain open.
 
+At `73bb074`, `edge_subset_face_of_mem_segment` showed that any face meeting the
+relative interior of an edge must contain both endpoints, using the existing
+geometric-intersection axiom. This continuation adds a finite-face neighborhood
+lemma and explicit points on both sides of an edge line. Together they prove
+`exists_incidentTriangles_on_opposite_sides_of_interior_midpoint`: when an edge
+midpoint lies in the interior of a complex realization, there are incident
+triangles on both strict sides. The focused module build and axiom audit pass.
+This is a local incidence lemma only; it does not yet establish that a proposed
+edge flip intersects every retained simplex in the required shared face, so the
+convex-hull perimeter/Euler specialization and numeric Oler bound remain open.
+
 The Oler algebraic circle step is now formalized independently of that missing
 geometry. `oler_disk_radius_lower_bound` inverts
 `n ≤ πρ²/(2√3) + πρ/2 + 1` to an explicit square-root lower bound for the

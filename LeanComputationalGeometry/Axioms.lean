@@ -5509,3 +5509,27 @@ builds it.
 /-- info: 'ComputationalGeometry.PlanarSimplicialComplex.newFlipDiagonal_affineIndependent' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.PlanarSimplicialComplex.newFlipDiagonal_affineIndependent
+
+/-- info: 'ComputationalGeometry.PlanarSimplicialComplex.edge_subset_face_of_mem_segment' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.PlanarSimplicialComplex.edge_subset_face_of_mem_segment
+
+/-- info: 'ComputationalGeometry.PlanarSimplicialComplex.exists_ball_inside_realization_avoiding_faces_not_containing' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.PlanarSimplicialComplex.exists_ball_inside_realization_avoiding_faces_not_containing
+
+/-- info: 'ComputationalGeometry.PlanarSimplicialComplex.exists_opposite_orientation_points_in_ball' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.PlanarSimplicialComplex.exists_opposite_orientation_points_in_ball
+
+/-- info: 'ComputationalGeometry.PlanarSimplicialComplex.exists_vertex_positive_side_of_mem_simplexHull' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.PlanarSimplicialComplex.exists_vertex_positive_side_of_mem_simplexHull
+
+/-- info: 'ComputationalGeometry.PlanarSimplicialComplex.exists_vertex_negative_side_of_mem_simplexHull' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.PlanarSimplicialComplex.exists_vertex_negative_side_of_mem_simplexHull
+
+/-- info: 'ComputationalGeometry.PlanarSimplicialComplex.exists_incidentTriangles_on_opposite_sides_of_interior_midpoint' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.PlanarSimplicialComplex.exists_incidentTriangles_on_opposite_sides_of_interior_midpoint

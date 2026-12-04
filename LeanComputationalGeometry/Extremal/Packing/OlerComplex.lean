@@ -61,6 +61,109 @@ theorem edge_subset_face_of_mem_segment
     omega
   exact hpairSub.trans (by change e ∩ s ⊆ s; exact Finset.inter_subset_right)
 
+/-- Around an interior point of the realization, a sufficiently small ball
+stays in the realization and meets only faces that themselves contain the
+point. Finiteness of the face family and closedness of each simplex provide
+the uniform neighborhood. -/
+theorem exists_ball_inside_realization_avoiding_faces_not_containing
+    {p : Point2D} (hp : p ∈ interior K.realization) :
+    ∃ r > 0, Metric.ball p r ⊆ K.realization ∧
+      ∀ q ∈ Metric.ball p r, ∀ s ∈ K.faces,
+        q ∈ simplexHull x s → p ∈ simplexHull x s := by
+  classical
+  let bad := K.faces.filter fun s => p ∉ simplexHull x s
+  let U := ⋃ s ∈ bad, simplexHull x s
+  have hclosed : IsClosed U := by
+    apply isClosed_biUnion_finset
+    intro s hs
+    exact (s.finite_toSet.image x).isClosed_convexHull ℝ
+  have hpU : p ∉ U := by
+    intro hpU
+    rcases Set.mem_iUnion.mp hpU with ⟨s, hs⟩
+    rcases Set.mem_iUnion.mp hs with ⟨hsmem, hps⟩
+    exact (Finset.mem_filter.mp hsmem).2 hps
+  have hopen : IsOpen (interior K.realization ∩ Uᶜ) :=
+    isOpen_interior.inter hclosed.isOpen_compl
+  have hpin : p ∈ interior K.realization ∩ Uᶜ := ⟨hp, hpU⟩
+  obtain ⟨r, hr, hball⟩ := Metric.isOpen_iff.mp hopen p hpin
+  refine ⟨r, hr, ?_, ?_⟩
+  · intro q hq
+    exact interior_subset (hball hq).1
+  · intro q hq s hs hqs
+    have hqU : q ∉ U := (hball hq).2
+    by_contra hpn
+    apply hqU
+    apply Set.mem_iUnion.mpr
+    refine ⟨s, Set.mem_iUnion.mpr ⟨Finset.mem_filter.mpr ⟨hs, hpn⟩, hqs⟩⟩
+
+/-- Every positive-radius ball around a point on a nondegenerate edge line
+contains points on both strict sides of that line. The explicit normal vector
+keeps this elementary planar fact available to the local incidence proof. -/
+theorem exists_opposite_orientation_points_in_ball
+    {a b p : Point2D} (hab : a ≠ b) (hline : orient a b p = 0) {r : ℝ}
+    (hr : 0 < r) :
+    ∃ qPos qNeg, dist p qPos < r ∧ dist p qNeg < r ∧
+      0 < orient a b qPos ∧ orient a b qNeg < 0 := by
+  let d := b - a
+  let normal : Point2D := Point2D.mk (-d.y) d.x
+  have hd : d ≠ 0 := sub_ne_zero.mpr hab.symm
+  have hcoords : d.x ≠ 0 ∨ d.y ≠ 0 := by
+    by_contra h
+    have hzero : d.x = 0 ∧ d.y = 0 := by simpa [not_or] using h
+    exact hd (Point2D.ext hzero.1 hzero.2)
+  have hcross : 0 < cross d normal := by
+    have hformula : cross d normal = d.x ^ 2 + d.y ^ 2 := by
+      simp [cross, normal, Point2D.mk, Point2D.x, Point2D.y]
+      ring
+    rw [hformula]
+    rcases hcoords with hx | hy <;> positivity
+  let δ := r / (2 * (‖normal‖ + 1))
+  have hδ : 0 < δ := by dsimp [δ]; positivity
+  have hcrossNeg : cross d (-(δ • normal)) = -(δ * cross d normal) := by
+    rw [← neg_smul, cross_smul_right]
+    ring
+  have hstep : δ * ‖normal‖ < r := by
+    have hden : 0 < 2 * (‖normal‖ + 1) := by positivity
+    have hratio : ‖normal‖ / (2 * (‖normal‖ + 1)) < 1 := by
+      apply (div_lt_one₀ hden).2
+      nlinarith [norm_nonneg normal]
+    have heq : r / (2 * (‖normal‖ + 1)) * ‖normal‖ =
+        r * (‖normal‖ / (2 * (‖normal‖ + 1))) := by ring
+    change r / (2 * (‖normal‖ + 1)) * ‖normal‖ < r
+    rw [heq]
+    calc
+      r * (‖normal‖ / (2 * (‖normal‖ + 1))) < r * 1 :=
+        mul_lt_mul_of_pos_left hratio hr
+      _ = r := by ring
+  let qPos := p + δ • normal
+  let qNeg := p - δ • normal
+  have hdistPos : dist p qPos = δ * ‖normal‖ := by
+    change dist p (p + δ • normal) = δ * ‖normal‖
+    rw [dist_eq_norm]
+    rw [show p - (p + δ • normal) = - (δ • normal) by abel, norm_neg]
+    rw [norm_smul, Real.norm_eq_abs, abs_of_pos hδ]
+  have hdistNeg : dist p qNeg = δ * ‖normal‖ := by
+    change dist p (p - δ • normal) = δ * ‖normal‖
+    rw [dist_eq_norm]
+    rw [show p - (p - δ • normal) = δ • normal by abel]
+    rw [norm_smul, Real.norm_eq_abs, abs_of_pos hδ]
+  refine ⟨qPos, qNeg, ?_, ?_, ?_, ?_⟩
+  · rw [hdistPos]; exact hstep
+  · rw [hdistNeg]; exact hstep
+  · have hPos : orient a b qPos = δ * cross d normal := by
+      change orient a b (p + δ • normal) = δ * cross d normal
+      rw [orient_add, hline, cross_smul_right]
+      simp [d]
+    rw [hPos]
+    exact mul_pos hδ hcross
+  · have hNeg : orient a b qNeg = - (δ * cross d normal) := by
+      change orient a b (p - δ • normal) = - (δ * cross d normal)
+      rw [show p - δ • normal = p + -(δ • normal) by abel,
+        orient_add, hline, hcrossNeg]
+      simp [d]
+    rw [hNeg]
+    exact neg_lt_zero.mpr (mul_pos hδ hcross)
+
 /-- The linear functional measuring signed displacement from a line direction. -/
 noncomputable def olerFlipCrossLinear (v : Point2D) : Point2D →L[ℝ] ℝ :=
   v.x • EuclideanSpace.proj (1 : Fin 2) - v.y • EuclideanSpace.proj (0 : Fin 2)
@@ -68,6 +171,136 @@ noncomputable def olerFlipCrossLinear (v : Point2D) : Point2D →L[ℝ] ℝ :=
 theorem olerFlipCrossLinear_apply (v p : Point2D) :
     olerFlipCrossLinear v p = cross v p := by
   simp [olerFlipCrossLinear, cross, Point2D.x, Point2D.y]
+
+/-- If a point of a simplex lies strictly on one side of an edge line, then
+some vertex of the simplex lies strictly on that same side. -/
+theorem exists_vertex_positive_side_of_mem_simplexHull
+    {a b : Point2D} {s : Finset (Fin n)} {p : Point2D}
+    (hpos : 0 < orient a b p) (hp : p ∈ simplexHull x s) :
+    ∃ i ∈ s, 0 < orient a b (x i) := by
+  classical
+  let f := olerFlipCrossLinear (b - a)
+  have horient (z : Point2D) : orient a b z = f z - f a := by
+    rw [orient_def, ← f.map_sub, olerFlipCrossLinear_apply]
+    rfl
+  by_contra h
+  have hvertices : ∀ i ∈ s, f (x i) ≤ f a := by
+    intro i hi
+    have hnot : ¬ f a < f (x i) := by
+      intro hlt
+      apply h
+      refine ⟨i, hi, ?_⟩
+      rw [horient]
+      linarith
+    exact le_of_not_gt hnot
+  have hsubset : x '' (s : Set (Fin n)) ⊆ {z | f z ≤ f a} := by
+    rintro z ⟨i, hi, rfl⟩
+    exact hvertices i hi
+  have hle : f p ≤ f a := by
+    have hconv := convexHull_min hsubset
+      (convex_halfSpace_le f.toLinearMap.isLinear (f a))
+    exact hconv hp
+  rw [horient] at hpos
+  linarith
+
+/-- Reversing the edge direction turns a strictly negative-side vertex into
+the positive-side form above. -/
+theorem exists_vertex_negative_side_of_mem_simplexHull
+    {a b : Point2D} {s : Finset (Fin n)} {p : Point2D}
+    (hneg : orient a b p < 0) (hp : p ∈ simplexHull x s) :
+    ∃ i ∈ s, orient a b (x i) < 0 := by
+  obtain ⟨i, hi, hpos⟩ := exists_vertex_positive_side_of_mem_simplexHull
+    (a := b) (b := a) (by rw [orient_swap₁₂]; linarith) hp
+  exact ⟨i, hi, by rw [orient_swap₁₂]; linarith⟩
+
+/-- Every edge whose relative-interior point is interior to the realization
+has incident triangles on both sides. The proof chooses nearby points on each
+side, uses finiteness to ensure their containing faces also contain the edge
+point, then applies the simplicial intersection axiom. -/
+theorem exists_incidentTriangles_on_opposite_sides_of_interior_midpoint
+    {a b : Fin n} (hab : a ≠ b)
+    (he : ({a, b} : Finset (Fin n)) ∈ K.edges)
+    (hp : ((1 / 2 : ℝ) • (x a + x b)) ∈ interior K.realization) :
+    ∃ t u, t ∈ K.incidentTriangles {a, b} ∧ u ∈ K.incidentTriangles {a, b} ∧
+      (∃ c ∈ t, 0 < orient (x a) (x b) (x c)) ∧
+      (∃ d ∈ u, orient (x a) (x b) (x d) < 0) := by
+  classical
+  let p : Point2D := (1 / 2 : ℝ) • (x a + x b)
+  have hxab : x a ≠ x b := fun h => hab (K.vertices_injective h)
+  have hpseg : p ∈ segment ℝ (x a) (x b) := by
+    apply (Segment.mem_toSet_iff_exists ⟨x a, x b⟩).2
+    refine ⟨1 / 2, by norm_num, ?_⟩
+    dsimp [p]
+    module
+  have hpa : p ≠ x a := by
+    intro h
+    have hx := congrArg Point2D.x h
+    have hy := congrArg Point2D.y h
+    simp [p] at hx hy
+    exact hxab (Point2D.ext (by linarith) (by linarith))
+  have hpb : p ≠ x b := by
+    intro h
+    have hx := congrArg Point2D.x h
+    have hy := congrArg Point2D.y h
+    simp [p] at hx hy
+    exact hxab (Point2D.ext (by linarith) (by linarith)).symm
+  have hline : orient (x a) (x b) p = 0 :=
+    Segment.orient_eq_zero_of_mem ⟨x a, x b⟩ hpseg
+  have heFaces : ({a, b} : Finset (Fin n)) ∈ K.faces :=
+    (Finset.mem_filter.mp he).1
+  obtain ⟨r, hr, hreal, havoid⟩ :=
+    K.exists_ball_inside_realization_avoiding_faces_not_containing hp
+  obtain ⟨qPos, qNeg, hqPosDist, hqNegDist, hqPosSide, hqNegSide⟩ :=
+    exists_opposite_orientation_points_in_ball hxab hline hr
+  have makeFace (q : Point2D) (hq : q ∈ Metric.ball p r) :
+      ∃ s ∈ K.faces, q ∈ simplexHull x s ∧ p ∈ simplexHull x s := by
+    have hqReal : q ∈ K.realization := hreal hq
+    rcases Set.mem_iUnion.mp hqReal with ⟨s, hs⟩
+    rcases Set.mem_iUnion.mp hs with ⟨hs, hqs⟩
+    exact ⟨s, hs, hqs, havoid q hq s hs hqs⟩
+  have hqPosBall : qPos ∈ Metric.ball p r := by simpa [Metric.mem_ball, dist_comm] using hqPosDist
+  have hqNegBall : qNeg ∈ Metric.ball p r := by simpa [Metric.mem_ball, dist_comm] using hqNegDist
+  obtain ⟨t, htFaces, hqPosT, hpT⟩ := makeFace qPos hqPosBall
+  obtain ⟨u, huFaces, hqNegU, hpU⟩ := makeFace qNeg hqNegBall
+  have hsubT := K.edge_subset_face_of_mem_segment hab heFaces hpseg hpa hpb htFaces hpT
+  have hsubU := K.edge_subset_face_of_mem_segment hab heFaces hpseg hpa hpb huFaces hpU
+  have hpair : simplexHull x ({a, b} : Finset (Fin n)) = segment ℝ (x a) (x b) := by
+    simp [simplexHull, Set.image_insert_eq, convexHull_pair]
+  have hcardT : t.card = 3 := by
+    have htcard := K.face_card_le_three htFaces
+    have htwo : 2 ≤ t.card := by
+      calc
+        2 = ({a, b} : Finset (Fin n)).card := by simp [hab]
+        _ ≤ t.card := Finset.card_le_card hsubT
+    by_cases heq : t.card = 2
+    · have hteq : t = {a, b} := (Finset.eq_of_subset_of_card_le hsubT (by simp [heq, hab])).symm
+      have hqSeg : qPos ∈ segment ℝ (x a) (x b) := by
+        rw [← hpair, ← hteq]
+        exact hqPosT
+      have hz := Segment.orient_eq_zero_of_mem ⟨x a, x b⟩ hqSeg
+      linarith
+    · omega
+  have hcardU : u.card = 3 := by
+    have hucard := K.face_card_le_three huFaces
+    have htwo : 2 ≤ u.card := by
+      calc
+        2 = ({a, b} : Finset (Fin n)).card := by simp [hab]
+        _ ≤ u.card := Finset.card_le_card hsubU
+    by_cases heq : u.card = 2
+    · have hueq : u = {a, b} := (Finset.eq_of_subset_of_card_le hsubU (by simp [heq, hab])).symm
+      have hqSeg : qNeg ∈ segment ℝ (x a) (x b) := by
+        rw [← hpair, ← hueq]
+        exact hqNegU
+      have hz := Segment.orient_eq_zero_of_mem ⟨x a, x b⟩ hqSeg
+      linarith
+    · omega
+  have httri : t ∈ K.triangles := Finset.mem_filter.mpr ⟨htFaces, hcardT⟩
+  have hutri : u ∈ K.triangles := Finset.mem_filter.mpr ⟨huFaces, hcardU⟩
+  have htinc : t ∈ K.incidentTriangles {a, b} := Finset.mem_filter.mpr ⟨httri, hsubT⟩
+  have huinc : u ∈ K.incidentTriangles {a, b} := Finset.mem_filter.mpr ⟨hutri, hsubU⟩
+  have hc := exists_vertex_positive_side_of_mem_simplexHull hqPosSide hqPosT
+  have hd := exists_vertex_negative_side_of_mem_simplexHull hqNegSide hqNegU
+  exact ⟨t, u, htinc, huinc, hc, hd⟩
 
 /-- A triangle and an edge on the opposite side of one of its supporting
 diagonals meet only at their shared endpoint. The separating linear
