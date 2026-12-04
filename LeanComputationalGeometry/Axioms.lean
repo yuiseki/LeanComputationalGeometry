@@ -5508,6 +5508,14 @@ builds it.
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.PlanarSimplicialComplex.generalPosition_oler_bound_by_hull_sides
 
+/-- info: 'ComputationalGeometry.PlanarSimplicialComplex.convexHull_range_subset_cthickening_of_pointwise_close' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.PlanarSimplicialComplex.convexHull_range_subset_cthickening_of_pointwise_close
+
+/-- info: 'ComputationalGeometry.PlanarSimplicialComplex.convexHull_range_mutually_in_cthickening_of_pointwise_close' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.PlanarSimplicialComplex.convexHull_range_mutually_in_cthickening_of_pointwise_close
+
 /-- info: 'ComputationalGeometry.PlanarSimplicialComplex.generalPosition_oler_bound_in_disk' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.PlanarSimplicialComplex.generalPosition_oler_bound_in_disk

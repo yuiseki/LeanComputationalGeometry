@@ -584,9 +584,13 @@ Euler characteristic identified without a general-position assumption.
 `generalPosition_oler_bound_by_hull_sides` now exposes the classical
 general-position result directly as `n ≤ (2/√3) Area(conv X) + P(conv X)/2 + 1`,
 where `P(conv X)` is represented by the proved cyclic hull-side length sum.
-The strict-convex width integral formula in `Width.lean` supplies a route to
-control this boundary term under the perturbations used for the arbitrary-set
-extension; continuity of hull area remains to be established as well.
+`convexHull_range_mutually_in_cthickening_of_pointwise_close` proves that
+pointwise-close configurations have convex hulls inside one another's closed
+thickenings. This is the set convergence needed for the perturbation argument.
+`strictlyConvexSeq_perimeter_eq_integral_width` provides the perimeter formula
+for strict convex hull chains, but its stability under changing hull chains and
+the continuity of hull area still need proofs before the direct degenerate
+convex-hull inequality follows.
 
 The Oler algebraic circle step is now formalized independently of that missing
 geometry. `oler_disk_radius_lower_bound` inverts

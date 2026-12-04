@@ -22,6 +22,39 @@ namespace PlanarSimplicialComplex
 
 variable {n : ℕ} {x : Fin n → Point2D} (K : PlanarSimplicialComplex x)
 
+/-- If corresponding points in two finite planar configurations are at
+distance at most `ε`, the convex hull of the second configuration lies in the
+closed `ε`-thickening of the first hull. This is the set-level stability
+statement needed before passing hull area and perimeter estimates through a
+general-position perturbation. -/
+theorem convexHull_range_subset_cthickening_of_pointwise_close
+    {y : Fin n → Point2D} {ε : ℝ}
+    (hxy : ∀ i, dist (x i) (y i) ≤ ε) :
+    convexHull ℝ (Set.range y) ⊆
+      Metric.cthickening ε (convexHull ℝ (Set.range x)) := by
+  apply convexHull_min
+  · rintro z ⟨i, rfl⟩
+    apply Metric.mem_cthickening_of_dist_le (y i) (x i) ε
+      (convexHull ℝ (Set.range x))
+      (subset_convexHull ℝ (Set.range x) ⟨i, rfl⟩)
+    simpa [dist_comm] using hxy i
+  · exact (convex_convexHull ℝ (Set.range x)).cthickening ε
+
+/-- Pointwise close finite configurations have convex hulls within closed
+`ε`-thickenings of one another in both directions. -/
+theorem convexHull_range_mutually_in_cthickening_of_pointwise_close
+    {y : Fin n → Point2D} {ε : ℝ}
+    (hxy : ∀ i, dist (x i) (y i) ≤ ε) :
+    convexHull ℝ (Set.range y) ⊆
+        Metric.cthickening ε (convexHull ℝ (Set.range x)) ∧
+      convexHull ℝ (Set.range x) ⊆
+        Metric.cthickening ε (convexHull ℝ (Set.range y)) := by
+  constructor
+  · exact convexHull_range_subset_cthickening_of_pointwise_close (x := x) hxy
+  · apply convexHull_range_subset_cthickening_of_pointwise_close (x := y) (y := x)
+    intro i
+    simpa [dist_comm] using hxy i
+
 /-- A point strictly between the endpoints of a face edge can belong only to
 faces containing that whole edge. This is the local simplicial consequence
 of the geometric-intersection axiom and will let us read incident triangles
