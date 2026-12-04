@@ -182,6 +182,7 @@ theorem hullChain_internal_edge_supports_configuration
     (hnoThree : NoThreeCollinear x) :
     ∃ σ : Fin (hullCount x) → Fin n,
       Function.Injective σ ∧
+      convexHull ℝ (Set.range (x ∘ σ)) = convexHull ℝ (Set.range x) ∧
       (∀ i : Fin (hullCount x), ∀ hi : i.val + 1 < hullCount x, ∀ k : Fin n,
         0 ≤ orient (x (σ i)) (x (σ ⟨i.val + 1, hi⟩)) (x k)) ∧
       (∀ k : Fin n,
@@ -202,7 +203,7 @@ theorem hullChain_internal_edge_supports_configuration
       exact ⟨j, rfl⟩
   have hρhull : convexHull ℝ (Set.range (x ∘ ρ)) = convexHull ℝ (Set.range x) := by
     rw [hρrange, hhull]
-  refine ⟨ρ, ?_, ?_, ?_⟩
+  refine ⟨ρ, ?_, hρhull, ?_, ?_⟩
   · intro i j hij
     exact hτ (hσ hij)
   · intro i hi k
@@ -294,9 +295,17 @@ theorem exists_strictlyConvexRawPolygon_of_hullChain
     (hnoThree : NoThreeCollinear x) :
     ∃ σ : Fin (hullCount x) → Fin n,
       Function.Injective σ ∧
+      convexHull ℝ (Set.range (x ∘ σ)) = convexHull ℝ (Set.range x) ∧
+      (∀ i : Fin (hullCount x), ∀ hi : i.val + 1 < hullCount x,
+        ∀ k : Fin n, 0 ≤ orient (x (σ i))
+          (x (σ ⟨i.val + 1, hi⟩)) (x k)) ∧
+      (∀ k : Fin n, 0 ≤ orient
+        (x (σ ⟨hullCount x - 1, by
+          have hh := three_le_hullCount hn hnoThree; omega⟩))
+        (x (σ ⟨0, by have hh := three_le_hullCount hn hnoThree; omega⟩)) (x k)) ∧
       let P : RawPolygon := ⟨hullCount x, fun i => x (σ i)⟩
       P.StrictlyConvex ∧ P.LocallyConvex := by
-  obtain ⟨σ, hσ, hsupport, hclosing⟩ :=
+  obtain ⟨σ, hσ, hσhull, hsupport, hclosing⟩ :=
     hullChain_internal_edge_supports_configuration x hn hnoThree
   let P : RawPolygon := ⟨hullCount x, fun i => x (σ i)⟩
   have hcount : 3 ≤ P.n := by simpa [P] using three_le_hullCount hn hnoThree
@@ -354,7 +363,7 @@ theorem exists_strictlyConvexRawPolygon_of_hullChain
     have hnextNotI : P.next i ≠ P.next (P.prev i) := by
       simpa [P.next_prev] using (hnextNe i).symm
     simpa [P.next_prev] using hSC (P.prev i) (P.next i) (hprevNeNext i).symm hnextNotI
-  exact ⟨σ, hσ, hSC, hLC⟩
+  exact ⟨σ, hσ, hσhull, hsupport, hclosing, hSC, hLC⟩
 
 /-- The closing side of the strictly convex hull-chain enumeration supports
 the full input configuration as well. -/
@@ -367,7 +376,8 @@ theorem hullChain_closing_edge_supports_configuration
         0 ≤ orient (x (σ ⟨hullCount x - 1,
             by have hh := three_le_hullCount hn hnoThree; omega⟩))
           (x (σ ⟨0, by have hh := three_le_hullCount hn hnoThree; omega⟩)) (x k) := by
-  obtain ⟨σ, hσ, _, hclosing⟩ := hullChain_internal_edge_supports_configuration x hn hnoThree
+  obtain ⟨σ, hσ, _, _, hclosing⟩ :=
+    hullChain_internal_edge_supports_configuration x hn hnoThree
   exact ⟨σ, hσ, hclosing⟩
 
 /-- A strict midpoint on a supporting line of a full convex-hull realization
@@ -741,6 +751,112 @@ theorem midpoint_mem_frontier_of_singleIncidentEdge
   rw [frontier, hclosed.closure_eq]
   exact ⟨hpHull, hpnotInterior⟩
 
+/-- A one-triangle edge of a full convex-hull complex has the same endpoints
+as one side of a cyclic hull-chain polygon. The midpoint lies on the polygon
+boundary; the support half-plane and no-three-collinear condition force both
+edge endpoints onto that same hull side. -/
+theorem singleIncidentEdge_is_hullSide
+    {a b : Fin n} (hab : a ≠ b)
+    (he : ({a, b} : Finset (Fin n)) ∈ K.edges)
+    (hreal : K.realization = convexHull ℝ (Set.range x))
+    (hcard : (K.incidentTriangles {a, b}).card = 1)
+    (hn : 3 ≤ n) (hnoThree : NoThreeCollinear x) :
+    ∃ σ : Fin (hullCount x) → Fin n, ∃ i : Fin (hullCount x),
+      ({a, b} : Finset (Fin n)) = {σ i, σ (⟨(i.val + 1) % hullCount x,
+        Nat.mod_lt _ (by have h := three_le_hullCount hn hnoThree; omega)⟩)} := by
+  obtain ⟨σ, hσ, hσhull, hsupport, hclosing, hSC, hLC⟩ :=
+    exists_strictlyConvexRawPolygon_of_hullChain x hn hnoThree
+  let P : RawPolygon := ⟨hullCount x, fun i => x (σ i)⟩
+  have hcount : 3 ≤ P.n := by simpa [P] using three_le_hullCount hn hnoThree
+  let p : Point2D := (1 / 2 : ℝ) • (x a + x b)
+  have hpfrontier := K.midpoint_mem_frontier_of_singleIncidentEdge hab he hreal hcard
+  have hpfrontier'' : p ∈ frontier (convexHull ℝ (Set.range P.vertex)) := by
+    rw [show convexHull ℝ (Set.range P.vertex) = convexHull ℝ (Set.range x) by
+      simpa [P, Function.comp_def] using hσhull]
+    simpa [p] using hpfrontier
+  have hpboundary : P.OnBoundary p :=
+    (P.onBoundary_iff_mem_frontier hSC hLC hcount p).2 hpfrontier''
+  obtain ⟨i, hpi⟩ := hpboundary
+  have hnextNe (i : Fin P.n) : i ≠ P.next i := by
+    intro heq
+    have hv := congrArg Fin.val heq
+    rw [P.val_next_eq_ite] at hv
+    by_cases hwrap : i.val + 1 = P.n
+    · simp [hwrap] at hv
+      omega
+    · simp [hwrap] at hv
+  have hsideZero : orient (P.vertex i) (P.vertex (P.next i)) p = 0 :=
+    Segment.orient_eq_zero_of_mem (P.edge i) hpi
+  have hmidForm : p = (1 - (1 / 2 : ℝ)) • x a + (1 / 2 : ℝ) • x b := by
+    dsimp [p]
+    module
+  have hsum : 0 = (1 / 2 : ℝ) * orient (P.vertex i) (P.vertex (P.next i)) (x a) +
+      (1 / 2 : ℝ) * orient (P.vertex i) (P.vertex (P.next i)) (x b) := by
+    rw [← hsideZero, hmidForm, orient_lineMap]
+    norm_num
+  have hsupportSide (k : Fin n) : 0 ≤ orient (P.vertex i) (P.vertex (P.next i)) (x k) := by
+    by_cases hki : k = σ i
+    · subst k
+      simp [P]
+    by_cases hkn : k = σ (P.next i)
+    · subst k
+      simp [P]
+    change 0 ≤ orient (x (σ i)) (x (σ (P.next i))) (x k)
+    by_cases hnonwrap : i.val + 1 < P.n
+    · let j : Fin P.n := ⟨i.val + 1, hnonwrap⟩
+      have hnext : P.next i = j := by
+        apply Fin.ext
+        rw [P.val_next_eq_ite]
+        simp [j, show i.val + 1 ≠ P.n by omega]
+      rw [hnext]
+      exact hsupport i hnonwrap k
+    · have hwrap : i.val + 1 = P.n := by omega
+      have hiLastVal : i.val = P.n - 1 := by omega
+      have hiLast : i = ⟨P.n - 1, by omega⟩ := Fin.ext hiLastVal
+      have hnextLast : P.next ⟨P.n - 1, by omega⟩ = ⟨0, by omega⟩ := by
+        apply Fin.ext
+        rw [P.val_next_eq_ite]
+        have hlast : P.n - 1 + 1 = P.n := by omega
+        simp [hlast]
+      simpa [P, hiLast, hnextLast] using hclosing k
+  have hza : orient (P.vertex i) (P.vertex (P.next i)) (x a) = 0 := by
+    have hge := hsupportSide a
+    nlinarith [hsum, hsupportSide b]
+  have hzb : orient (P.vertex i) (P.vertex (P.next i)) (x b) = 0 := by
+    have hge := hsupportSide b
+    nlinarith [hsum, hsupportSide a]
+  have hsideNe : σ i ≠ σ (P.next i) := by
+    intro heq
+    apply hnextNe i
+    exact hσ heq
+  have ha : a = σ i ∨ a = σ (P.next i) := by
+    by_contra h
+    have h₁ : σ i ≠ a := fun e => h (Or.inl e.symm)
+    have h₂ : σ (P.next i) ≠ a := fun e => h (Or.inr e.symm)
+    exact hnoThree (σ i) (σ (P.next i)) a hsideNe h₁ h₂ (by simpa [P] using hza)
+  have hb : b = σ i ∨ b = σ (P.next i) := by
+    by_contra h
+    have h₁ : σ i ≠ b := fun e => h (Or.inl e.symm)
+    have h₂ : σ (P.next i) ≠ b := fun e => h (Or.inr e.symm)
+    exact hnoThree (σ i) (σ (P.next i)) b hsideNe h₁ h₂ (by simpa [P] using hzb)
+  have habx : x a ≠ x b := fun heq => hab (K.vertices_injective heq)
+  have hnextMod : P.next i = ⟨(i.val + 1) % P.n,
+      Nat.mod_lt _ (by have h := hcount; omega)⟩ := by
+    apply Fin.ext
+    rw [P.val_next_eq_ite]
+    by_cases hlt : i.val + 1 < P.n
+    · simp [Nat.mod_eq_of_lt hlt]
+      omega
+    · have heq : i.val + 1 = P.n := by omega
+      simp [heq]
+  refine ⟨σ, i, ?_⟩
+  rw [← hnextMod]
+  rcases ha with ha | ha <;> rcases hb with hb | hb
+  · exact False.elim (hab (ha.trans hb.symm))
+  · simp [ha, hb, Finset.pair_comm]
+  · simp [ha, hb, Finset.pair_comm]
+  · exact False.elim (hab (ha.trans hb.symm))
+
 /-- A non-isolated edge on a supporting line of the whole realization has
 exactly one incident triangle. Two incident faces would have third vertices
 on opposite sides by the shared-edge intersection theorem, while containment
@@ -835,7 +951,7 @@ theorem hullChain_edges_mem
         σ ⟨0, by have hh := three_le_hullCount hn hnoThree; omega⟩} : Finset (Fin n)) ∈ K.edges ∧
         (K.incidentTriangles {σ ⟨hullCount x - 1, by have hh := three_le_hullCount hn hnoThree; omega⟩,
           σ ⟨0, by have hh := three_le_hullCount hn hnoThree; omega⟩}).card = 1) := by
-  obtain ⟨σ, hσ, hsupport, hclosing⟩ :=
+  obtain ⟨σ, hσ, _, hsupport, hclosing⟩ :=
     hullChain_internal_edge_supports_configuration x hn hnoThree
   refine ⟨σ, hσ, ?_, ?_⟩
   · intro i hi

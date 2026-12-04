@@ -4204,6 +4204,10 @@ builds it.
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.PlanarSimplicialComplex.exists_strictlyConvexRawPolygon_of_hullChain
 
+/-- info: 'ComputationalGeometry.PlanarSimplicialComplex.singleIncidentEdge_is_hullSide' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.PlanarSimplicialComplex.singleIncidentEdge_is_hullSide
+
 /-- info: 'ComputationalGeometry.PlanarSimplicialComplex.hullChain_closing_edge_supports_configuration' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.PlanarSimplicialComplex.hullChain_closing_edge_supports_configuration
