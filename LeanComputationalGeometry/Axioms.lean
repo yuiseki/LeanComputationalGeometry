@@ -1302,6 +1302,10 @@ builds it.
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.two_mul_dot_sub_sub
 
+/-- info: 'ComputationalGeometry.orient_mul_sqDist_eq_projected_det' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.orient_mul_sqDist_eq_projected_det
+
 /-- info: 'ComputationalGeometry.dot_sub_endpoint_strict_between' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.dot_sub_endpoint_strict_between

@@ -515,3 +515,8 @@ bound to both third vertices of a two-face edge. It also carries through the opp
 signs and the triangle memberships. The new theorem passes its axiom guard and the full root build
 (9,205 jobs). Strict convexity of the resulting quadrilateral and the edge-flip operation remain
 unproved.
+
+The determinant identity `orient_mul_sqDist_eq_projected_det` now relates orientations to the
+baseline-relative dot-product and signed-area coordinates. It passes the public axiom audit and
+the full root build (9,205 jobs), and supplies the algebraic bridge for proving the required
+orientation signs from the A4 projection bounds.

@@ -438,3 +438,9 @@ including `Axioms.lean` passes all 9,204 jobs. No global Oler bound is claimed.
   opposite-side orientation condition. Its axiom guard and the full root build (9,205 jobs,
   including `Axioms.lean` and examples) pass. Proving that these facts imply strict convexity of
   the union and then defining a valid edge flip remain open.
+- `orient_mul_sqDist_eq_projected_det` expresses any triangle orientation as the determinant in
+  coordinates given by projection along a baseline and signed area from that baseline, scaled by
+  the squared baseline length. This algebraic bridge is registered in `Axioms.lean`; the full root
+  build including the audit and examples passed (9,205 jobs). It provides the coordinate identity
+  for converting the strict projection and opposite-side facts from the preceding A4 lemmas into
+  the eight orientation inequalities needed by `RawPolygon.StrictlyConvex`.

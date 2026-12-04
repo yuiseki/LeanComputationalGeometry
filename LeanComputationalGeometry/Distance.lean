@@ -56,6 +56,18 @@ theorem two_mul_dot_sub_sub (a b p : Point2D) :
   simp only [dot, sqDist, x_sub, y_sub]
   ring
 
+/-- An orientation determinant is preserved up to the squared edge length
+when points are expressed by their dot-product and signed-area coordinates
+relative to a nondegenerate baseline. -/
+theorem orient_mul_sqDist_eq_projected_det (a b p q r : Point2D) :
+    orient p q r * sqDist b a =
+      (dot (q - a) (b - a) - dot (p - a) (b - a)) *
+        (orient a b r - orient a b p) -
+      (orient a b q - orient a b p) *
+        (dot (r - a) (b - a) - dot (p - a) (b - a)) := by
+  simp only [orient, cross, dot, sqDist, x_sub, y_sub]
+  ring
+
 theorem sqDist_comm (a b : Point2D) : sqDist a b = sqDist b a := by unfold sqDist; ring
 
 theorem sqDist_nonneg (a b : Point2D) : 0 ≤ sqDist a b := by unfold sqDist; positivity
