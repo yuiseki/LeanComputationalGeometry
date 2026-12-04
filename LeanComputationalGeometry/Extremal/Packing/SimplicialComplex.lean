@@ -288,6 +288,39 @@ complex. The area is finite because it is a finite sum of triangle volumes. -/
 noncomputable def olerFunctional : ℝ :=
   (2 / Real.sqrt 3) * K.area.toReal + K.perimeter / 2 + K.eulerCharacteristic
 
+set_option linter.style.haveILetI false in
+/-- Among complexes preserving the vertex set, realization, edge count,
+area, perimeter, and Euler characteristic of `K`, one has minimum total edge
+length. The constrained family is finite and contains `K`; this avoids any
+need to prove those invariants depend only on the realization. -/
+theorem exists_min_edgeLengthSum_with_invariants (K : PlanarSimplicialComplex x) :
+    ∃ L : PlanarSimplicialComplex x,
+      L.vertexIndices = K.vertexIndices ∧ L.realization = K.realization ∧
+      L.edges.card = K.edges.card ∧ L.area = K.area ∧
+      L.perimeter = K.perimeter ∧
+      L.eulerCharacteristic = K.eulerCharacteristic ∧
+      ∀ M : PlanarSimplicialComplex x,
+        M.vertexIndices = K.vertexIndices → M.realization = K.realization →
+        M.edges.card = K.edges.card → M.area = K.area →
+        M.perimeter = K.perimeter → M.eulerCharacteristic = K.eulerCharacteristic →
+        L.edgeLengthSum ≤ M.edgeLengthSum := by
+  classical
+  letI : Fintype (PlanarSimplicialComplex x) :=
+    Classical.choice (@nonempty_fintype (PlanarSimplicialComplex x)
+      (finite_planarSimplicialComplex x))
+  let admissible : Set (PlanarSimplicialComplex x) :=
+    {L | L.vertexIndices = K.vertexIndices ∧ L.realization = K.realization ∧
+      L.edges.card = K.edges.card ∧ L.area = K.area ∧
+      L.perimeter = K.perimeter ∧
+      L.eulerCharacteristic = K.eulerCharacteristic}
+  have hadmissible : admissible.Nonempty := ⟨K, rfl, rfl, rfl, rfl, rfl, rfl⟩
+  obtain ⟨L, hL, hmin⟩ := Set.exists_min_image admissible
+    (fun L => L.edgeLengthSum) (Set.toFinite admissible) hadmissible
+  refine ⟨L, hL.1, hL.2.1, hL.2.2.1, hL.2.2.2.1, hL.2.2.2.2.1,
+    hL.2.2.2.2.2, ?_⟩
+  intro M hvertices hrealization hedges harea hperimeter heuler
+  exact hmin M ⟨hvertices, hrealization, hedges, harea, hperimeter, heuler⟩
+
 /-- The realization of a finite face has finite planar measure, since it is
 the convex hull of finitely many points. -/
 theorem simplexHull_volume_ne_top (s : Finset (Fin n)) :
