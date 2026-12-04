@@ -557,8 +557,10 @@ The hull-chain theorem now also returns that its selected vertices have the
 same convex hull as the input configuration. `StrictlyConvexSeq.left_of_consecutive_edge`
 and `PlanarSimplicialComplex.hullChain_internal_edge_supports_configuration`
 prove that every nonclosing consecutive side in the resulting strict convex
-enumeration supports all input points. The cyclic closing side and the proof
-that every hull side occurs as a triangulation edge remain to be connected.
+enumeration supports all input points. `StrictlyConvexSeq.left_of_closing_edge`
+and `PlanarSimplicialComplex.hullChain_closing_edge_supports_configuration`
+now establish the same support property for the cyclic closing side. The proof
+that each supported hull side occurs as a triangulation edge remains open.
 This is a local incidence lemma only; it does not yet establish that a proposed
 edge flip intersects every retained simplex in the required shared face, so the
 convex-hull perimeter/Euler specialization and numeric Oler bound remain open.

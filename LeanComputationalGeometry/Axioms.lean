@@ -4200,6 +4200,10 @@ builds it.
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.PlanarSimplicialComplex.hullChain_internal_edge_supports_configuration
 
+/-- info: 'ComputationalGeometry.PlanarSimplicialComplex.hullChain_closing_edge_supports_configuration' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.PlanarSimplicialComplex.hullChain_closing_edge_supports_configuration
+
 /-- info: 'ComputationalGeometry.Heilbronn.abs_cross_le_hexn' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.Heilbronn.abs_cross_le_hexn

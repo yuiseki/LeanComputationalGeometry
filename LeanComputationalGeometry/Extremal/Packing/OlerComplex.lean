@@ -235,6 +235,78 @@ theorem hullChain_internal_edge_supports_configuration
     rw [horient]
     linarith
 
+/-- The closing side of the strictly convex hull-chain enumeration supports
+the full input configuration as well. -/
+theorem hullChain_closing_edge_supports_configuration
+    {n : ℕ} (x : Fin n → Point2D) (hn : 3 ≤ n)
+    (hnoThree : NoThreeCollinear x) :
+    ∃ σ : Fin (hullCount x) → Fin n,
+      Function.Injective σ ∧
+      ∀ k : Fin n,
+        0 ≤ orient (x (σ ⟨hullCount x - 1,
+            by have hh := three_le_hullCount hn hnoThree; omega⟩))
+          (x (σ ⟨0, by have hh := three_le_hullCount hn hnoThree; omega⟩)) (x k) := by
+  have hcount : 3 ≤ hullCount x := three_le_hullCount hn hnoThree
+  obtain ⟨σ, hσ, hchain, hhull⟩ := exists_hull_chain x hn hnoThree
+  obtain ⟨τ, hτ, hseq⟩ := ConvexChain.exists_seq (three_le_hullCount hn hnoThree) hchain
+  let ρ : Fin (hullCount x) → Fin n := σ ∘ τ
+  have hτsurj : Function.Surjective τ := Finite.surjective_of_injective hτ
+  have hρrange : Set.range (x ∘ ρ) = Set.range (x ∘ σ) := by
+    ext p
+    constructor
+    · rintro ⟨i, rfl⟩
+      exact ⟨τ i, rfl⟩
+    · rintro ⟨i, rfl⟩
+      obtain ⟨j, rfl⟩ := hτsurj i
+      exact ⟨j, rfl⟩
+  have hρhull : convexHull ℝ (Set.range (x ∘ ρ)) = convexHull ℝ (Set.range x) := by
+    rw [hρrange, hhull]
+  refine ⟨ρ, ?_, ?_⟩
+  · intro i j hij
+    exact hτ (hσ hij)
+  · intro k
+    let last : Fin (hullCount x) := ⟨hullCount x - 1, by omega⟩
+    let first : Fin (hullCount x) := ⟨0, by omega⟩
+    let A := x (ρ last)
+    let B := x (ρ first)
+    let f := olerFlipCrossLinear (B - A)
+    have horient (z : Point2D) : orient A B z = f z - f A := by
+      rw [orient_def, ← f.map_sub, olerFlipCrossLinear_apply]
+      rfl
+    have hside : ∀ l : Fin (hullCount x), 0 ≤ orient A B (x (ρ l)) := by
+      intro l
+      by_cases hlast : l = last
+      · subst l
+        simp [A, B, orient]
+      by_cases hfirst : l = first
+      · subst l
+        simp [A, B, orient]
+      · have hlt : l.val < hullCount x - 1 := by
+          by_contra hnot
+          have heq : l.val = hullCount x - 1 := by omega
+          exact hlast (Fin.ext heq)
+        have hne : l.val ≠ 0 := by
+          intro heq
+          exact hfirst (Fin.ext heq)
+        exact le_of_lt (StrictlyConvexSeq.left_of_closing_edge
+          (x ∘ ρ) hseq (three_le_hullCount hn hnoThree) hlt hne)
+    have hvertices : Set.range (x ∘ ρ) ⊆ {z | f A ≤ f z} := by
+      rintro z ⟨l, rfl⟩
+      have h := hside l
+      rw [horient] at h
+      change f A ≤ f (x (ρ l))
+      exact sub_nonneg.mp h
+    have hconvexHull : convexHull ℝ (Set.range (x ∘ ρ)) ⊆ {z | f A ≤ f z} :=
+      convexHull_min hvertices (convex_halfSpace_ge f.toLinearMap.isLinear (f A))
+    have hxHull : x k ∈ convexHull ℝ (Set.range (x ∘ ρ)) := by
+      rw [hρhull]
+      exact subset_convexHull ℝ _ ⟨k, rfl⟩
+    have hfx := hconvexHull hxHull
+    change f A ≤ f (x k) at hfx
+    change 0 ≤ orient A B (x k)
+    rw [horient]
+    linarith
+
 /-- If a point of a simplex lies strictly on one side of an edge line, then
 some vertex of the simplex lies strictly on that same side. -/
 theorem exists_vertex_positive_side_of_mem_simplexHull
