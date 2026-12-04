@@ -296,6 +296,55 @@ theorem rect_perimeter_eq {V : Fin n → Point2D} (hn : 3 ≤ n) (hV : StrictlyC
       2 * (widthFn V α β + widthFn V (-β) α) := by
   rw [sum_add_distrib, sum_abs_lf_eq_two_width hn hV, sum_abs_lf_eq_two_width hn hV]; ring
 
+/-- The Euclidean perimeter of a strictly convex polygon contained in a disk
+of radius `ρ` is at most the circumference of that disk. The proof averages
+the perimeters of its rotated bounding rectangles. -/
+theorem strictlyConvexSeq_perimeter_le_two_pi_mul_radius
+    {V : Fin n → Point2D} (hn : 3 ≤ n) (hVconv : StrictlyConvexSeq V)
+    {ρ : ℝ} (hV : ∀ i, ‖V i‖ ≤ ρ) :
+    ∑ i, ‖V (i + 1) - V i‖ ≤ 2 * Real.pi * ρ := by
+  let edges : Fin n → Point2D := fun i => V (i + 1) - V i
+  let f : ℝ → ℝ := fun θ => ∑ i,
+    (|lf (Real.cos θ) (-Real.sin θ) (edges i)| +
+      |lf (Real.sin θ) (Real.cos θ) (edges i)|)
+  have hcontinuous : Continuous f := by
+    dsimp [f, edges, lf]
+    fun_prop
+  have hbound (θ : ℝ) : f θ ≤ 8 * ρ := by
+    have hwidth := rotated_widthFn_le_two_mul_radius hV θ
+    have hrect := rect_perimeter_eq hn hVconv (Real.cos θ) (-Real.sin θ)
+    have hsum :
+        f θ = ∑ i,
+          (|lf (Real.cos θ) (-Real.sin θ) (V (i + 1)) -
+              lf (Real.cos θ) (-Real.sin θ) (V i)| +
+            |lf (Real.sin θ) (Real.cos θ) (V (i + 1)) -
+              lf (Real.sin θ) (Real.cos θ) (V i)|) := by
+      dsimp [f, edges]
+      apply Finset.sum_congr rfl
+      intro i hi
+      simp only [lf, x_sub, y_sub]
+      ring_nf
+    have hrect' := hrect
+    simp only [neg_neg] at hrect'
+    rw [hsum, hrect']
+    nlinarith [hwidth.1, hwidth.2]
+  have hmean := integral_rotated_l1_sum edges
+  have hle := intervalIntegral.integral_mono_on (μ := MeasureTheory.volume)
+    (a := (0 : ℝ)) (b := Real.pi / 2) (by positivity)
+    (hcontinuous.intervalIntegrable 0 (Real.pi / 2))
+    (continuous_const.intervalIntegrable 0 (Real.pi / 2))
+    (fun θ hθ => hbound θ)
+  rw [hmean] at hle
+  have hconst : (∫ θ in (0 : ℝ)..(Real.pi / 2), (8 * ρ : ℝ)) =
+      4 * Real.pi * ρ := by
+    rw [intervalIntegral.integral_const]
+    simp
+    ring
+  rw [hconst] at hle
+  nlinarith
+
+
+
 /-- The polygon lies in the strip of the width. -/
 theorem mem_strip (V : Fin n → Point2D) (α β : ℝ) (i : Fin n) :
     -supportFn V (-α) (-β) ≤ lf α β (V i) ∧ lf α β (V i) ≤ supportFn V α β := by
