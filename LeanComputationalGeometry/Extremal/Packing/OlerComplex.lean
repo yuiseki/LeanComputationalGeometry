@@ -1872,6 +1872,31 @@ theorem realization_flipInteriorEdgePairComplex
       · exact ⟨A, hAinM, hpA⟩
       · exact ⟨B, hBinM, hpB⟩
 
+private theorem vertices_eq_of_vertexIndices_eq (L : PlanarSimplicialComplex x)
+    (hidx : K.vertexIndices = L.vertexIndices) : K.vertices = L.vertices := by
+  classical
+  ext s
+  simp only [PlanarSimplicialComplex.vertices, Finset.mem_filter]
+  constructor
+  · rintro ⟨hs, hcard⟩
+    obtain ⟨i, rfl⟩ := Finset.card_eq_one.mp hcard
+    have hi : i ∈ K.vertexIndices := K.mem_vertexIndices_of_mem_face hs (by simp)
+    rw [hidx] at hi
+    obtain ⟨t, ht, hit⟩ := Finset.mem_biUnion.mp hi
+    refine ⟨L.face_closed ht ?_ (by simp), by simp⟩
+    intro j hj
+    have hji : j = i := by simpa using hj
+    simpa [hji] using hit
+  · rintro ⟨hs, hcard⟩
+    obtain ⟨i, rfl⟩ := Finset.card_eq_one.mp hcard
+    have hi : i ∈ L.vertexIndices := L.mem_vertexIndices_of_mem_face hs (by simp)
+    rw [← hidx] at hi
+    obtain ⟨t, ht, hit⟩ := Finset.mem_biUnion.mp hi
+    refine ⟨K.face_closed ht ?_ (by simp), by simp⟩
+    intro j hj
+    have hji : j = i := by simpa using hj
+    simpa [hji] using hit
+
 /-- A two-element subset of a three-element set is one of its three pairs. -/
 theorem card_two_subset_triple_eq_pair {α : Type*} [DecidableEq α]
     (s : Finset α) (a b c : α) (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c)
@@ -2123,6 +2148,34 @@ theorem card_edges_flipInteriorEdgePairComplex
   rw [hflip, Finset.card_insert_of_notMem hcdnotL, hLedges.2.1,
     Finset.card_erase_of_mem he]
   omega
+
+/-- An edge flip preserves Euler characteristic. -/
+theorem eulerCharacteristic_flipInteriorEdgePairComplex
+    (a b c d : Fin n)
+    (hab : a ≠ b) (hac : a ≠ c) (had : a ≠ d)
+    (hbc : b ≠ c) (hbd : b ≠ d) (hcd : c ≠ d)
+    (he : ({a, b} : Finset (Fin n)) ∈ K.edges)
+    (ht : ({a, b, c} : Finset (Fin n)) ∈ K.triangles)
+    (hu : ({a, b, d} : Finset (Fin n)) ∈ K.triangles)
+    (hinc : K.incidentTriangles {a, b} =
+      {({a, b, c} : Finset (Fin n)), {a, b, d}})
+    (hnotcd : ({c, d} : Finset (Fin n)) ∉ K.edges)
+    (hSC : (olerQuadrilateralRing (x a) (x d) (x b) (x c)).StrictlyConvex) :
+    (K.flipInteriorEdgePairComplex a b c d hab hac had hbc hbd hcd
+      he ht hu hinc hnotcd hSC).eulerCharacteristic = K.eulerCharacteristic := by
+  let M := K.flipInteriorEdgePairComplex a b c d hab hac had hbc hbd hcd
+    he ht hu hinc hnotcd hSC
+  have hindices : M.vertexIndices = K.vertexIndices :=
+    K.vertexIndices_flipInteriorEdgePairComplex a b c d
+      hab hac had hbc hbd hcd he ht hu hinc hnotcd hSC
+  have hvertices : M.vertices = K.vertices :=
+    (vertices_eq_of_vertexIndices_eq (K := K) (L := M) hindices.symm).symm
+  have hedges := K.card_edges_flipInteriorEdgePairComplex a b c d
+    hab hac had hbc hbd hcd he ht hu hinc hnotcd hSC
+  have htriangles := K.card_triangles_flipInteriorEdgePairComplex a b c d
+    hab hac had hbc hbd hcd he ht hu hinc hnotcd hSC
+  simp only [eulerCharacteristic]
+  rw [hvertices, hedges, htriangles]
 
 /-- A triangle incident to a longest edge satisfies the local Oler estimate
 when all edges have length at least one. The perimeter correction is the sum
