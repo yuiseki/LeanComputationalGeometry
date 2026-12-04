@@ -550,9 +550,9 @@ identity with the hull polygon perimeter are still open.
 `incidentTriangles_card_eq_one_of_supportingEdge` proves that any non-isolated
 edge lying on a supporting line of the entire realization has exactly one
 incident triangle, by combining the common-edge opposite-orientation theorem
-with the supporting half-plane condition. Applying this to every hull side
-still requires connecting the existing hull-chain enumeration to its supporting
-half-planes and proving each such side occurs in the triangulation.
+with the supporting half-plane condition. The hull-chain enumeration now
+supplies those half-planes for all consecutive sides; proving that each such
+side occurs in the triangulation remains open.
 The hull-chain theorem now also returns that its selected vertices have the
 same convex hull as the input configuration. `StrictlyConvexSeq.left_of_consecutive_edge`
 and `PlanarSimplicialComplex.hullChain_internal_edge_supports_configuration`
