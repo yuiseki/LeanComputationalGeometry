@@ -1953,6 +1953,160 @@ theorem card_two_subset_triple_eq_pair {α : Type*} [DecidableEq α]
     rcases hj with rfl | rfl | rfl <;>
     simp_all [Finset.pair_comm]
 
+/-- Every nonempty proper subface of a triangle, except a specified diagonal,
+is already present when its three outer sides and vertices are retained. -/
+private theorem subface_mem_of_triangle_boundary
+    (L : PlanarSimplicialComplex x) (p q r : Fin n)
+    (hpq : p ≠ q) (hpr : p ≠ r) (hqr : q ≠ r)
+    (hpqFace : ({p, q} : Finset (Fin n)) ∈ L.faces)
+    (hprFace : ({p, r} : Finset (Fin n)) ∈ L.faces)
+    (hpFace : ({p} : Finset (Fin n)) ∈ L.faces)
+    (hqFace : ({q} : Finset (Fin n)) ∈ L.faces)
+    (hrFace : ({r} : Finset (Fin n)) ∈ L.faces)
+    {s : Finset (Fin n)} (hsub : s ⊆ {p, q, r}) (hne : s.Nonempty)
+    (hnotTri : s ≠ {p, q, r}) (hnotDiag : s ≠ {q, r}) : s ∈ L.faces := by
+  have hcardle : s.card ≤ 3 := by
+    calc
+      s.card ≤ ({p, q, r} : Finset (Fin n)).card := Finset.card_le_card hsub
+      _ = 3 := by simp [hpq, hpr, hqr]
+  have hcardpos : 0 < s.card := Finset.card_pos.mpr hne
+  have hcases : s.card = 1 ∨ s.card = 2 ∨ s.card = 3 := by omega
+  rcases hcases with hcard | hcard | hcard
+  · obtain ⟨i, hs⟩ := Finset.card_eq_one.mp hcard
+    rw [hs] at hsub ⊢
+    have hi : i = p ∨ i = q ∨ i = r := by
+      have himem : i ∈ ({p, q, r} : Finset (Fin n)) := hsub (by simp)
+      simpa only [Finset.mem_insert, Finset.mem_singleton] using himem
+    rcases hi with rfl | rfl | rfl
+    · exact hpFace
+    · exact hqFace
+    · exact hrFace
+  · rcases card_two_subset_triple_eq_pair s p q r hpq hpr hqr hsub hcard with
+      hpq' | hpr' | hqr'
+    · simpa [hpq'] using hpqFace
+    · simpa [hpr'] using hprFace
+    · exact (hnotDiag hqr').elim
+  · have hsEq : s = {p, q, r} :=
+      Finset.eq_of_subset_of_card_le hsub (by rw [hcard]; simp [hpq, hpr, hqr])
+    exact (hnotTri hsEq).elim
+
+/-- Once the new diagonal and two replacement triangles are removed, the
+remaining face family is precisely the retained complex. -/
+private theorem erase_flip_faces_eq_retained
+    (M L : PlanarSimplicialComplex x) (a b c d : Fin n)
+    (hac : a ≠ c) (had : a ≠ d)
+    (hbc : b ≠ c) (hbd : b ≠ d) (hcd : c ≠ d)
+    (hfaces : M.faces = L.faces ∪
+      ((({a, c, d} : Finset (Fin n)).powerset.erase ∅) ∪
+        (({b, c, d} : Finset (Fin n)).powerset.erase ∅)))
+    (hcdnotL : ({c, d} : Finset (Fin n)) ∉ L.edges)
+    (hAnotL : ({a, c, d} : Finset (Fin n)) ∉ L.faces)
+    (hBnotL : ({b, c, d} : Finset (Fin n)) ∉ L.faces)
+    (hAC : ({a, c} : Finset (Fin n)) ∈ L.faces)
+    (hAD : ({a, d} : Finset (Fin n)) ∈ L.faces)
+    (hBC : ({b, c} : Finset (Fin n)) ∈ L.faces)
+    (hBD : ({b, d} : Finset (Fin n)) ∈ L.faces)
+    (hA : ({a} : Finset (Fin n)) ∈ L.faces)
+    (hB : ({b} : Finset (Fin n)) ∈ L.faces)
+    (hC : ({c} : Finset (Fin n)) ∈ L.faces)
+    (hD : ({d} : Finset (Fin n)) ∈ L.faces) :
+    (((M.faces.erase {c, d}).erase {a, c, d}).erase {b, c, d}) = L.faces := by
+  classical
+  have hcdnotLface : ({c, d} : Finset (Fin n)) ∉ L.faces := by
+    intro h
+    exact hcdnotL (Finset.mem_filter.mpr ⟨h, by simp [hcd]⟩)
+  ext s
+  simp only [Finset.mem_erase]
+  constructor
+  · rintro ⟨hneB, hneA, hneCD, hs⟩
+    rw [hfaces] at hs
+    rcases Finset.mem_union.mp hs with hsL | hsNew
+    · exact hsL
+    · rcases Finset.mem_union.mp hsNew with hsA | hsB
+      · have hsub : s ⊆ ({a, c, d} : Finset (Fin n)) :=
+          Finset.mem_powerset.mp (Finset.mem_erase.mp hsA).2
+        have hnonempty : s.Nonempty :=
+          Finset.nonempty_iff_ne_empty.mpr (Finset.mem_erase.mp hsA).1
+        exact subface_mem_of_triangle_boundary L a c d hac had hcd
+          hAC hAD hA hC hD hsub hnonempty hneA hneCD
+      · have hsub : s ⊆ ({b, c, d} : Finset (Fin n)) :=
+          Finset.mem_powerset.mp (Finset.mem_erase.mp hsB).2
+        have hnonempty : s.Nonempty :=
+          Finset.nonempty_iff_ne_empty.mpr (Finset.mem_erase.mp hsB).1
+        exact subface_mem_of_triangle_boundary L b c d hbc hbd hcd
+          hBC hBD hB hC hD hsub hnonempty hneB hneCD
+  · intro hsL
+    refine ⟨?_, ?_, ?_, ?_⟩
+    · intro h
+      subst s
+      exact hBnotL hsL
+    · intro h
+      subst s
+      exact hAnotL hsL
+    · intro h
+      subst s
+      exact hcdnotLface hsL
+    · rw [hfaces]
+      exact Finset.mem_union.mpr (Or.inl hsL)
+
+/-- Erasing the replacement diagonal and replacement triangles from the
+edge-flipped face family recovers exactly the retained face family. -/
+private theorem flippedDeletion_faces_eq
+    (a b c d : Fin n)
+    (hab : a ≠ b) (hac : a ≠ c) (had : a ≠ d)
+    (hbc : b ≠ c) (hbd : b ≠ d) (hcd : c ≠ d)
+    (he : ({a, b} : Finset (Fin n)) ∈ K.edges)
+    (ht : ({a, b, c} : Finset (Fin n)) ∈ K.triangles)
+    (hu : ({a, b, d} : Finset (Fin n)) ∈ K.triangles)
+    (hinc : K.incidentTriangles {a, b} =
+      {({a, b, c} : Finset (Fin n)), {a, b, d}})
+    (hnotcd : ({c, d} : Finset (Fin n)) ∉ K.edges)
+    (hSC : (olerQuadrilateralRing (x a) (x d) (x b) (x c)).StrictlyConvex) :
+    let M := K.flipInteriorEdgePairComplex a b c d hab hac had hbc hbd hcd
+      he ht hu hinc hnotcd hSC
+    let L := K.deleteInteriorEdgePair {a, b} {a, b, c} {a, b, d} he ht hu hinc
+    (((M.faces.erase {c, d}).erase {a, c, d}).erase {b, c, d}) = L.faces := by
+  classical
+  let M := K.flipInteriorEdgePairComplex a b c d hab hac had hbc hbd hcd
+    he ht hu hinc hnotcd hSC
+  let L := K.deleteInteriorEdgePair {a, b} {a, b, c} {a, b, d} he ht hu hinc
+  have hfaces : M.faces = L.faces ∪
+      ((({a, c, d} : Finset (Fin n)).powerset.erase ∅) ∪
+        (({b, c, d} : Finset (Fin n)).powerset.erase ∅)) := rfl
+  have hLedges := K.faces_deleteInteriorEdgePair {a, b} {a, b, c} {a, b, d}
+    he ht hu hinc
+  have hcdnotL : ({c, d} : Finset (Fin n)) ∉ L.edges := by
+    rw [hLedges.2.1]
+    simp [hnotcd]
+  have hAcard : ({a, c, d} : Finset (Fin n)).card = 3 := by simp [hac, had, hcd]
+  have hBcard : ({b, c, d} : Finset (Fin n)).card = 3 := by simp [hbc, hbd, hcd]
+  have hAnotLtri : ({a, c, d} : Finset (Fin n)) ∉ L.triangles := by
+    intro hA
+    exact hcdnotL (L.edge_face_of_triangle hA (by simp) (by simp [hcd]))
+  have hBnotLtri : ({b, c, d} : Finset (Fin n)) ∉ L.triangles := by
+    intro hB
+    exact hcdnotL (L.edge_face_of_triangle hB (by simp) (by simp [hcd]))
+  have hAnotL : ({a, c, d} : Finset (Fin n)) ∉ L.faces := by
+    intro hA
+    exact hAnotLtri (Finset.mem_filter.mpr ⟨hA, hAcard⟩)
+  have hBnotL : ({b, c, d} : Finset (Fin n)) ∉ L.faces := by
+    intro hB
+    exact hBnotLtri (Finset.mem_filter.mpr ⟨hB, hBcard⟩)
+  have houter := K.outerEdges_mem_deleteInteriorEdgePair
+    a b c d hab hac had hbc hbd he ht hu hinc
+  have hvertices := K.outerVertices_mem_deleteInteriorEdgePair
+    a b c d hab hac had hbc hbd he ht hu hinc
+  exact erase_flip_faces_eq_retained M L a b c d hac had hbc hbd hcd
+    hfaces hcdnotL hAnotL hBnotL houter.1 houter.2.2.2 houter.2.1
+    houter.2.2.1 hvertices.1 hvertices.2.1 hvertices.2.2.1 hvertices.2.2.2
+
+private theorem perimeter_eq_of_faces_eq
+    (M L : PlanarSimplicialComplex x) (hfaces : M.faces = L.faces) :
+    M.perimeter = L.perimeter := by
+  simp [PlanarSimplicialComplex.perimeter, PlanarSimplicialComplex.edges,
+    PlanarSimplicialComplex.triangles, PlanarSimplicialComplex.incidentTriangles, hfaces]
+
+
 /-- A flip adds exactly the new diagonal to the retained edge set. -/
 theorem edges_flipInteriorEdgePairComplex
     (a b c d : Fin n)
@@ -2320,6 +2474,115 @@ theorem eulerCharacteristic_flipInteriorEdgePairComplex
     hab hac had hbc hbd hcd he ht hu hinc hnotcd hSC
   simp only [eulerCharacteristic]
   rw [hvertices, hedges, htriangles]
+
+/-- An edge flip preserves the weighted boundary perimeter. The proof deletes
+the old and new diagonal pairs in turn; both deletion corrections are the
+same four outer side lengths. -/
+theorem perimeter_flipInteriorEdgePairComplex
+    (a b c d : Fin n)
+    (hab : a ≠ b) (hac : a ≠ c) (had : a ≠ d)
+    (hbc : b ≠ c) (hbd : b ≠ d) (hcd : c ≠ d)
+    (he : ({a, b} : Finset (Fin n)) ∈ K.edges)
+    (ht : ({a, b, c} : Finset (Fin n)) ∈ K.triangles)
+    (hu : ({a, b, d} : Finset (Fin n)) ∈ K.triangles)
+    (hinc : K.incidentTriangles {a, b} =
+      {({a, b, c} : Finset (Fin n)), {a, b, d}})
+    (hnotcd : ({c, d} : Finset (Fin n)) ∉ K.edges)
+    (hSC : (olerQuadrilateralRing (x a) (x d) (x b) (x c)).StrictlyConvex) :
+    (K.flipInteriorEdgePairComplex a b c d hab hac had hbc hbd hcd
+      he ht hu hinc hnotcd hSC).perimeter = K.perimeter := by
+  classical
+  let M := K.flipInteriorEdgePairComplex a b c d hab hac had hbc hbd hcd
+    he ht hu hinc hnotcd hSC
+  let L := K.deleteInteriorEdgePair {a, b} {a, b, c} {a, b, d} he ht hu hinc
+  let A := ({a, c, d} : Finset (Fin n))
+  let B := ({b, c, d} : Finset (Fin n))
+  have hLedges := K.faces_deleteInteriorEdgePair {a, b} {a, b, c} {a, b, d}
+    he ht hu hinc
+  have hcdnotL : ({c, d} : Finset (Fin n)) ∉ L.edges := by
+    rw [hLedges.2.1]
+    simp [hnotcd]
+  have hAcard : A.card = 3 := by simp [A, hac, had, hcd]
+  have hBcard : B.card = 3 := by simp [B, hbc, hbd, hcd]
+  have hAnotL : A ∉ L.triangles := by
+    intro hA
+    exact hcdnotL (L.edge_face_of_triangle hA (by simp [A]) (by simp [hcd]))
+  have hBnotL : B ∉ L.triangles := by
+    intro hB
+    exact hcdnotL (L.edge_face_of_triangle hB (by simp [B]) (by simp [hcd]))
+  have hAB : A ≠ B := by
+    intro h
+    have haA : a ∈ A := by simp [A]
+    rw [h] at haA
+    simp only [B, Finset.mem_insert, Finset.mem_singleton] at haA
+    rcases haA with hab' | hac' | had'
+    · exact hab hab'
+    · exact hac hac'
+    · exact had had'
+  have hMedge : ({c, d} : Finset (Fin n)) ∈ M.edges := by
+    rw [K.edges_flipInteriorEdgePairComplex a b c d
+      hab hac had hbc hbd hcd he ht hu hinc hnotcd hSC]
+    simp
+  have htri := K.triangles_flipInteriorEdgePairComplex a b c d
+    hab hac had hbc hbd hcd he ht hu hinc hnotcd hSC
+  have hAtri : A ∈ M.triangles := by rw [htri]; simp [A]
+  have hBtri : B ∈ M.triangles := by rw [htri]; simp [B]
+  have hincNew : M.incidentTriangles {c, d} = {A, B} := by
+    change (M.triangles.filter fun t => ({c, d} : Finset (Fin n)) ⊆ t) = {A, B}
+    rw [htri]
+    ext t
+    simp only [Finset.mem_filter, Finset.mem_insert, Finset.mem_singleton]
+    constructor
+    · rintro ⟨htcase, hsub⟩
+      rcases htcase with htA | htB | htL
+      · exact Or.inl (by simpa [A] using htA)
+      · exact Or.inr (by simpa [B] using htB)
+      · exact False.elim (hcdnotL (L.edge_face_of_triangle htL hsub (by simp [hcd])))
+    · rintro (htA | htB)
+      · subst t
+        exact ⟨by simp [A], by simp [A]⟩
+      · subst t
+        exact ⟨by simp [B], by simp [B]⟩
+  let D := M.deleteInteriorEdgePair {c, d} A B hMedge hAtri hBtri hincNew
+  have hDfaces : D.faces = L.faces := by
+    change (((M.faces.erase {c, d}).erase A).erase B) = L.faces
+    simpa [A, B] using K.flippedDeletion_faces_eq a b c d
+      hab hac had hbc hbd hcd he ht hu hinc hnotcd hSC
+  have hDperimeter : D.perimeter = L.perimeter :=
+    perimeter_eq_of_faces_eq D L hDfaces
+  have htu : ({a, b, c} : Finset (Fin n)) ≠ {a, b, d} := by
+    intro h
+    have hc : c ∈ ({a, b, c} : Finset (Fin n)) := by simp
+    rw [h] at hc
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hc
+    rcases hc with hac' | hab' | hcd'
+    · exact hac hac'.symm
+    · exact hbc hab'.symm
+    · exact hcd hcd'
+  have hOldRec := K.perimeter_deleteInteriorEdgePair
+    {a, b} {a, b, c} {a, b, d} he ht hu htu hinc
+  have hNewRec := M.perimeter_deleteInteriorEdgePair
+    {c, d} A B hMedge hAtri hBtri hAB hincNew
+  have hOldCorrection := K.perimeterCorrection_twoTriangles_eq_outerSides
+    {a, b} {a, b, c} {a, b, d} he ht hu a b c d rfl rfl rfl
+      hab hac hbc had hbd
+  have hNewCorrection := M.perimeterCorrection_twoTriangles_eq_outerSides
+    {c, d} A B hMedge hAtri hBtri c d a b rfl
+      (by ext i; simp [A]; tauto) (by ext i; simp [B]; tauto)
+      hcd hac.symm had.symm hbc.symm hbd.symm
+  have hCorrection :
+      (∑ f ∈ K.edges.erase {a, b},
+        ((if f ⊆ ({a, b, c} : Finset (Fin n)) then edgeLength (x := x) f else 0) +
+          (if f ⊆ ({a, b, d} : Finset (Fin n)) then edgeLength (x := x) f else 0))) =
+      (∑ f ∈ M.edges.erase {c, d},
+        ((if f ⊆ A then edgeLength (x := x) f else 0) +
+          (if f ⊆ B then edgeLength (x := x) f else 0))) := by
+    rw [hOldCorrection, hNewCorrection]
+    simp only [dist_comm]
+    ring
+  rw [hDperimeter] at hNewRec
+  rw [← hCorrection] at hNewRec
+  linarith
 
 /-- A triangle incident to a longest edge satisfies the local Oler estimate
 when all edges have length at least one. The perimeter correction is the sum
