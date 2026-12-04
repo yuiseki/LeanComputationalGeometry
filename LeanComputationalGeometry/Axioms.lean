@@ -4998,6 +4998,14 @@ builds it.
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.PlanarSimplicialComplex.exists_min_edgeLengthSum
 
+/-- info: 'ComputationalGeometry.PlanarSimplicialComplex.deleteIsolatedEdge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.PlanarSimplicialComplex.deleteIsolatedEdge
+
+/-- info: 'ComputationalGeometry.PlanarSimplicialComplex.eulerCharacteristic_deleteIsolatedEdge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.PlanarSimplicialComplex.eulerCharacteristic_deleteIsolatedEdge
+
 /-- info: 'ComputationalGeometry.PlanarSimplicialComplex.exists_longest_edge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.PlanarSimplicialComplex.exists_longest_edge

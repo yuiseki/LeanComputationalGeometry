@@ -225,6 +225,86 @@ finite face sets. -/
 def eulerCharacteristic : ℤ :=
   (K.vertices.card : ℤ) - K.edges.card + K.triangles.card
 
+/-- Removing an isolated one-dimensional face preserves the simplicial
+complex structure. The edge's endpoints remain as zero-dimensional faces by
+face closure. -/
+def deleteIsolatedEdge (e : Finset (Fin n)) (he : e ∈ K.edges)
+    (hfree : ∀ t ∈ K.triangles, ¬ e ⊆ t) : PlanarSimplicialComplex x where
+  faces := K.faces.erase e
+  vertices_injective := K.vertices_injective
+  face_nonempty := by
+    intro s hs
+    exact K.face_nonempty (Finset.mem_erase.mp hs).2
+  face_card_le_three := by
+    intro s hs
+    exact K.face_card_le_three (Finset.mem_erase.mp hs).2
+  face_affineIndependent := by
+    intro s hs
+    exact K.face_affineIndependent (Finset.mem_erase.mp hs).2
+  face_closed := by
+    intro s t hs hts ht
+    have hsK := (Finset.mem_erase.mp hs).2
+    have htK := K.face_closed hsK hts ht
+    apply Finset.mem_erase.mpr
+    refine ⟨?_, htK⟩
+    intro hte
+    subst t
+    have hecard : e.card = 2 := (Finset.mem_filter.mp he).2
+    have hscard := K.face_card_le_three hsK
+    by_cases hle : s.card ≤ 2
+    · have hes : e = s := by
+        apply Finset.eq_of_subset_of_card_le hts
+        omega
+      exact (Finset.mem_erase.mp hs).1 hes.symm
+    · have hs3 : s.card = 3 := by omega
+      have htri : s ∈ K.triangles := Finset.mem_filter.mpr ⟨hsK, hs3⟩
+      exact hfree s htri hts
+  geometric_intersection := by
+    intro s t hs ht
+    exact K.geometric_intersection (Finset.mem_erase.mp hs).2 (Finset.mem_erase.mp ht).2
+
+/-- Deleting an isolated edge increases the Euler characteristic by one. -/
+theorem eulerCharacteristic_deleteIsolatedEdge
+    (e : Finset (Fin n)) (he : e ∈ K.edges)
+    (hfree : ∀ t ∈ K.triangles, ¬ e ⊆ t) :
+    (K.deleteIsolatedEdge e he hfree).eulerCharacteristic = K.eulerCharacteristic + 1 := by
+  classical
+  have hecard : e.card = 2 := (Finset.mem_filter.mp he).2
+  have hnotVertex (v : Finset (Fin n)) (hv : v.card = 1) : v ≠ e := by
+    intro h
+    have hcard' : v.card = e.card := congrArg Finset.card h
+    omega
+  have hnotTriangle (t : Finset (Fin n)) (ht : t.card = 3) : t ≠ e := by
+    intro h
+    have hcard' : t.card = e.card := congrArg Finset.card h
+    omega
+  have hvertices : (K.deleteIsolatedEdge e he hfree).vertices = K.vertices := by
+    ext v
+    simp only [vertices, deleteIsolatedEdge, Finset.mem_filter, Finset.mem_erase]
+    constructor
+    · rintro ⟨⟨_, hmem⟩, hcard⟩
+      exact ⟨hmem, hcard⟩
+    · rintro ⟨hmem, hcard⟩
+      exact ⟨⟨hnotVertex v hcard, hmem⟩, hcard⟩
+  have htriangles : (K.deleteIsolatedEdge e he hfree).triangles = K.triangles := by
+    ext t
+    simp only [triangles, deleteIsolatedEdge, Finset.mem_filter, Finset.mem_erase]
+    constructor
+    · rintro ⟨⟨_, hmem⟩, hcard⟩
+      exact ⟨hmem, hcard⟩
+    · rintro ⟨hmem, hcard⟩
+      exact ⟨⟨hnotTriangle t hcard, hmem⟩, hcard⟩
+  have hedges : (K.deleteIsolatedEdge e he hfree).edges = K.edges.erase e := by
+    ext f
+    simp only [edges, deleteIsolatedEdge, Finset.mem_filter, Finset.mem_erase]
+    tauto
+  rw [eulerCharacteristic, eulerCharacteristic, hvertices, htriangles, hedges,
+    Finset.card_erase_of_mem he]
+  rw [Nat.cast_sub (by
+    have hpos : 0 < K.edges.card := Finset.card_pos.mpr ⟨e, he⟩
+    omega)]
+  ring_nf
+
 theorem mem_vertexIndices_of_mem_face {i : Fin n} {s : Finset (Fin n)}
     (hs : s ∈ K.faces) (hi : i ∈ s) : i ∈ K.vertexIndices := by
   exact Finset.mem_biUnion.mpr ⟨s, hs, hi⟩
