@@ -280,6 +280,61 @@ theorem olerQuadrilateralRing_two_fan_regions
   · exact hreg
   · rw [← RawPolygon.region_rotate, hreg']
 
+/-- The two diagonal triangulations of a strictly convex quadrilateral have
+the same realization as unions of indexed simplex hulls. This is the local
+geometric equality needed when replacing the longest edge by the other
+diagonal in a simplicial complex. -/
+theorem simplexHull_twoTriangles_eq_of_strictlyConvex
+    {n : ℕ} (x : Fin n → Point2D) (a b c d : Fin n)
+    (hSC : (olerQuadrilateralRing (x a) (x d) (x b) (x c)).StrictlyConvex) :
+    simplexHull x ({a, b, c} : Finset (Fin n)) ∪
+        simplexHull x ({a, b, d} : Finset (Fin n)) =
+      simplexHull x ({a, c, d} : Finset (Fin n)) ∪
+        simplexHull x ({b, c, d} : Finset (Fin n)) := by
+  let A := x a
+  let B := x d
+  let C := x b
+  let D := x c
+  have hfan := olerQuadrilateralRing_two_fan_regions hSC
+  have htriangleSetEq (P Q R P' Q' R' : Point2D)
+      (hvertices : ({P, Q, R} : Set Point2D) = {P', Q', R'}) :
+      (⟨P, Q, R⟩ : Triangle).toSet = (⟨P', Q', R'⟩ : Triangle).toSet := by
+    unfold Triangle.toSet
+    rw [hvertices]
+  have hOld1 : simplexHull x ({a, b, c} : Finset (Fin n)) =
+      (⟨A, C, D⟩ : Triangle).toSet := by
+    rw [PlanarSimplicialComplex.simplexHull_triple_eq_triangle_toSet]
+  have hOld2 : simplexHull x ({a, b, d} : Finset (Fin n)) =
+      (⟨A, B, C⟩ : Triangle).toSet := by
+    rw [PlanarSimplicialComplex.simplexHull_triple_eq_triangle_toSet]
+    apply htriangleSetEq A C B A B C
+    ext p
+    simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
+    tauto
+  have hNew1 : simplexHull x ({a, c, d} : Finset (Fin n)) =
+      (⟨B, D, A⟩ : Triangle).toSet := by
+    rw [PlanarSimplicialComplex.simplexHull_triple_eq_triangle_toSet]
+    apply htriangleSetEq A D B B D A
+    ext p
+    simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
+    tauto
+  have hNew2 : simplexHull x ({b, c, d} : Finset (Fin n)) =
+      (⟨B, C, D⟩ : Triangle).toSet := by
+    rw [PlanarSimplicialComplex.simplexHull_triple_eq_triangle_toSet]
+    apply htriangleSetEq C D B B C D
+    ext p
+    simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
+    tauto
+  rw [hOld1, hOld2, hNew1, hNew2]
+  calc
+    (⟨A, C, D⟩ : Triangle).toSet ∪ (⟨A, B, C⟩ : Triangle).toSet =
+        (olerQuadrilateralRing A B C D).region := by
+          rw [Set.union_comm]
+          exact hfan.1.symm
+    _ = (⟨B, D, A⟩ : Triangle).toSet ∪ (⟨B, C, D⟩ : Triangle).toSet := by
+      rw [Set.union_comm]
+      exact hfan.2
+
 /-- A longest edge with two incident faces determines a strictly convex
 quadrilateral whose shared edge is the baseline. The two third vertices are
 ordered by which side of that baseline they occupy. -/

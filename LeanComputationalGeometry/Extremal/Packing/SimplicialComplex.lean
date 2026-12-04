@@ -274,19 +274,28 @@ theorem area_ne_top : K.area ≠ ⊤ := by
   intro t ht
   exact simplexHull_volume_ne_top (x := x) t
 
+/-- The indexed convex hull of a three-element face is the corresponding
+Euclidean triangle, with no orientation requirement on the index order. -/
+theorem simplexHull_triple_eq_triangle_toSet (a b c : Fin n) :
+    simplexHull x ({a, b, c} : Finset (Fin n)) =
+      (⟨x a, x b, x c⟩ : Triangle).toSet := by
+  let T : Triangle := ⟨x a, x b, x c⟩
+  have himage : x '' (({a, b, c} : Finset (Fin n)) : Set (Fin n)) =
+      ({x a, x b, x c} : Set Point2D) := by
+    rw [← Finset.coe_image]
+    simp
+  change convexHull ℝ (x '' (({a, b, c} : Finset (Fin n)) : Set (Fin n))) = _
+  rw [himage]
+  rfl
+
 /-- The measure of the convex hull of three indexed points is the absolute
 orientation divided by two. -/
 theorem volume_simplexHull_triple (a b c : Fin n) :
     volume (simplexHull x ({a, b, c} : Finset (Fin n))) =
       ENNReal.ofReal (|orient (x a) (x b) (x c)| / 2) := by
   let T : Triangle := ⟨x a, x b, x c⟩
-  have himage : x '' (({a, b, c} : Finset (Fin n)) : Set (Fin n)) =
-      ({x a, x b, x c} : Set Point2D) := by
-    rw [← Finset.coe_image]
-    simp
   have hreal : simplexHull x ({a, b, c} : Finset (Fin n)) = T.toSet := by
-    dsimp [simplexHull, T, Triangle.toSet]
-    rw [himage]
+    simpa [T] using simplexHull_triple_eq_triangle_toSet (x := x) a b c
   rw [hreal, volume_toSet]
   simp [T, Triangle.signedArea2]
 

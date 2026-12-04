@@ -4934,6 +4934,10 @@ builds it.
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.olerQuadrilateralRing_two_fan_regions
 
+/-- info: 'ComputationalGeometry.simplexHull_twoTriangles_eq_of_strictlyConvex' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.simplexHull_twoTriangles_eq_of_strictlyConvex
+
 /-- info: 'ComputationalGeometry.olerQuadrilateralRing_strictlyConvex_of_projection_bounds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.olerQuadrilateralRing_strictlyConvex_of_projection_bounds
@@ -5097,6 +5101,10 @@ builds it.
 /-- info: 'ComputationalGeometry.PlanarSimplicialComplex.volume_simplexHull_triple' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.PlanarSimplicialComplex.volume_simplexHull_triple
+
+/-- info: 'ComputationalGeometry.PlanarSimplicialComplex.simplexHull_triple_eq_triangle_toSet' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.PlanarSimplicialComplex.simplexHull_triple_eq_triangle_toSet
 
 /-- info: 'ComputationalGeometry.PlanarSimplicialComplex.olerFunctional_deleteBoundaryTriangle_of_local' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
