@@ -514,10 +514,21 @@ theorem exists_planarComplex_of_generalPositionTriangulation
     {n : ℕ} (x : Fin n → Point2D) (hn : 3 ≤ n) (hx : NoThreeCollinear x) :
     ∃ K : PlanarSimplicialComplex x,
       K.vertexIndices = Finset.univ ∧
-      K.realization = convexHull ℝ (Set.range x) := by
+      K.realization = convexHull ℝ (Set.range x) ∧
+      K.area = volume (convexHull ℝ (Set.range x)) := by
   classical
-  obtain ⟨G, _, hccw, hcover, hdisjoint, hunion, _, _⟩ :=
+  obtain ⟨G, _, hccw, hcover, hdisjoint, hunion, harea, _⟩ :=
     exists_triangulation_full x hn hx
+  have hverts_inj : Set.InjOn verts (G : Set (Fin n × Fin n × Fin n)) := by
+    intro t ht u hu huv
+    by_contra htu
+    have hsets : (triOf x t).toSet = (triOf x u).toSet := by
+      rw [triOf_toSet_eq, triOf_toSet_eq, huv]
+    obtain ⟨p, hp⟩ := exists_mem_interior_of_ccw (hccw t ht)
+    have hpu : p ∈ interior (triOf x u).toSet := by
+      rw [← hsets]
+      exact hp
+    exact Set.disjoint_left.mp (hdisjoint ht hu htu) hp hpu
   have hinj : Function.Injective x := by
     intro i j hij
     by_contra hne
@@ -581,7 +592,7 @@ theorem exists_planarComplex_of_generalPositionTriangulation
       rw [← hAt, ← hBu]
       simpa [simplexHull, triOf_toSet_eq] using hgeom
   let K := PlanarSimplicialComplex.ofTriangleFamily T hinj hcardT hAIT hinterT
-  refine ⟨K, ?_, ?_⟩
+  refine ⟨K, ?_, ?_, ?_⟩
   · ext i
     constructor
     · intro _
@@ -635,6 +646,17 @@ theorem exists_planarComplex_of_generalPositionTriangulation
       have hpA : p ∈ simplexHull x (verts t) := by
         simpa [simplexHull, triOf_toSet_eq] using hpT
       exact Set.mem_iUnion.mpr ⟨verts t, Set.mem_iUnion.mpr ⟨hface, hpA⟩⟩
+  · rw [PlanarSimplicialComplex.area_ofTriangleFamily]
+    calc
+      (∑ A ∈ T, volume (simplexHull x A)) =
+          ∑ t ∈ G, volume (simplexHull x (verts t)) := by
+        simpa [T] using (Finset.sum_image (s := G) (g := verts)
+          (f := fun A => volume (simplexHull x A)) hverts_inj)
+      _ = ∑ t ∈ G, volume (triOf x t).toSet := by
+        congr 1
+        ext t
+        simp [simplexHull, triOf_toSet_eq]
+      _ = volume (convexHull ℝ (Set.range x)) := harea
 
 /-- Strict convexity of the flip quadrilateral supplies affine independence
 for both replacement triangle faces. -/
