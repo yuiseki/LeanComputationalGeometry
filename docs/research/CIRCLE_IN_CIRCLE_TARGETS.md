@@ -494,3 +494,11 @@ faces, their third vertices are distinct and have opposite orientation signs. Th
 and axiom build, full root build (9,206 jobs), and four-library check (9,404 jobs with both audits
 and false-proposition rejection) also passed for these extraction results. Proving that the union
 is a convex quadrilateral and that flipping the diagonal preserves the complex remains open.
+
+The metric groundwork for the projection part of A4 now lives in `Distance.lean`. The identity
+`two_mul_dot_sub_sub` rewrites the edge-direction dot product using three squared distances, and
+`dot_sub_endpoint_strict_between` shows that a point distinct from both endpoints and no farther
+from either endpoint than the edge length projects strictly between them. Both theorems pass the
+public axiom audit and the full root build (9,205 jobs). Their application to third vertices of
+incident faces, convexity of the two-face union, and the edge-flip/minimality argument are still
+unproved.

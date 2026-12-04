@@ -417,3 +417,11 @@ including `Axioms.lean` passes all 9,204 jobs. No global Oler bound is claimed.
   with focused and full root builds (9,206 jobs) and the four-library joint check (9,404 jobs,
   both joint axiom audits, false proposition rejection). Convexity of the union, edge-flip
   validity, and the minimality comparison between diagonals remain.
+- `Distance.lean` now proves the polarization identity `two_mul_dot_sub_sub` and the reusable
+  `dot_sub_endpoint_strict_between`: when a point is distinct from both endpoints and is at most
+  the endpoint distance from each, its dot-product coordinate along the edge lies strictly inside
+  the endpoint interval. This is the projection-coordinate step needed to show that the third
+  vertices in A4 lie over the relative interior of a longest shared edge. Both public theorems
+  are included in `Axioms.lean`; the focused module and axiom audit, plus the full root build,
+  passed (9,205 jobs). The lemma has not yet been connected to the two incident faces, and no
+  convexity or edge-flip result is claimed.

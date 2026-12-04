@@ -49,6 +49,13 @@ def sqDist (a b : Point2D) : ℝ := (a.x - b.x) ^ 2 + (a.y - b.y) ^ 2
 theorem sqDist_eq_dot (a b : Point2D) : sqDist a b = dot (a - b) (a - b) := by
   simp only [sqDist, dot, x_sub, y_sub]; ring
 
+/-- The polarization identity expressing a dot product through three squared
+distances. -/
+theorem two_mul_dot_sub_sub (a b p : Point2D) :
+    2 * dot (p - a) (b - a) = sqDist p a + sqDist b a - sqDist p b := by
+  simp only [dot, sqDist, x_sub, y_sub]
+  ring
+
 theorem sqDist_comm (a b : Point2D) : sqDist a b = sqDist b a := by unfold sqDist; ring
 
 theorem sqDist_nonneg (a b : Point2D) : 0 ≤ sqDist a b := by unfold sqDist; positivity
@@ -82,6 +89,25 @@ theorem dist_eq_dist_iff_sqDist (a b c d : Point2D) :
     dist a b = dist c d ↔ sqDist a b = sqDist c d := by
   rw [← dist_sq_eq_sqDist, ← dist_sq_eq_sqDist]
   exact (pow_left_inj₀ dist_nonneg dist_nonneg two_ne_zero).symm
+
+/-- If `p` is no farther from either endpoint than the endpoints are from one
+another, and `p` is distinct from both endpoints, its projection coordinate
+along `a-b` lies strictly between the endpoint coordinates. -/
+theorem dot_sub_endpoint_strict_between {a b p : Point2D}
+    (hap : p ≠ a) (hbp : p ≠ b)
+    (hpa : dist p a ≤ dist a b) (hpb : dist p b ≤ dist a b) :
+    0 < dot (p - a) (b - a) ∧ dot (p - a) (b - a) < sqDist b a := by
+  have hpaSq : sqDist p a ≤ sqDist a b := (dist_le_dist_iff_sqDist p a a b).mp hpa
+  have hpbSq : sqDist p b ≤ sqDist a b := (dist_le_dist_iff_sqDist p b a b).mp hpb
+  have hsym : sqDist a b = sqDist b a := sqDist_comm a b
+  have hpaPos : 0 < sqDist p a := by
+    have hne : sqDist p a ≠ 0 := fun h => hap ((sqDist_eq_zero p a).mp h)
+    exact lt_of_le_of_ne (sqDist_nonneg p a) (Ne.symm hne)
+  have hpbPos : 0 < sqDist p b := by
+    have hne : sqDist p b ≠ 0 := fun h => hbp ((sqDist_eq_zero p b).mp h)
+    exact lt_of_le_of_ne (sqDist_nonneg p b) (Ne.symm hne)
+  have hid := two_mul_dot_sub_sub a b p
+  constructor <;> nlinarith [hid]
 
 /-- Comparing a distance with a radius `r ≥ 0` is comparing the squared distance with `r ^ 2`. -/
 theorem dist_lt_iff_sqDist {a b : Point2D} {r : ℝ} (hr : 0 ≤ r) :

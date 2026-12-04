@@ -1298,6 +1298,14 @@ builds it.
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.dist_sq_eq_sqDist
 
+/-- info: 'ComputationalGeometry.two_mul_dot_sub_sub' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.two_mul_dot_sub_sub
+
+/-- info: 'ComputationalGeometry.dot_sub_endpoint_strict_between' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.dot_sub_endpoint_strict_between
+
 /-- info: 'ComputationalGeometry.dist_lt_dist_iff_sqDist' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.dist_lt_dist_iff_sqDist
