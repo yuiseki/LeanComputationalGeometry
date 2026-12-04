@@ -225,6 +225,13 @@ finite face sets. -/
 def eulerCharacteristic : ℤ :=
   (K.vertices.card : ℤ) - K.edges.card + K.triangles.card
 
+/-- Weighted one-dimensional measure with each edge counted according to its
+number of incident triangles: `2 - e` copies of its length. This agrees with
+the perimeter convention in Folkman--Graham, including isolated edges. -/
+noncomputable def perimeter : ℝ :=
+  ∑ e ∈ K.edges,
+    ((2 - (K.incidentTriangles e).card : ℕ) : ℝ) * edgeLength (x := x) e
+
 /-- Removing an isolated one-dimensional face preserves the simplicial
 complex structure. The edge's endpoints remain as zero-dimensional faces by
 face closure. -/
@@ -304,6 +311,57 @@ theorem eulerCharacteristic_deleteIsolatedEdge
     have hpos : 0 < K.edges.card := Finset.card_pos.mpr ⟨e, he⟩
     omega)]
   ring_nf
+
+/-- Removing an edge incident to no triangles reduces the weighted perimeter
+by twice its length. -/
+theorem perimeter_deleteIsolatedEdge
+    (e : Finset (Fin n)) (he : e ∈ K.edges)
+    (hfree : ∀ t ∈ K.triangles, ¬ e ⊆ t) :
+    (K.deleteIsolatedEdge e he hfree).perimeter =
+      K.perimeter - 2 * edgeLength (x := x) e := by
+  classical
+  let L := K.deleteIsolatedEdge e he hfree
+  have htriangles : L.triangles = K.triangles := by
+    ext t
+    simp only [L, deleteIsolatedEdge, triangles, Finset.mem_filter, Finset.mem_erase]
+    constructor
+    · rintro ⟨⟨_, hmem⟩, hcard⟩
+      exact ⟨hmem, hcard⟩
+    · rintro ⟨hmem, hcard⟩
+      have hne : t ≠ e := by
+        intro h
+        have hcard' : t.card = e.card := congrArg Finset.card h
+        have hecard : e.card = 2 := (Finset.mem_filter.mp he).2
+        omega
+      exact ⟨⟨hne, hmem⟩, hcard⟩
+  have hincident : K.incidentTriangles e = ∅ := by
+    ext t
+    simp only [incidentTriangles, Finset.mem_filter]
+    constructor
+    · rintro ⟨ht, hsub⟩
+      simpa using (hfree t ht hsub)
+    · intro h
+      simp at h
+  have hedges : L.edges = K.edges.erase e := by
+    ext f
+    simp only [L, deleteIsolatedEdge, edges, Finset.mem_filter, Finset.mem_erase]
+    tauto
+  have hinci (f : Finset (Fin n)) : L.incidentTriangles f = K.incidentTriangles f := by
+    ext t
+    simp [incidentTriangles, htriangles]
+  rw [show (K.deleteIsolatedEdge e he hfree).perimeter = L.perimeter from rfl]
+  rw [perimeter, hedges]
+  simp only [hinci]
+  let weight := fun f : Finset (Fin n) =>
+    ((2 - (K.incidentTriangles f).card : ℕ) : ℝ) * edgeLength (x := x) f
+  change (∑ f ∈ K.edges.erase e, weight f) =
+    (∑ f ∈ K.edges, weight f) - 2 * edgeLength (x := x) e
+  have hsum : (∑ f ∈ K.edges.erase e, weight f) + weight e =
+      ∑ f ∈ K.edges, weight f := Finset.sum_erase_add K.edges weight he
+  have hweight : weight e = 2 * edgeLength (x := x) e := by
+    simp [weight, hincident]
+  rw [← hsum, hweight]
+  ring
 
 theorem mem_vertexIndices_of_mem_face {i : Fin n} {s : Finset (Fin n)}
     (hs : s ∈ K.faces) (hi : i ∈ s) : i ∈ K.vertexIndices := by
