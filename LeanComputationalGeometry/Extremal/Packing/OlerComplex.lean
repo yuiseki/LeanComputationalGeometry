@@ -310,6 +310,23 @@ theorem affineIndependent_finset_triple_of_orient
   apply affineIndependent_finset_triple (x := x) a b c hab hac hbc
   exact (orient_ne_zero_iff_affineIndependent (x a) (x b) (x c)).mp horient
 
+/-- Strict convexity of the flip quadrilateral supplies affine independence
+for both replacement triangle faces. -/
+theorem newFlipTriangles_affineIndependent
+    (a b c d : Fin n)
+    (hac : a ≠ c) (had : a ≠ d)
+    (hbc : b ≠ c) (hbd : b ≠ d) (hcd : c ≠ d)
+    (hSC : (olerQuadrilateralRing (x a) (x d) (x b) (x c)).StrictlyConvex) :
+    AffineIndependent ℝ (fun i : {i // i ∈ ({a, c, d} : Finset (Fin n))} => x i.1) ∧
+    AffineIndependent ℝ (fun i : {i // i ∈ ({b, c, d} : Finset (Fin n))} => x i.1) := by
+  have hno3 := olerQuadrilateralRing_noThreeCollinear a b c d hSC
+  have hACD : orient (x a) (x c) (x d) ≠ 0 :=
+    hno3 a c d (by simp) (by simp) (by simp) hac had hcd
+  have hBCD : orient (x b) (x c) (x d) ≠ 0 :=
+    hno3 b c d (by simp) (by simp) (by simp) hbc hbd hcd
+  exact ⟨affineIndependent_finset_triple_of_orient a c d hac had hcd hACD,
+    affineIndependent_finset_triple_of_orient b c d hbc hbd hcd hBCD⟩
+
 /-- A segment point lying on a different line through one endpoint must be
 that endpoint. This elementary fact handles the outer sides at the boundary
 of the first replacement triangle. -/
