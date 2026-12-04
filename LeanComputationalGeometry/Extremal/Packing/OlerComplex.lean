@@ -401,45 +401,31 @@ theorem edge_mem_of_supporting_midpoint
     K.face_closed hsFaces hpair (by simp)
   exact Finset.mem_filter.mpr ⟨hfacePair, hcardPair⟩
 
-/-- Every side of one enumerated convex hull cycle is an actual edge of any
-simplicial complex realizing the full convex hull. -/
-theorem hullChain_edges_mem
-    (K : PlanarSimplicialComplex x) (hn : 3 ≤ n)
-    (hnoThree : NoThreeCollinear x)
-    (hreal : K.realization = convexHull ℝ (Set.range x)) :
-    ∃ σ : Fin (hullCount x) → Fin n,
-      Function.Injective σ ∧
-      (∀ i : Fin (hullCount x), ∀ hi : i.val + 1 < hullCount x,
-        ({σ i, σ ⟨i.val + 1, hi⟩} : Finset (Fin n)) ∈ K.edges) ∧
-      ({σ ⟨hullCount x - 1, by have hh := three_le_hullCount hn hnoThree; omega⟩,
-        σ ⟨0, by have hh := three_le_hullCount hn hnoThree; omega⟩} : Finset (Fin n)) ∈ K.edges := by
-  obtain ⟨σ, hσ, hsupport, hclosing⟩ :=
-    hullChain_internal_edge_supports_configuration x hn hnoThree
-  refine ⟨σ, hσ, ?_, ?_⟩
-  · intro i hi
-    let j : Fin (hullCount x) := ⟨i.val + 1, hi⟩
-    have hij : i ≠ j := by
-      intro heq
-      have hval := congrArg Fin.val heq
-      simp [j] at hval
-    have hσij : σ i ≠ σ j := fun heq => hij (hσ heq)
-    exact edge_mem_of_supporting_midpoint K hσij hnoThree hreal
-      (fun k => hsupport i hi k)
-  · let last : Fin (hullCount x) := ⟨hullCount x - 1, by
-      have hh := three_le_hullCount hn hnoThree
-      omega⟩
-    let first : Fin (hullCount x) := ⟨0, by
-      have hh := three_le_hullCount hn hnoThree
-      omega⟩
-    have hlastNeFirst : last ≠ first := by
-      intro heq
-      have hval := congrArg Fin.val heq
-      simp [last, first] at hval
-      have hh := three_le_hullCount hn hnoThree
-      omega
-    have hσne : σ last ≠ σ first := fun heq => hlastNeFirst (hσ heq)
-    exact edge_mem_of_supporting_midpoint K hσne hnoThree hreal
-      (fun k => hclosing k)
+/-- Vertex-wise support by a line extends to the full realization when that
+realization is the convex hull of the indexed configuration. -/
+theorem realization_subset_halfplane_of_vertex_support
+    (K : PlanarSimplicialComplex x) {a b : Fin n}
+    (hreal : K.realization = convexHull ℝ (Set.range x))
+    (hsupport : ∀ i, 0 ≤ orient (x a) (x b) (x i)) :
+    K.realization ⊆ {p | 0 ≤ orient (x a) (x b) p} := by
+  let f := olerFlipCrossLinear (x b - x a)
+  have horient (z : Point2D) : orient (x a) (x b) z = f z - f (x a) := by
+    rw [orient_def, ← f.map_sub, olerFlipCrossLinear_apply]
+    rfl
+  have hvertices : Set.range x ⊆ {p | f (x a) ≤ f p} := by
+    rintro p ⟨i, rfl⟩
+    have h := hsupport i
+    rw [horient] at h
+    exact sub_nonneg.mp h
+  have hconvex : convexHull ℝ (Set.range x) ⊆ {p | f (x a) ≤ f p} :=
+    convexHull_min hvertices (convex_halfSpace_ge f.toLinearMap.isLinear (f (x a)))
+  rw [hreal]
+  intro p hp
+  have h := hconvex hp
+  change f (x a) ≤ f p at h
+  change 0 ≤ orient (x a) (x b) p
+  rw [horient]
+  linarith
 
 /-- If a point of a simplex lies strictly on one side of an edge line, then
 some vertex of the simplex lies strictly on that same side. -/
@@ -761,6 +747,60 @@ theorem incidentTriangles_card_eq_one_of_supportingEdge
         exact mul_pos_of_neg_of_neg hcNegative hdNegative
     linarith
   omega
+
+/-- Every side of one enumerated convex-hull cycle is an edge incident to
+exactly one triangle in a full simplicial triangulation of that hull. -/
+theorem hullChain_edges_mem
+    (K : PlanarSimplicialComplex x) (hn : 3 ≤ n)
+    (hnoThree : NoThreeCollinear x)
+    (hreal : K.realization = convexHull ℝ (Set.range x))
+    (hpositive : ∀ e ∈ K.edges, 0 < (K.incidentTriangles e).card) :
+    ∃ σ : Fin (hullCount x) → Fin n,
+      Function.Injective σ ∧
+      (∀ i : Fin (hullCount x), ∀ hi : i.val + 1 < hullCount x,
+        ({σ i, σ ⟨i.val + 1, hi⟩} : Finset (Fin n)) ∈ K.edges ∧
+          (K.incidentTriangles {σ i, σ ⟨i.val + 1, hi⟩}).card = 1) ∧
+      (({σ ⟨hullCount x - 1, by have hh := three_le_hullCount hn hnoThree; omega⟩,
+        σ ⟨0, by have hh := three_le_hullCount hn hnoThree; omega⟩} : Finset (Fin n)) ∈ K.edges ∧
+        (K.incidentTriangles {σ ⟨hullCount x - 1, by have hh := three_le_hullCount hn hnoThree; omega⟩,
+          σ ⟨0, by have hh := three_le_hullCount hn hnoThree; omega⟩}).card = 1) := by
+  obtain ⟨σ, hσ, hsupport, hclosing⟩ :=
+    hullChain_internal_edge_supports_configuration x hn hnoThree
+  refine ⟨σ, hσ, ?_, ?_⟩
+  · intro i hi
+    let j : Fin (hullCount x) := ⟨i.val + 1, hi⟩
+    have hij : i ≠ j := by
+      intro heq
+      have hval := congrArg Fin.val heq
+      simp [j] at hval
+    have hσij : σ i ≠ σ j := fun heq => hij (hσ heq)
+    have he := edge_mem_of_supporting_midpoint K hσij hnoThree hreal
+      (fun k => hsupport i hi k)
+    have hhalf := K.realization_subset_halfplane_of_vertex_support hreal
+      (fun k => hsupport i hi k)
+    have hone := K.incidentTriangles_card_eq_one_of_supportingEdge hσij he hnoThree
+      hhalf (hpositive _ he)
+    exact ⟨he, hone⟩
+  · let last : Fin (hullCount x) := ⟨hullCount x - 1, by
+      have hh := three_le_hullCount hn hnoThree
+      omega⟩
+    let first : Fin (hullCount x) := ⟨0, by
+      have hh := three_le_hullCount hn hnoThree
+      omega⟩
+    have hlastNeFirst : last ≠ first := by
+      intro heq
+      have hval := congrArg Fin.val heq
+      simp [last, first] at hval
+      have hh := three_le_hullCount hn hnoThree
+      omega
+    have hσne : σ last ≠ σ first := fun heq => hlastNeFirst (hσ heq)
+    have he := edge_mem_of_supporting_midpoint K hσne hnoThree hreal
+      (fun k => hclosing k)
+    have hhalf := K.realization_subset_halfplane_of_vertex_support hreal
+      (fun k => hclosing k)
+    have hone := K.incidentTriangles_card_eq_one_of_supportingEdge hσne he hnoThree
+      hhalf (hpositive _ he)
+    exact ⟨he, hone⟩
 
 /-- A triangle and an edge on the opposite side of one of its supporting
 diagonals meet only at their shared endpoint. The separating linear

@@ -4208,6 +4208,10 @@ builds it.
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.PlanarSimplicialComplex.edge_mem_of_supporting_midpoint
 
+/-- info: 'ComputationalGeometry.PlanarSimplicialComplex.realization_subset_halfplane_of_vertex_support' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.PlanarSimplicialComplex.realization_subset_halfplane_of_vertex_support
+
 /-- info: 'ComputationalGeometry.PlanarSimplicialComplex.hullChain_edges_mem' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.PlanarSimplicialComplex.hullChain_edges_mem

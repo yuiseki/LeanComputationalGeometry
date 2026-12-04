@@ -565,9 +565,11 @@ bridge: in a full convex-hull realization, a supported segment with no third
 collinear input point is an edge, using the simplicial face axiom and the
 supporting-face lemma. `PlanarSimplicialComplex.hullChain_edges_mem` combines
 both support proofs in one enumeration and proves that every consecutive and
-cyclic closing side is an edge of the triangulation. The exact incidence count
-of these edges and the classification of all one-triangle edges remain before
-the perimeter and Euler terms can be matched.
+cyclic closing side is an edge of the triangulation. Given the existing
+non-isolated-edge condition, it also proves that every hull side has exactly
+one incident triangle. Classifying every one-triangle edge as a hull side
+remains necessary to match the complex and hull perimeters and finish the
+Euler step.
 This is a local incidence lemma only; it does not yet establish that a proposed
 edge flip intersects every retained simplex in the required shared face, so the
 convex-hull perimeter/Euler specialization and numeric Oler bound remain open.
