@@ -5174,6 +5174,10 @@ builds it.
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.PlanarSimplicialComplex.olerFunctional_deleteLongestEdge_of_two_incident_of_minimality
 
+/-- info: 'ComputationalGeometry.PlanarSimplicialComplex.oler_global_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.PlanarSimplicialComplex.oler_global_bound
+
 /-- info: 'ComputationalGeometry.PlanarSimplicialComplex.not_subset_face_deleteInteriorEdgePair' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.PlanarSimplicialComplex.not_subset_face_deleteInteriorEdgePair

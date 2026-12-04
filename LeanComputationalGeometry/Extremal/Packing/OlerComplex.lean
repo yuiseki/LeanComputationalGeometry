@@ -2970,6 +2970,177 @@ theorem olerFunctional_deleteLongestEdge_of_two_incident_of_minimality
   · simpa [t, u] using hfunctional
 
 
+/-- Folkman--Graham's global inequality for a finite planar simplicial complex
+whose distinct indexed points are separated by at least one. The proof uses
+strong induction on the edge count and minimizes edge length among complexes
+preserving the six invariants needed by the flip. -/
+theorem oler_global_bound (K : PlanarSimplicialComplex x)
+    (hsep : ∀ i j, i ≠ j → 1 ≤ dist (x i) (x j)) :
+    (K.vertices.card : ℝ) ≤ K.olerFunctional := by
+  classical
+  suffices hstrong : ∀ m : ℕ, ∀ L : PlanarSimplicialComplex x,
+      L.edges.card = m → (L.vertices.card : ℝ) ≤ L.olerFunctional by
+    exact hstrong K.edges.card K rfl
+  intro m
+  induction m using Nat.strong_induction_on with
+  | h m ih =>
+    intro L hm
+    by_cases hm0 : m = 0
+    · subst m
+      have hedges : L.edges = ∅ := Finset.card_eq_zero.mp hm0
+      have htriangles : L.triangles = ∅ := by
+        rw [Finset.eq_empty_iff_forall_notMem]
+        intro t ht
+        have htc : t.card = 3 := (Finset.mem_filter.mp ht).2
+        obtain ⟨a, ha, b, hb, c, hc, hab, hac, hbc⟩ :=
+          Finset.two_lt_card.mp (by omega : 2 < t.card)
+        have hsub : ({a, b} : Finset (Fin n)) ⊆ t := by
+          intro i hi
+          simp only [Finset.mem_insert, Finset.mem_singleton] at hi
+          rcases hi with rfl | rfl
+          · exact ha
+          · exact hb
+        have hedge := L.edge_face_of_triangle ht hsub (by simp [hab])
+        simp [hedges] at hedge
+      simp [olerFunctional, PlanarSimplicialComplex.area,
+        PlanarSimplicialComplex.perimeter, eulerCharacteristic, hedges, htriangles]
+    · have hmpos : 0 < m := by omega
+      obtain ⟨M, hidx, hreal, hedgeCount, harea, hperim, heuler, hmin⟩ :=
+        L.exists_min_edgeLengthSum_with_invariants
+      have hminM : ∀ N : PlanarSimplicialComplex x,
+          N.vertexIndices = M.vertexIndices → N.realization = M.realization →
+          N.edges.card = M.edges.card → N.area = M.area →
+          N.perimeter = M.perimeter → N.eulerCharacteristic = M.eulerCharacteristic →
+          M.edgeLengthSum ≤ N.edgeLengthSum := by
+        intro N hNidx hNreal hNedges hNarea hNperim hNeuler
+        apply hmin N
+        · exact hNidx.trans hidx
+        · exact hNreal.trans hreal
+        · exact hNedges.trans hedgeCount
+        · exact hNarea.trans harea
+        · exact hNperim.trans hperim
+        · exact hNeuler.trans heuler
+      have hsepM : ∀ i j, i ≠ j → 1 ≤ dist (x i) (x j) := hsep
+      have hlenM : ∀ f ∈ M.edges, 1 ≤ edgeLength (x := x) f := by
+        intro f hf
+        obtain ⟨a, b, hab, rfl, hdist⟩ :=
+          edgeLength_eq_dist (x := x) (Finset.mem_filter.mp hf).2
+        rw [hdist]
+        exact hsepM a b hab
+      have hMcard : M.edges.card = m := by rw [hedgeCount, hm]
+      have hMnonempty : M.edges.Nonempty := by
+        apply Finset.card_pos.mp
+        rw [hMcard]
+        exact hmpos
+      obtain ⟨e, he, hmax⟩ := M.exists_longest_edge hMnonempty
+      have hincBound := M.incidentTriangles_card_le_two
+        (M.card_eq_two_of_mem_edges he)
+      have hincCases : (M.incidentTriangles e).card = 0 ∨
+          (M.incidentTriangles e).card = 1 ∨ (M.incidentTriangles e).card = 2 := by
+        omega
+      have hMbound : (M.vertices.card : ℝ) ≤ M.olerFunctional := by
+        rcases hincCases with hzero | hboundary | hinterior
+        · obtain ⟨hfree, hfunc⟩ := M.olerFunctional_deleteLongestEdge_of_zero_incidence
+            e he hzero (hlenM e he)
+          let D := M.deleteIsolatedEdge e he hfree
+          have hvertices : D.vertices = M.vertices := by
+            have hecard : e.card = 2 := M.card_eq_two_of_mem_edges he
+            ext v
+            simp only [D, PlanarSimplicialComplex.vertices,
+              PlanarSimplicialComplex.deleteIsolatedEdge,
+              Finset.mem_filter, Finset.mem_erase]
+            constructor
+            · rintro ⟨⟨hne, hmem⟩, hcard⟩
+              exact ⟨hmem, hcard⟩
+            · rintro ⟨hmem, hcard⟩
+              refine ⟨⟨?_, hmem⟩, hcard⟩
+              intro hve
+              have := congrArg Finset.card hve
+              omega
+          have hedgesD : D.edges = M.edges.erase e := by
+            ext f
+            simp only [D, PlanarSimplicialComplex.edges,
+              PlanarSimplicialComplex.deleteIsolatedEdge,
+              Finset.mem_filter, Finset.mem_erase, and_assoc]
+          have hDsmall : D.edges.card < m := by
+            rw [hedgesD, Finset.card_erase_of_mem he, hMcard]
+            omega
+          have hDind := ih D.edges.card hDsmall D rfl
+          calc
+            (M.vertices.card : ℝ) = (D.vertices.card : ℝ) := by rw [hvertices]
+            _ ≤ D.olerFunctional := hDind
+            _ ≤ M.olerFunctional := hfunc
+        · obtain ⟨t, hinc⟩ := Finset.card_eq_one.mp hboundary
+          have ht : t ∈ M.triangles := by
+            have ht' : t ∈ M.incidentTriangles e := by rw [hinc]; simp
+            exact (Finset.mem_filter.mp ht').1
+          have hinc' : M.incidentTriangles e = {t} := hinc
+          have hfunc := M.olerFunctional_deleteBoundaryTriangle_of_longestEdge
+            e t he ht hinc' hlenM hmax
+          let D := M.deleteBoundaryTriangle e t he ht hinc'
+          have hvertices : D.vertices = M.vertices := by
+            have hecard : e.card = 2 := M.card_eq_two_of_mem_edges he
+            have htcard : t.card = 3 := (Finset.mem_filter.mp ht).2
+            ext v
+            simp only [D, PlanarSimplicialComplex.vertices,
+              PlanarSimplicialComplex.deleteBoundaryTriangle,
+              Finset.mem_filter, Finset.mem_erase]
+            constructor
+            · rintro ⟨⟨hneT, hneE, hmem⟩, hcard⟩
+              exact ⟨hmem, hcard⟩
+            · rintro ⟨hmem, hcard⟩
+              refine ⟨⟨?_, ?_, hmem⟩, hcard⟩
+              · intro hvT
+                have := congrArg Finset.card hvT
+                omega
+              · intro hvE
+                have := congrArg Finset.card hvE
+                omega
+          have hedgesD : D.edges = M.edges.erase e := by
+            ext f
+            have hecard : e.card = 2 := M.card_eq_two_of_mem_edges he
+            have htcard : t.card = 3 := (Finset.mem_filter.mp ht).2
+            simp only [D, PlanarSimplicialComplex.edges,
+              PlanarSimplicialComplex.deleteBoundaryTriangle,
+              Finset.mem_filter, Finset.mem_erase]
+            simp only [and_assoc]
+            constructor
+            · rintro ⟨_, hneE, hmem, hcard⟩
+              exact ⟨hneE, hmem, hcard⟩
+            · rintro ⟨hneE, hmem, hcard⟩
+              exact ⟨by
+                intro hft
+                have := congrArg Finset.card hft
+                omega, hneE, hmem, hcard⟩
+          have hDsmall : D.edges.card < m := by
+            rw [hedgesD, Finset.card_erase_of_mem he, hMcard]
+            omega
+          have hDind := ih D.edges.card hDsmall D rfl
+          calc
+            (M.vertices.card : ℝ) = (D.vertices.card : ℝ) := by rw [hvertices]
+            _ ≤ D.olerFunctional := hDind
+            _ ≤ M.olerFunctional := hfunc
+        · obtain ⟨a, b, c, d, ht, hu, hinc, heq, hfunc⟩ :=
+            M.olerFunctional_deleteLongestEdge_of_two_incident_of_minimality
+              e he hinterior hlenM hmax hminM
+          let D := M.deleteInteriorEdgePair e {a, b, c} {a, b, d} he ht hu hinc
+          obtain ⟨hvertices, hedgesD, _⟩ :=
+            M.faces_deleteInteriorEdgePair e {a, b, c} {a, b, d} he ht hu hinc
+          have hDsmall : D.edges.card < m := by
+            rw [hedgesD, Finset.card_erase_of_mem he, hMcard]
+            omega
+          have hDind := ih D.edges.card hDsmall D rfl
+          calc
+            (M.vertices.card : ℝ) = (D.vertices.card : ℝ) := by rw [hvertices]
+            _ ≤ D.olerFunctional := hDind
+            _ ≤ M.olerFunctional := hfunc
+      have hvertsLM : L.vertices = M.vertices :=
+        vertices_eq_of_vertexIndices_eq (K := L) M hidx.symm
+      have hfuncLM : L.olerFunctional = M.olerFunctional := by
+        simp [olerFunctional, harea, hperim, heuler]
+      rw [hvertsLM, hfuncLM]
+      exact hMbound
+
 
 end PlanarSimplicialComplex
 
