@@ -756,16 +756,25 @@ as one side of a cyclic hull-chain polygon. The midpoint lies on the polygon
 boundary; the support half-plane and no-three-collinear condition force both
 edge endpoints onto that same hull side. -/
 theorem singleIncidentEdge_is_hullSide
+    (σ : Fin (hullCount x) → Fin n)
+    (hσ : Function.Injective σ)
+    (hσhull : convexHull ℝ (Set.range (x ∘ σ)) = convexHull ℝ (Set.range x))
+    (hn : 3 ≤ n) (hnoThree : NoThreeCollinear x)
+    (hsupport : ∀ i : Fin (hullCount x), ∀ hi : i.val + 1 < hullCount x,
+      ∀ k : Fin n, 0 ≤ orient (x (σ i)) (x (σ ⟨i.val + 1, hi⟩)) (x k))
+    (hclosing : ∀ k : Fin n, 0 ≤ orient
+      (x (σ ⟨hullCount x - 1, by
+        have hh := three_le_hullCount hn hnoThree; omega⟩))
+      (x (σ ⟨0, by have hh := three_le_hullCount hn hnoThree; omega⟩)) (x k))
+    (hSC : (⟨hullCount x, fun i => x (σ i)⟩ : RawPolygon).StrictlyConvex)
+    (hLC : (⟨hullCount x, fun i => x (σ i)⟩ : RawPolygon).LocallyConvex)
     {a b : Fin n} (hab : a ≠ b)
     (he : ({a, b} : Finset (Fin n)) ∈ K.edges)
     (hreal : K.realization = convexHull ℝ (Set.range x))
-    (hcard : (K.incidentTriangles {a, b}).card = 1)
-    (hn : 3 ≤ n) (hnoThree : NoThreeCollinear x) :
-    ∃ σ : Fin (hullCount x) → Fin n, ∃ i : Fin (hullCount x),
+    (hcard : (K.incidentTriangles {a, b}).card = 1) :
+    ∃ i : Fin (hullCount x),
       ({a, b} : Finset (Fin n)) = {σ i, σ (⟨(i.val + 1) % hullCount x,
         Nat.mod_lt _ (by have h := three_le_hullCount hn hnoThree; omega)⟩)} := by
-  obtain ⟨σ, hσ, hσhull, hsupport, hclosing, hSC, hLC⟩ :=
-    exists_strictlyConvexRawPolygon_of_hullChain x hn hnoThree
   let P : RawPolygon := ⟨hullCount x, fun i => x (σ i)⟩
   have hcount : 3 ≤ P.n := by simpa [P] using three_le_hullCount hn hnoThree
   let p : Point2D := (1 / 2 : ℝ) • (x a + x b)
@@ -849,7 +858,7 @@ theorem singleIncidentEdge_is_hullSide
       omega
     · have heq : i.val + 1 = P.n := by omega
       simp [heq]
-  refine ⟨σ, i, ?_⟩
+  refine ⟨i, ?_⟩
   rw [← hnextMod]
   rcases ha with ha | ha <;> rcases hb with hb | hb
   · exact False.elim (hab (ha.trans hb.symm))
