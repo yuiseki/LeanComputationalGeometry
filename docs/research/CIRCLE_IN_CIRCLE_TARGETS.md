@@ -466,4 +466,8 @@ the pairwise negative-product lemma. This proves the 0/1/2 upper bound for incid
 the stronger boundary/interior classification and its use in the deletion induction remain open.
 Area/perimeter change formulas, finite minimum-complex construction, edge flip, induction, and
 convex-hull specialization remain unproved. In particular, the area sum is not yet proved equal
-to the measure of the realization.
+to the measure of the realization. Commit `1869c9d` passed the focused module and axiom-audit
+build, the full root build (9,206 jobs), and the four-library joint check (9,404 jobs), including
+both joint axiom audits and rejection of the false proposition. The joint run matched Lean
+`v4.35.0` and Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`; `LEAN_NUM_THREADS=1` kept it
+within the required 8 GiB/no-swap/400% CPU scope.

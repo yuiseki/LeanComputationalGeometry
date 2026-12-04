@@ -389,3 +389,12 @@ including `Axioms.lean` passes all 9,204 jobs. No global Oler bound is claimed.
   `Joint`, `Joint.Axioms`, `JointWorld`, and `JointWorld.Axioms` built successfully (9,403 jobs),
   and the deliberately false proposition was rejected. The run used the required bounded scope and
   its generated project is under ignored `.lake/joint-check-0cdac12/`.
+- At commit `1869c9d`, `PlanarSimplicialComplex.incidentTriangles_card_le_two` was added. It
+  selects each triangle's unique third vertex, derives pairwise opposite orientation labels from
+  exact face intersections, and proves the at-most-two incidence bound using the existing finite
+  sign lemma. The theorem is registered in `Axioms.lean`; the focused module build and axiom audit
+  passed, followed by the full root build (9,206 jobs). The four-library check also passed all
+  9,404 jobs, including `Joint.Axioms`, `JointWorld.Axioms`, and rejection of the deliberately
+  false proposition. The check matched Lean `v4.35.0` and Mathlib
+  `56a005855ea17e0b0958f73ec801ae140b0a1679`; it required `LEAN_NUM_THREADS=1` under the required
+  8 GiB/no-swap/400% CPU scope to avoid an earlier OOM-killed run.
