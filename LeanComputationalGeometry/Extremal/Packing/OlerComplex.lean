@@ -1732,6 +1732,146 @@ theorem vertexIndices_flipInteriorEdgePairComplex
         exact hsingletonIndex houter.2.2.2
   exact Finset.Subset.antisymm hback hforward
 
+/-- The edge-flipped complex has the same geometric realization. The old
+fan is covered by the new fan, and every retained or added subface lies in
+one of those regions. -/
+theorem realization_flipInteriorEdgePairComplex
+    (a b c d : Fin n)
+    (hab : a ≠ b) (hac : a ≠ c) (had : a ≠ d)
+    (hbc : b ≠ c) (hbd : b ≠ d) (hcd : c ≠ d)
+    (he : ({a, b} : Finset (Fin n)) ∈ K.edges)
+    (ht : ({a, b, c} : Finset (Fin n)) ∈ K.triangles)
+    (hu : ({a, b, d} : Finset (Fin n)) ∈ K.triangles)
+    (hinc : K.incidentTriangles {a, b} =
+      {({a, b, c} : Finset (Fin n)), {a, b, d}})
+    (hnotcd : ({c, d} : Finset (Fin n)) ∉ K.edges)
+    (hSC : (olerQuadrilateralRing (x a) (x d) (x b) (x c)).StrictlyConvex) :
+    (K.flipInteriorEdgePairComplex a b c d hab hac had hbc hbd hcd
+      he ht hu hinc hnotcd hSC).realization = K.realization := by
+  classical
+  let L := K.deleteInteriorEdgePair {a, b} {a, b, c} {a, b, d} he ht hu hinc
+  let M := K.flipInteriorEdgePairComplex a b c d hab hac had hbc hbd hcd
+    he ht hu hinc hnotcd hSC
+  let A := ({a, c, d} : Finset (Fin n))
+  let B := ({b, c, d} : Finset (Fin n))
+  let FA := A.powerset.erase ∅
+  let FB := B.powerset.erase ∅
+  have hLM : L.faces ⊆ M.faces := by
+    intro s hs
+    change s ∈ L.faces ∪ _
+    exact Finset.mem_union.mpr (Or.inl hs)
+  have hAinM : A ∈ M.faces := by
+    change A ∈ L.faces ∪ (FA ∪ FB)
+    apply Finset.mem_union.mpr
+    right
+    apply Finset.mem_union.mpr
+    left
+    change A ∈ A.powerset.erase ∅
+    apply Finset.mem_erase.mpr
+    exact ⟨by simp [A], Finset.mem_powerset_self A⟩
+  have hBinM : B ∈ M.faces := by
+    change B ∈ L.faces ∪ (FA ∪ FB)
+    apply Finset.mem_union.mpr
+    right
+    apply Finset.mem_union.mpr
+    right
+    change B ∈ B.powerset.erase ∅
+    apply Finset.mem_erase.mpr
+    exact ⟨by simp [B], Finset.mem_powerset_self B⟩
+  have hcaseM (s : Finset (Fin n)) (hs : s ∈ M.faces) :
+      s ∈ L.faces ∨ s ⊆ A ∨ s ⊆ B := by
+    change s ∈ L.faces ∪ _ at hs
+    rcases Finset.mem_union.mp hs with hsL | hsNew
+    · exact Or.inl hsL
+    · rcases Finset.mem_union.mp hsNew with hsA | hsB
+      · exact Or.inr (Or.inl (Finset.mem_powerset.mp (Finset.mem_erase.mp hsA).2))
+      · exact Or.inr (Or.inr (Finset.mem_powerset.mp (Finset.mem_erase.mp hsB).2))
+  have hcaseK (s : Finset (Fin n)) (hs : s ∈ K.faces) :
+      s ∈ L.faces ∨ s = {a, b} ∨ s = {a, b, c} ∨ s = {a, b, d} := by
+    by_cases hE : s = ({a, b} : Finset (Fin n))
+    · exact Or.inr (Or.inl hE)
+    · by_cases hT : s = ({a, b, c} : Finset (Fin n))
+      · exact Or.inr (Or.inr (Or.inl hT))
+      · by_cases hU : s = ({a, b, d} : Finset (Fin n)
+        )
+        · exact Or.inr (Or.inr (Or.inr hU))
+        · apply Or.inl
+          change s ∈ (((K.faces.erase {a, b}).erase {a, b, c}).erase {a, b, d})
+          simp only [Finset.mem_erase]
+          exact ⟨hU, hT, hE, hs⟩
+  have hfan := simplexHull_twoTriangles_eq_of_strictlyConvex x a b c d hSC
+  have hedgeSub : ({a, b} : Finset (Fin n)) ⊆ {a, b, c} := by
+    intro i hi
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hi ⊢
+    rcases hi with hi | hi
+    · simp [hi]
+    · simp [hi]
+  have hedgeMono : simplexHull x ({a, b} : Finset (Fin n)) ⊆
+      simplexHull x ({a, b, c} : Finset (Fin n)) := by
+    unfold simplexHull
+    apply convexHull_mono
+    rintro p ⟨i, hi, rfl⟩
+    exact ⟨i, hedgeSub hi, rfl⟩
+  apply Set.ext
+  intro p
+  simp only [realization, Set.mem_iUnion]
+  constructor
+  · rintro ⟨s, hs, hp⟩
+    rcases hcaseM s hs with hsL | hsA | hsB
+    · have hsK : s ∈ K.faces := by
+        change s ∈ (((K.faces.erase {a, b}).erase {a, b, c}).erase {a, b, d}) at hsL
+        simp only [Finset.mem_erase] at hsL
+        exact hsL.2.2.2
+      exact ⟨s, hsK, hp⟩
+    · have hmono : simplexHull x s ⊆ simplexHull x A := by
+        unfold simplexHull
+        apply convexHull_mono
+        rintro q ⟨i, hi, rfl⟩
+        exact ⟨i, hsA hi, rfl⟩
+      have hpOld : p ∈ simplexHull x ({a, b, c} : Finset (Fin n)) ∪
+          simplexHull x ({a, b, d} : Finset (Fin n)) := by
+        rw [hfan]
+        exact Or.inl (hmono hp)
+      rcases hpOld with hpT | hpU
+      · exact ⟨{a, b, c}, K.triangle_mem_faces ht, hpT⟩
+      · exact ⟨{a, b, d}, K.triangle_mem_faces hu, hpU⟩
+    · have hmono : simplexHull x s ⊆ simplexHull x B := by
+        unfold simplexHull
+        apply convexHull_mono
+        rintro q ⟨i, hi, rfl⟩
+        exact ⟨i, hsB hi, rfl⟩
+      have hpOld : p ∈ simplexHull x ({a, b, c} : Finset (Fin n)) ∪
+          simplexHull x ({a, b, d} : Finset (Fin n)) := by
+        rw [hfan]
+        exact Or.inr (hmono hp)
+      rcases hpOld with hpT | hpU
+      · exact ⟨{a, b, c}, K.triangle_mem_faces ht, hpT⟩
+      · exact ⟨{a, b, d}, K.triangle_mem_faces hu, hpU⟩
+  · rintro ⟨s, hs, hp⟩
+    rcases hcaseK s hs with hsL | hsE | hsT | hsU
+    · exact ⟨s, hLM hsL, hp⟩
+    · have hpEdge : p ∈ simplexHull x ({a, b} : Finset (Fin n)) := by
+        simpa [hsE] using hp
+      have hpOld : p ∈ simplexHull x ({a, b, c} : Finset (Fin n)) ∪
+          simplexHull x ({a, b, d} : Finset (Fin n)) :=
+        Or.inl (hedgeMono hpEdge)
+      rw [hfan] at hpOld
+      rcases hpOld with hpA | hpB
+      · exact ⟨A, hAinM, hpA⟩
+      · exact ⟨B, hBinM, hpB⟩
+    · have hpOld : p ∈ simplexHull x ({a, b, c} : Finset (Fin n)) ∪
+          simplexHull x ({a, b, d} : Finset (Fin n)) := Or.inl (hsT ▸ hp)
+      rw [hfan] at hpOld
+      rcases hpOld with hpA | hpB
+      · exact ⟨A, hAinM, hpA⟩
+      · exact ⟨B, hBinM, hpB⟩
+    · have hpOld : p ∈ simplexHull x ({a, b, c} : Finset (Fin n)) ∪
+          simplexHull x ({a, b, d} : Finset (Fin n)) := Or.inr (hsU ▸ hp)
+      rw [hfan] at hpOld
+      rcases hpOld with hpA | hpB
+      · exact ⟨A, hAinM, hpA⟩
+      · exact ⟨B, hBinM, hpB⟩
+
 /-- A triangle incident to a longest edge satisfies the local Oler estimate
 when all edges have length at least one. The perimeter correction is the sum
 of the other two side lengths, and the face measure is its Euclidean area. -/

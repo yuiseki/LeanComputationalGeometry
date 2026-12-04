@@ -5314,6 +5314,10 @@ builds it.
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.PlanarSimplicialComplex.vertexIndices_flipInteriorEdgePairComplex
 
+/-- info: 'ComputationalGeometry.PlanarSimplicialComplex.realization_flipInteriorEdgePairComplex' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.PlanarSimplicialComplex.realization_flipInteriorEdgePairComplex
+
 /-- info: 'ComputationalGeometry.PlanarSimplicialComplex.exists_min_edgeLengthSum_with_invariants' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.PlanarSimplicialComplex.exists_min_edgeLengthSum_with_invariants
