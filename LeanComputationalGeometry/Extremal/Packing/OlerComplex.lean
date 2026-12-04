@@ -181,8 +181,12 @@ theorem hullChain_internal_edge_supports_configuration
     (hnoThree : NoThreeCollinear x) :
     ∃ σ : Fin (hullCount x) → Fin n,
       Function.Injective σ ∧
-      ∀ i : Fin (hullCount x), ∀ hi : i.val + 1 < hullCount x, ∀ k : Fin n,
-        0 ≤ orient (x (σ i)) (x (σ ⟨i.val + 1, hi⟩)) (x k) := by
+      (∀ i : Fin (hullCount x), ∀ hi : i.val + 1 < hullCount x, ∀ k : Fin n,
+        0 ≤ orient (x (σ i)) (x (σ ⟨i.val + 1, hi⟩)) (x k)) ∧
+      (∀ k : Fin n,
+        0 ≤ orient (x (σ ⟨hullCount x - 1,
+            by have hh := three_le_hullCount hn hnoThree; omega⟩))
+          (x (σ ⟨0, by have hh := three_le_hullCount hn hnoThree; omega⟩)) (x k)) := by
   obtain ⟨σ, hσ, hchain, hhull⟩ := exists_hull_chain x hn hnoThree
   obtain ⟨τ, hτ, hseq⟩ := ConvexChain.exists_seq (three_le_hullCount hn hnoThree) hchain
   let ρ : Fin (hullCount x) → Fin n := σ ∘ τ
@@ -197,7 +201,7 @@ theorem hullChain_internal_edge_supports_configuration
       exact ⟨j, rfl⟩
   have hρhull : convexHull ℝ (Set.range (x ∘ ρ)) = convexHull ℝ (Set.range x) := by
     rw [hρrange, hhull]
-  refine ⟨ρ, ?_, ?_⟩
+  refine ⟨ρ, ?_, ?_, ?_⟩
   · intro i j hij
     exact hτ (hσ hij)
   · intro i hi k
@@ -234,39 +238,13 @@ theorem hullChain_internal_edge_supports_configuration
     change 0 ≤ orient A B (x k)
     rw [horient]
     linarith
-
-/-- The closing side of the strictly convex hull-chain enumeration supports
-the full input configuration as well. -/
-theorem hullChain_closing_edge_supports_configuration
-    {n : ℕ} (x : Fin n → Point2D) (hn : 3 ≤ n)
-    (hnoThree : NoThreeCollinear x) :
-    ∃ σ : Fin (hullCount x) → Fin n,
-      Function.Injective σ ∧
-      ∀ k : Fin n,
-        0 ≤ orient (x (σ ⟨hullCount x - 1,
-            by have hh := three_le_hullCount hn hnoThree; omega⟩))
-          (x (σ ⟨0, by have hh := three_le_hullCount hn hnoThree; omega⟩)) (x k) := by
-  have hcount : 3 ≤ hullCount x := three_le_hullCount hn hnoThree
-  obtain ⟨σ, hσ, hchain, hhull⟩ := exists_hull_chain x hn hnoThree
-  obtain ⟨τ, hτ, hseq⟩ := ConvexChain.exists_seq (three_le_hullCount hn hnoThree) hchain
-  let ρ : Fin (hullCount x) → Fin n := σ ∘ τ
-  have hτsurj : Function.Surjective τ := Finite.surjective_of_injective hτ
-  have hρrange : Set.range (x ∘ ρ) = Set.range (x ∘ σ) := by
-    ext p
-    constructor
-    · rintro ⟨i, rfl⟩
-      exact ⟨τ i, rfl⟩
-    · rintro ⟨i, rfl⟩
-      obtain ⟨j, rfl⟩ := hτsurj i
-      exact ⟨j, rfl⟩
-  have hρhull : convexHull ℝ (Set.range (x ∘ ρ)) = convexHull ℝ (Set.range x) := by
-    rw [hρrange, hhull]
-  refine ⟨ρ, ?_, ?_⟩
-  · intro i j hij
-    exact hτ (hσ hij)
   · intro k
-    let last : Fin (hullCount x) := ⟨hullCount x - 1, by omega⟩
-    let first : Fin (hullCount x) := ⟨0, by omega⟩
+    let last : Fin (hullCount x) := ⟨hullCount x - 1, by
+      have hh := three_le_hullCount hn hnoThree
+      omega⟩
+    let first : Fin (hullCount x) := ⟨0, by
+      have hh := three_le_hullCount hn hnoThree
+      omega⟩
     let A := x (ρ last)
     let B := x (ρ first)
     let f := olerFlipCrossLinear (B - A)
@@ -306,6 +284,20 @@ theorem hullChain_closing_edge_supports_configuration
     change 0 ≤ orient A B (x k)
     rw [horient]
     linarith
+
+/-- The closing side of the strictly convex hull-chain enumeration supports
+the full input configuration as well. -/
+theorem hullChain_closing_edge_supports_configuration
+    {n : ℕ} (x : Fin n → Point2D) (hn : 3 ≤ n)
+    (hnoThree : NoThreeCollinear x) :
+    ∃ σ : Fin (hullCount x) → Fin n,
+      Function.Injective σ ∧
+      ∀ k : Fin n,
+        0 ≤ orient (x (σ ⟨hullCount x - 1,
+            by have hh := three_le_hullCount hn hnoThree; omega⟩))
+          (x (σ ⟨0, by have hh := three_le_hullCount hn hnoThree; omega⟩)) (x k) := by
+  obtain ⟨σ, hσ, _, hclosing⟩ := hullChain_internal_edge_supports_configuration x hn hnoThree
+  exact ⟨σ, hσ, hclosing⟩
 
 /-- A strict midpoint on a supporting line of a full convex-hull realization
 forces the two support vertices to be an edge of its simplicial complex. -/
@@ -409,27 +401,45 @@ theorem edge_mem_of_supporting_midpoint
     K.face_closed hsFaces hpair (by simp)
   exact Finset.mem_filter.mpr ⟨hfacePair, hcardPair⟩
 
-/-- Every nonclosing side of the enumerated convex hull chain is an actual
-edge of any simplicial complex realizing the full convex hull. -/
-theorem hullChain_internal_edges_mem
+/-- Every side of one enumerated convex hull cycle is an actual edge of any
+simplicial complex realizing the full convex hull. -/
+theorem hullChain_edges_mem
     (K : PlanarSimplicialComplex x) (hn : 3 ≤ n)
     (hnoThree : NoThreeCollinear x)
     (hreal : K.realization = convexHull ℝ (Set.range x)) :
     ∃ σ : Fin (hullCount x) → Fin n,
       Function.Injective σ ∧
-      ∀ i : Fin (hullCount x), ∀ hi : i.val + 1 < hullCount x,
-        ({σ i, σ ⟨i.val + 1, hi⟩} : Finset (Fin n)) ∈ K.edges := by
-  obtain ⟨σ, hσ, hsupport⟩ := hullChain_internal_edge_supports_configuration x hn hnoThree
-  refine ⟨σ, hσ, ?_⟩
-  intro i hi
-  let j : Fin (hullCount x) := ⟨i.val + 1, hi⟩
-  have hij : i ≠ j := by
-    intro heq
-    have hval := congrArg Fin.val heq
-    simp [j] at hval
-  have hσij : σ i ≠ σ j := fun heq => hij (hσ heq)
-  exact edge_mem_of_supporting_midpoint K hσij hnoThree hreal
-    (fun k => hsupport i hi k)
+      (∀ i : Fin (hullCount x), ∀ hi : i.val + 1 < hullCount x,
+        ({σ i, σ ⟨i.val + 1, hi⟩} : Finset (Fin n)) ∈ K.edges) ∧
+      ({σ ⟨hullCount x - 1, by have hh := three_le_hullCount hn hnoThree; omega⟩,
+        σ ⟨0, by have hh := three_le_hullCount hn hnoThree; omega⟩} : Finset (Fin n)) ∈ K.edges := by
+  obtain ⟨σ, hσ, hsupport, hclosing⟩ :=
+    hullChain_internal_edge_supports_configuration x hn hnoThree
+  refine ⟨σ, hσ, ?_, ?_⟩
+  · intro i hi
+    let j : Fin (hullCount x) := ⟨i.val + 1, hi⟩
+    have hij : i ≠ j := by
+      intro heq
+      have hval := congrArg Fin.val heq
+      simp [j] at hval
+    have hσij : σ i ≠ σ j := fun heq => hij (hσ heq)
+    exact edge_mem_of_supporting_midpoint K hσij hnoThree hreal
+      (fun k => hsupport i hi k)
+  · let last : Fin (hullCount x) := ⟨hullCount x - 1, by
+      have hh := three_le_hullCount hn hnoThree
+      omega⟩
+    let first : Fin (hullCount x) := ⟨0, by
+      have hh := three_le_hullCount hn hnoThree
+      omega⟩
+    have hlastNeFirst : last ≠ first := by
+      intro heq
+      have hval := congrArg Fin.val heq
+      simp [last, first] at hval
+      have hh := three_le_hullCount hn hnoThree
+      omega
+    have hσne : σ last ≠ σ first := fun heq => hlastNeFirst (hσ heq)
+    exact edge_mem_of_supporting_midpoint K hσne hnoThree hreal
+      (fun k => hclosing k)
 
 /-- If a point of a simplex lies strictly on one side of an edge line, then
 some vertex of the simplex lies strictly on that same side. -/

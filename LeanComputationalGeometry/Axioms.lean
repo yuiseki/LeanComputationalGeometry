@@ -4208,9 +4208,9 @@ builds it.
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.PlanarSimplicialComplex.edge_mem_of_supporting_midpoint
 
-/-- info: 'ComputationalGeometry.PlanarSimplicialComplex.hullChain_internal_edges_mem' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'ComputationalGeometry.PlanarSimplicialComplex.hullChain_edges_mem' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
-#print axioms ComputationalGeometry.PlanarSimplicialComplex.hullChain_internal_edges_mem
+#print axioms ComputationalGeometry.PlanarSimplicialComplex.hullChain_edges_mem
 
 /-- info: 'ComputationalGeometry.Heilbronn.abs_cross_le_hexn' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
