@@ -348,6 +348,40 @@ theorem subset_one_old_fan_triangle
   · rw [← hieq]
     exact hi
 
+/-- With at most two vertices and with both diagonals absent, the common
+vertices of a retained face and the quadrilateral lie on one outer side.
+This is the finite classification needed to check its intersection with each
+new triangle after a flip. -/
+theorem subset_one_outer_side
+    (a b c d : Fin n) (hab : a ≠ b) (hac : a ≠ c) (had : a ≠ d)
+    (hbc : b ≠ c) (hbd : b ≠ d) (hcd : c ≠ d)
+    (u : Finset (Fin n)) (hu : u ⊆ {a, b, c, d}) (hcard : u.card ≤ 2)
+    (hnotab : ¬ ({a, b} : Finset (Fin n)) ⊆ u)
+    (hnotcd : ¬ ({c, d} : Finset (Fin n)) ⊆ u) :
+    u ⊆ {a, c} ∨ u ⊆ {c, b} ∨ u ⊆ {b, d} ∨ u ⊆ {d, a} := by
+  classical
+  by_cases hzero : u.card = 0
+  · have hu0 : u = ∅ := Finset.card_eq_zero.mp hzero
+    subst u
+    simp
+  by_cases hone : u.card = 1
+  · obtain ⟨i, rfl⟩ := Finset.card_eq_one.mp hone
+    have hi : i = a ∨ i = b ∨ i = c ∨ i = d := by
+      have hmem := hu (by simp : i ∈ ({i} : Finset (Fin n)))
+      simpa only [Finset.mem_insert, Finset.mem_singleton] using hmem
+    rcases hi with rfl | rfl | rfl | rfl <;> simp
+  · have htwo : u.card = 2 := by omega
+    obtain ⟨i, j, hij, rfl⟩ := Finset.card_eq_two.mp htwo
+    have hi : i = a ∨ i = b ∨ i = c ∨ i = d := by
+      have hmem := hu (by simp : i ∈ ({i, j} : Finset (Fin n)))
+      simpa only [Finset.mem_insert, Finset.mem_singleton] using hmem
+    have hj : j = a ∨ j = b ∨ j = c ∨ j = d := by
+      have hmem := hu (by simp : j ∈ ({i, j} : Finset (Fin n)))
+      simpa only [Finset.mem_insert, Finset.mem_singleton] using hmem
+    rcases hi with hi | hi | hi | hi <;>
+      rcases hj with hj | hj | hj | hj <;>
+      simp_all [Finset.subset_iff]
+
 /-- For a retained face, its intersection with the old quadrilateral region
 is the simplex on its common vertices. The proof applies the original
 complex's exact intersection axiom to each old triangle, then uses the
@@ -401,6 +435,49 @@ theorem retainedFace_intersects_flipQuadrilateral_eq_commonSimplex
     (x := x) a b c d (s ∩ {a, b, c, d}) huFan).symm
   rw [hT1, hT2] at hfan
   exact hfan
+
+/-- The common vertices from the retained-face/quadrilateral intersection
+lie on a single outer side. This packages the incidence and missing-diagonal
+facts for the subsequent new-triangle intersection argument. -/
+theorem retainedFace_commonVertices_subset_outerSide
+    (a b c d : Fin n)
+    (hab : a ≠ b) (hac : a ≠ c) (had : a ≠ d)
+    (hbc : b ≠ c) (hbd : b ≠ d) (hcd : c ≠ d)
+    (he : ({a, b} : Finset (Fin n)) ∈ K.edges)
+    (ht : ({a, b, c} : Finset (Fin n)) ∈ K.triangles)
+    (hu : ({a, b, d} : Finset (Fin n)) ∈ K.triangles)
+    (hinc : K.incidentTriangles {a, b} =
+      {({a, b, c} : Finset (Fin n)), {a, b, d}})
+    (hnotcd : ({c, d} : Finset (Fin n)) ∉ K.edges)
+    (s : Finset (Fin n))
+    (hs : s ∈ (K.deleteInteriorEdgePair {a, b} {a, b, c} {a, b, d}
+      he ht hu hinc).faces) :
+    s ∩ {a, b, c, d} ⊆ {a, c} ∨ s ∩ {a, b, c, d} ⊆ {c, b} ∨
+      s ∩ {a, b, c, d} ⊆ {b, d} ∨ s ∩ {a, b, c, d} ⊆ {d, a} := by
+  have hnotab : ¬ ({a, b} : Finset (Fin n)) ⊆ s :=
+    K.not_subset_face_deleteInteriorEdgePair {a, b} {a, b, c} {a, b, d}
+      he ht hu hinc s hs
+  have hcard := K.retainedFace_intersects_flipQuadrilateral_in_at_most_two_vertices
+    a b c d hab hac had hbc hbd hcd he ht hu hinc hnotcd s hs
+  have huQuad : s ∩ {a, b, c, d} ⊆ {a, b, c, d} := Finset.inter_subset_right
+  exact subset_one_outer_side a b c d hab hac had hbc hbd hcd
+    (s ∩ {a, b, c, d}) huQuad hcard
+    (by
+      intro hsub
+      apply hnotab
+      intro i hi
+      exact (Finset.mem_inter.mp (hsub hi)).1)
+    (by
+      intro hsub
+      have hs' : s ∈ (((K.faces.erase {a, b}).erase {a, b, c}).erase {a, b, d}) := by
+        simpa [deleteInteriorEdgePair] using hs
+      have hsK : s ∈ K.faces :=
+        (Finset.mem_erase.mp (Finset.mem_erase.mp (Finset.mem_erase.mp hs').2).2).2
+      have hnotcd' : ¬ ({c, d} : Finset (Fin n)) ⊆ s :=
+        K.not_subset_face_of_not_edge (by simp [hcd]) hnotcd s hsK
+      apply hnotcd'
+      intro i hi
+      exact (Finset.mem_inter.mp (hsub hi)).1)
 
 /-- A triangle incident to a longest edge satisfies the local Oler estimate
 when all edges have length at least one. The perimeter correction is the sum
