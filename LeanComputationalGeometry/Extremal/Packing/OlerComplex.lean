@@ -1897,6 +1897,43 @@ private theorem vertices_eq_of_vertexIndices_eq (L : PlanarSimplicialComplex x)
     have hji : j = i := by simpa using hj
     simpa [hji] using hit
 
+/-- Replacing one diagonal of a strictly convex quadrilateral preserves the
+sum of the areas of its two triangular faces. -/
+theorem flipTriangleAreas_eq
+    (a b c d : Fin n)
+    (hSC : (olerQuadrilateralRing (x a) (x d) (x b) (x c)).StrictlyConvex) :
+    volume (simplexHull x ({a, b, c} : Finset (Fin n))) +
+        volume (simplexHull x ({a, b, d} : Finset (Fin n))) =
+      volume (simplexHull x ({a, c, d} : Finset (Fin n))) +
+        volume (simplexHull x ({b, c, d} : Finset (Fin n))) := by
+  obtain ⟨hADB, hABC, hDBC, hDCA⟩ := hSC.quadrilateral_diagonal_orientations
+  have hADC : 0 < orient (x a) (x d) (x c) := by
+    simpa [orient_rotate] using hDCA
+  have hBCD : 0 < orient (x b) (x c) (x d) := by
+    simpa [orient_rotate] using hDBC
+  have holdABC : volume (simplexHull x ({a, b, c} : Finset (Fin n))) =
+      ENNReal.ofReal (orient (x a) (x b) (x c) / 2) := by
+    rw [volume_simplexHull_triple, abs_of_pos hABC]
+  have holdABD : volume (simplexHull x ({a, b, d} : Finset (Fin n))) =
+      ENNReal.ofReal (orient (x a) (x d) (x b) / 2) := by
+    rw [volume_simplexHull_triple, orient_swap₂₃, abs_neg, abs_of_pos hADB]
+  have hnewACD : volume (simplexHull x ({a, c, d} : Finset (Fin n))) =
+      ENNReal.ofReal (orient (x a) (x d) (x c) / 2) := by
+    rw [volume_simplexHull_triple, orient_swap₂₃, abs_neg, abs_of_pos hADC]
+  have hnewBCD : volume (simplexHull x ({b, c, d} : Finset (Fin n))) =
+      ENNReal.ofReal (orient (x b) (x c) (x d) / 2) := by
+    rw [volume_simplexHull_triple, abs_of_pos hBCD]
+  rw [holdABC, holdABD, hnewACD, hnewBCD]
+  have horient := orient_sum_eq_of_quadrilateral_diagonal
+    (a := x a) (b := x d) (c := x b) (d := x c)
+  rw [← ENNReal.ofReal_add (by positivity) (by positivity),
+    ← ENNReal.ofReal_add (by positivity) (by positivity)]
+  congr 1
+  have hrotate : orient (x d) (x b) (x c) = orient (x b) (x c) (x d) := by
+    simp only [orient_def]
+    ring
+  linarith [horient, hrotate]
+
 /-- A two-element subset of a three-element set is one of its three pairs. -/
 theorem card_two_subset_triple_eq_pair {α : Type*} [DecidableEq α]
     (s : Finset α) (a b c : α) (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c)
@@ -2055,6 +2092,75 @@ theorem triangles_flipInteriorEdgePairComplex
     · refine ⟨?_, hcard⟩
       rw [hfaces]
       exact Finset.mem_union.mpr (Or.inl hfL)
+
+/-- An edge flip preserves the total area of a finite planar simplicial
+complex. Only the two removed and two inserted triangle terms differ. -/
+theorem area_flipInteriorEdgePairComplex
+    (a b c d : Fin n)
+    (hab : a ≠ b) (hac : a ≠ c) (had : a ≠ d)
+    (hbc : b ≠ c) (hbd : b ≠ d) (hcd : c ≠ d)
+    (he : ({a, b} : Finset (Fin n)) ∈ K.edges)
+    (ht : ({a, b, c} : Finset (Fin n)) ∈ K.triangles)
+    (hu : ({a, b, d} : Finset (Fin n)) ∈ K.triangles)
+    (hinc : K.incidentTriangles {a, b} =
+      {({a, b, c} : Finset (Fin n)), {a, b, d}})
+    (hnotcd : ({c, d} : Finset (Fin n)) ∉ K.edges)
+    (hSC : (olerQuadrilateralRing (x a) (x d) (x b) (x c)).StrictlyConvex) :
+    (K.flipInteriorEdgePairComplex a b c d hab hac had hbc hbd hcd
+      he ht hu hinc hnotcd hSC).area = K.area := by
+  classical
+  let L := K.deleteInteriorEdgePair {a, b} {a, b, c} {a, b, d} he ht hu hinc
+  let M := K.flipInteriorEdgePairComplex a b c d hab hac had hbc hbd hcd
+    he ht hu hinc hnotcd hSC
+  let A := ({a, c, d} : Finset (Fin n))
+  let B := ({b, c, d} : Finset (Fin n))
+  have htri := K.triangles_flipInteriorEdgePairComplex a b c d
+    hab hac had hbc hbd hcd he ht hu hinc hnotcd hSC
+  have hLedges := K.faces_deleteInteriorEdgePair {a, b} {a, b, c} {a, b, d}
+    he ht hu hinc
+  have hcdnotL : ({c, d} : Finset (Fin n)) ∉ L.edges := by
+    rw [hLedges.2.1]
+    simp [hnotcd]
+  have hAnotL : A ∉ L.triangles := by
+    intro hA
+    exact hcdnotL (L.edge_face_of_triangle hA (by simp [A]) (by simp [hcd]))
+  have hBnotL : B ∉ L.triangles := by
+    intro hB
+    exact hcdnotL (L.edge_face_of_triangle hB (by simp [B]) (by simp [hcd]))
+  have hAB : A ≠ B := by
+    intro h
+    have haA : a ∈ A := by simp [A]
+    rw [h] at haA
+    simp only [B, Finset.mem_insert, Finset.mem_singleton] at haA
+    rcases haA with hab' | hac' | had'
+    · exact hab hab'
+    · exact hac hac'
+    · exact had had'
+  have hAinner : A ∉ insert B L.triangles := by simp [hAB, hAnotL]
+  have htu : ({a, b, c} : Finset (Fin n)) ≠ {a, b, d} := by
+    intro h
+    have hc : c ∈ ({a, b, c} : Finset (Fin n)) := by simp
+    rw [h] at hc
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hc
+    rcases hc with hac' | hab' | hcd'
+    · exact hac hac'.symm
+    · exact hbc hab'.symm
+    · exact hcd hcd'
+  have hdel := K.area_deleteInteriorEdgePair {a, b} {a, b, c} {a, b, d}
+    he ht hu htu hinc
+  have hMarea : M.area = L.area + volume (simplexHull x A) +
+      volume (simplexHull x B) := by
+    rw [area, htri]
+    rw [Finset.sum_insert hAinner, Finset.sum_insert hBnotL]
+    simp [area, A, B, add_left_comm, add_comm]
+  have hlocal := flipTriangleAreas_eq (x := x) a b c d hSC
+  calc
+    M.area = L.area + volume (simplexHull x A) + volume (simplexHull x B) := hMarea
+    _ = L.area + volume (simplexHull x ({a, b, c} : Finset (Fin n))) +
+        volume (simplexHull x ({a, b, d} : Finset (Fin n))) := by
+          dsimp [A, B]
+          simpa [add_assoc] using congrArg (fun z => L.area + z) hlocal.symm
+    _ = K.area := hdel
 
 /-- The flip preserves the number of triangular faces. -/
 theorem card_triangles_flipInteriorEdgePairComplex
