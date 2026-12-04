@@ -1211,6 +1211,121 @@ theorem retainedFace_intersects_newFlipDiagonal
     simp [U₁, Finset.inter_assoc, hab, hac, had, hbc, hbd]
   rw [hreduce, hfirst, hUtriangle, hUeq]
 
+/-- The four outer sides of an interior edge pair remain faces after deleting
+the diagonal and its incident triangles. -/
+theorem outerEdges_mem_deleteInteriorEdgePair
+    (a b c d : Fin n)
+    (hab : a ≠ b) (hac : a ≠ c) (had : a ≠ d)
+    (hbc : b ≠ c) (hbd : b ≠ d)
+    (he : ({a, b} : Finset (Fin n)) ∈ K.edges)
+    (ht : ({a, b, c} : Finset (Fin n)) ∈ K.triangles)
+    (hu : ({a, b, d} : Finset (Fin n)) ∈ K.triangles)
+    (hinc : K.incidentTriangles {a, b} =
+      {({a, b, c} : Finset (Fin n)), {a, b, d}}) :
+    ({a, c} : Finset (Fin n)) ∈
+        (K.deleteInteriorEdgePair {a, b} {a, b, c} {a, b, d} he ht hu hinc).faces ∧
+    ({b, c} : Finset (Fin n)) ∈
+        (K.deleteInteriorEdgePair {a, b} {a, b, c} {a, b, d} he ht hu hinc).faces ∧
+    ({b, d} : Finset (Fin n)) ∈
+        (K.deleteInteriorEdgePair {a, b} {a, b, c} {a, b, d} he ht hu hinc).faces ∧
+    ({a, d} : Finset (Fin n)) ∈
+        (K.deleteInteriorEdgePair {a, b} {a, b, c} {a, b, d} he ht hu hinc).faces := by
+  have hAC : ({a, c} : Finset (Fin n)) ∈ K.faces :=
+    K.face_closed (K.triangle_mem_faces ht) (by
+      intro i hi
+      simp only [Finset.mem_insert, Finset.mem_singleton] at hi ⊢
+      rcases hi with hi | hi
+      · subst i; simp
+      · subst i; simp) (by simp)
+  have hBC : ({b, c} : Finset (Fin n)) ∈ K.faces :=
+    K.face_closed (K.triangle_mem_faces ht) (by
+      intro i hi
+      simp only [Finset.mem_insert, Finset.mem_singleton] at hi ⊢
+      rcases hi with hi | hi
+      · subst i; simp
+      · subst i; simp) (by simp)
+  have hBD : ({b, d} : Finset (Fin n)) ∈ K.faces :=
+    K.face_closed (K.triangle_mem_faces hu) (by
+      intro i hi
+      simp only [Finset.mem_insert, Finset.mem_singleton] at hi ⊢
+      rcases hi with hi | hi
+      · subst i; simp
+      · subst i; simp) (by simp)
+  have hAD : ({a, d} : Finset (Fin n)) ∈ K.faces :=
+    K.face_closed (K.triangle_mem_faces hu) (by
+      intro i hi
+      simp only [Finset.mem_insert, Finset.mem_singleton] at hi ⊢
+      rcases hi with hi | hi
+      · subst i; simp
+      · subst i; simp) (by simp)
+  have hACneE : ({a, c} : Finset (Fin n)) ≠ {a, b} := by
+    intro h
+    have hc : c ∈ ({a, c} : Finset (Fin n)) := by simp
+    rw [h] at hc
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hc
+    rcases hc with hca | hcb
+    · exact hac.symm hca
+    · exact hbc.symm hcb
+  have hBCneE : ({b, c} : Finset (Fin n)) ≠ {a, b} := by
+    intro h
+    have hc : c ∈ ({b, c} : Finset (Fin n)) := by simp
+    rw [h] at hc
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hc
+    rcases hc with hca | hcb
+    · exact hac.symm hca
+    · exact hbc.symm hcb
+  have hBDneE : ({b, d} : Finset (Fin n)) ≠ {a, b} := by
+    intro h
+    have hd : d ∈ ({b, d} : Finset (Fin n)) := by simp
+    rw [h] at hd
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hd
+    rcases hd with hda | hdb
+    · exact had.symm hda
+    · exact hbd.symm hdb
+  have hADneE : ({a, d} : Finset (Fin n)) ≠ {a, b} := by
+    intro h
+    have hd : d ∈ ({a, d} : Finset (Fin n)) := by simp
+    rw [h] at hd
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hd
+    rcases hd with hda | hdb
+    · exact had.symm hda
+    · exact hbd.symm hdb
+  have hACcard : ({a, c} : Finset (Fin n)).card = 2 := by simp [hac]
+  have hBCcard : ({b, c} : Finset (Fin n)).card = 2 := by simp [hbc]
+  have hBDcard : ({b, d} : Finset (Fin n)).card = 2 := by simp [hbd]
+  have hADcard : ({a, d} : Finset (Fin n)).card = 2 := by simp [had]
+  have hABCcard : ({a, b, c} : Finset (Fin n)).card = 3 := by simp [hab, hac, hbc]
+  have hABDcard : ({a, b, d} : Finset (Fin n)).card = 3 := by simp [hab, had, hbd]
+  have hACneT : ({a, c} : Finset (Fin n)) ≠ {a, b, c} := by
+    intro h; rw [h] at hACcard; omega
+  have hACneU : ({a, c} : Finset (Fin n)) ≠ {a, b, d} := by
+    intro h; rw [h] at hACcard; omega
+  have hBCneT : ({b, c} : Finset (Fin n)) ≠ {a, b, c} := by
+    intro h; rw [h] at hBCcard; omega
+  have hBCneU : ({b, c} : Finset (Fin n)) ≠ {a, b, d} := by
+    intro h; rw [h] at hBCcard; omega
+  have hBDneT : ({b, d} : Finset (Fin n)) ≠ {a, b, c} := by
+    intro h; rw [h] at hBDcard; omega
+  have hBDneU : ({b, d} : Finset (Fin n)) ≠ {a, b, d} := by
+    intro h; rw [h] at hBDcard; omega
+  have hADneT : ({a, d} : Finset (Fin n)) ≠ {a, b, c} := by
+    intro h; rw [h] at hADcard; omega
+  have hADneU : ({a, d} : Finset (Fin n)) ≠ {a, b, d} := by
+    intro h; rw [h] at hADcard; omega
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · change {a, c} ∈ (((K.faces.erase {a, b}).erase {a, b, c}).erase {a, b, d})
+    simp only [Finset.mem_erase]
+    exact ⟨hACneU, hACneT, hACneE, hAC⟩
+  · change {b, c} ∈ (((K.faces.erase {a, b}).erase {a, b, c}).erase {a, b, d})
+    simp only [Finset.mem_erase]
+    exact ⟨hBCneU, hBCneT, hBCneE, hBC⟩
+  · change {b, d} ∈ (((K.faces.erase {a, b}).erase {a, b, c}).erase {a, b, d})
+    simp only [Finset.mem_erase]
+    exact ⟨hBDneU, hBDneT, hBDneE, hBD⟩
+  · change {a, d} ∈ (((K.faces.erase {a, b}).erase {a, b, c}).erase {a, b, d})
+    simp only [Finset.mem_erase]
+    exact ⟨hADneU, hADneT, hADneE, hAD⟩
+
 /-- A triangle incident to a longest edge satisfies the local Oler estimate
 when all edges have length at least one. The perimeter correction is the sum
 of the other two side lengths, and the face measure is its Euclidean area. -/
