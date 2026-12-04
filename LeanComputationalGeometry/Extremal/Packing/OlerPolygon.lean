@@ -335,6 +335,29 @@ theorem simplexHull_twoTriangles_eq_of_strictlyConvex
       rw [Set.union_comm]
       exact hfan.2
 
+/-- The diagonals of a strictly convex quadrilateral properly intersect. -/
+theorem olerQuadrilateralRing_diagonals_properlyIntersect
+    {A B C D : Point2D}
+    (hSC : (olerQuadrilateralRing A B C D).StrictlyConvex) :
+    ProperlyIntersect ⟨A, C⟩ ⟨D, B⟩ := by
+  obtain ⟨hABC, hACD, hBCD, hBDA⟩ := hSC.quadrilateral_diagonal_orientations
+  have hACB : orient A C B < 0 := by
+    rw [orient_swap₂₃]
+    linarith
+  have hDBA : orient D B A < 0 := by
+    rw [orient_swap₁₂]
+    linarith
+  have hDBC : 0 < orient D B C := by
+    rw [← orient_rotate]
+    exact hBCD
+  have hcross : CrossTest ⟨A, C⟩ ⟨D, B⟩ := by
+    refine ⟨?_, ?_⟩
+    · change orient A C D * orient A C B < 0
+      exact mul_neg_of_pos_of_neg hACD hACB
+    · change orient D B A * orient D B C < 0
+      exact mul_neg_of_neg_of_pos hDBA hDBC
+  exact (properlyIntersect_iff_crossTest _ _).2 hcross
+
 /-- The alternate diagonal of a strictly convex quadrilateral cannot already
 be an edge of the original simplicial complex: it properly crosses the old
 diagonal, while distinct complex edges have disjoint realizations. -/
@@ -349,29 +372,10 @@ theorem otherDiagonal_not_edge_of_strictlyConvex
   rcases hdistinct with ⟨hab, hac, had, hbc, hbd, hcd⟩
   let s : Segment := ⟨x a, x b⟩
   let t : Segment := ⟨x c, x d⟩
-  have horient := hSC.quadrilateral_diagonal_orientations
-  have hACB : orient (x a) (x b) (x d) < 0 := by
-    rw [orient_swap₂₃]
-    exact neg_neg_of_pos horient.1
-  have hACD : 0 < orient (x a) (x b) (x c) := horient.2.1
-  have hBDA : 0 < orient (x d) (x c) (x a) := horient.2.2.2
-  have hBDC : orient (x d) (x c) (x b) < 0 := by
-    rw [orient_swap₂₃]
-    exact neg_neg_of_pos horient.2.2.1
-  have hCDA : orient (x c) (x d) (x a) < 0 := by
-    rw [orient_swap₁₂]
-    linarith
-  have hCDB : 0 < orient (x c) (x d) (x b) := by
-    rw [orient_swap₁₂]
-    linarith
-  have hcross : CrossTest s t := by
-    refine ⟨?_, ?_⟩
-    · change orient (x a) (x b) (x c) * orient (x a) (x b) (x d) < 0
-      exact mul_neg_of_pos_of_neg hACD hACB
-    · change orient (x c) (x d) (x a) * orient (x c) (x d) (x b) < 0
-      exact mul_neg_of_neg_of_pos hCDA hCDB
-  have hproper : ProperlyIntersect s t :=
-    (properlyIntersect_iff_crossTest s t).2 hcross
+  have hproper : ProperlyIntersect s t := by
+    simpa [s, t] using
+      olerQuadrilateralRing_diagonals_properlyIntersect
+        (A := x a) (B := x d) (C := x b) (D := x c) hSC
   obtain ⟨p, hpS, hpT⟩ := hproper.2
   have hcentralFace : ({a, b} : Finset (Fin n)) ∈ K.faces :=
     (Finset.mem_filter.mp hcentral).1
