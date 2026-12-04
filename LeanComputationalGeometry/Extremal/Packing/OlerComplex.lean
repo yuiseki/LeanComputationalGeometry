@@ -503,6 +503,89 @@ theorem newFlipTriangles_inter_eq_diagonal
       exact (convex_convexHull ℝ {x b, x c, x d}).segment_subset
         (subset_convexHull ℝ _ (by simp)) (subset_convexHull ℝ _ (by simp)) hp'
 
+/-- Subfaces on opposite sides of a strictly convex flip meet in the hull
+of their common vertices, using the shared new diagonal as an intermediate
+face. -/
+theorem simplexHull_inter_subfaces_of_flipTriangles
+    (a b c d : Fin n) (s t : Finset (Fin n))
+    (hs : s ⊆ {a, c, d}) (ht : t ⊆ {b, c, d})
+    (hinj : Function.Injective x)
+    (hSC : (olerQuadrilateralRing (x a) (x d) (x b) (x c)).StrictlyConvex)
+    (hab : a ≠ b) (hac : a ≠ c) (had : a ≠ d)
+    (hbc : b ≠ c) (hbd : b ≠ d) (hcd : c ≠ d) :
+    simplexHull x s ∩ simplexHull x t = simplexHull x (s ∩ t) := by
+  have hno3 := olerQuadrilateralRing_noThreeCollinear a b c d hSC
+  have hACD : AffineIndependent ℝ
+      (fun i : {i // i ∈ ({a, c, d} : Finset (Fin n))} => x i.1) :=
+    affineIndependent_finset_triple_of_orient a c d hac had hcd
+      (hno3 a c d (by simp) (by simp) (by simp) hac had hcd)
+  have hBCD : AffineIndependent ℝ
+      (fun i : {i // i ∈ ({b, c, d} : Finset (Fin n))} => x i.1) :=
+    affineIndependent_finset_triple_of_orient b c d hbc hbd hcd
+      (hno3 b c d (by simp) (by simp) (by simp) hbc hbd hcd)
+  have hDsubA : ({c, d} : Finset (Fin n)) ⊆ {a, c, d} := by
+    intro i hi
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hi ⊢
+    rcases hi with hi | hi
+    · simp [hi]
+    · simp [hi]
+  have hDsubB : ({c, d} : Finset (Fin n)) ⊆ {b, c, d} := by
+    intro i hi
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hi ⊢
+    rcases hi with hi | hi
+    · simp [hi]
+    · simp [hi]
+  have hAID := affineIndependent_finset_subset (x := x)
+    {c, d} {a, c, d} hDsubA hACD
+  have hSdiag := simplexHull_inter_subfaces_of_affineIndependent
+    (x := x) s {c, d} {a, c, d} hs hDsubA hinj hACD
+  have hTdiag := simplexHull_inter_subfaces_of_affineIndependent
+    (x := x) t {c, d} {b, c, d} ht hDsubB hinj hBCD
+  have hdiag := newFlipTriangles_inter_eq_diagonal (x := x) a b c d hSC
+  have hreduce : simplexHull x s ∩ simplexHull x t =
+      (simplexHull x s ∩ simplexHull x {c, d}) ∩
+        (simplexHull x t ∩ simplexHull x {c, d}) := by
+    ext p
+    simp only [Set.mem_inter_iff]
+    constructor
+    · rintro ⟨hps, hpt⟩
+      have hpa : p ∈ simplexHull x ({a, c, d} : Finset (Fin n)) := by
+        unfold simplexHull at hps ⊢
+        exact convexHull_mono (by
+          rintro q ⟨i, hi, rfl⟩
+          exact ⟨i, hs hi, rfl⟩) hps
+      have hpb : p ∈ simplexHull x ({b, c, d} : Finset (Fin n)) := by
+        unfold simplexHull at hpt ⊢
+        exact convexHull_mono (by
+          rintro q ⟨i, hi, rfl⟩
+          exact ⟨i, ht hi, rfl⟩) hpt
+      have hpD : p ∈ simplexHull x {c, d} := by
+        rw [← hdiag]
+        exact ⟨hpa, hpb⟩
+      exact ⟨⟨hps, hpD⟩, ⟨hpt, hpD⟩⟩
+    · rintro ⟨⟨hps, _⟩, ⟨hpt, _⟩⟩
+      exact ⟨hps, hpt⟩
+  have hfin : (s ∩ ({c, d} : Finset (Fin n))) ∩
+      (t ∩ {c, d}) = s ∩ t := by
+    ext i
+    simp only [Finset.mem_inter, Finset.mem_insert, Finset.mem_singleton]
+    constructor
+    · tauto
+    · intro hi
+      rcases hi with ⟨his, hit⟩
+      have his' := hs his
+      have hit' := ht hit
+      simp only [Finset.mem_insert, Finset.mem_singleton] at his' hit'
+      rcases his' with hia | hic | hid <;>
+        rcases hit' with hib | hic' | hid'
+      all_goals simp_all
+  rw [hreduce, hSdiag, hTdiag]
+  have hsub₁ : s ∩ {c, d} ⊆ {c, d} := Finset.inter_subset_right
+  have hsub₂ : t ∩ {c, d} ⊆ {c, d} := Finset.inter_subset_right
+  rw [simplexHull_inter_subfaces_of_affineIndependent
+    (x := x) (s ∩ {c, d}) (t ∩ {c, d}) {c, d} hsub₁ hsub₂ hinj hAID]
+  rw [hfin]
+
 /-- For a strictly convex flip quadrilateral, each outer side omitted from a
 new triangle meets that triangle exactly at the shared endpoint. The four
 cases are stated together so the flip constructor can discharge every new
