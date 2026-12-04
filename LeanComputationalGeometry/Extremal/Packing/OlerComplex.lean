@@ -409,6 +409,28 @@ theorem edge_mem_of_supporting_midpoint
     K.face_closed hsFaces hpair (by simp)
   exact Finset.mem_filter.mpr ⟨hfacePair, hcardPair⟩
 
+/-- Every nonclosing side of the enumerated convex hull chain is an actual
+edge of any simplicial complex realizing the full convex hull. -/
+theorem hullChain_internal_edges_mem
+    (K : PlanarSimplicialComplex x) (hn : 3 ≤ n)
+    (hnoThree : NoThreeCollinear x)
+    (hreal : K.realization = convexHull ℝ (Set.range x)) :
+    ∃ σ : Fin (hullCount x) → Fin n,
+      Function.Injective σ ∧
+      ∀ i : Fin (hullCount x), ∀ hi : i.val + 1 < hullCount x,
+        ({σ i, σ ⟨i.val + 1, hi⟩} : Finset (Fin n)) ∈ K.edges := by
+  obtain ⟨σ, hσ, hsupport⟩ := hullChain_internal_edge_supports_configuration x hn hnoThree
+  refine ⟨σ, hσ, ?_⟩
+  intro i hi
+  let j : Fin (hullCount x) := ⟨i.val + 1, hi⟩
+  have hij : i ≠ j := by
+    intro heq
+    have hval := congrArg Fin.val heq
+    simp [j] at hval
+  have hσij : σ i ≠ σ j := fun heq => hij (hσ heq)
+  exact edge_mem_of_supporting_midpoint K hσij hnoThree hreal
+    (fun k => hsupport i hi k)
+
 /-- If a point of a simplex lies strictly on one side of an edge line, then
 some vertex of the simplex lies strictly on that same side. -/
 theorem exists_vertex_positive_side_of_mem_simplexHull

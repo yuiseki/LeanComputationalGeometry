@@ -563,8 +563,10 @@ now establish the same support property for the cyclic closing side. The new
 `PlanarSimplicialComplex.edge_mem_of_supporting_midpoint` proves the local
 bridge: in a full convex-hull realization, a supported segment with no third
 collinear input point is an edge, using the simplicial face axiom and the
-supporting-face lemma. Connecting this lemma to one common hull enumeration,
-then deriving all triangulation incidence and perimeter counts, remains open.
+supporting-face lemma. `PlanarSimplicialComplex.hullChain_internal_edges_mem`
+now applies it to all nonclosing consecutive sides in one enumeration. The
+cyclic closing side still needs to be attached to this same enumeration; then
+the triangulation incidence and perimeter counts must be completed.
 This is a local incidence lemma only; it does not yet establish that a proposed
 edge flip intersects every retained simplex in the required shared face, so the
 convex-hull perimeter/Euler specialization and numeric Oler bound remain open.
