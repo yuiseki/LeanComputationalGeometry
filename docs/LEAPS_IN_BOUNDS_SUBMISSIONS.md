@@ -32,7 +32,7 @@ can be cherry-picked onto upstream `main` on its own (B and D depend on A's
   written by Claude (Opus 5.5), an AI agent, in a session directed by the
   account owner; each certificate's `notes` says so. `submitted_by` is
   `yuiseki`, the account that would open the pull requests.
-- License: the repository's MIT license; nothing is copied from elsewhere.
+- License: the repository's Apache-2.0 license; nothing is copied from elsewhere.
 
 ## A. Heilbronn in a square: upper bounds (`3de8333`)
 
