@@ -102,6 +102,7 @@ import LeanComputationalGeometry.Extremal.KEdgeHull
 import LeanComputationalGeometry.Extremal.Heilbronn
 import LeanComputationalGeometry.Extremal.HeilbronnFour
 import LeanComputationalGeometry.Extremal.HeilbronnHull
+import LeanComputationalGeometry.Extremal.HeilbronnCubic
 import LeanComputationalGeometry.Extremal.Width
 import LeanComputationalGeometry.Extremal.Configuration
 import LeanComputationalGeometry.Extremal.Packing

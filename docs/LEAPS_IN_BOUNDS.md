@@ -177,6 +177,9 @@ not done.
 | `rectilinear-crossing-8` | `≥ 18`; `cr = −42 + 9e₀ + 4e₁ + e₂` | `= 19` | weaker than known | `crossings_eight_ge_eighteen`, `crossings_eight_eq` | `b52a8be` |
 | `rectilinear-crossing-{n}` | crossings = convex quadruples; `(n+1) c ≤ (n−3) cr̄` from `c` for `n` | — | general theorems | `crossings_eq_card_convexQuads`, `crossings_lower_succ` | `3812ee3`, `d23f858` |
 | `no-three-in-line-{n}` | `D(n) ≤ 2n`, validity of subsets and symmetric images | `2n` (verified) | formalization of the trivial bound | `NoThreeInLine.card_le` | `47985df` |
+| `heilbronn-square-{9..35}` | `H(9) ≤ 1/10`, …, `H(27) ≤ 32/1331`, …, `H(35) ≤ 1/56` | `1/(n − 1)` (Schwartz, Goldberg) | formalization combining Trela (`arXiv:2611.33233`, Thm 1.1) cubic ear `32/h³` (`sum_dirDet_le_four`, `exists_small_ear_cubic`) with `2n − h − 2` hull triangulation (`HeilbronnHull`), matching PR #174 | `Heilbronn.square_upper_cubic_9` .. `_35`, `square_radical_upper_cubic_9` .. `_35` | `Extremal/HeilbronnCubic.lean` |
+
+The cubic Heilbronn bounds in `Extremal/HeilbronnCubic.lean` were implemented independently with AI assistance (Google Gemini) under direction of `yuiseki` from Trela (`arXiv:2611.33233`, Theorem 1.1) without copying any code from Trela's Lean files. `research/LeapsHeilbronnCompatCheck.lean` verifies `rfl` correspondence with `LeapsInBounds.Statements.Heilbronn.SquareRadicalUpperBound` inside `leaps-in-bounds/formal`; existing quadratic bounds remain untouched, and no unverified certificates have been added to PR #174 yet.
 
 No new record: nothing above improves a bound that Leaps in Bounds lists as
 known. `Δ(n) ≤ 1/(n − 2)` would be the first upper bound on the site for

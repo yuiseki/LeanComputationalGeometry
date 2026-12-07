@@ -296,6 +296,44 @@ Point2D, orient (Orientation.lean), orientI (Exact.lean)
   subdivision with slack), this reaches the true value, because the pieces are
   the cells themselves.
 
+## 4g. Seventh mission: cubic `32/h³` ear bound and Heilbronn square bounds (`N = 9..35`)
+
+- **Module**: `LeanComputationalGeometry/Extremal/HeilbronnCubic.lean` (keeping all
+  existing quadratic theorems in `Ear.lean`, `ConvexPolygon.lean`, `Heilbronn.lean`,
+  and `HeilbronnHull.lean` unmodified).
+- **Mathematical source & independence**: formalizes the cubic ear bound
+  `32 / h³` from Theorem 1.1 of S. Trela, *"The smallest vertex triangle in a
+  fixed polygon"*, arXiv:2611.33233, combined with `HeilbronnHull`'s triangulation
+  count `2n - h - 2`. Implemented independently on top of `StrictlyConvexSeq`,
+  `l1_perimeter_le`, `no_valley`, `rotSeq_convex`, `ConvexChain`, and `Heilbronn`;
+  no code was copied from Trela's supplementary Lean repository.
+- **AI provenance**: proof route and Lean implementation prepared with AI
+  assistance (Google Gemini) under direction of `yuiseki`.
+- **Proof route**:
+  1. Edge vectors `edgeVec`, positive `L¹` lengths `edgeL1` (`edgeL1_pos`),
+     normalized directions `edgeDir` with `l1 (edgeDir V i) = 1` (`l1_edgeDir`),
+     and consecutive determinants `dirDet V i = cross (edgeDir V i) (edgeDir V (i + 1))`.
+  2. Strict positivity `0 < dirDet V i` (`dirDet_pos`) from `rotSeq_convex`.
+  3. Unimodality of `y` (`exists_y_monotone_split`) splits the normalized edges
+     into an upper half (`0 ≤ u.y`, `0 < cross u v ≤ u.x - v.x`) and lower half
+     (`u.y ≤ 0`, `0 < cross u v ≤ v.x - u.x`) plus two transitions (`+2` each),
+     telescoping all `x`-terms to prove the winding-once bound
+     `∑ i, dirDet V i ≤ 4` (`sum_dirDet_le_four`).
+  4. Combining `∑ ℓᵢ ≤ 4` (`l1_perimeter_le`), `∑ ℓᵢ₊₁ ≤ 4`, and `∑ qᵢ ≤ 4`
+     gives an index with `ℓᵢ + ℓᵢ₊₁ + qᵢ ≤ 12 / h`, and three-variable AM–GM
+     (`mul_three_le_cube_div_27`) gives `area ≤ 32 / h³` (`exists_small_ear_cubic`,
+     `exists_small_triangle_of_convexChain_cubic`).
+  5. Connection to `HeilbronnHull` (`le_of_convexChain_cubic`, `square_le_hull_cubic`,
+     `square_upperBound_hull_cubic`) and Leaps in Bounds `SquareRadicalUpperBound`
+     compatibility (`squareRadicalUpperBound_hull_cubic`), deriving all 27 upper
+     bounds for `N = 9..35` (`square_upper_cubic_9..35`,
+     `square_radical_upper_cubic_9..35`, matching PR #174's exact rationals:
+     `9: 1/10`, `10: 1/11`, …, `27: 32/1331`, …, `35: 1/56`) via `decide`.
+- **Trusted statement compatibility**: `research/LeapsHeilbronnCompatCheck.lean`
+  confirms by `rfl` in `leaps-in-bounds/formal` that `Plane`, `area`, `unitSquare`,
+  `IsSpread`, `UpperBound`, `radical`, and `SquareRadicalUpperBound` match
+  `LeapsInBounds.Statements.Heilbronn` and `Radical`.
+
 ## 5. Next smallest steps
 
 1. Done (`exists_fan_pocket_or_convex`).

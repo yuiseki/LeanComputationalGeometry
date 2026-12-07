@@ -878,6 +878,8 @@ lean-rs cannot export the real-valued definitions (they are over `ℝ`, or choos
 by `Classical.choice`), and which theorems describe the exported integer
 functions, is in [docs/LEAN_RS.md](docs/LEAN_RS.md).
 
+`Extremal/HeilbronnHull.lean` combines hull triangulation (`2n - h - 2` triangles, bounding `H(n) ≤ 1/(2n - h - 2)`) with quadratic L1-perimeter and hexagonal-norm ear bounds (`8/h²` in the unit square, `9/(2h²)` in the unit triangle). `Extremal/HeilbronnCubic.lean` formalizes the sharper cubic ear bound `32/h³` for strictly convex `h`-gons in the unit square via L1-normalized edge direction determinants (`∑ dirDet V i ≤ 4` from `y`-unimodality and upper/lower diamond telescoping, together with three-variable AM–GM), independently implementing the argument of S. Trela (*The smallest vertex triangle in a fixed polygon*, arXiv:2611.33233, Theorem 1.1; no code copied) and connecting it to `HeilbronnHull` to certify all 27 unit-square Heilbronn upper bounds `H(9) .. H(35)` (`square_upper_cubic_9` .. `square_upper_cubic_35` and `square_radical_upper_cubic_9` .. `square_radical_upper_cubic_35`, compatible with Leaps in Bounds via `research/LeapsHeilbronnCompatCheck.lean`). All theorems are proved with AI assistance under direction of `yuiseki` and pinned in `Axioms.lean`.
+
 ## Space, the sphere and higher dimensions
 
 Space, the sphere and ℝⁿ have their own ledger, `docs/COVERAGE_SPACE.md`. In short:
@@ -1067,6 +1069,8 @@ import its examples, and runs the joint check against the sibling libraries.
 | `LeanComputationalGeometry/Interval/Arith.lean` | exact rational interval arithmetic and interval evaluation of expressions |
 | `LeanComputationalGeometry/Interval/BranchBound.lean` | verified bisection and branch and bound |
 | `LeanComputationalGeometry/Extremal/Configuration.lean` | scores of `k` points, separation, packing against covering |
+| `LeanComputationalGeometry/Extremal/HeilbronnCubic.lean` | cubic `32/h³` convex-polygon ear bound (`sum_dirDet_le_four`, `exists_small_ear_cubic`), hull connection, and 27 unit-square Heilbronn upper bounds (`N = 9..35`) |
+| `research/LeapsHeilbronnCompatCheck.lean` | pinned external Heilbronn statement compatibility check, run in Leaps in Bounds' environment |
 | `LeanComputationalGeometry/Extremal/Packing/Basic.lean` | equal-radius ball packing and erosion definitions |
 | `LeanComputationalGeometry/Extremal/Packing/SimplicialComplex.lean` | finite planar simplicial complexes with closed faces, geometric intersections, realization, area sum and Euler characteristic |
 | `LeanComputationalGeometry/Extremal/Packing/Compactness.lean` | maximum separation for compact regions |

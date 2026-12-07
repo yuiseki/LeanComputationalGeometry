@@ -1,6 +1,7 @@
 import LeanComputationalGeometry.Extremal
 import LeanComputationalGeometry.Extremal.Area
 import LeanComputationalGeometry.Extremal.Heilbronn
+import LeanComputationalGeometry.Extremal.HeilbronnCubic
 
 /-!
 # Extremal problems: the Heilbronn area through `orientI`
@@ -63,3 +64,23 @@ example : UpperBound unitTriangle 5 ((1 / 3) / 2) := by
   simpa using triangle_upperBound (n := 5) (by norm_num)
 
 end ComputationalGeometry.Examples.HeilbronnFan
+
+/-! ## Heilbronn bounds from the cubic `32 / h³` convex-hull bound -/
+
+namespace ComputationalGeometry.Examples.HeilbronnCubic
+
+open ComputationalGeometry Heilbronn
+
+/-- `H(9) ≤ 1/10`, from the `32 / h³` ear bound and hull triangulation count. -/
+example : UpperBound unitSquare 9 ((1 : ℕ) / (10 : ℕ) : ℝ) :=
+  square_upper_cubic_9
+
+/-- `H(27) ≤ 32/1331`. -/
+example : UpperBound unitSquare 27 ((32 : ℕ) / (1331 : ℕ) : ℝ) :=
+  square_upper_cubic_27
+
+/-- `H(27) ≤ 32/1331` in Leaps in Bounds' `SquareRadicalUpperBound` form. -/
+example : SquareRadicalUpperBound 27 [(32, 1)] 1331 :=
+  square_radical_upper_cubic_27
+
+end ComputationalGeometry.Examples.HeilbronnCubic

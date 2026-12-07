@@ -5711,3 +5711,243 @@ builds it.
 /-- info: 'ComputationalGeometry.PlanarSimplicialComplex.incidentTriangles_card_eq_one_of_supportingEdge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.PlanarSimplicialComplex.incidentTriangles_card_eq_one_of_supportingEdge
+
+/-- info: 'ComputationalGeometry.sum_dirDet_le_four' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.sum_dirDet_le_four
+
+/-- info: 'ComputationalGeometry.exists_small_ear_cubic' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.exists_small_ear_cubic
+
+/-- info: 'ComputationalGeometry.exists_small_triangle_of_convexChain_cubic' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.exists_small_triangle_of_convexChain_cubic
+
+/-- info: 'ComputationalGeometry.Heilbronn.square_le_hull_cubic' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.square_le_hull_cubic
+
+/-- info: 'ComputationalGeometry.Heilbronn.square_upperBound_hull_cubic' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.square_upperBound_hull_cubic
+
+/-- info: 'ComputationalGeometry.Heilbronn.squareRadicalUpperBound_hull_cubic' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.squareRadicalUpperBound_hull_cubic
+
+/-- info: 'ComputationalGeometry.Heilbronn.square_upper_cubic_9' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.square_upper_cubic_9
+
+/-- info: 'ComputationalGeometry.Heilbronn.square_radical_upper_cubic_9' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.square_radical_upper_cubic_9
+
+/-- info: 'ComputationalGeometry.Heilbronn.square_upper_cubic_10' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.square_upper_cubic_10
+
+/-- info: 'ComputationalGeometry.Heilbronn.square_radical_upper_cubic_10' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.square_radical_upper_cubic_10
+
+/-- info: 'ComputationalGeometry.Heilbronn.square_upper_cubic_11' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.square_upper_cubic_11
+
+/-- info: 'ComputationalGeometry.Heilbronn.square_radical_upper_cubic_11' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.square_radical_upper_cubic_11
+
+/-- info: 'ComputationalGeometry.Heilbronn.square_upper_cubic_12' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.square_upper_cubic_12
+
+/-- info: 'ComputationalGeometry.Heilbronn.square_radical_upper_cubic_12' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.square_radical_upper_cubic_12
+
+/-- info: 'ComputationalGeometry.Heilbronn.square_upper_cubic_13' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.square_upper_cubic_13
+
+/-- info: 'ComputationalGeometry.Heilbronn.square_radical_upper_cubic_13' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.square_radical_upper_cubic_13
+
+/-- info: 'ComputationalGeometry.Heilbronn.square_upper_cubic_14' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.square_upper_cubic_14
+
+/-- info: 'ComputationalGeometry.Heilbronn.square_radical_upper_cubic_14' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.square_radical_upper_cubic_14
+
+/-- info: 'ComputationalGeometry.Heilbronn.square_upper_cubic_15' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.square_upper_cubic_15
+
+/-- info: 'ComputationalGeometry.Heilbronn.square_radical_upper_cubic_15' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.square_radical_upper_cubic_15
+
+/-- info: 'ComputationalGeometry.Heilbronn.square_upper_cubic_16' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.square_upper_cubic_16
+
+/-- info: 'ComputationalGeometry.Heilbronn.square_radical_upper_cubic_16' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.square_radical_upper_cubic_16
+
+/-- info: 'ComputationalGeometry.Heilbronn.square_upper_cubic_17' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.square_upper_cubic_17
+
+/-- info: 'ComputationalGeometry.Heilbronn.square_radical_upper_cubic_17' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.square_radical_upper_cubic_17
+
+/-- info: 'ComputationalGeometry.Heilbronn.square_upper_cubic_18' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.square_upper_cubic_18
+
+/-- info: 'ComputationalGeometry.Heilbronn.square_radical_upper_cubic_18' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.square_radical_upper_cubic_18
+
+/-- info: 'ComputationalGeometry.Heilbronn.square_upper_cubic_19' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.square_upper_cubic_19
+
+/-- info: 'ComputationalGeometry.Heilbronn.square_radical_upper_cubic_19' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.square_radical_upper_cubic_19
+
+/-- info: 'ComputationalGeometry.Heilbronn.square_upper_cubic_20' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.square_upper_cubic_20
+
+/-- info: 'ComputationalGeometry.Heilbronn.square_radical_upper_cubic_20' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.square_radical_upper_cubic_20
+
+/-- info: 'ComputationalGeometry.Heilbronn.square_upper_cubic_21' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.square_upper_cubic_21
+
+/-- info: 'ComputationalGeometry.Heilbronn.square_radical_upper_cubic_21' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.square_radical_upper_cubic_21
+
+/-- info: 'ComputationalGeometry.Heilbronn.square_upper_cubic_22' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.square_upper_cubic_22
+
+/-- info: 'ComputationalGeometry.Heilbronn.square_radical_upper_cubic_22' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.square_radical_upper_cubic_22
+
+/-- info: 'ComputationalGeometry.Heilbronn.square_upper_cubic_23' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.square_upper_cubic_23
+
+/-- info: 'ComputationalGeometry.Heilbronn.square_radical_upper_cubic_23' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.square_radical_upper_cubic_23
+
+/-- info: 'ComputationalGeometry.Heilbronn.square_upper_cubic_24' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.square_upper_cubic_24
+
+/-- info: 'ComputationalGeometry.Heilbronn.square_radical_upper_cubic_24' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.square_radical_upper_cubic_24
+
+/-- info: 'ComputationalGeometry.Heilbronn.square_upper_cubic_25' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.square_upper_cubic_25
+
+/-- info: 'ComputationalGeometry.Heilbronn.square_radical_upper_cubic_25' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.square_radical_upper_cubic_25
+
+/-- info: 'ComputationalGeometry.Heilbronn.square_upper_cubic_26' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.square_upper_cubic_26
+
+/-- info: 'ComputationalGeometry.Heilbronn.square_radical_upper_cubic_26' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.square_radical_upper_cubic_26
+
+/-- info: 'ComputationalGeometry.Heilbronn.square_upper_cubic_27' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.square_upper_cubic_27
+
+/-- info: 'ComputationalGeometry.Heilbronn.square_radical_upper_cubic_27' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.square_radical_upper_cubic_27
+
+/-- info: 'ComputationalGeometry.Heilbronn.square_upper_cubic_28' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.square_upper_cubic_28
+
+/-- info: 'ComputationalGeometry.Heilbronn.square_radical_upper_cubic_28' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.square_radical_upper_cubic_28
+
+/-- info: 'ComputationalGeometry.Heilbronn.square_upper_cubic_29' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.square_upper_cubic_29
+
+/-- info: 'ComputationalGeometry.Heilbronn.square_radical_upper_cubic_29' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.square_radical_upper_cubic_29
+
+/-- info: 'ComputationalGeometry.Heilbronn.square_upper_cubic_30' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.square_upper_cubic_30
+
+/-- info: 'ComputationalGeometry.Heilbronn.square_radical_upper_cubic_30' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.square_radical_upper_cubic_30
+
+/-- info: 'ComputationalGeometry.Heilbronn.square_upper_cubic_31' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.square_upper_cubic_31
+
+/-- info: 'ComputationalGeometry.Heilbronn.square_radical_upper_cubic_31' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.square_radical_upper_cubic_31
+
+/-- info: 'ComputationalGeometry.Heilbronn.square_upper_cubic_32' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.square_upper_cubic_32
+
+/-- info: 'ComputationalGeometry.Heilbronn.square_radical_upper_cubic_32' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.square_radical_upper_cubic_32
+
+/-- info: 'ComputationalGeometry.Heilbronn.square_upper_cubic_33' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.square_upper_cubic_33
+
+/-- info: 'ComputationalGeometry.Heilbronn.square_radical_upper_cubic_33' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.square_radical_upper_cubic_33
+
+/-- info: 'ComputationalGeometry.Heilbronn.square_upper_cubic_34' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.square_upper_cubic_34
+
+/-- info: 'ComputationalGeometry.Heilbronn.square_radical_upper_cubic_34' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.square_radical_upper_cubic_34
+
+/-- info: 'ComputationalGeometry.Heilbronn.square_upper_cubic_35' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.square_upper_cubic_35
+
+/-- info: 'ComputationalGeometry.Heilbronn.square_radical_upper_cubic_35' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Heilbronn.square_radical_upper_cubic_35
