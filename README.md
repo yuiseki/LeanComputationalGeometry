@@ -1107,6 +1107,7 @@ import its examples, and runs the joint check against the sibling libraries.
 | `LeanComputationalGeometry/Buffer.lean` | the points at most `r` away from a region; the buffer of a polygon |
 | `LeanComputationalGeometry/BufferArc.lean` | the error of a buffer whose arcs are replaced by chords |
 | `LeanComputationalGeometry/CircleRing.lean` | the area of a circle drawn with `n` points |
+| `LeanComputationalGeometry/BooleanAreas.lean` | areas of union, intersection, difference and symmetric difference; swapped axes |
 | `LeanComputationalGeometry/PointInPolygonHao.lean` | point in polygon by counting crossings |
 | `LeanComputationalGeometry/Overlay.lean` | where the boundary of a union, intersection or difference lies |
 | `LeanComputationalGeometry/OverlayShared.lean` | overlays of polygons that share a piece of an edge |

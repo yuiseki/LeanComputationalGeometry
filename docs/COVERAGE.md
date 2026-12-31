@@ -220,6 +220,8 @@ Later additions, also outside the 52 rows:
 - `SimplifySimple.lean`: a tolerance below half the least distance between edges that are not neighbours keeps
   a Douglas–Peucker ring simple. Not covered: crossings between different rings, and thinning by distance
   between successive points.
+- `BooleanAreas.lean`: relations between the areas of the four Boolean operations, and the effect of swapped
+  coordinates on the direction of a ring.
 - `PointInPolygonHao.lean`: point in polygon by counting crossings to the left, for valid polygons with
   holes. Not covered: floating-point coordinates and rings that are not closed.
 - `CircleRing.lean`: the area of a circle drawn with `n` points, in the plane. Not covered: on the sphere.

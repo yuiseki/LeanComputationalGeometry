@@ -6391,3 +6391,15 @@ builds it.
 /-- info: 'ComputationalGeometry.RawPolygon.IsSimple.exists_simplify_isSimple' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.RawPolygon.IsSimple.exists_simplify_isSimple
+
+/-- info: 'ComputationalGeometry.area_symmDiff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.area_symmDiff
+
+/-- info: 'ComputationalGeometry.abs_area_sub_le_symmDiff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.abs_area_sub_le_symmDiff
+
+/-- info: 'ComputationalGeometry.RawPolygon.signedArea2_swapAxes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.RawPolygon.signedArea2_swapAxes

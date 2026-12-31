@@ -70,6 +70,7 @@ import LeanComputationalGeometry.OverlayRings
 import LeanComputationalGeometry.Arrangement
 import LeanComputationalGeometry.ArrangementWinding
 import LeanComputationalGeometry.CircleRing
+import LeanComputationalGeometry.BooleanAreas
 import LeanComputationalGeometry.PointInPolygonHao
 import LeanComputationalGeometry.DCEL
 import LeanComputationalGeometry.Delaunay
