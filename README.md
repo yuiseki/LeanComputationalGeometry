@@ -552,6 +552,8 @@ points, and how directed edges are joined into rings.
 | The two sums of the centroid formula are six times the integrals of `x` and `y` counted with the winding number | none | `RawPolygon.momentX_eq_integral`, `RawPolygon.momentY_eq_integral` |
 | So the centre of mass times the area is the integral of the position | shoelace sum not `0` | `RawPolygon.centreOfMass_x_mul`, `RawPolygon.centreOfMass_y_mul` |
 | It moves along with the polygon, and for a triangle it is the mean of the vertices | shoelace sum not `0` | `RawPolygon.centreOfMass_translate`, `RawPolygon.centreOfMass_triangle` |
+| With holes: the sums are taken ring by ring and added; the centre of mass times the area is the integral of the position | area not `0` | `PolygonWithHoles.centreOfMass_x_mul`, `PolygonWithHoles.centreOfMass_y_mul` |
+| The winding numbers of all rings add up to one inside the region and to zero outside | valid, outer ring counterclockwise, holes clockwise; off the rings | `PolygonWithHoles.windingSum_eq_ite` |
 | If it is nonnegative off the boundary, so is the shoelace sum | none | `RawPolygon.signedArea2_nonneg_of_windingNumber_nonneg` |
 | The vertices are not all on one line; some edge is not horizontal; some edge's line misses any given point off the boundary | simple | `IsSimple.not_forall_orient_eq_zero`, `IsSimple.exists_edge_y_ne`, `IsSimple.exists_orient_ne_zero` |
 | The reverse of a simple polygon is simple | simple | `IsSimple.reverse` |
@@ -1100,6 +1102,7 @@ import its examples, and runs the joint check against the sibling libraries.
 | `LeanComputationalGeometry/Polygon/EarRegion.lean` | the ear triangle inside the polygon, the region split, disjoint interiors, given `WindsZeroOrOne` |
 | `LeanComputationalGeometry/Polygon/WindingArea.lean` | the winding number integrates to half the shoelace sum |
 | `LeanComputationalGeometry/Polygon/Centroid.lean` | the centre of mass of a polygon |
+| `LeanComputationalGeometry/Polygon/CentroidHoles.lean` | the centre of mass of a polygon with holes |
 | `LeanComputationalGeometry/Polygon/Jordan.lean` | simple polygons wind `0` or `±1` times; `WindsZeroOrOne` from `IsCCW`; the ear theorems for counterclockwise polygons |
 | `LeanComputationalGeometry/Polygon/EraseVertex.lean` | removing a list entry is cutting off a vertex, up to relabelling |
 | `LeanComputationalGeometry/Polygon/ConvexBoundary.lean` | boundary and interior of a strictly convex polygon as frontier and interior of its hull |
@@ -1145,6 +1148,7 @@ import its examples, and runs the joint check against the sibling libraries.
 | `LeanComputationalGeometry/Examples/Basic.lean` | worked examples: segments, triangles, signed area |
 | `LeanComputationalGeometry/Examples/Polygons.lean` | worked examples: inside, outside and boundary points of three polygons |
 | `LeanComputationalGeometry/Examples/Centroid.lean` | the centre of mass is not the mean of the vertices |
+| `LeanComputationalGeometry/Examples/CentroidHoles.lean` | a square with a hole near one side |
 | `LeanComputationalGeometry/Examples/Buffer.lean` | the corners of a buffer are round; errors for a distance of `1000` |
 | `LeanComputationalGeometry/Examples/Overlay.lean` | one point decides a piece of an edge |
 | `LeanComputationalGeometry/Examples/OverlayShared.lean` | two areas with a common border |

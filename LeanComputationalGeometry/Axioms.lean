@@ -6279,3 +6279,15 @@ builds it.
 /-- info: 'ComputationalGeometry.erode_erode' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.erode_erode
+
+/-- info: 'ComputationalGeometry.PolygonWithHoles.centreOfMass_x_mul' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.PolygonWithHoles.centreOfMass_x_mul
+
+/-- info: 'ComputationalGeometry.PolygonWithHoles.centreOfMass_y_mul' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.PolygonWithHoles.centreOfMass_y_mul
+
+/-- info: 'ComputationalGeometry.PolygonWithHoles.windingSum_eq_ite' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.PolygonWithHoles.windingSum_eq_ite

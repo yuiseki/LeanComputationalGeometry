@@ -156,26 +156,28 @@ section Integral
 variable {M : ℝ} (hM : ∀ i, |(P.vertex i).x| < M ∧ |(P.vertex i).y| < M)
 include hM
 
+/-- Along one horizontal line. -/
+theorem integral_x_mul_windingNumber (y : ℝ) :
+    ∫ x in -M..M, x * (P.windingNumber (Point2D.mk x y) : ℝ) =
+      ∑ i, crossSign (P.vertex i) (P.vertex (P.next i)) y *
+        ((crossX (P.vertex i) (P.vertex (P.next i)) y ^ 2 - (-M) ^ 2) / 2) := by
+  have bx := fun i => abs_lt.mp (hM i).1
+  simp_rw [windingNumber_cast, Finset.mul_sum]
+  rw [intervalIntegral.integral_finsetSum fun i _ =>
+    show IntervalIntegrable (fun x : ℝ => x *
+      (edgeContribution (Point2D.mk x y) (P.vertex i) (P.vertex (P.next i)) : ℝ)) volume (-M) M from
+    (intervalIntegrable_edgeContribution_mk _ _ y _ _).continuousOn_mul continuousOn_id]
+  exact Finset.sum_congr rfl fun i _ => integral_id_mul_edgeContribution_mk _ _ y
+    (le_min (bx i).1.le (bx _).1.le) (max_le (bx i).2.le (bx _).2.le)
+
 /-- **The first sum is six times the integral of `x`**, counted with the winding number. -/
 theorem momentX_eq_integral :
     P.momentX = 6 * ∫ y in -M..M, ∫ x in -M..M, x * (P.windingNumber (Point2D.mk x y) : ℝ) := by
-  have bx := fun i => abs_lt.mp (hM i).1
   have hy := fun i => abs_lt.mp (hM i).2
-  have hinner : ∀ y, ∫ x in -M..M, x * (P.windingNumber (Point2D.mk x y) : ℝ) =
-      ∑ i, crossSign (P.vertex i) (P.vertex (P.next i)) y *
-        ((crossX (P.vertex i) (P.vertex (P.next i)) y ^ 2 - (-M) ^ 2) / 2) := by
-    intro y
-    simp_rw [windingNumber_cast, Finset.mul_sum]
-    rw [intervalIntegral.integral_finsetSum fun i _ =>
-      show IntervalIntegrable (fun x : ℝ => x *
-        (edgeContribution (Point2D.mk x y) (P.vertex i) (P.vertex (P.next i)) : ℝ)) volume (-M) M from
-      (intervalIntegrable_edgeContribution_mk _ _ y _ _).continuousOn_mul continuousOn_id]
-    exact Finset.sum_congr rfl fun i _ => integral_id_mul_edgeContribution_mk _ _ y
-      (le_min (bx i).1.le (bx _).1.le) (max_le (bx i).2.le (bx _).2.le)
   have hcont : ∀ i, Continuous fun y =>
       (crossX (P.vertex i) (P.vertex (P.next i)) y ^ 2 - (-M) ^ 2) / 2 := fun i => by
     unfold crossX; fun_prop
-  simp_rw [hinner]
+  simp_rw [P.integral_x_mul_windingNumber hM]
   rw [intervalIntegral.integral_finsetSum fun i _ => intervalIntegrable_crossSign_mul _ _ (hcont i) _ _,
     Finset.sum_congr rfl fun i _ => (integral_crossSign_mul _ _ (hcont i)
       (lt_min (hy i).1 (hy _).1) (max_le (hy i).2.le (hy _).2.le)).trans (integral_crossX_sq _ _ _)]
@@ -188,27 +190,29 @@ theorem momentX_eq_integral :
         Finset.sum_congr rfl fun i _ => by simp only [cross]; ring
     _ = 0 := by rw [Finset.sum_sub_distrib, ← Finset.mul_sum, h1, h2]; ring
 
+/-- Along one horizontal line. -/
+theorem integral_y_mul_windingNumber (y : ℝ) :
+    ∫ x in -M..M, y * (P.windingNumber (Point2D.mk x y) : ℝ) =
+      ∑ i, crossSign (P.vertex i) (P.vertex (P.next i)) y *
+        (y * (crossX (P.vertex i) (P.vertex (P.next i)) y - -M)) := by
+  have bx := fun i => abs_lt.mp (hM i).1
+  simp_rw [windingNumber_cast]
+  rw [intervalIntegral.integral_const_mul,
+    intervalIntegral.integral_finsetSum fun i _ => intervalIntegrable_edgeContribution_mk _ _ y _ _,
+    Finset.mul_sum]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [integral_edgeContribution_mk _ _ y (le_min (bx i).1.le (bx _).1.le)
+    (max_le (bx i).2.le (bx _).2.le)]
+  ring
+
 /-- **The second sum is six times the integral of `y`**, counted with the winding number. -/
 theorem momentY_eq_integral :
     P.momentY = 6 * ∫ y in -M..M, ∫ x in -M..M, y * (P.windingNumber (Point2D.mk x y) : ℝ) := by
-  have bx := fun i => abs_lt.mp (hM i).1
   have hy := fun i => abs_lt.mp (hM i).2
-  have hinner : ∀ y, ∫ x in -M..M, y * (P.windingNumber (Point2D.mk x y) : ℝ) =
-      ∑ i, crossSign (P.vertex i) (P.vertex (P.next i)) y *
-        (y * (crossX (P.vertex i) (P.vertex (P.next i)) y - -M)) := by
-    intro y
-    simp_rw [windingNumber_cast]
-    rw [intervalIntegral.integral_const_mul,
-      intervalIntegral.integral_finsetSum fun i _ => intervalIntegrable_edgeContribution_mk _ _ y _ _,
-      Finset.mul_sum]
-    refine Finset.sum_congr rfl fun i _ => ?_
-    rw [integral_edgeContribution_mk _ _ y (le_min (bx i).1.le (bx _).1.le)
-      (max_le (bx i).2.le (bx _).2.le)]
-    ring
   have hcont : ∀ i, Continuous fun y =>
       y * (crossX (P.vertex i) (P.vertex (P.next i)) y - -M) := fun i => by
     unfold crossX; fun_prop
-  simp_rw [hinner]
+  simp_rw [P.integral_y_mul_windingNumber hM]
   rw [intervalIntegral.integral_finsetSum fun i _ => intervalIntegrable_crossSign_mul _ _ (hcont i) _ _,
     Finset.sum_congr rfl fun i _ => (integral_crossSign_mul _ _ (hcont i)
       (lt_min (hy i).1 (hy _).1) (max_le (hy i).2.le (hy _).2.le)).trans (integral_mul_crossX _ _ _)]

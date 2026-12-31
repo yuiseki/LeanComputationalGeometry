@@ -57,6 +57,7 @@ import LeanComputationalGeometry.MonotoneChain.Extreme
 import LeanComputationalGeometry.SegmentIntersection
 import LeanComputationalGeometry.Clip
 import LeanComputationalGeometry.Polygon.Holes
+import LeanComputationalGeometry.Polygon.CentroidHoles
 import LeanComputationalGeometry.Buffer
 import LeanComputationalGeometry.BufferArc
 import LeanComputationalGeometry.Overlay
