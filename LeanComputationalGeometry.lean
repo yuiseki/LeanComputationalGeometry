@@ -109,3 +109,6 @@ import LeanComputationalGeometry.Extremal.Packing
 import LeanComputationalGeometry.Interval.Arith
 import LeanComputationalGeometry.Interval.BranchBound
 import LeanComputationalGeometry.VoronoiCover
+import LeanComputationalGeometry.Simplify
+import LeanComputationalGeometry.ClipRing
+import LeanComputationalGeometry.ClipSegment

@@ -927,7 +927,7 @@ Space, the sphere and ℝⁿ have their own ledger, `docs/COVERAGE_SPACE.md`. In
 | completeness of `earClipI` | done: `n - 2` triangles on every simple counterclockwise ring (`earClipI_complete`) |
 | `n - 2` for every accepted list | open (see `docs/COVERAGE.md`) |
 | polygons with holes | semantics, validity, exact point-in-polygon-with-holes and MultiPolygon tests, RFC 7946 orientation (`Polygon/Holes.lean`); triangulation of holes later |
-| clipping | half-plane clipping and convex polygon intersection, exact in `ℚ` (`Clip.lean`); Boolean combinations classified pointwise (`RegionExpr.memI_iff`); non-convex overlay later |
+| clipping | half-plane clipping and convex polygon intersection, exact in `ℚ` (`Clip.lean`); Boolean combinations classified pointwise (`RegionExpr.memI_iff`); cutting any ring by half-planes, with winding numbers and areas (`ClipRing.lean`), and segments by rectangles (`ClipSegment.lean`); non-convex overlay later |
 | exact segment intersection | point or overlap segment in `ℚ`, every case (`segInterQ_toSet`) |
 | hull vertices = extreme points | done (`extremePoints_monotoneChainI`) |
 | DCEL | combinatorial, with a validity checker (`DCEL.lean`) |
@@ -1029,6 +1029,9 @@ import its examples, and runs the joint check against the sibling libraries.
 | `LeanComputationalGeometry/Orientation.lean` | `cross`, `orient`, determinant, collinearity, affine independence |
 | `LeanComputationalGeometry/Segment.lean` | segments, intersection notions and tests, their correctness |
 | `LeanComputationalGeometry/SegmentDistance.lean` | the closest point of a segment, point–segment distance |
+| `LeanComputationalGeometry/ClipSegment.lean` | Liang–Barsky: the parameters left are exactly those of the points in the rectangle |
+| `LeanComputationalGeometry/ClipRing.lean` | Sutherland–Hodgman for any ring, convex or not: winding numbers kept on one side and zero on the other, independent of the order of the cuts, areas of the two sides add up; a self-crossing ring with a piece larger than the whole |
+| `LeanComputationalGeometry/Simplify.lean` | Douglas–Peucker: one pass gives the points of every tolerance (`mem_kept_iff_lt_level`), nested results, every dropped point within the tolerance of its chord |
 | `LeanComputationalGeometry/ExactRational.lean` | exact rational points and constructions, embedded in `Point2D` |
 | `LeanComputationalGeometry/Perturbation.lean` | symbolic perturbation of the orientation test |
 | `LeanComputationalGeometry/Line.lean` | lines as Mathlib affine spans, membership by orientation, intersection of two lines |

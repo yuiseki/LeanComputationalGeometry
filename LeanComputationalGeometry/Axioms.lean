@@ -5951,3 +5951,71 @@ builds it.
 /-- info: 'ComputationalGeometry.Heilbronn.square_radical_upper_cubic_35' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.Heilbronn.square_radical_upper_cubic_35
+
+/-- info: 'ComputationalGeometry.Simplify.scan_congr' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Simplify.scan_congr
+
+/-- info: 'ComputationalGeometry.Simplify.mem_kept_iff_lt_level' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Simplify.mem_kept_iff_lt_level
+
+/-- info: 'ComputationalGeometry.Simplify.kept_anti' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Simplify.kept_anti
+
+/-- info: 'ComputationalGeometry.Simplify.exists_chord_of_notMem_kept' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Simplify.exists_chord_of_notMem_kept
+
+/-- info: 'ComputationalGeometry.Simplify.kept_scale' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Simplify.kept_scale
+
+/-- info: 'ComputationalGeometry.Simplify.dist_segment_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Simplify.dist_segment_le
+
+/-- info: 'ComputationalGeometry.ringSum_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.ringSum_eq
+
+/-- info: 'ComputationalGeometry.ringSum_clipRing' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.ringSum_clipRing
+
+/-- info: 'ComputationalGeometry.edgeContribution_split' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.edgeContribution_split
+
+/-- info: 'ComputationalGeometry.windingNumber_clipRing' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.windingNumber_clipRing
+
+/-- info: 'ComputationalGeometry.windingNumber_clipRings' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.windingNumber_clipRings
+
+/-- info: 'ComputationalGeometry.windingNumber_clipRings_perm' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.windingNumber_clipRings_perm
+
+/-- info: 'ComputationalGeometry.signedArea2_clipRing_add' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.signedArea2_clipRing_add
+
+/-- info: 'ComputationalGeometry.signedArea_piece_gt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.signedArea_piece_gt
+
+/-- info: 'ComputationalGeometry.windingNumber_const_of_convex' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.windingNumber_const_of_convex
+
+/-- info: 'ComputationalGeometry.lineMap_mem_rect_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.lineMap_mem_rect_iff
+
+/-- info: 'ComputationalGeometry.clip_eq_empty_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.clip_eq_empty_iff
