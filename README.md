@@ -521,6 +521,19 @@ proved (next section).
 | What is missing is at most `r π² / (2 n²)`, and at most `ε` from `n ≥ π √(r / (2 ε))` on | `0 ≤ r`, `0 < ε` | `arc_error_le`, `arc_error_le_of_steps` |
 | At a corner whose number of pieces is rounded, with `m` aimed at for a quarter turn, at most `9 π² r / (128 m²)` | `0 ≤ r`, `0 < m` | `arc_piece_lt`, `corner_error_le` |
 
+### Overlays
+
+For any combination of union, intersection, difference and complement of domains (`RegionExpr`), as sets of
+points. Joining the pieces into rings is not treated.
+
+| Statement | Assumptions | Lean |
+|---|---|---|
+| The boundary of the result lies on the edges of the input | none | `RegionExpr.frontier_toSet_subset` |
+| A connected piece that meets no edge lies entirely inside or entirely outside | none | `RegionExpr.subset_or_disjoint` |
+| One integer point of the piece decides which, exactly | the point is in the piece | `RegionExpr.subset_iff_memI` |
+| Of the boundary of `A`, the intersection keeps what is inside `B`, the union and the difference what is outside | points not on the boundary of `B` | `mem_frontier_inter_iff`, `mem_frontier_union_iff`, `mem_frontier_sdiff_iff` |
+| So a connected piece of the boundary of `A` stays or goes as a whole | it does not meet the boundary of `B` | `frontier_piece_inter`, `frontier_piece_union`, `frontier_piece_sdiff` |
+
 ### Winding numbers of simple polygons
 
 | Result | Assumptions | Theorem |
@@ -1049,6 +1062,7 @@ import its examples, and runs the joint check against the sibling libraries.
 | `LeanComputationalGeometry/SegmentDistance.lean` | the closest point of a segment, point–segment distance |
 | `LeanComputationalGeometry/Buffer.lean` | the points at most `r` away from a region; the buffer of a polygon |
 | `LeanComputationalGeometry/BufferArc.lean` | the error of a buffer whose arcs are replaced by chords |
+| `LeanComputationalGeometry/Overlay.lean` | where the boundary of a union, intersection or difference lies |
 | `LeanComputationalGeometry/CloseAlongRect.lean` | Closing the inside chains of a cut ring along the edge of a convex set: any two ways differ by whole turns around all of the inside (`Chains.exists_turns`), one point decides, and the area tells the turns (`totalArea2_eq`) |
 | `LeanComputationalGeometry/ClipSegment.lean` | Liang–Barsky: the parameters left are exactly those of the points in the rectangle |
 | `LeanComputationalGeometry/ClipRing.lean` | Sutherland–Hodgman for any ring, convex or not: winding numbers kept on one side and zero on the other, independent of the order of the cuts, areas of the two sides add up; a self-crossing ring with a piece larger than the whole |
@@ -1118,6 +1132,7 @@ import its examples, and runs the joint check against the sibling libraries.
 | `LeanComputationalGeometry/Examples/Polygons.lean` | worked examples: inside, outside and boundary points of three polygons |
 | `LeanComputationalGeometry/Examples/Centroid.lean` | the centre of mass is not the mean of the vertices |
 | `LeanComputationalGeometry/Examples/Buffer.lean` | the corners of a buffer are round; errors for a distance of `1000` |
+| `LeanComputationalGeometry/Examples/Overlay.lean` | one point decides a piece of an edge |
 | `LeanComputationalGeometry/Examples/Ears.lean` | worked examples: ears of the square and the L, and cutting them off |
 | `LeanComputationalGeometry/Examples/EarRegion.lean` | worked examples: the region theorems for the square and the L, and the clockwise L |
 | `LeanComputationalGeometry/Examples/TwoEars.lean` | worked examples: two ears of a pentagon, a square with collinear vertices, a comb, the square and the L |

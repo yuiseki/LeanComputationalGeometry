@@ -6159,3 +6159,39 @@ builds it.
 /-- info: 'ComputationalGeometry.corner_error_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.corner_error_le
+
+/-- info: 'ComputationalGeometry.RegionExpr.frontier_toSet_subset' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.RegionExpr.frontier_toSet_subset
+
+/-- info: 'ComputationalGeometry.RegionExpr.subset_or_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.RegionExpr.subset_or_disjoint
+
+/-- info: 'ComputationalGeometry.RegionExpr.subset_iff_memI' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.RegionExpr.subset_iff_memI
+
+/-- info: 'ComputationalGeometry.mem_frontier_inter_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.mem_frontier_inter_iff
+
+/-- info: 'ComputationalGeometry.mem_frontier_union_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.mem_frontier_union_iff
+
+/-- info: 'ComputationalGeometry.mem_frontier_sdiff_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.mem_frontier_sdiff_iff
+
+/-- info: 'ComputationalGeometry.frontier_piece_inter' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.frontier_piece_inter
+
+/-- info: 'ComputationalGeometry.frontier_piece_union' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.frontier_piece_union
+
+/-- info: 'ComputationalGeometry.frontier_piece_sdiff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.frontier_piece_sdiff
