@@ -208,6 +208,8 @@ the symbolic perturbation does not yet use. Status counts are unchanged.
 
 Later additions, also outside the 52 rows:
 
+- `Polygon/Centroid.lean`: the centre of mass of a polygon as the integral of the position, counted with
+  the winding number (extends row 13). Polygons with holes are not covered.
 - `Extremal/Configuration.lean`: scores of any arity `k` (`IsSpread`), existence of optima,
   relabelling, restriction, maps; separation in a metric space (`IsSep`): pigeonhole against
   coverings, the optimum tends to zero in a compact set, maximal packings cover, packing

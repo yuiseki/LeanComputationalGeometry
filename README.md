@@ -511,6 +511,9 @@ proved (next section).
 | Result | Assumptions | Theorem |
 | --- | --- | --- |
 | The winding number integrated over a square containing the ring is half the shoelace sum | none | `RawPolygon.signedArea2_eq_integral` |
+| The two sums of the centroid formula are six times the integrals of `x` and `y` counted with the winding number | none | `RawPolygon.momentX_eq_integral`, `RawPolygon.momentY_eq_integral` |
+| So the centre of mass times the area is the integral of the position | shoelace sum not `0` | `RawPolygon.centreOfMass_x_mul`, `RawPolygon.centreOfMass_y_mul` |
+| It moves along with the polygon, and for a triangle it is the mean of the vertices | shoelace sum not `0` | `RawPolygon.centreOfMass_translate`, `RawPolygon.centreOfMass_triangle` |
 | If it is nonnegative off the boundary, so is the shoelace sum | none | `RawPolygon.signedArea2_nonneg_of_windingNumber_nonneg` |
 | The vertices are not all on one line; some edge is not horizontal; some edge's line misses any given point off the boundary | simple | `IsSimple.not_forall_orient_eq_zero`, `IsSimple.exists_edge_y_ne`, `IsSimple.exists_orient_ne_zero` |
 | The reverse of a simple polygon is simple | simple | `IsSimple.reverse` |
@@ -1051,6 +1054,7 @@ import its examples, and runs the joint check against the sibling libraries.
 | `LeanComputationalGeometry/Polygon/WindingTopology.lean` | local constancy of the winding number, open and closed regions, the step across an edge |
 | `LeanComputationalGeometry/Polygon/EarRegion.lean` | the ear triangle inside the polygon, the region split, disjoint interiors, given `WindsZeroOrOne` |
 | `LeanComputationalGeometry/Polygon/WindingArea.lean` | the winding number integrates to half the shoelace sum |
+| `LeanComputationalGeometry/Polygon/Centroid.lean` | the centre of mass of a polygon |
 | `LeanComputationalGeometry/Polygon/Jordan.lean` | simple polygons wind `0` or `±1` times; `WindsZeroOrOne` from `IsCCW`; the ear theorems for counterclockwise polygons |
 | `LeanComputationalGeometry/Polygon/EraseVertex.lean` | removing a list entry is cutting off a vertex, up to relabelling |
 | `LeanComputationalGeometry/Polygon/ConvexBoundary.lean` | boundary and interior of a strictly convex polygon as frontier and interior of its hull |
@@ -1095,6 +1099,7 @@ import its examples, and runs the joint check against the sibling libraries.
 | `LeanComputationalGeometry/ExactEarClipComplete.lean` | completeness of `earClipI`: `n - 2` triangles on every simple counterclockwise ring |
 | `LeanComputationalGeometry/Examples/Basic.lean` | worked examples: segments, triangles, signed area |
 | `LeanComputationalGeometry/Examples/Polygons.lean` | worked examples: inside, outside and boundary points of three polygons |
+| `LeanComputationalGeometry/Examples/Centroid.lean` | the centre of mass is not the mean of the vertices |
 | `LeanComputationalGeometry/Examples/Ears.lean` | worked examples: ears of the square and the L, and cutting them off |
 | `LeanComputationalGeometry/Examples/EarRegion.lean` | worked examples: the region theorems for the square and the L, and the clockwise L |
 | `LeanComputationalGeometry/Examples/TwoEars.lean` | worked examples: two ears of a pentagon, a square with collinear vertices, a comb, the square and the L |

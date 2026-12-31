@@ -6071,3 +6071,27 @@ builds it.
 /-- info: 'ComputationalGeometry.turns_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.turns_eq_zero
+
+/-- info: 'ComputationalGeometry.RawPolygon.momentX_eq_integral' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.RawPolygon.momentX_eq_integral
+
+/-- info: 'ComputationalGeometry.RawPolygon.momentY_eq_integral' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.RawPolygon.momentY_eq_integral
+
+/-- info: 'ComputationalGeometry.RawPolygon.centreOfMass_x_mul' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.RawPolygon.centreOfMass_x_mul
+
+/-- info: 'ComputationalGeometry.RawPolygon.centreOfMass_y_mul' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.RawPolygon.centreOfMass_y_mul
+
+/-- info: 'ComputationalGeometry.RawPolygon.centreOfMass_translate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.RawPolygon.centreOfMass_translate
+
+/-- info: 'ComputationalGeometry.RawPolygon.centreOfMass_triangle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.RawPolygon.centreOfMass_triangle
