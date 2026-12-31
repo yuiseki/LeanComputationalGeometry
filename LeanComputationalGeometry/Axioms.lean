@@ -6291,3 +6291,11 @@ builds it.
 /-- info: 'ComputationalGeometry.PolygonWithHoles.windingSum_eq_ite' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.PolygonWithHoles.windingSum_eq_ite
+
+/-- info: 'ComputationalGeometry.card_arrive_eq_card_depart' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.card_arrive_eq_card_depart
+
+/-- info: 'ComputationalGeometry.exists_rings_of_boundary' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.exists_rings_of_boundary

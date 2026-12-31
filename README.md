@@ -543,6 +543,7 @@ points, and how directed edges are joined into rings.
 | Near a point whose boundary consists of rays, each sector is inside or outside as a whole, and as many rays depart as arrive | finitely many rays, sorted by angle | `sector_subset_or_disjoint`, `card_depart_eq_card_arrive` |
 | Directed edges can be joined into rings, each used once, exactly when as many arrive as depart at every point | none | `exists_next_edge`, `card_eq_of_next_edge`, `exists_rings` |
 | The winding numbers and the areas of the rings add up to those of the edges | the same | `exists_rings_windingNumber`, `exists_rings_signedArea2` |
+| **The boundary segments of a region can be joined into rings, each used once** | finitely many segments that meet only at their ends, cover the boundary, and have the inside on their left and the outside on their right | `card_arrive_eq_card_depart`, `exists_rings_of_boundary` |
 
 ### Winding numbers of simple polygons
 
@@ -1077,6 +1078,7 @@ import its examples, and runs the joint check against the sibling libraries.
 | `LeanComputationalGeometry/Overlay.lean` | where the boundary of a union, intersection or difference lies |
 | `LeanComputationalGeometry/OverlayShared.lean` | overlays of polygons that share a piece of an edge |
 | `LeanComputationalGeometry/Sectors.lean` | sectors around a point; as many boundary rays depart as arrive |
+| `LeanComputationalGeometry/OverlayRings.lean` | the boundary segments of a region can be joined into rings |
 | `LeanComputationalGeometry/RingAssembly.lean` | joining directed edges into rings |
 | `LeanComputationalGeometry/BufferNegative.lean` | buffers with a negative distance |
 | `LeanComputationalGeometry/CloseAlongRect.lean` | Closing the inside chains of a cut ring along the edge of a convex set: any two ways differ by whole turns around all of the inside (`Chains.exists_turns`), one point decides, and the area tells the turns (`totalArea2_eq`) |
@@ -1153,6 +1155,7 @@ import its examples, and runs the joint check against the sibling libraries.
 | `LeanComputationalGeometry/Examples/Overlay.lean` | one point decides a piece of an edge |
 | `LeanComputationalGeometry/Examples/OverlayShared.lean` | two areas with a common border |
 | `LeanComputationalGeometry/Examples/Sectors.lean` | the two sectors of a half-plane |
+| `LeanComputationalGeometry/Examples/OverlayRings.lean` | every counterclockwise simple polygon meets the conditions |
 | `LeanComputationalGeometry/Examples/RingAssembly.lean` | two triangles that touch; an open path |
 | `LeanComputationalGeometry/Examples/BufferNegative.lean` | growing does not undo shrinking |
 | `LeanComputationalGeometry/Examples/Ears.lean` | worked examples: ears of the square and the L, and cutting them off |

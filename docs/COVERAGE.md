@@ -212,9 +212,9 @@ Later additions, also outside the 52 rows:
   stay (extends row 21).
 - `OverlayShared.lean`: the same where two edges lie on each other, with and without holes. Not covered: the
   end points of the edges, and dropping lines and points without area in general.
-- `Sectors.lean`, `RingAssembly.lean`: as many boundary rays depart from a point as arrive, and edges with
-  this property can be joined into rings. Not covered: the two are not yet put together for the pieces of an
-  overlay, and no program that computes one is verified.
+- `Sectors.lean`, `RingAssembly.lean`, `OverlayRings.lean`: as many boundary segments depart from a point as
+  arrive, so they can be joined into rings. Not covered: that cutting the edges of two polygons gives segments
+  with the assumed properties, that the rings can be chosen simple, and any program that computes them.
 - `BufferNegative.lean`: buffers with a negative distance. Not covered: their arcs and rings.
 - `Buffer.lean`: the buffer of a region as a set, and that of a polygon as the polygon together with the
   buffers of its edges. Not covered: the rings of the boundary.
