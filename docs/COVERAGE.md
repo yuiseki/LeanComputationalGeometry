@@ -217,6 +217,7 @@ Later additions, also outside the 52 rows:
 - `Arrangement.lean`, `ArrangementWinding.lean`: cutting the edges of the input gives such segments, without
   general position, and the rings describe the result of a bounded overlay. Not covered: that the rings can be
   chosen simple, which of them are holes, rounding of the crossings, and any program that computes them.
+- `CircleRing.lean`: the area of a circle drawn with `n` points, in the plane. Not covered: on the sphere.
 - `BufferNegative.lean`: buffers with a negative distance. Not covered: their arcs and rings.
 - `Buffer.lean`: the buffer of a region as a set, and that of a polygon as the polygon together with the
   buffers of its edges. Not covered: the rings of the boundary.

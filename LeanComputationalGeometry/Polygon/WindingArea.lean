@@ -239,6 +239,27 @@ theorem sum_trapezoid :
     sub_self, add_zero]
   rfl
 
+/-- With `x` and `y` in the other roles the sum has the other sign. -/
+theorem sum_trapezoid_x :
+    ∑ i, ((P.vertex (P.next i)).x - (P.vertex i).x) * ((P.vertex (P.next i)).y + (P.vertex i).y) =
+      -P.signedArea2 := by
+  have h : ∑ i, ((P.vertex (P.next i)).x * (P.vertex (P.next i)).y - (P.vertex i).x * (P.vertex i).y) = 0 := by
+    rw [Finset.sum_sub_distrib, sub_eq_zero]
+    exact Equiv.sum_comp (finRotate P.n) fun i => (P.vertex i).x * (P.vertex i).y
+  rw [← sum_trapezoid, ← sub_eq_zero, sub_neg_eq_add, ← Finset.sum_add_distrib, ← mul_zero (2 : ℝ), ← h,
+    Finset.mul_sum]
+  exact Finset.sum_congr rfl fun i _ => by ring
+
+/-- **A ring is clockwise exactly when `∑ (x₂ - x₁) (y₂ + y₁)` is positive**, the test of many programs. -/
+theorem isCW_iff_sum_trapezoid_x : P.IsCW ↔
+    0 < ∑ i, ((P.vertex (P.next i)).x - (P.vertex i).x) * ((P.vertex (P.next i)).y + (P.vertex i).y) := by
+  rw [sum_trapezoid_x, IsCW, neg_pos]
+
+/-- It is counterclockwise exactly when the sum is negative. -/
+theorem isCCW_iff_sum_trapezoid_x : P.IsCCW ↔
+    ∑ i, ((P.vertex (P.next i)).x - (P.vertex i).x) * ((P.vertex (P.next i)).y + (P.vertex i).y) < 0 := by
+  rw [sum_trapezoid_x, IsCCW, neg_lt_zero]
+
 /-- Half the shoelace sum is the winding number integrated over a square
 containing the ring. -/
 theorem signedArea2_eq_integral {M : ℝ} (hM : ∀ i, |(P.vertex i).x| < M ∧ |(P.vertex i).y| < M) :

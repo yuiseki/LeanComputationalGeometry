@@ -6335,3 +6335,23 @@ builds it.
 /-- info: 'ComputationalGeometry.RegionExpr.isBounded_domain' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.RegionExpr.isBounded_domain
+
+/-- info: 'ComputationalGeometry.signedArea_circleRing' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.signedArea_circleRing
+
+/-- info: 'ComputationalGeometry.signedArea_circleRing_lt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.signedArea_circleRing_lt
+
+/-- info: 'ComputationalGeometry.signedArea_circleRing_strictMono' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.signedArea_circleRing_strictMono
+
+/-- info: 'ComputationalGeometry.circle_area_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.circle_area_sub_le
+
+/-- info: 'ComputationalGeometry.RawPolygon.isCW_iff_sum_trapezoid_x' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.RawPolygon.isCW_iff_sum_trapezoid_x

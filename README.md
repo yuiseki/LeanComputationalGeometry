@@ -199,6 +199,7 @@ returns the real construction on the embedded points.
 | The shoelace sum does not depend on translation or on the starting vertex | `RawPolygon.signedArea2_translate`, `RawPolygon.signedArea2_rotate` |
 | For a triangle it is the orientation of the vertices | `Triangle.signedArea2_toPolygon` |
 | Reversing the ring reverses its edges and negates the shoelace sum, so it swaps counterclockwise and clockwise | `RawPolygon.reverse_edge`, `RawPolygon.signedArea2_reverse`, `RawPolygon.isCCW_reverse_iff`, `RawPolygon.isCW_reverse_iff` |
+| A ring is clockwise exactly when `∑ (x₂ - x₁) (y₂ + y₁)` is positive, counterclockwise exactly when it is negative | `RawPolygon.isCW_iff_sum_trapezoid_x`, `RawPolygon.isCCW_iff_sum_trapezoid_x` |
 
 ### Convex polygons and convex hulls
 
@@ -522,6 +523,8 @@ proved (next section).
 | A chord between points of a circle at most `2 h` apart in direction keeps the distance `r cos h` from the centre | `h < π / 2` | `mem_convexHull_sector` |
 | The buffer made with a regular `n`-gon lies between the round buffers by `r cos (π / n)` and by `r`; the first cannot be improved | `3 ≤ n`, `0 ≤ r` | `buffer_subset_polyBuffer`, `polyBuffer_subset_buffer`, `midpoint_not_mem_roundPolygon` |
 | What is missing is at most `r π² / (2 n²)`, and at most `ε` from `n ≥ π √(r / (2 ε))` on | `0 ≤ r`, `0 < ε` | `arc_error_le`, `arc_error_le_of_steps` |
+| A circle drawn with `n` points has the area `n / 2 · r² · sin (2 π / n)`, less than `π r²`; more points give more area | `0 < r`; `2 ≤ m < n` for the comparison | `signedArea_circleRing`, `signedArea_circleRing_lt`, `signedArea_circleRing_strictMono` |
+| The missing area is at most `2 π³ r² / (3 n²)` and tends to zero | `0 < n`; `0 < r` for the limit | `circle_area_sub_le`, `tendsto_signedArea_circleRing` |
 | At a corner whose number of pieces is rounded, with `m` aimed at for a quarter turn, at most `9 π² r / (128 m²)` | `0 ≤ r`, `0 < m` | `arc_piece_lt`, `corner_error_le` |
 
 ### Overlays
@@ -1080,6 +1083,7 @@ import its examples, and runs the joint check against the sibling libraries.
 | `LeanComputationalGeometry/SegmentDistance.lean` | the closest point of a segment, point–segment distance |
 | `LeanComputationalGeometry/Buffer.lean` | the points at most `r` away from a region; the buffer of a polygon |
 | `LeanComputationalGeometry/BufferArc.lean` | the error of a buffer whose arcs are replaced by chords |
+| `LeanComputationalGeometry/CircleRing.lean` | the area of a circle drawn with `n` points |
 | `LeanComputationalGeometry/Overlay.lean` | where the boundary of a union, intersection or difference lies |
 | `LeanComputationalGeometry/OverlayShared.lean` | overlays of polygons that share a piece of an edge |
 | `LeanComputationalGeometry/Sectors.lean` | sectors around a point; as many boundary rays depart as arrive |
@@ -1165,6 +1169,7 @@ import its examples, and runs the joint check against the sibling libraries.
 | `LeanComputationalGeometry/Examples/Sectors.lean` | the two sectors of a half-plane |
 | `LeanComputationalGeometry/Examples/OverlayRings.lean` | every counterclockwise simple polygon meets the conditions |
 | `LeanComputationalGeometry/Examples/Arrangement.lean` | two squares with a common side |
+| `LeanComputationalGeometry/Examples/CircleRing.lean` | a circle of six points; the direction of a square |
 | `LeanComputationalGeometry/Examples/RingAssembly.lean` | two triangles that touch; an open path |
 | `LeanComputationalGeometry/Examples/BufferNegative.lean` | growing does not undo shrinking |
 | `LeanComputationalGeometry/Examples/Ears.lean` | worked examples: ears of the square and the L, and cutting them off |
