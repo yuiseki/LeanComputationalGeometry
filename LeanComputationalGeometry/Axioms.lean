@@ -6095,3 +6095,35 @@ builds it.
 /-- info: 'ComputationalGeometry.RawPolygon.centreOfMass_triangle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.RawPolygon.centreOfMass_triangle
+
+/-- info: 'ComputationalGeometry.buffer_iUnion' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.buffer_iUnion
+
+/-- info: 'ComputationalGeometry.buffer_buffer' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.buffer_buffer
+
+/-- info: 'ComputationalGeometry.isClosed_buffer' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.isClosed_buffer
+
+/-- info: 'ComputationalGeometry.convex_buffer' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.convex_buffer
+
+/-- info: 'ComputationalGeometry.mem_buffer_segment' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.mem_buffer_segment
+
+/-- info: 'ComputationalGeometry.buffer_eq_union_frontier' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.buffer_eq_union_frontier
+
+/-- info: 'ComputationalGeometry.RawPolygon.mem_buffer_region' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.RawPolygon.mem_buffer_region
+
+/-- info: 'ComputationalGeometry.PolygonWithHoles.mem_buffer_region' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.PolygonWithHoles.mem_buffer_region

@@ -57,6 +57,7 @@ import LeanComputationalGeometry.MonotoneChain.Extreme
 import LeanComputationalGeometry.SegmentIntersection
 import LeanComputationalGeometry.Clip
 import LeanComputationalGeometry.Polygon.Holes
+import LeanComputationalGeometry.Buffer
 import LeanComputationalGeometry.DCEL
 import LeanComputationalGeometry.Delaunay
 import LeanComputationalGeometry.Space3D.Basic
