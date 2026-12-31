@@ -58,6 +58,7 @@ import LeanComputationalGeometry.SegmentIntersection
 import LeanComputationalGeometry.Clip
 import LeanComputationalGeometry.Polygon.Holes
 import LeanComputationalGeometry.Polygon.CentroidHoles
+import LeanComputationalGeometry.Polygon.Bounded
 import LeanComputationalGeometry.Buffer
 import LeanComputationalGeometry.BufferArc
 import LeanComputationalGeometry.Overlay
@@ -66,6 +67,8 @@ import LeanComputationalGeometry.BufferNegative
 import LeanComputationalGeometry.RingAssembly
 import LeanComputationalGeometry.Sectors
 import LeanComputationalGeometry.OverlayRings
+import LeanComputationalGeometry.Arrangement
+import LeanComputationalGeometry.ArrangementWinding
 import LeanComputationalGeometry.DCEL
 import LeanComputationalGeometry.Delaunay
 import LeanComputationalGeometry.Space3D.Basic

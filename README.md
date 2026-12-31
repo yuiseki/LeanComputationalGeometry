@@ -544,6 +544,11 @@ points, and how directed edges are joined into rings.
 | Directed edges can be joined into rings, each used once, exactly when as many arrive as depart at every point | none | `exists_next_edge`, `card_eq_of_next_edge`, `exists_rings` |
 | The winding numbers and the areas of the rings add up to those of the edges | the same | `exists_rings_windingNumber`, `exists_rings_signedArea2` |
 | **The boundary segments of a region can be joined into rings, each used once** | finitely many segments that meet only at their ends, cover the boundary, and have the inside on their left and the outside on their right | `card_arrive_eq_card_depart`, `exists_rings_of_boundary` |
+| Finitely many segments, which may cross, touch and lie on each other, can be cut into pieces that meet only at their ends | none | `exists_arrangement` |
+| Each side of a piece is entirely inside or entirely outside, and as many of the pieces with the inside only on the left arrive as depart | the boundary of the set lies on the segments | `Arrangement.leftIn_or_leftOut`, `Arrangement.card_arrive_eq_card_depart` |
+| So these pieces can be joined into rings, each used once | the same | `exists_rings_of_frontier_subset` |
+| **The result of an overlay is described by rings: their winding numbers add up to one inside and to zero outside** | the result is bounded; points not on the edges of the input | `RegionExpr.exists_rings` |
+| Unions of polygons with holes are bounded, and so are their unions, intersections and differences | none | `RegionExpr.isBounded_domain`, `RegionExpr.isBounded_union`, `RegionExpr.isBounded_inter`, `RegionExpr.isBounded_diff` |
 
 ### Winding numbers of simple polygons
 
@@ -1079,6 +1084,8 @@ import its examples, and runs the joint check against the sibling libraries.
 | `LeanComputationalGeometry/OverlayShared.lean` | overlays of polygons that share a piece of an edge |
 | `LeanComputationalGeometry/Sectors.lean` | sectors around a point; as many boundary rays depart as arrive |
 | `LeanComputationalGeometry/OverlayRings.lean` | the boundary segments of a region can be joined into rings |
+| `LeanComputationalGeometry/Arrangement.lean` | cutting segments where they meet; the kept pieces form rings |
+| `LeanComputationalGeometry/ArrangementWinding.lean` | the rings of an overlay describe its result |
 | `LeanComputationalGeometry/RingAssembly.lean` | joining directed edges into rings |
 | `LeanComputationalGeometry/BufferNegative.lean` | buffers with a negative distance |
 | `LeanComputationalGeometry/CloseAlongRect.lean` | Closing the inside chains of a cut ring along the edge of a convex set: any two ways differ by whole turns around all of the inside (`Chains.exists_turns`), one point decides, and the area tells the turns (`totalArea2_eq`) |
@@ -1105,6 +1112,7 @@ import its examples, and runs the joint check against the sibling libraries.
 | `LeanComputationalGeometry/Polygon/WindingArea.lean` | the winding number integrates to half the shoelace sum |
 | `LeanComputationalGeometry/Polygon/Centroid.lean` | the centre of mass of a polygon |
 | `LeanComputationalGeometry/Polygon/CentroidHoles.lean` | the centre of mass of a polygon with holes |
+| `LeanComputationalGeometry/Polygon/Bounded.lean` | polygons are bounded |
 | `LeanComputationalGeometry/Polygon/Jordan.lean` | simple polygons wind `0` or `±1` times; `WindsZeroOrOne` from `IsCCW`; the ear theorems for counterclockwise polygons |
 | `LeanComputationalGeometry/Polygon/EraseVertex.lean` | removing a list entry is cutting off a vertex, up to relabelling |
 | `LeanComputationalGeometry/Polygon/ConvexBoundary.lean` | boundary and interior of a strictly convex polygon as frontier and interior of its hull |
@@ -1156,6 +1164,7 @@ import its examples, and runs the joint check against the sibling libraries.
 | `LeanComputationalGeometry/Examples/OverlayShared.lean` | two areas with a common border |
 | `LeanComputationalGeometry/Examples/Sectors.lean` | the two sectors of a half-plane |
 | `LeanComputationalGeometry/Examples/OverlayRings.lean` | every counterclockwise simple polygon meets the conditions |
+| `LeanComputationalGeometry/Examples/Arrangement.lean` | two squares with a common side |
 | `LeanComputationalGeometry/Examples/RingAssembly.lean` | two triangles that touch; an open path |
 | `LeanComputationalGeometry/Examples/BufferNegative.lean` | growing does not undo shrinking |
 | `LeanComputationalGeometry/Examples/Ears.lean` | worked examples: ears of the square and the L, and cutting them off |

@@ -10,7 +10,8 @@ where they cross and dropping the pieces that do not stay.
 * `card_arrive_eq_card_depart`: at every point as many segments arrive as depart.
 * `exists_rings_of_boundary`: **so the segments can be joined into rings, using each exactly once**.
 
-Nothing is assumed about how many segments meet at a point, nor that the region is connected.
+Nothing is assumed about how many segments meet at a point, nor that the region is connected. That
+overlays have such segments is shown in `Arrangement.lean`.
 -/
 
 namespace ComputationalGeometry

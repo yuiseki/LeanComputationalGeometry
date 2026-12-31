@@ -6299,3 +6299,39 @@ builds it.
 /-- info: 'ComputationalGeometry.exists_rings_of_boundary' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.exists_rings_of_boundary
+
+/-- info: 'ComputationalGeometry.exists_arrangement' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.exists_arrangement
+
+/-- info: 'ComputationalGeometry.Arrangement.leftIn_or_leftOut' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Arrangement.leftIn_or_leftOut
+
+/-- info: 'ComputationalGeometry.Arrangement.card_arrive_eq_card_depart' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Arrangement.card_arrive_eq_card_depart
+
+/-- info: 'ComputationalGeometry.exists_rings_of_frontier_subset' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.exists_rings_of_frontier_subset
+
+/-- info: 'ComputationalGeometry.Arrangement.sum_kept_eq_ite' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Arrangement.sum_kept_eq_ite
+
+/-- info: 'ComputationalGeometry.exists_rings_winding_of_frontier_subset' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.exists_rings_winding_of_frontier_subset
+
+/-- info: 'ComputationalGeometry.RegionExpr.exists_rings' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.RegionExpr.exists_rings
+
+/-- info: 'ComputationalGeometry.RawPolygon.isBounded_region' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.RawPolygon.isBounded_region
+
+/-- info: 'ComputationalGeometry.RegionExpr.isBounded_domain' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.RegionExpr.isBounded_domain
