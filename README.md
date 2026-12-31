@@ -553,6 +553,18 @@ points, and how directed edges are joined into rings.
 | **The result of an overlay is described by rings: their winding numbers add up to one inside and to zero outside** | the result is bounded; points not on the edges of the input | `RegionExpr.exists_rings` |
 | Unions of polygons with holes are bounded, and so are their unions, intersections and differences | none | `RegionExpr.isBounded_domain`, `RegionExpr.isBounded_union`, `RegionExpr.isBounded_inter`, `RegionExpr.isBounded_diff` |
 
+### Point in polygon by counting crossings
+
+The test of Hao et al. (2018), which counts the edges to the left of the point over all rings together. The
+conditions are those of the package `point-in-polygon-hao`, over the real numbers.
+
+| Statement | Assumptions | Lean |
+|---|---|---|
+| It reports the boundary exactly when the point is on an edge | none | `haoHit_iff`, `RawPolygon.exists_haoHit_iff` |
+| The number of crossings is odd exactly when the winding number is | the point is not on the ring | `RawPolygon.odd_haoCount_iff` |
+| Odd means inside | simple ring, or valid polygon with holes, in any direction; the point is on no ring | `RawPolygon.IsSimple.odd_haoCount_iff`, `PolygonWithHoles.odd_haoCount_iff` |
+| With the boundary counted as inside, the answer is the closed region | valid polygon with holes | `PolygonWithHoles.mem_region_iff_hao` |
+
 ### Winding numbers of simple polygons
 
 | Result | Assumptions | Theorem |
@@ -1084,6 +1096,7 @@ import its examples, and runs the joint check against the sibling libraries.
 | `LeanComputationalGeometry/Buffer.lean` | the points at most `r` away from a region; the buffer of a polygon |
 | `LeanComputationalGeometry/BufferArc.lean` | the error of a buffer whose arcs are replaced by chords |
 | `LeanComputationalGeometry/CircleRing.lean` | the area of a circle drawn with `n` points |
+| `LeanComputationalGeometry/PointInPolygonHao.lean` | point in polygon by counting crossings |
 | `LeanComputationalGeometry/Overlay.lean` | where the boundary of a union, intersection or difference lies |
 | `LeanComputationalGeometry/OverlayShared.lean` | overlays of polygons that share a piece of an edge |
 | `LeanComputationalGeometry/Sectors.lean` | sectors around a point; as many boundary rays depart as arrive |
@@ -1170,6 +1183,7 @@ import its examples, and runs the joint check against the sibling libraries.
 | `LeanComputationalGeometry/Examples/OverlayRings.lean` | every counterclockwise simple polygon meets the conditions |
 | `LeanComputationalGeometry/Examples/Arrangement.lean` | two squares with a common side |
 | `LeanComputationalGeometry/Examples/CircleRing.lean` | a circle of six points; the direction of a square |
+| `LeanComputationalGeometry/Examples/PointInPolygonHao.lean` | a square listed twice |
 | `LeanComputationalGeometry/Examples/RingAssembly.lean` | two triangles that touch; an open path |
 | `LeanComputationalGeometry/Examples/BufferNegative.lean` | growing does not undo shrinking |
 | `LeanComputationalGeometry/Examples/Ears.lean` | worked examples: ears of the square and the L, and cutting them off |

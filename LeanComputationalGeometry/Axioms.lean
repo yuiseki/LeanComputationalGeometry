@@ -6355,3 +6355,23 @@ builds it.
 /-- info: 'ComputationalGeometry.RawPolygon.isCW_iff_sum_trapezoid_x' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.RawPolygon.isCW_iff_sum_trapezoid_x
+
+/-- info: 'ComputationalGeometry.haoHit_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.haoHit_iff
+
+/-- info: 'ComputationalGeometry.RawPolygon.odd_haoCount_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.RawPolygon.odd_haoCount_iff
+
+/-- info: 'ComputationalGeometry.RawPolygon.IsSimple.odd_haoCount_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.RawPolygon.IsSimple.odd_haoCount_iff
+
+/-- info: 'ComputationalGeometry.PolygonWithHoles.odd_haoCount_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.PolygonWithHoles.odd_haoCount_iff
+
+/-- info: 'ComputationalGeometry.PolygonWithHoles.mem_region_iff_hao' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.PolygonWithHoles.mem_region_iff_hao
