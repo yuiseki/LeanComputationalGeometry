@@ -6195,3 +6195,23 @@ builds it.
 /-- info: 'ComputationalGeometry.frontier_piece_sdiff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.frontier_piece_sdiff
+
+/-- info: 'ComputationalGeometry.halfPlanes_same' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.halfPlanes_same
+
+/-- info: 'ComputationalGeometry.halfPlanes_opposite' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.halfPlanes_opposite
+
+/-- info: 'ComputationalGeometry.RawPolygon.IsSimple.eventually_mem_region_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.RawPolygon.IsSimple.eventually_mem_region_iff
+
+/-- info: 'ComputationalGeometry.RawPolygon.shared_same' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.RawPolygon.shared_same
+
+/-- info: 'ComputationalGeometry.RawPolygon.shared_opposite' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.RawPolygon.shared_opposite
