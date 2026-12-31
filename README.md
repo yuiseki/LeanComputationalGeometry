@@ -1029,6 +1029,7 @@ import its examples, and runs the joint check against the sibling libraries.
 | `LeanComputationalGeometry/Orientation.lean` | `cross`, `orient`, determinant, collinearity, affine independence |
 | `LeanComputationalGeometry/Segment.lean` | segments, intersection notions and tests, their correctness |
 | `LeanComputationalGeometry/SegmentDistance.lean` | the closest point of a segment, point–segment distance |
+| `LeanComputationalGeometry/CloseAlongRect.lean` | Closing the inside chains of a cut ring along the edge of a convex set: any two ways differ by whole turns around all of the inside (`Chains.exists_turns`), one point decides, and the area tells the turns (`totalArea2_eq`) |
 | `LeanComputationalGeometry/ClipSegment.lean` | Liang–Barsky: the parameters left are exactly those of the points in the rectangle |
 | `LeanComputationalGeometry/ClipRing.lean` | Sutherland–Hodgman for any ring, convex or not: winding numbers kept on one side and zero on the other, independent of the order of the cuts, areas of the two sides add up; a self-crossing ring with a piece larger than the whole |
 | `LeanComputationalGeometry/Simplify.lean` | Douglas–Peucker: one pass gives the points of every tolerance (`mem_kept_iff_lt_level`), nested results, every dropped point within the tolerance of its chord |

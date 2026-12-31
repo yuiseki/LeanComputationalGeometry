@@ -6019,3 +6019,55 @@ builds it.
 /-- info: 'ComputationalGeometry.clip_eq_empty_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.clip_eq_empty_iff
+
+/-- info: 'ComputationalGeometry.exists_pair_potential' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.exists_pair_potential
+
+/-- info: 'ComputationalGeometry.disjoint_of_side' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.disjoint_of_side
+
+/-- info: 'ComputationalGeometry.exists_path_potential' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.exists_path_potential
+
+/-- info: 'ComputationalGeometry.ringSum_flatMap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.ringSum_flatMap
+
+/-- info: 'ComputationalGeometry.Chains.totalWinding_rings' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Chains.totalWinding_rings
+
+/-- info: 'ComputationalGeometry.Chains.exists_turns' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Chains.exists_turns
+
+/-- info: 'ComputationalGeometry.eq_of_eq_at' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.eq_of_eq_at
+
+/-- info: 'ComputationalGeometry.eq_of_zero_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.eq_of_zero_one
+
+/-- info: 'ComputationalGeometry.ringSum_join' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.ringSum_join
+
+/-- info: 'ComputationalGeometry.ringSum_reverse' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.ringSum_reverse
+
+/-- info: 'ComputationalGeometry.signedArea2_of_winding_rect' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.signedArea2_of_winding_rect
+
+/-- info: 'ComputationalGeometry.totalArea2_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.totalArea2_eq
+
+/-- info: 'ComputationalGeometry.turns_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.turns_eq_zero
