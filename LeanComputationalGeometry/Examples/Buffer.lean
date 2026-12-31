@@ -1,10 +1,14 @@
-import LeanComputationalGeometry.Buffer
+import LeanComputationalGeometry.BufferArc
+import Mathlib.Analysis.Real.Pi.Bounds
 
 /-!
 # Examples: the corners of a buffer are round
 
 The square with side `2`, grown by `1`. The point `(3, 1)` beside a side is reached; the point `(3, 3)`
 beyond the corner, where the shifted sides would meet, is not.
+
+With eight pieces to a quarter turn and a distance of `1000`, a full circle of chords misses less than `5`,
+and a corner whose number of pieces is rounded less than `11`.
 -/
 
 namespace ComputationalGeometry.Examples
@@ -46,5 +50,21 @@ theorem corner_not_mem_buffer : mk 3 3 ∉ buffer 1 bufferSquare.region := by
     have hy : s * (bufferSquare.vertex i).y + t * (bufferSquare.vertex (bufferSquare.next i)).y ≤ 2 := by
       nlinarith [h1.2, h2.2]
     nlinarith
+
+theorem circle_error_1000 : 1000 - 1000 * Real.cos (Real.pi / (32 : ℕ)) < 5 := by
+  have h := arc_error_le (r := 1000) (by norm_num) 32
+  have h1 := Real.pi_lt_d2
+  have h2 := Real.pi_pos
+  push_cast at h ⊢
+  nlinarith
+
+theorem corner_error_1000 {T : ℝ} (hT : 0 ≤ T) :
+    1000 - 1000 * Real.cos (T / (max 1 ⌊T / (Real.pi / (2 * (8 : ℕ))) + 1 / 2⌋₊ : ℕ) / 2) < 11 := by
+  have h := corner_error_le (r := 1000) (by norm_num) hT (m := 8) (by norm_num)
+  have h1 := Real.pi_lt_d2
+  have h2 := Real.pi_pos
+  refine h.trans_lt ?_
+  push_cast
+  nlinarith
 
 end ComputationalGeometry.Examples

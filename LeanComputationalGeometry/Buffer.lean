@@ -17,7 +17,7 @@ import LeanComputationalGeometry.Polygon.Holes
   buffer as a union of simple shapes.
 
 The ring may cross itself; the region is that of the nonzero winding rule. Programs replace the round
-parts of a buffer by polygons; that error is not treated here, nor are negative distances.
+parts of a buffer by polygons; for that error see `BufferArc.lean`. Negative distances are not treated.
 -/
 
 namespace ComputationalGeometry

@@ -516,6 +516,10 @@ proved (next section).
 | A closed set grows only from its boundary | `0 ≤ r` | `buffer_eq_union_frontier` |
 | The buffer of a polygon is the polygon together with the buffers of its edges | `0 ≤ r`; the ring may cross itself | `RawPolygon.mem_buffer_region` |
 | The same with holes, for the edges of all rings | `0 ≤ r`; the rings belong to the region (assumed, not derived from `Valid`) | `PolygonWithHoles.mem_buffer_region` |
+| A chord between points of a circle at most `2 h` apart in direction keeps the distance `r cos h` from the centre | `h < π / 2` | `mem_convexHull_sector` |
+| The buffer made with a regular `n`-gon lies between the round buffers by `r cos (π / n)` and by `r`; the first cannot be improved | `3 ≤ n`, `0 ≤ r` | `buffer_subset_polyBuffer`, `polyBuffer_subset_buffer`, `midpoint_not_mem_roundPolygon` |
+| What is missing is at most `r π² / (2 n²)`, and at most `ε` from `n ≥ π √(r / (2 ε))` on | `0 ≤ r`, `0 < ε` | `arc_error_le`, `arc_error_le_of_steps` |
+| At a corner whose number of pieces is rounded, with `m` aimed at for a quarter turn, at most `9 π² r / (128 m²)` | `0 ≤ r`, `0 < m` | `arc_piece_lt`, `corner_error_le` |
 
 ### Winding numbers of simple polygons
 
@@ -1044,6 +1048,7 @@ import its examples, and runs the joint check against the sibling libraries.
 | `LeanComputationalGeometry/Segment.lean` | segments, intersection notions and tests, their correctness |
 | `LeanComputationalGeometry/SegmentDistance.lean` | the closest point of a segment, point–segment distance |
 | `LeanComputationalGeometry/Buffer.lean` | the points at most `r` away from a region; the buffer of a polygon |
+| `LeanComputationalGeometry/BufferArc.lean` | the error of a buffer whose arcs are replaced by chords |
 | `LeanComputationalGeometry/CloseAlongRect.lean` | Closing the inside chains of a cut ring along the edge of a convex set: any two ways differ by whole turns around all of the inside (`Chains.exists_turns`), one point decides, and the area tells the turns (`totalArea2_eq`) |
 | `LeanComputationalGeometry/ClipSegment.lean` | Liang–Barsky: the parameters left are exactly those of the points in the rectangle |
 | `LeanComputationalGeometry/ClipRing.lean` | Sutherland–Hodgman for any ring, convex or not: winding numbers kept on one side and zero on the other, independent of the order of the cuts, areas of the two sides add up; a self-crossing ring with a piece larger than the whole |
@@ -1112,7 +1117,7 @@ import its examples, and runs the joint check against the sibling libraries.
 | `LeanComputationalGeometry/Examples/Basic.lean` | worked examples: segments, triangles, signed area |
 | `LeanComputationalGeometry/Examples/Polygons.lean` | worked examples: inside, outside and boundary points of three polygons |
 | `LeanComputationalGeometry/Examples/Centroid.lean` | the centre of mass is not the mean of the vertices |
-| `LeanComputationalGeometry/Examples/Buffer.lean` | the corners of a buffer are round |
+| `LeanComputationalGeometry/Examples/Buffer.lean` | the corners of a buffer are round; errors for a distance of `1000` |
 | `LeanComputationalGeometry/Examples/Ears.lean` | worked examples: ears of the square and the L, and cutting them off |
 | `LeanComputationalGeometry/Examples/EarRegion.lean` | worked examples: the region theorems for the square and the L, and the clockwise L |
 | `LeanComputationalGeometry/Examples/TwoEars.lean` | worked examples: two ears of a pentagon, a square with collinear vertices, a comb, the square and the L |

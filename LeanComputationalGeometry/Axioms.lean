@@ -6127,3 +6127,35 @@ builds it.
 /-- info: 'ComputationalGeometry.PolygonWithHoles.mem_buffer_region' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.PolygonWithHoles.mem_buffer_region
+
+/-- info: 'ComputationalGeometry.mem_convexHull_sector' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.mem_convexHull_sector
+
+/-- info: 'ComputationalGeometry.buffer_subset_polyBuffer' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.buffer_subset_polyBuffer
+
+/-- info: 'ComputationalGeometry.polyBuffer_subset_buffer' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.polyBuffer_subset_buffer
+
+/-- info: 'ComputationalGeometry.midpoint_not_mem_roundPolygon' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.midpoint_not_mem_roundPolygon
+
+/-- info: 'ComputationalGeometry.arc_error_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.arc_error_le
+
+/-- info: 'ComputationalGeometry.arc_error_le_of_steps' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.arc_error_le_of_steps
+
+/-- info: 'ComputationalGeometry.arc_piece_lt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.arc_piece_lt
+
+/-- info: 'ComputationalGeometry.corner_error_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.corner_error_le

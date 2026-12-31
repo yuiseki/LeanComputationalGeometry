@@ -209,8 +209,9 @@ the symbolic perturbation does not yet use. Status counts are unchanged.
 Later additions, also outside the 52 rows:
 
 - `Buffer.lean`: the buffer of a region as a set, and that of a polygon as the polygon together with the
-  buffers of its edges. Not covered: round parts replaced by polygons, negative distances, the rings of the
-  boundary.
+  buffers of its edges. Not covered: negative distances, the rings of the boundary.
+- `BufferArc.lean`: the error when arcs are replaced by chords, for the regular polygon and for each piece
+  of an arc at a corner. The whole buffer of a polygon with different pieces at each corner is not covered.
 - `Polygon/Centroid.lean`: the centre of mass of a polygon as the integral of the position, counted with
   the winding number (extends row 13). Polygons with holes are not covered.
 - `Extremal/Configuration.lean`: scores of any arity `k` (`IsSpread`), existence of optima,
