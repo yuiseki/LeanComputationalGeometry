@@ -209,11 +209,15 @@ the symbolic perturbation does not yet use. Status counts are unchanged.
 Later additions, also outside the 52 rows:
 
 - `Overlay.lean`: the boundary of a Boolean combination lies on the input's edges, and which pieces of it
-  stay (extends row 21). Not covered: joining the pieces into rings.
-- `OverlayShared.lean`: the same where two edges lie on each other, for simple polygons without holes. Not
-  covered: the end points of the edges, and dropping lines and points without area in general.
+  stay (extends row 21).
+- `OverlayShared.lean`: the same where two edges lie on each other, with and without holes. Not covered: the
+  end points of the edges, and dropping lines and points without area in general.
+- `Sectors.lean`, `RingAssembly.lean`: as many boundary rays depart from a point as arrive, and edges with
+  this property can be joined into rings. Not covered: the two are not yet put together for the pieces of an
+  overlay, and no program that computes one is verified.
+- `BufferNegative.lean`: buffers with a negative distance. Not covered: their arcs and rings.
 - `Buffer.lean`: the buffer of a region as a set, and that of a polygon as the polygon together with the
-  buffers of its edges. Not covered: negative distances, the rings of the boundary.
+  buffers of its edges. Not covered: the rings of the boundary.
 - `BufferArc.lean`: the error when arcs are replaced by chords, for the regular polygon and for each piece
   of an arc at a corner. The whole buffer of a polygon with different pieces at each corner is not covered.
 - `Polygon/Centroid.lean`: the centre of mass of a polygon as the integral of the position, counted with

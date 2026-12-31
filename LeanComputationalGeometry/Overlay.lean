@@ -16,8 +16,8 @@ the first two steps are right.
   boundary of `A` that does not meet the boundary of `B` stays as a whole or goes as a whole.
 
 The result is a set of points. Two squares that share a side have that side as their intersection, which
-programs drop; for edges that lie on each other see `OverlayShared.lean`. The joining into rings is not
-treated.
+programs drop; for edges that lie on each other see `OverlayShared.lean`. For the joining into
+rings see `RingAssembly.lean`.
 -/
 
 namespace ComputationalGeometry

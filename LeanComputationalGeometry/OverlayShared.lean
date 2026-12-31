@@ -1,5 +1,5 @@
 import LeanComputationalGeometry.Overlay
-import LeanComputationalGeometry.Polygon.Jordan
+import LeanComputationalGeometry.Polygon.EarClip
 
 /-!
 # Overlays of polygons that share a piece of an edge
@@ -16,7 +16,11 @@ simple and counterclockwise, so each has its interior on the left of its edges.
   and stays on that of the difference. The intersection has it on its boundary, but only as part of a line
   without area: it is not in the closure of the intersection's interior, which is what programs keep.
 
-The end points of the edges and polygons with holes are not treated.
+* `PolygonWithHoles.leftOf_outer`, `PolygonWithHoles.leftOf_hole`: with counterclockwise outer rings and
+  clockwise holes, the region is on the left of every edge, so the same rules hold with holes
+  (`leftOf_same`, `leftOf_opposite`).
+
+The end points of the edges are not treated, nor points where two rings of one polygon touch.
 -/
 
 namespace ComputationalGeometry
@@ -138,6 +142,37 @@ theorem orient_eq_zero_of_mem_openSegment {a b p : Point2D} (hp : p ∈ openSegm
   obtain rfl : s = 1 - t := by linarith
   simp only [orient_def, x_add, y_add, x_smul, y_smul]; ring
 
+/-- Near `p`, the set is the half-plane on the left of the line from `a` to `b`. -/
+def LeftOf (A : Set Point2D) (a b p : Point2D) : Prop := ∀ᶠ q in 𝓝 p, (q ∈ A ↔ 0 ≤ orient a b q)
+
+section LeftOf
+
+variable {A B : Set Point2D} {a b c d p : Point2D} (hab : a ≠ b) (hp : orient a b p = 0)
+  (hA : LeftOf A a b p) (hB : LeftOf B c d p) (h1 : orient a b c = 0) (h2 : orient a b d = 0)
+include hab hp hA hB h1 h2
+
+/-- **Any two sets that lie on the left of edges travelled in the same direction.** -/
+theorem leftOf_same (hd : 0 < dot (b - a) (d - c)) :
+    p ∈ frontier (A ∩ B) ∧ p ∈ frontier (A ∪ B) ∧ p ∉ frontier (A \ B) := by
+  have hs : 0 < sqDist b a :=
+    (sqDist_nonneg _ _).lt_of_ne fun h => hab ((sqDist_eq_zero _ _).mp h.symm).symm
+  refine halfPlanes_same hab hp hA ?_
+  filter_upwards [hB] with q h
+  rw [h, ← mul_nonneg_iff_of_pos_left hs, orient_of_collinear h1 h2, mul_nonneg_iff_of_pos_left hd]
+
+/-- **Any two sets that lie on the left of edges travelled in opposite directions.** -/
+theorem leftOf_opposite (hd : dot (b - a) (d - c) < 0) :
+    p ∉ frontier (A ∪ B) ∧ p ∈ frontier (A \ B) ∧ p ∈ frontier (A ∩ B) ∧
+      p ∉ closure (interior (A ∩ B)) := by
+  have hs : 0 < sqDist b a :=
+    (sqDist_nonneg _ _).lt_of_ne fun h => hab ((sqDist_eq_zero _ _).mp h.symm).symm
+  refine halfPlanes_opposite hab hp hA ?_
+  filter_upwards [hB] with q h
+  rw [h, ← mul_nonneg_iff_of_pos_left hs, orient_of_collinear h1 h2]
+  exact ⟨fun h => by by_contra hn; nlinarith, fun h => by nlinarith⟩
+
+end LeftOf
+
 namespace RawPolygon
 
 variable {P Q : RawPolygon}
@@ -166,6 +201,28 @@ theorem IsSimple.eventually_mem_region_iff (hP : P.IsSimple) (hccw : P.IsCCW) (i
     · exact Or.inl ⟨i, h2 h0.symm⟩
     · exact Or.inr (by rw [h1.1 h0]; exact one_ne_zero)
 
+/-- Near a point inside an edge of a clockwise simple ring, the open region is what lies strictly on the
+right of the edge. -/
+theorem IsSimple.eventually_mem_openRegion_iff_of_isCW (hP : P.IsSimple) (hcw : P.IsCW) (i : Fin P.n)
+    {p : Point2D} (hp : p ∈ openSegment ℝ (P.vertex i) (P.vertex (P.next i))) :
+    ∀ᶠ q in 𝓝 p, (q ∈ P.openRegion ↔ orient (P.vertex i) (P.vertex (P.next i)) q < 0) := by
+  have hvv : P.vertex i ≠ P.vertex (P.next i) := hP.edge_nondegenerate i
+  obtain ⟨L, hL, hJ, -, -, hside⟩ := hP.exists_side_values
+  obtain rfl : L = 0 := hL.resolve_right fun h =>
+    lt_asymm hcw (hP.isCCW_iff_windsZeroOrOne.mpr (hJ.mpr h))
+  obtain ⟨h, hh, hpos⟩ := ((hP.reverse.eventually_thinLeft_not_onBoundary
+    (Fin.rev (P.next i) : Fin P.reverse.n)).and self_mem_nhdsWithin).exists
+  filter_upwards [hside i p hp, eventually_mem_segment hvv hp,
+    eventually_mem_thinLeft_reverse i hpos hvv hp] with q h1 h2 h3
+  constructor
+  · rintro ⟨hb, hw⟩
+    by_contra hn
+    rcases (not_lt.mp hn).eq_or_lt with h0 | h0
+    · exact hb ⟨i, h2 h0.symm⟩
+    · exact hw (h1.1 h0)
+  · intro hq
+    exact ⟨fun hb => hh q (h3 hq) ((onBoundary_reverse P q).mpr hb), by rw [h1.2 hq]; decide⟩
+
 variable (hP : P.IsSimple) (hPc : P.IsCCW) (hQ : Q.IsSimple) (hQc : Q.IsCCW)
   {i : Fin P.n} {j : Fin Q.n} {p : Point2D}
   (hp : p ∈ openSegment ℝ (P.vertex i) (P.vertex (P.next i)))
@@ -180,14 +237,9 @@ theorem shared_same
     (hd : 0 < ComputationalGeometry.dot (P.vertex (P.next i) - P.vertex i)
       (Q.vertex (Q.next j) - Q.vertex j)) :
     p ∈ frontier (P.region ∩ Q.region) ∧ p ∈ frontier (P.region ∪ Q.region) ∧
-      p ∉ frontier (P.region \ Q.region) := by
-  have hvv : P.vertex i ≠ P.vertex (P.next i) := hP.edge_nondegenerate i
-  have hs : 0 < sqDist (P.vertex (P.next i)) (P.vertex i) :=
-    (sqDist_nonneg _ _).lt_of_ne fun h => hvv ((sqDist_eq_zero _ _).mp h.symm).symm
-  refine halfPlanes_same hvv (orient_eq_zero_of_mem_openSegment hp)
-    (hP.eventually_mem_region_iff hPc i hp) ?_
-  filter_upwards [hQ.eventually_mem_region_iff hQc j hq] with q h
-  rw [h, ← mul_nonneg_iff_of_pos_left hs, orient_of_collinear h1 h2, mul_nonneg_iff_of_pos_left hd]
+      p ∉ frontier (P.region \ Q.region) :=
+  leftOf_same (hP.edge_nondegenerate i) (orient_eq_zero_of_mem_openSegment hp)
+    (hP.eventually_mem_region_iff hPc i hp) (hQ.eventually_mem_region_iff hQc j hq) h1 h2 hd
 
 /-- **Shared edges travelled in opposite directions**: the point goes for the union and stays for the
 difference; the intersection has it only as part of a line without area. -/
@@ -195,16 +247,59 @@ theorem shared_opposite
     (hd : ComputationalGeometry.dot (P.vertex (P.next i) - P.vertex i)
       (Q.vertex (Q.next j) - Q.vertex j) < 0) :
     p ∉ frontier (P.region ∪ Q.region) ∧ p ∈ frontier (P.region \ Q.region) ∧
-      p ∈ frontier (P.region ∩ Q.region) ∧ p ∉ closure (interior (P.region ∩ Q.region)) := by
-  have hvv : P.vertex i ≠ P.vertex (P.next i) := hP.edge_nondegenerate i
-  have hs : 0 < sqDist (P.vertex (P.next i)) (P.vertex i) :=
-    (sqDist_nonneg _ _).lt_of_ne fun h => hvv ((sqDist_eq_zero _ _).mp h.symm).symm
-  refine halfPlanes_opposite hvv (orient_eq_zero_of_mem_openSegment hp)
-    (hP.eventually_mem_region_iff hPc i hp) ?_
-  filter_upwards [hQ.eventually_mem_region_iff hQc j hq] with q h
-  rw [h, ← mul_nonneg_iff_of_pos_left hs, orient_of_collinear h1 h2]
-  exact ⟨fun h => by by_contra hn; nlinarith, fun h => by nlinarith⟩
+      p ∈ frontier (P.region ∩ Q.region) ∧ p ∉ closure (interior (P.region ∩ Q.region)) :=
+  leftOf_opposite (hP.edge_nondegenerate i) (orient_eq_zero_of_mem_openSegment hp)
+    (hP.eventually_mem_region_iff hPc i hp) (hQ.eventually_mem_region_iff hQc j hq) h1 h2 hd
 
 end RawPolygon
+
+namespace PolygonWithHoles
+
+variable {P : PolygonWithHoles} {p : Point2D}
+
+theorem eventually_not_mem_holes {l : List RawPolygon} (h : ∀ h ∈ l, p ∉ h.region) :
+    ∀ᶠ q in 𝓝 p, ∀ h ∈ l, q ∉ h.region := by
+  have hc : IsClosed (⋃ h ∈ l, h.region) :=
+    l.finite_toSet.isClosed_biUnion fun h _ => h.isClosed_region
+  have hn : p ∉ ⋃ h ∈ l, h.region := by simpa using h
+  filter_upwards [hc.isOpen_compl.mem_nhds hn] with q hq
+  simpa using hq
+
+/-- **With holes: the region lies on the left of the edges of a counterclockwise outer ring**, away from the
+holes, -/
+theorem leftOf_outer (ho : P.outer.IsSimple) (hc : P.outer.IsCCW) (i : Fin P.outer.n)
+    (hp : p ∈ openSegment ℝ (P.outer.vertex i) (P.outer.vertex (P.outer.next i)))
+    (hh : ∀ h ∈ P.holes, p ∉ h.region) :
+    LeftOf P.region (P.outer.vertex i) (P.outer.vertex (P.outer.next i)) p := by
+  filter_upwards [ho.eventually_mem_region_iff hc i hp, eventually_not_mem_holes hh] with q h1 h2
+  rw [← h1]
+  refine ⟨fun h => h.1, fun h => ⟨h, ?_⟩⟩
+  simp only [mem_iUnion, not_exists]
+  exact fun h' hm hq => h2 h' hm (h'.openRegion_subset_region hq)
+
+/-- **and on the left of the edges of a clockwise hole**, away from the other rings. So the rules for shared
+edges, `leftOf_same` and `leftOf_opposite`, hold for the edges of holes too. -/
+theorem leftOf_hole {h : RawPolygon} (hm : h ∈ P.holes) (hs : h.IsSimple) (hc : h.IsCW) (j : Fin h.n)
+    (hp : p ∈ openSegment ℝ (h.vertex j) (h.vertex (h.next j))) (ho : p ∈ P.outer.openRegion)
+    (hh : ∀ h' ∈ P.holes, h' ≠ h → p ∉ h'.region) :
+    LeftOf P.region (h.vertex j) (h.vertex (h.next j)) p := by
+  classical
+  have h3 := eventually_not_mem_holes (p := p) (l := P.holes.filter (· ≠ h)) fun h' hm' => by
+    rw [List.mem_filter] at hm'
+    exact hh h' hm'.1 (by simpa using hm'.2)
+  filter_upwards [hs.eventually_mem_openRegion_iff_of_isCW hc j hp,
+    P.outer.isOpen_openRegion.mem_nhds ho, h3] with q h1 h2 h3
+  rw [← not_lt, ← h1]
+  constructor
+  · intro hq hq'
+    exact hq.2 (by simp only [mem_iUnion]; exact ⟨h, hm, hq'⟩)
+  · refine fun hq => ⟨P.outer.openRegion_subset_region h2, ?_⟩
+    simp only [mem_iUnion, not_exists]
+    intro h' hm' hq'
+    by_cases he : h' = h
+    · exact hq (he ▸ hq')
+    · exact h3 h' (List.mem_filter.mpr ⟨hm', by simpa using he⟩) (h'.openRegion_subset_region hq')
+
+end PolygonWithHoles
 
 end ComputationalGeometry

@@ -515,6 +515,9 @@ proved (next section).
 | A point is in the buffer of a segment when its squared distance to it is at most `r²` | `0 ≤ r` | `mem_buffer_segment` |
 | A closed set grows only from its boundary | `0 ≤ r` | `buffer_eq_union_frontier` |
 | The buffer of a polygon is the polygon together with the buffers of its edges | `0 ≤ r`; the ring may cross itself | `RawPolygon.mem_buffer_region` |
+| The boundary of a simple polygon is its ring | simple | `RawPolygon.IsSimple.frontier_region` |
+| For a negative distance: a point is left when it is in the polygon and at least `r` away from every edge | simple, `0 < r` | `RawPolygon.IsSimple.mem_erode_region` |
+| Shrinking and growing again gives at most the region back, growing and shrinking at least; two steps are one by the sum | distances not negative for the last | `buffer_erode_subset`, `subset_erode_buffer`, `erode_erode` |
 | The same with holes, for the edges of all rings | `0 ≤ r`; the rings belong to the region (assumed, not derived from `Valid`) | `PolygonWithHoles.mem_buffer_region` |
 | A chord between points of a circle at most `2 h` apart in direction keeps the distance `r cos h` from the centre | `h < π / 2` | `mem_convexHull_sector` |
 | The buffer made with a regular `n`-gon lies between the round buffers by `r cos (π / n)` and by `r`; the first cannot be improved | `3 ≤ n`, `0 ≤ r` | `buffer_subset_polyBuffer`, `polyBuffer_subset_buffer`, `midpoint_not_mem_roundPolygon` |
@@ -524,7 +527,7 @@ proved (next section).
 ### Overlays
 
 For any combination of union, intersection, difference and complement of domains (`RegionExpr`), as sets of
-points. Joining the pieces into rings is not treated.
+points, and how directed edges are joined into rings.
 
 | Statement | Assumptions | Lean |
 |---|---|---|
@@ -536,6 +539,10 @@ points. Joining the pieces into rings is not treated.
 | Near a point inside an edge, a polygon is the half-plane on the left of the edge | simple, counterclockwise | `RawPolygon.IsSimple.eventually_mem_region_iff` |
 | Edges lying on each other, travelled in the same direction: the point stays for the intersection and the union, and goes for the difference | both simple and counterclockwise; the point is inside both edges | `RawPolygon.shared_same` |
 | Travelled in opposite directions: it goes for the union and stays for the difference; the intersection has no area there | the same | `RawPolygon.shared_opposite` |
+| With holes the region is on the left of every edge, so the same rules hold | simple rings, outer counterclockwise, holes clockwise; the point is on no other ring | `PolygonWithHoles.leftOf_outer`, `PolygonWithHoles.leftOf_hole`, `leftOf_same`, `leftOf_opposite` |
+| Near a point whose boundary consists of rays, each sector is inside or outside as a whole, and as many rays depart as arrive | finitely many rays, sorted by angle | `sector_subset_or_disjoint`, `card_depart_eq_card_arrive` |
+| Directed edges can be joined into rings, each used once, exactly when as many arrive as depart at every point | none | `exists_next_edge`, `card_eq_of_next_edge`, `exists_rings` |
+| The winding numbers and the areas of the rings add up to those of the edges | the same | `exists_rings_windingNumber`, `exists_rings_signedArea2` |
 
 ### Winding numbers of simple polygons
 
@@ -1067,6 +1074,9 @@ import its examples, and runs the joint check against the sibling libraries.
 | `LeanComputationalGeometry/BufferArc.lean` | the error of a buffer whose arcs are replaced by chords |
 | `LeanComputationalGeometry/Overlay.lean` | where the boundary of a union, intersection or difference lies |
 | `LeanComputationalGeometry/OverlayShared.lean` | overlays of polygons that share a piece of an edge |
+| `LeanComputationalGeometry/Sectors.lean` | sectors around a point; as many boundary rays depart as arrive |
+| `LeanComputationalGeometry/RingAssembly.lean` | joining directed edges into rings |
+| `LeanComputationalGeometry/BufferNegative.lean` | buffers with a negative distance |
 | `LeanComputationalGeometry/CloseAlongRect.lean` | Closing the inside chains of a cut ring along the edge of a convex set: any two ways differ by whole turns around all of the inside (`Chains.exists_turns`), one point decides, and the area tells the turns (`totalArea2_eq`) |
 | `LeanComputationalGeometry/ClipSegment.lean` | Liang–Barsky: the parameters left are exactly those of the points in the rectangle |
 | `LeanComputationalGeometry/ClipRing.lean` | Sutherland–Hodgman for any ring, convex or not: winding numbers kept on one side and zero on the other, independent of the order of the cuts, areas of the two sides add up; a self-crossing ring with a piece larger than the whole |
@@ -1138,6 +1148,9 @@ import its examples, and runs the joint check against the sibling libraries.
 | `LeanComputationalGeometry/Examples/Buffer.lean` | the corners of a buffer are round; errors for a distance of `1000` |
 | `LeanComputationalGeometry/Examples/Overlay.lean` | one point decides a piece of an edge |
 | `LeanComputationalGeometry/Examples/OverlayShared.lean` | two areas with a common border |
+| `LeanComputationalGeometry/Examples/Sectors.lean` | the two sectors of a half-plane |
+| `LeanComputationalGeometry/Examples/RingAssembly.lean` | two triangles that touch; an open path |
+| `LeanComputationalGeometry/Examples/BufferNegative.lean` | growing does not undo shrinking |
 | `LeanComputationalGeometry/Examples/Ears.lean` | worked examples: ears of the square and the L, and cutting them off |
 | `LeanComputationalGeometry/Examples/EarRegion.lean` | worked examples: the region theorems for the square and the L, and the clockwise L |
 | `LeanComputationalGeometry/Examples/TwoEars.lean` | worked examples: two ears of a pentagon, a square with collinear vertices, a comb, the square and the L |

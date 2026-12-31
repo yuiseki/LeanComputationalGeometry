@@ -61,6 +61,9 @@ import LeanComputationalGeometry.Buffer
 import LeanComputationalGeometry.BufferArc
 import LeanComputationalGeometry.Overlay
 import LeanComputationalGeometry.OverlayShared
+import LeanComputationalGeometry.BufferNegative
+import LeanComputationalGeometry.RingAssembly
+import LeanComputationalGeometry.Sectors
 import LeanComputationalGeometry.DCEL
 import LeanComputationalGeometry.Delaunay
 import LeanComputationalGeometry.Space3D.Basic

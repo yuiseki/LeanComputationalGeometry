@@ -6215,3 +6215,67 @@ builds it.
 /-- info: 'ComputationalGeometry.RawPolygon.shared_opposite' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.RawPolygon.shared_opposite
+
+/-- info: 'ComputationalGeometry.leftOf_same' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.leftOf_same
+
+/-- info: 'ComputationalGeometry.leftOf_opposite' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.leftOf_opposite
+
+/-- info: 'ComputationalGeometry.PolygonWithHoles.leftOf_outer' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.PolygonWithHoles.leftOf_outer
+
+/-- info: 'ComputationalGeometry.PolygonWithHoles.leftOf_hole' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.PolygonWithHoles.leftOf_hole
+
+/-- info: 'ComputationalGeometry.sector_subset_or_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.sector_subset_or_disjoint
+
+/-- info: 'ComputationalGeometry.card_depart_eq_card_arrive' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.card_depart_eq_card_arrive
+
+/-- info: 'ComputationalGeometry.exists_next_edge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.exists_next_edge
+
+/-- info: 'ComputationalGeometry.card_eq_of_next_edge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.card_eq_of_next_edge
+
+/-- info: 'ComputationalGeometry.exists_rings' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.exists_rings
+
+/-- info: 'ComputationalGeometry.exists_rings_windingNumber' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.exists_rings_windingNumber
+
+/-- info: 'ComputationalGeometry.exists_rings_signedArea2' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.exists_rings_signedArea2
+
+/-- info: 'ComputationalGeometry.RawPolygon.IsSimple.frontier_region' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.RawPolygon.IsSimple.frontier_region
+
+/-- info: 'ComputationalGeometry.RawPolygon.IsSimple.mem_erode_region' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.RawPolygon.IsSimple.mem_erode_region
+
+/-- info: 'ComputationalGeometry.buffer_erode_subset' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.buffer_erode_subset
+
+/-- info: 'ComputationalGeometry.subset_erode_buffer' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.subset_erode_buffer
+
+/-- info: 'ComputationalGeometry.erode_erode' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.erode_erode
