@@ -22,7 +22,7 @@ for distances and squared distances, to the segment or to the line.
 * `kept_scale`: scaling the points and the tolerance alike changes nothing.
 * `dist_segment_le`: the bound for points of the plane.
 
-Nothing here says that a simplified ring does not cross itself; it can.
+Nothing here says that a simplified ring does not cross itself; it can. See `SimplifySimple.lean`.
 -/
 
 namespace ComputationalGeometry.Simplify

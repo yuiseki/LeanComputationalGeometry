@@ -6375,3 +6375,19 @@ builds it.
 /-- info: 'ComputationalGeometry.PolygonWithHoles.mem_region_iff_hao' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.PolygonWithHoles.mem_region_iff_hao
+
+/-- info: 'ComputationalGeometry.Simplify.exists_edge_near' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Simplify.exists_edge_near
+
+/-- info: 'ComputationalGeometry.Simplify.isSimple_chords' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Simplify.isSimple_chords
+
+/-- info: 'ComputationalGeometry.Simplify.isSimple_simplifyRing' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Simplify.isSimple_simplifyRing
+
+/-- info: 'ComputationalGeometry.RawPolygon.IsSimple.exists_simplify_isSimple' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.RawPolygon.IsSimple.exists_simplify_isSimple

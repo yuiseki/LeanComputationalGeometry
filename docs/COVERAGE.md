@@ -217,6 +217,9 @@ Later additions, also outside the 52 rows:
 - `Arrangement.lean`, `ArrangementWinding.lean`: cutting the edges of the input gives such segments, without
   general position, and the rings describe the result of a bounded overlay. Not covered: that the rings can be
   chosen simple, which of them are holes, rounding of the crossings, and any program that computes them.
+- `SimplifySimple.lean`: a tolerance below half the least distance between edges that are not neighbours keeps
+  a Douglas–Peucker ring simple. Not covered: crossings between different rings, and thinning by distance
+  between successive points.
 - `PointInPolygonHao.lean`: point in polygon by counting crossings to the left, for valid polygons with
   holes. Not covered: floating-point coordinates and rings that are not closed.
 - `CircleRing.lean`: the area of a circle drawn with `n` points, in the plane. Not covered: on the sphere.

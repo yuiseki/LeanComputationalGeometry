@@ -565,6 +565,17 @@ conditions are those of the package `point-in-polygon-hao`, over the real number
 | Odd means inside | simple ring, or valid polygon with holes, in any direction; the point is on no ring | `RawPolygon.IsSimple.odd_haoCount_iff`, `PolygonWithHoles.odd_haoCount_iff` |
 | With the boundary counted as inside, the answer is the closed region | valid polygon with holes | `PolygonWithHoles.mem_region_iff_hao` |
 
+### Simplifying a ring without self-crossings
+
+Douglas–Peucker on a closed ring, started at its first vertex.
+
+| Statement | Assumptions | Lean |
+|---|---|---|
+| Every point of a chord is within the tolerance of the run of edges it replaces | the dropped points are within the tolerance of the chord | `Simplify.exists_edge_near` |
+| The simplified ring is simple | edges that are not neighbours are more than twice the tolerance apart; four vertices or more, three or more left | `Simplify.isSimple_simplifyRing` |
+| Such a positive tolerance exists | simple polygon with four vertices or more | `RawPolygon.IsSimple.exists_simplify_isSimple` |
+| Without the condition the result can cross itself | tolerance `1`, five vertices | `Examples.simplify_not_isSimple` |
+
 ### Winding numbers of simple polygons
 
 | Result | Assumptions | Theorem |
@@ -1109,6 +1120,7 @@ import its examples, and runs the joint check against the sibling libraries.
 | `LeanComputationalGeometry/ClipSegment.lean` | Liang–Barsky: the parameters left are exactly those of the points in the rectangle |
 | `LeanComputationalGeometry/ClipRing.lean` | Sutherland–Hodgman for any ring, convex or not: winding numbers kept on one side and zero on the other, independent of the order of the cuts, areas of the two sides add up; a self-crossing ring with a piece larger than the whole |
 | `LeanComputationalGeometry/Simplify.lean` | Douglas–Peucker: one pass gives the points of every tolerance (`mem_kept_iff_lt_level`), nested results, every dropped point within the tolerance of its chord |
+| `LeanComputationalGeometry/SimplifySimple.lean` | when simplifying a ring keeps it simple |
 | `LeanComputationalGeometry/ExactRational.lean` | exact rational points and constructions, embedded in `Point2D` |
 | `LeanComputationalGeometry/Perturbation.lean` | symbolic perturbation of the orientation test |
 | `LeanComputationalGeometry/Line.lean` | lines as Mathlib affine spans, membership by orientation, intersection of two lines |
@@ -1183,6 +1195,7 @@ import its examples, and runs the joint check against the sibling libraries.
 | `LeanComputationalGeometry/Examples/OverlayRings.lean` | every counterclockwise simple polygon meets the conditions |
 | `LeanComputationalGeometry/Examples/Arrangement.lean` | two squares with a common side |
 | `LeanComputationalGeometry/Examples/CircleRing.lean` | a circle of six points; the direction of a square |
+| `LeanComputationalGeometry/Examples/SimplifyCrossing.lean` | a simple polygon whose simplification crosses itself |
 | `LeanComputationalGeometry/Examples/PointInPolygonHao.lean` | a square listed twice |
 | `LeanComputationalGeometry/Examples/RingAssembly.lean` | two triangles that touch; an open path |
 | `LeanComputationalGeometry/Examples/BufferNegative.lean` | growing does not undo shrinking |

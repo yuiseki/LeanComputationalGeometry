@@ -125,6 +125,7 @@ import LeanComputationalGeometry.Interval.Arith
 import LeanComputationalGeometry.Interval.BranchBound
 import LeanComputationalGeometry.VoronoiCover
 import LeanComputationalGeometry.Simplify
+import LeanComputationalGeometry.SimplifySimple
 import LeanComputationalGeometry.ClipRing
 import LeanComputationalGeometry.ClipSegment
 import LeanComputationalGeometry.CloseAlongRect
