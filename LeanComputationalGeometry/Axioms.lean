@@ -6403,3 +6403,19 @@ builds it.
 /-- info: 'ComputationalGeometry.RawPolygon.signedArea2_swapAxes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.RawPolygon.signedArea2_swapAxes
+
+/-- info: 'ComputationalGeometry.Sweep.adjacent_iff_of_gap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Sweep.adjacent_iff_of_gap
+
+/-- info: 'ComputationalGeometry.Sweep.exists_adjacent_before' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Sweep.exists_adjacent_before
+
+/-- info: 'ComputationalGeometry.Sweep.adjacent_before' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Sweep.adjacent_before
+
+/-- info: 'ComputationalGeometry.Sweep.start_of_adjacent_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.Sweep.start_of_adjacent_disjoint

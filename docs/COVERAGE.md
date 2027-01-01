@@ -110,7 +110,7 @@ handled and stated; Ex = worked examples in `Examples/`. `✓` done, `~` partial
 
 | # | Topic | Status | Spec | Thm | Alg | Corr | Cplx | Degen | Ex | Main names | Limitations |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 42 | Plane sweep, Bentley–Ottmann | Not Started | – | – | – | – | – | – | – | | |
+| 42 | Plane sweep, Bentley–Ottmann | Partial | ✓ | ✓ | – | – | – | ~ | ✓ | `Sweep.adjacent_iff_of_gap`, `Sweep.exists_adjacent_before`, `Sweep.adjacent_before`, `Sweep.start_of_adjacent_disjoint` | the lemma that testing neighbours is enough, with several segments through one point; no algorithm with its queue and tree, no cost bound; vertical and overlapping segments excluded, and a common point at the left end of a segment is not covered |
 | 43 | Geometric transformations | Partial | ✓ | ✓ | ✓ | ✓ | n/a | ✓ | ✓ | `orient_linMap`, `orient_rotation`, `sqDist_rotation`, `inCircle_rotation`, `inCircle_scale`, `affineQ_toPoint2D`, `orientQ_affineQ` | exact rational affine maps (`affineQ`) agree with the real maps and scale orientations by their determinant; the effect of general (non-similarity) affine maps on InCircle is not stated; rotations are real-valued only (irrational in general) |
 | 44 | Geometric duality | Partial | ✓ | ✓ | n/a | n/a | n/a | ~ | ✓ | `dualLine`, `dualPoint`, `dual_aboveBy`, `dual_above_iff`, `dual_incident_iff` | vertical lines have no dual (slope form); duality of hulls and envelopes not yet |
 | 45 | Fast and monotone matrix searching | Not Started | – | – | – | – | – | – | – | | |
@@ -185,7 +185,7 @@ handled and stated; Ex = worked examples in `Examples/`. `✓` done, `~` partial
      non-convex overlay through the DCEL (row 22).
   5. Row 20: triangulation of polygons with holes by bridging holes to the outer ring.
   6. Rows 17, 19: rotating calipers, `O(log h)` point location, tangents.
-  7. Remaining Not Started rows (sweep, randomized, external memory).
+  7. Remaining Not Started rows (randomized, external memory) and the sweep algorithm.
 
 Status counts at this resume point: 11 Complete, 22 Partial, 19 Not Started.
 
@@ -217,6 +217,9 @@ Later additions, also outside the 52 rows:
 - `Arrangement.lean`, `ArrangementWinding.lean`: cutting the edges of the input gives such segments, without
   general position, and the rings describe the result of a bounded overlay. Not covered: that the rings can be
   chosen simple, which of them are holes, rounding of the crossings, and any program that computes them.
+- `Sweep.lean`: for finitely many segments, none vertical and any two with at most one common point, two that meet
+  are neighbours on the sweep line from the last event before. Not covered: overlapping and vertical segments, the
+  queue and the tree of the algorithm, and a program.
 - `SimplifySimple.lean`: a tolerance below half the least distance between edges that are not neighbours keeps
   a Douglas–Peucker ring simple. Not covered: crossings between different rings, and thinning by distance
   between successive points.
