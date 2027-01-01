@@ -6419,3 +6419,11 @@ builds it.
 /-- info: 'ComputationalGeometry.Sweep.start_of_adjacent_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ComputationalGeometry.Sweep.start_of_adjacent_disjoint
+
+/-- info: 'ComputationalGeometry.GridWalk.injOn_steps' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.GridWalk.injOn_steps
+
+/-- info: 'ComputationalGeometry.GridWalk.ncard_cellsOf_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ComputationalGeometry.GridWalk.ncard_cellsOf_le

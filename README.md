@@ -1123,6 +1123,7 @@ import its examples, and runs the joint check against the sibling libraries.
 | `LeanComputationalGeometry/Simplify.lean` | Douglas–Peucker: one pass gives the points of every tolerance (`mem_kept_iff_lt_level`), nested results, every dropped point within the tolerance of its chord |
 | `LeanComputationalGeometry/SimplifySimple.lean` | when simplifying a ring keeps it simple |
 | `LeanComputationalGeometry/Sweep.lean` | plane sweep: segments that meet are neighbours just before they do |
+| `LeanComputationalGeometry/GridWalk.lean` | a segment meets at most Δi + Δj + 1 cells of a grid |
 | `LeanComputationalGeometry/ExactRational.lean` | exact rational points and constructions, embedded in `Point2D` |
 | `LeanComputationalGeometry/Perturbation.lean` | symbolic perturbation of the orientation test |
 | `LeanComputationalGeometry/Line.lean` | lines as Mathlib affine spans, membership by orientation, intersection of two lines |
@@ -1199,6 +1200,7 @@ import its examples, and runs the joint check against the sibling libraries.
 | `LeanComputationalGeometry/Examples/CircleRing.lean` | a circle of six points; the direction of a square |
 | `LeanComputationalGeometry/Examples/SimplifyCrossing.lean` | a simple polygon whose simplification crosses itself |
 | `LeanComputationalGeometry/Examples/Sweep.lean` | two crossing segments are neighbours before they cross |
+| `LeanComputationalGeometry/Examples/GridWalk.lean` | a segment that attains the bound, and a diagonal that does not |
 | `LeanComputationalGeometry/Examples/PointInPolygonHao.lean` | a square listed twice |
 | `LeanComputationalGeometry/Examples/RingAssembly.lean` | two triangles that touch; an open path |
 | `LeanComputationalGeometry/Examples/BufferNegative.lean` | growing does not undo shrinking |

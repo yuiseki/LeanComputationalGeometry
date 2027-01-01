@@ -128,6 +128,7 @@ import LeanComputationalGeometry.VoronoiCover
 import LeanComputationalGeometry.Simplify
 import LeanComputationalGeometry.SimplifySimple
 import LeanComputationalGeometry.Sweep
+import LeanComputationalGeometry.GridWalk
 import LeanComputationalGeometry.ClipRing
 import LeanComputationalGeometry.ClipSegment
 import LeanComputationalGeometry.CloseAlongRect

@@ -217,6 +217,8 @@ Later additions, also outside the 52 rows:
 - `Arrangement.lean`, `ArrangementWinding.lean`: cutting the edges of the input gives such segments, without
   general position, and the rings describe the result of a bounded overlay. Not covered: that the rings can be
   chosen simple, which of them are holes, rounding of the crossings, and any program that computes them.
+- `GridWalk.lean`: a segment from one grid cell to another meets at most as many cells as there are index steps
+  between them, plus one. Not covered: programs that walk through the cells, rounding.
 - `Sweep.lean`: for finitely many segments, none vertical and any two with at most one common point, two that meet
   are neighbours on the sweep line from the last event before. Not covered: overlapping and vertical segments, the
   queue and the tree of the algorithm, and a program.
